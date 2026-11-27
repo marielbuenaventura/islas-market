@@ -436,7 +436,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
           <label class="l" for="f-heard" data-i18n="f.heard">How did you hear about us?</label>
           <select class="f" id="f-heard" name="heard">
             <option value="">Choose one</option>
-            <option>Expand North Star</option><option>A market organizer</option><option>Instagram</option><option>TikTok</option><option>LinkedIn</option><option>A friend</option><option>Other</option>
+            <option>Expand North Star</option><option>GITEX</option><option>Dubai Event</option><option>A Market Organizer</option><option>Instagram</option><option>TikTok</option><option>LinkedIn</option><option>A Friend</option><option>Other</option>
           </select>
         </div>
         <label class="consent"><input type="checkbox" id="f-consent" name="consent"><span data-i18n="f.consent">Email me about Islas Market. I can unsubscribe anytime.</span></label>
@@ -591,18 +591,26 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
     supplier:'We\'ll let you know when the supplier directory opens.',
     chef:'We\'ll contact you when demo gigs open in your city.'
   };
-  /* Google Form wiring. Fill FORM_ACTION and the entry.XXXX ids from the form's "Get pre-filled link".
+  /* Google Form wiring (shared Islas waitlist form). Entry ids read from the live form on Nov 27, 2026.
      Multiple-choice answers in the Google Form must match these labels exactly. */
-  var FORM_ACTION = ''; /* e.g. https://docs.google.com/forms/d/e/<FORM_ID>/formResponse */
-  var ENTRY = { interested:'', role:'', name:'', email:'', whatsapp:'', business:'', city:'', language:'', heard:'', consent:'', hook:'' };
+  var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScO6pzkaxvSYK7EfbfuvefyibZfAfKhQ3WWP3fFbywtKxubKw/formResponse';
+  var ENTRY = { interested:'entry.549332869', role:'entry.133024150', name:'entry.211957240', email:'entry.226919426', whatsapp:'entry.1763596027',
+                business:'entry.10102861', city:'entry.955398165', language:'entry.805559588', heard:'entry.1692181925', consent:'entry.549832161' };
+  /* Choices that exist in the Google Form. Anything else goes in as that question's "Other" answer. */
+  var CHOICES = { heard:['Expand North Star','GITEX','Dubai Event','A Market Organizer','LinkedIn','Instagram','A Friend'] };
+  var CONSENT_TEXT = 'I agree Islas Tech can email me about early access. I can unsubscribe anytime.';
   var ROLE_LABEL = { creator:'Creator', organizer:'Organizer', sponsor:'Sponsor', supplier:'Supplier', chef:'Chef' };
   var LANG_LABEL = { en:'English', ar:'Arabic', tl:'Tagalog', hi:'Hindi', ru:'Russian', fr:'French' };
   function sendToForm(e){
-    if (!FORM_ACTION) return; /* preview: nothing is sent */
-    var vals = { interested:'Islas Market', role:ROLE_LABEL[e.role], name:e.name, email:e.email, whatsapp:e.whatsapp, business:e.business, city:e.city,
-                 language:LANG_LABEL[e.language], heard:e.heard, consent:'Yes', hook:e.hook === 'a' ? 'A: Know your numbers' : 'B: Find your next market' };
+    if (!FORM_ACTION) return;
+    var vals = { interested:'Islas Market', role:ROLE_LABEL[e.role], name:e.name, email:e.email, whatsapp:e.whatsapp, business:e.business,
+                 city:e.city || 'Dubai', language:LANG_LABEL[e.language], heard:e.heard, consent:CONSENT_TEXT };
     var fd = new FormData();
-    Object.keys(ENTRY).forEach(function(k){ if (ENTRY[k] && vals[k]) fd.append(ENTRY[k], vals[k]); });
+    Object.keys(ENTRY).forEach(function(k){
+      var v = vals[k]; if (!v) return;
+      if (CHOICES[k] && CHOICES[k].indexOf(v) < 0){ fd.append(ENTRY[k], '__other_option__'); fd.append(ENTRY[k] + '.other_option_response', v); }
+      else fd.append(ENTRY[k], v);
+    });
     try { fetch(FORM_ACTION, { method:'POST', mode:'no-cors', body:fd }).catch(function(){}); } catch(err){}
   }
   if (FORM_ACTION) document.getElementById('previewFlag').hidden = true;
