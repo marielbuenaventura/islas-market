@@ -180,6 +180,10 @@ input:focus,select.f:focus{border-color:var(--brand);outline:none}
 
 footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
 footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.fcol{display:grid;gap:4px}.fine{font-size:.82rem}
+.flinks{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.evlink{display:inline-block;margin-top:4px;color:var(--mango);font-weight:600;font-size:.88rem}
+.wordmark small{display:block;font-family:var(--body);font-size:.68rem;font-weight:500;letter-spacing:.04em;color:#CFE0DC;margin-top:-2px}
 .lang-banner{background:var(--mango);color:#1F2A27;font-size:.9rem;font-weight:500}
 .lang-banner .wrap{padding-block:8px}
 [dir="rtl"] .flip{transform:scaleX(-1)}
@@ -187,8 +191,13 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 
 <meta property="og:title" content="Islas Market">
 <meta property="og:description" content="Find your next market. Islas Market connects food and artisan creators with markets, organizers, sponsors and suppliers. Starting in Dubai.">
-<meta property="og:url" content="https://islasmarket.com/">
+<meta property="og:url" content="https://www.islasmarket.com/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://www.islasmarket.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.islasmarket.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -198,7 +207,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Islas Market home">
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0F6E6A"/><circle cx="11" cy="27" r="4.5" fill="#FBF6EE"/><circle cx="20" cy="21" r="4.5" fill="#FBF6EE"/><circle cx="29" cy="15" r="4.5" fill="#F2A31B"/></svg>
-      <span class="wordmark"><span class="a">Islas</span> Market</span>
+      <span class="wordmark"><span class="a">Islas</span> Market<small>by Islas Tech</small></span>
     </a>
     <nav aria-label="Main">
       <a class="link" href="#roles" data-i18n="nav.who">Who it's for</a>
@@ -230,7 +239,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
       </div>
       <div class="event">
         <span class="date">Dec 8–10</span>
-        <span><b data-i18n="hero.meet">Meet us at Expand North Star, Dubai</b><small data-i18n="hero.booth">Canadian Pavilion · Stand H44-C15</small></span>
+        <span><b data-i18n="hero.meet">Meet us at Expand North Star, Dubai</b><small data-i18n="hero.booth">Expo City Dubai · Canadian Pavilion, Hall 44, Stand H44-C15</small><a class="evlink" href="https://calendly.com/mariel-islastech" target="_blank" rel="noopener" data-i18n="hero.book">Book a time to meet</a></span>
       </div>
     </div>
     <div class="discs" aria-hidden="true">
@@ -397,8 +406,8 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
       <h2 style="margin-top:12px" data-i18n="join.title">Save your spot in Dubai.</h2>
       <p style="color:var(--muted);font-size:1.08rem;margin-top:14px" data-i18n="join.sub">We open to creators and organizers in Dubai first. Join now and we'll reach out before launch.</p>
       <div class="perks">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="join.p1">Free forever for creators on the basic plan.</span></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="join.p2">A weekly list of markets open for vendors.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="join.p1">Free to join for creators.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="join.p2">Dubai market dates and vendor calls, as they open.</span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="join.p3">No spam. Leave anytime.</span></div>
       </div>
     </div>
@@ -439,7 +448,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
             <option>Expand North Star</option><option>GITEX</option><option>Dubai Event</option><option>A Market Organizer</option><option>Instagram</option><option>TikTok</option><option>LinkedIn</option><option>A Friend</option><option>Other</option>
           </select>
         </div>
-        <label class="consent"><input type="checkbox" id="f-consent" name="consent"><span data-i18n="f.consent">Email me about Islas Market. I can unsubscribe anytime.</span></label>
+        <label class="consent"><input type="checkbox" id="f-consent" name="consent"><span data-i18n="f.consent">I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.</span></label>
         <p class="err" id="err" hidden></p>
         <button class="btn btn-mango" type="submit" style="width:100%" data-i18n="cta.join">Join the waitlist</button>
       </div>
@@ -457,8 +466,16 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 
 <footer>
   <div class="wrap">
-    <span><b style="color:var(--fg)">Islas Market</b> · by Islas Tech · 1001561700 Ontario Inc.</span>
-    <span>Instagram @islasmarket</span>
+    <div class="fcol">
+      <span><b style="color:var(--fg)">Islas Market</b> · by <a href="https://www.islastech.tech" target="_blank" rel="noopener">Islas Tech</a></span>
+      <span class="fine">Free costing tools at <a href="https://www.islastech.tech/try/" target="_blank" rel="noopener">islastech.tech/try</a> · 1001561700 Ontario Inc.</span>
+    </div>
+    <nav class="flinks" aria-label="Contact">
+      <a href="https://www.instagram.com/islasmarket/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/company/145312602/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://calendly.com/mariel-islastech" target="_blank" rel="noopener">Book a chat</a>
+      <span>info@islastech.tech</span>
+    </nav>
   </div>
 </footer>
 
