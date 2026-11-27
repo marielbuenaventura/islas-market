@@ -262,6 +262,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
       <p class="eyebrow" data-i18n="roles.eyebrow">Who it's for</p>
       <h2 data-i18n="roles.title">One place for everyone who makes a market work.</h2>
       <p data-i18n="roles.sub">Pick your role when you join. We'll send you what fits.</p>
+      <p class="note" data-i18n="roles.inv">Investor? Choose Investor on the waitlist, or <a href="https://calendly.com/mariel-islastech" target="_blank" rel="noopener">book a chat with Mariel</a>.</p>
     </div>
     <div class="roles">
       <article class="role">
@@ -429,6 +430,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
             <input type="radio" name="role" id="role-supplier" value="supplier"><label for="role-supplier" data-i18n="f.r4">Supplier</label>
             <input type="radio" name="role" id="role-chef" value="chef"><label for="role-chef" data-i18n="f.r5">Chef</label>
             <input type="radio" name="role" id="role-attendee" value="attendee"><label for="role-attendee" data-i18n="f.r6">Attendee</label>
+            <input type="radio" name="role" id="role-investor" value="investor"><label for="role-investor" data-i18n="f.r7">Investor</label>
           </div>
         </fieldset>
         <div class="row2">
@@ -452,7 +454,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
           <label class="l" for="f-heard" data-i18n="f.heard">How did you hear about us?</label>
           <select class="f" id="f-heard" name="heard">
             <option value="">Choose one</option>
-            <option>Expand North Star</option><option>GITEX</option><option>Dubai Event</option><option>A Market Organizer</option><option>Instagram</option><option>TikTok</option><option>LinkedIn</option><option>A Friend</option><option>Other</option>
+            <option>Expand North Star</option><option>GITEX</option><option>Dubai Event</option><option>A Market Organizer</option><option>Instagram</option><option>LinkedIn</option><option>A Friend</option><option>Other</option>
           </select>
         </div>
         <label class="consent"><input type="checkbox" id="f-consent" name="consent"><span data-i18n="f.consent">I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.</span></label>
@@ -479,7 +481,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
     </div>
     <nav class="flinks" aria-label="Contact">
       <a href="https://www.instagram.com/islasmarket/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.linkedin.com/company/145312602/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.linkedin.com/company/145312602/" target="_blank" rel="noopener">Islas Tech on LinkedIn</a>
       <a href="https://calendly.com/mariel-islastech" target="_blank" rel="noopener">Book a chat</a>
       <span>info@islastech.tech</span>
     </nav>
@@ -607,14 +609,15 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
   renderList();
 
   /* ---------- Waitlist ---------- */
-  var BIZ = { creator:'Business name (optional)', organizer:'Market or event name', sponsor:'Brand or company', supplier:'Company name', chef:'Where you cook now (optional)', attendee:'Favourite market or creator (optional)' };
+  var BIZ = { creator:'Business name (optional)', organizer:'Market or event name', sponsor:'Brand or company', supplier:'Company name', chef:'Where you cook now (optional)', attendee:'Favourite market or creator (optional)', investor:'Firm or fund (optional)' };
   var THANKS = {
     creator:'We\'ll send you the Dubai market list and early access to the app.',
     organizer:'Mariel will reach out to set up your free listing and vendor tools.',
     sponsor:'We\'ll send you the sponsored demo pack for Dubai markets.',
     supplier:'We\'ll let you know when the supplier directory opens.',
     chef:'We\'ll contact you when demo gigs open in your city.',
-    attendee:'We\'ll let you know when you can follow markets and creators in your city.'
+    attendee:'We\'ll let you know when you can follow markets and creators in your city.',
+    investor:'Mariel will reach out to set up a chat.'
   };
   /* Google Form wiring (shared Islas waitlist form). Entry ids read from the live form on Nov 27, 2026.
      Multiple-choice answers in the Google Form must match these labels exactly. */
@@ -624,7 +627,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
   /* Choices that exist in the Google Form. Anything else goes in as that question's "Other" answer. */
   var CHOICES = { role:['Chef','Creator','Organizer','Sponsor','Supplier'], heard:['Expand North Star','GITEX','Dubai Event','A Market Organizer','LinkedIn','Instagram','A Friend'] };
   var CONSENT_TEXT = 'I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.';
-  var ROLE_LABEL = { creator:'Creator', organizer:'Organizer', sponsor:'Sponsor', supplier:'Supplier', chef:'Chef', attendee:'Attendee' };
+  var ROLE_LABEL = { creator:'Creator', organizer:'Organizer', sponsor:'Sponsor', supplier:'Supplier', chef:'Chef', attendee:'Attendee', investor:'Investor' };
   var LANG_LABEL = { en:'English', ar:'Arabic', tl:'Tagalog', hi:'Hindi', ru:'Russian', fr:'French' };
   function sendToForm(e){
     if (!FORM_ACTION) return;
