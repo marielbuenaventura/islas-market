@@ -594,12 +594,12 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
   /* Google Form wiring. Fill FORM_ACTION and the entry.XXXX ids from the form's "Get pre-filled link".
      Multiple-choice answers in the Google Form must match these labels exactly. */
   var FORM_ACTION = ''; /* e.g. https://docs.google.com/forms/d/e/<FORM_ID>/formResponse */
-  var ENTRY = { role:'', name:'', email:'', whatsapp:'', business:'', city:'', language:'', heard:'', consent:'', hook:'' };
+  var ENTRY = { interested:'', role:'', name:'', email:'', whatsapp:'', business:'', city:'', language:'', heard:'', consent:'', hook:'' };
   var ROLE_LABEL = { creator:'Creator', organizer:'Organizer', sponsor:'Sponsor', supplier:'Supplier', chef:'Chef' };
   var LANG_LABEL = { en:'English', ar:'Arabic', tl:'Tagalog', hi:'Hindi', ru:'Russian', fr:'French' };
   function sendToForm(e){
     if (!FORM_ACTION) return; /* preview: nothing is sent */
-    var vals = { role:ROLE_LABEL[e.role], name:e.name, email:e.email, whatsapp:e.whatsapp, business:e.business, city:e.city,
+    var vals = { interested:'Islas Market', role:ROLE_LABEL[e.role], name:e.name, email:e.email, whatsapp:e.whatsapp, business:e.business, city:e.city,
                  language:LANG_LABEL[e.language], heard:e.heard, consent:'Yes', hook:e.hook === 'a' ? 'A: Know your numbers' : 'B: Find your next market' };
     var fd = new FormData();
     Object.keys(ENTRY).forEach(function(k){ if (ENTRY[k] && vals[k]) fd.append(ENTRY[k], vals[k]); });
