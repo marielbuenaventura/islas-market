@@ -294,6 +294,12 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
         <p data-i18n="r.chef.d">Freelance chefs and culinary students. Lead paid, sponsored cooking demos at markets near you.</p>
         <span class="get" data-i18n="r.chef.g">Paid demo gigs</span>
       </article>
+      <article class="role">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <h3 data-i18n="r.att">Attendees</h3>
+        <p data-i18n="r.att.d">Market-goers and food lovers. Find markets near you and follow your favourite creators.</p>
+        <span class="get" data-i18n="r.att.g">Free</span>
+      </article>
     </div>
   </div>
 </section>
@@ -422,6 +428,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
             <input type="radio" name="role" id="role-sponsor" value="sponsor"><label for="role-sponsor" data-i18n="f.r3">Sponsor</label>
             <input type="radio" name="role" id="role-supplier" value="supplier"><label for="role-supplier" data-i18n="f.r4">Supplier</label>
             <input type="radio" name="role" id="role-chef" value="chef"><label for="role-chef" data-i18n="f.r5">Chef</label>
+            <input type="radio" name="role" id="role-attendee" value="attendee"><label for="role-attendee" data-i18n="f.r6">Attendee</label>
           </div>
         </fieldset>
         <div class="row2">
@@ -600,13 +607,14 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
   renderList();
 
   /* ---------- Waitlist ---------- */
-  var BIZ = { creator:'Business name (optional)', organizer:'Market or event name', sponsor:'Brand or company', supplier:'Company name', chef:'Where you cook now (optional)' };
+  var BIZ = { creator:'Business name (optional)', organizer:'Market or event name', sponsor:'Brand or company', supplier:'Company name', chef:'Where you cook now (optional)', attendee:'Favourite market or creator (optional)' };
   var THANKS = {
     creator:'We\'ll send you the Dubai market list and early access to the app.',
     organizer:'Mariel will reach out to set up your free listing and vendor tools.',
     sponsor:'We\'ll send you the sponsored demo pack for Dubai markets.',
     supplier:'We\'ll let you know when the supplier directory opens.',
-    chef:'We\'ll contact you when demo gigs open in your city.'
+    chef:'We\'ll contact you when demo gigs open in your city.',
+    attendee:'We\'ll let you know when you can follow markets and creators in your city.'
   };
   /* Google Form wiring (shared Islas waitlist form). Entry ids read from the live form on Nov 27, 2026.
      Multiple-choice answers in the Google Form must match these labels exactly. */
@@ -614,9 +622,9 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
   var ENTRY = { interested:'entry.549332869', role:'entry.133024150', name:'entry.211957240', email:'entry.226919426', whatsapp:'entry.1763596027',
                 business:'entry.10102861', city:'entry.955398165', language:'entry.805559588', heard:'entry.1692181925', consent:'entry.549832161', hook:'entry.1348395958' };
   /* Choices that exist in the Google Form. Anything else goes in as that question's "Other" answer. */
-  var CHOICES = { heard:['Expand North Star','GITEX','Dubai Event','A Market Organizer','LinkedIn','Instagram','A Friend'] };
+  var CHOICES = { role:['Chef','Creator','Organizer','Sponsor','Supplier'], heard:['Expand North Star','GITEX','Dubai Event','A Market Organizer','LinkedIn','Instagram','A Friend'] };
   var CONSENT_TEXT = 'I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.';
-  var ROLE_LABEL = { creator:'Creator', organizer:'Organizer', sponsor:'Sponsor', supplier:'Supplier', chef:'Chef' };
+  var ROLE_LABEL = { creator:'Creator', organizer:'Organizer', sponsor:'Sponsor', supplier:'Supplier', chef:'Chef', attendee:'Attendee' };
   var LANG_LABEL = { en:'English', ar:'Arabic', tl:'Tagalog', hi:'Hindi', ru:'Russian', fr:'French' };
   function sendToForm(e){
     if (!FORM_ACTION) return;
