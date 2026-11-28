@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Islas Market</title>
+<meta name="description" content="Find food and artisan markets in Dubai. Early preview of the Islas Market app, by Islas Tech.">
+<meta name="theme-color" content="#0A4F4C">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Islas Market">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650&family=Noto+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--lagoon:#0F6E6A;--deep:#0A4F4C;--sand:#FBF6EE;--ink:#1F2A27;--soft:#4A5753;--mango:#F2A31B;--coral:#D9573B;--line:#E4D9C6;--chip:#EAF3F1;
+--display:"Fraunces",Georgia,serif;--body:"Noto Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--sand);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;display:flex;flex-direction:column;overscroll-behavior-y:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--mango);outline-offset:2px;border-radius:6px}
+.bar{background:var(--deep);color:var(--sand);padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px}
+.bar h1{font-family:var(--display);font-size:1.3rem;margin:0;font-weight:650}
+.bar h1 span{color:#8FD6CC}
+.bar .city{margin-inline-start:auto;font-size:.82rem;font-weight:600;border:1px solid rgba(251,246,238,.4);border-radius:999px;padding:5px 12px}
+.back{border:0;background:rgba(251,246,238,.12);color:var(--sand);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wrap{max-width:640px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px;align-content:start}
+.banner{background:#FDF0D5;border:1px solid #F2D9A4;border-radius:14px;padding:12px 14px;font-size:.88rem;display:flex;gap:10px;align-items:flex-start}
+.banner b{display:block}
+.banner button{margin-inline-start:auto;border:0;background:transparent;font-size:1.2rem;line-height:1;cursor:pointer;color:var(--soft);min-width:32px;min-height:32px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;border:1px solid #CFE0DC;background:#fff;color:var(--ink);border-radius:999px;min-height:40px;padding:0 16px;font:500 .9rem var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--lagoon);border-color:var(--lagoon);color:var(--sand)}
+.month{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:8px}
+.ev{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:start;cursor:pointer;font:inherit;color:inherit;width:100%}
+.ev .d{background:var(--chip);border-radius:12px;text-align:center;padding:6px 0;line-height:1.1}
+.ev .d b{display:block;font-family:var(--display);font-size:1.35rem;color:var(--lagoon)}
+.ev .d span{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.ev .t{font-weight:600}.ev .m{font-size:.84rem;color:var(--soft)}
+.tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:2px 6px;margin-inline-end:4px}
+.tag.open{background:#E3EED9;color:#3B5E22}.tag.sample{background:#FDF0D5;color:#7A4E00}.tag.ws{background:var(--chip);color:var(--lagoon)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px}
+.card h3{margin:0;font-size:1rem}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.9rem;margin:0}
+.kv dt{color:var(--soft)}.kv dd{margin:0;font-weight:600}
+.cta{display:flex;align-items:center;justify-content:center;background:var(--lagoon);color:var(--sand);border:0;border-radius:999px;min-height:50px;font:600 1rem var(--body);cursor:pointer;width:100%;text-decoration:none}
+.cta.alt{background:var(--mango);color:var(--ink)}
+.title{font-family:var(--display);font-size:1.5rem;margin:4px 0 0;font-weight:650}
+.tool{display:grid;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:var(--ink)}
+.tool b{font-size:1.02rem}.tool span{font-size:.88rem;color:var(--soft)}.tool i{font-style:normal;font-size:.88rem;font-weight:600;color:var(--lagoon)}
+.prof{display:flex;gap:14px;align-items:center}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--coral);color:var(--sand);display:grid;place-items:center;font-family:var(--display);font-size:1.6rem;flex:none}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:12px;font-size:.9rem;padding:6px 0;border-bottom:1px solid #F0E8DA;font-variant-numeric:tabular-nums}
+.row:last-child{border-bottom:0}.ok{font-weight:700;color:#3B5E22}.low{font-weight:700;color:#9A3A22}
+.sheet{position:fixed;inset:auto 0 0 0;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(10,40,38,.25);padding:20px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px;z-index:20;max-width:640px;margin:0 auto}
+.sheet h3{margin:0;font-family:var(--display);font-size:1.3rem}
+.ghost{background:transparent;border:0;color:var(--soft);font:600 .95rem var(--body);min-height:44px;cursor:pointer}
+nav.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#fff;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs button,nav.tabs a{border:0;background:transparent;display:grid;justify-items:center;gap:2px;padding:10px 0 8px;font:600 .72rem var(--body);color:var(--soft);cursor:pointer;min-height:58px;text-decoration:none}
+nav.tabs svg{width:24px;height:24px}
+nav.tabs [aria-current="page"]{color:var(--lagoon)}
+.fine{font-size:.8rem;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <button class="back" id="backBtn" type="button" aria-label="Back to markets" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <h1 id="barTitle"><span>Islas</span> Market</h1>
+  <span class="city">Dubai</span>
+</header>
+
+<main id="main">
+  <!-- Markets -->
+  <section class="wrap" id="v-markets">
+    <div class="banner" id="installTip" hidden>
+      <div><b>Add Islas Market to your home screen</b><span id="installText">Tap Share, then "Add to Home Screen".</span></div>
+      <button type="button" id="installBtn" class="chip" hidden>Install</button>
+      <button type="button" id="installClose" aria-label="Dismiss">×</button>
+    </div>
+    <div class="chips" role="group" aria-label="Filter">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-f="market" aria-pressed="false">Markets</button>
+      <button class="chip" type="button" data-f="trade" aria-pressed="false">Trade shows</button>
+      <button class="chip" type="button" data-f="workshop" aria-pressed="false">Workshops</button>
+    </div>
+    <div id="evlist" style="display:grid;gap:10px"></div>
+    <p class="fine">Early preview. Events marked "Sample" are placeholders until organizers list their markets.</p>
+  </section>
+
+  <!-- Detail -->
+  <section class="wrap" id="v-detail" hidden></section>
+
+  <!-- Tools -->
+  <section class="wrap" id="v-tools" hidden>
+    <h2 class="title">Free tools</h2>
+    <p style="margin:0">Price it right before market day. These open the live Islas Tech tools.</p>
+    <a class="tool" href="https://www.islastech.tech/try/dish-cost.html" target="_blank" rel="noopener"><b>Cost &amp; Margin Calculator</b><span>Ingredients, waste, packaging and labour. See the real cost of every dish.</span><i>Open the calculator ↗</i></a>
+    <a class="tool" href="https://www.islastech.tech/try/event-quote.html" target="_blank" rel="noopener"><b>Event Quote App</b><span>Turn a customer's message into three quote options built on your real costs.</span><i>Open the quote app ↗</i></a>
+    <div class="card" style="background:var(--chip);border-color:#CFE0DC"><h3>AI drafts, you decide.</h3><p style="margin:0;font-size:.88rem">The math runs in plain code. You approve every price before it goes out.</p></div>
+  </section>
+
+  <!-- Profile -->
+  <section class="wrap" id="v-profile" hidden>
+    <div class="card" style="background:#FDF0D5;border-color:#F2D9A4">
+      <h3>Claim your vendor profile</h3>
+      <p style="margin:0;font-size:.9rem">Profiles open to Dubai creators first. Join the waitlist and we'll invite you.</p>
+      <a class="cta alt" href="/#join">Join the waitlist</a>
+    </div>
+    <p class="fine" style="margin:4px 0 0">Here's what a profile looks like:</p>
+    <div class="prof">
+      <div class="avatar">L</div>
+      <div><b style="font-size:1.05rem">Lea's Ube Kitchen</b><div class="fine">Home baker · Dubai</div><span class="tag sample">Sample profile</span></div>
+    </div>
+    <p style="margin:0;font-size:.92rem">Ube cakes and Filipino treats, baked to order. I sell at weekend markets and take party orders by DM.</p>
+    <div class="card">
+      <h3>Menu</h3>
+      <div class="row fine" style="font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem"><span>Dish</span><span>Price</span><span>Margin</span></div>
+      <div class="row"><span>Ube cheese pandesal (6)</span><span>AED 35</span><span class="ok">62%</span></div>
+      <div class="row"><span>Ube crinkle cookies (box)</span><span>AED 28</span><span class="ok">58%</span></div>
+      <div class="row"><span>Ube leche flan cake</span><span>AED 120</span><span class="low">31%</span></div>
+      <p class="fine" style="margin:0">Example numbers from the Cost &amp; Margin Calculator.</p>
+    </div>
+    <div class="card"><h3>Where I'll be next</h3><div style="font-size:.92rem">Ripe Market, Academy Park · weekends</div></div>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <h3 id="sheetTitle">Coming soon</h3>
+  <p id="sheetText" style="margin:0"></p>
+  <a class="cta" href="/#join">Join the waitlist</a>
+  <button type="button" class="ghost" id="sheetClose">Not now</button>
+</div>
+
+<nav class="tabs" aria-label="App">
+  <button type="button" data-tab="markets" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Markets</button>
+  <button type="button" data-tab="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg>Tools</button>
+  <button type="button" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</button>
+  <a href="/#join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Join</a>
+</nav>
+
+<script>
+(function(){
+  var EVENTS = [
+    { id:'ens', type:'trade', day:'8', mon:'Dec', month:'December 2026', title:'Expand North Star', meta:'Dec 8–10 · Expo City Dubai', tags:['open'],
+      kv:[['When','Dec 8–10, 2026'],['Where','Expo City Dubai'],['Islas Market','Canadian Pavilion, Hall 44, Stand H44-C15']],
+      about:'Startup and tech show. Come say hi at our stand and see the app.', action:'cal' },
+    { id:'ripe', type:'market', day:'Sat', mon:'& Sun', month:'Weekends, Oct 2026 – May 2027', title:'Ripe Market', meta:'Academy Park · Sat & Sun', tags:['open'],
+      kv:[['When','Every Sat & Sun, Oct 10, 2026 – May 2, 2027'],['Where','Academy Park, Dubai'],['Stall fee','Ask the organizer'],['Vendor deadline','Ask the organizer']],
+      about:'Weekend outdoor market with food, produce and makers. One of the biggest dates in the Dubai season.', action:'apply' },
+    { id:'ws1', type:'workshop', day:'—', mon:'Jan', month:'January 2027', title:'Price your menu before market day', meta:'Online · Meetup · date TBC', tags:['ws','sample'],
+      kv:[['When','January 2027, date to be set'],['Where','Online, on Meetup'],['Cost','Free']],
+      about:'A one-hour prep workshop. Cost three dishes live, set your stall price, and plan your first market day.', action:'seat' },
+    { id:'night', type:'market', day:'—', mon:'Feb', month:'February 2027', title:'Community night market', meta:'Dubai · organizer to confirm', tags:['sample'],
+      kv:[['When','To be confirmed'],['Where','Dubai'],['Stall fee','To be confirmed']],
+      about:'Placeholder for an organizer who joins as a founding partner. Your market could be here.', action:'apply' },
+    { id:'gulfood', type:'trade', day:'15', mon:'Mar', month:'March 2027', title:'Gulfood', meta:'Mar 15–19 · Dubai', tags:['open'],
+      kv:[['When','Mar 15–19, 2027'],['Where','Dubai']],
+      about:'The region\'s big food and drink trade show. Good for meeting suppliers and sponsors.', action:'cal' }
+  ];
+  var ACTIONS = {
+    apply:['Apply for a stall','Stall applications open once organizers list their markets. Join the waitlist and we\'ll tell you first.'],
+    seat:['Save my seat','Workshop dates are being set with organizers. Join the waitlist and we\'ll send you the date.'],
+    cal:['Add to my calendar','Saving events comes with your free account. Join the waitlist and we\'ll invite you.']
+  };
+  var TAGTXT = { open:['open','Listed'], sample:['sample','Sample'], ws:['ws','Workshop'] };
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function tags(t){ return t.map(function(x){ var d=TAGTXT[x]; return '<span class="tag '+d[0]+'">'+d[1]+'</span>'; }).join(''); }
+  var $ = function(id){ return document.getElementById(id); };
+
+  var filter = 'all';
+  function renderList(){
+    var html = '', last = '';
+    EVENTS.filter(function(e){ return filter==='all' || e.type===filter; }).forEach(function(e){
+      if (e.month !== last){ html += '<div class="month">'+esc(e.month)+'</div>'; last = e.month; }
+      html += '<button type="button" class="ev" data-id="'+e.id+'"><span class="d"><b>'+esc(e.day)+'</b><span>'+esc(e.mon)+'</span></span>'+
+              '<span><span class="t">'+esc(e.title)+'</span><br><span class="m">'+esc(e.meta)+'</span><br>'+tags(e.tags)+'</span></button>';
+    });
+    $('evlist').innerHTML = html || '<p class="fine">Nothing here yet.</p>';
+  }
+  document.querySelectorAll('.chip[data-f]').forEach(function(c){
+    c.addEventListener('click', function(){
+      filter = c.dataset.f;
+      document.querySelectorAll('.chip[data-f]').forEach(function(x){ x.setAttribute('aria-pressed', x===c ? 'true' : 'false'); });
+      renderList();
+    });
+  });
+
+  var VIEWS = ['markets','detail','tools','profile'];
+  function show(name){
+    VIEWS.forEach(function(v){ $('v-'+v).hidden = v !== name; });
+    var tab = name==='detail' ? 'markets' : name;
+    document.querySelectorAll('nav.tabs button').forEach(function(b){ if (b.dataset.tab===tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+    $('backBtn').hidden = name !== 'detail';
+    $('main').scrollTop = 0;
+    closeSheet();
+  }
+  function openDetail(id){
+    var e = EVENTS.filter(function(x){ return x.id===id; })[0]; if (!e) return;
+    var kv = e.kv.map(function(p){ return '<dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd>'; }).join('');
+    var a = ACTIONS[e.action];
+    $('v-detail').innerHTML = '<h2 class="title">'+esc(e.title)+'</h2><div>'+tags(e.tags)+'</div><div class="card"><dl class="kv">'+kv+'</dl></div>'+
+      '<p style="margin:0">'+esc(e.about)+'</p>'+
+      (e.type==='market' ? '<div class="card" style="background:#FDF0D5;border-color:#F2D9A4"><h3>Before you apply</h3><p style="margin:0;font-size:.9rem">Check your margins so the stall fee pays off.</p><button type="button" class="cta alt" id="toTools">Cost my menu</button></div>' : '')+
+      '<button type="button" class="cta" id="actBtn">'+esc(a[0])+'</button>';
+    show('detail');
+    var tt = $('toTools'); if (tt) tt.onclick = function(){ show('tools'); };
+    $('actBtn').onclick = function(){ openSheet(a[0], a[1]); };
+  }
+  function openSheet(t, txt){ $('sheetTitle').textContent = t; $('sheetText').textContent = txt; $('sheet').hidden = false; }
+  function closeSheet(){ $('sheet').hidden = true; }
+  $('sheetClose').onclick = closeSheet;
+  $('evlist').addEventListener('click', function(ev){ var b = ev.target.closest('.ev'); if (b) openDetail(b.dataset.id); });
+  document.querySelectorAll('nav.tabs button').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.tab); }); });
+  $('backBtn').onclick = function(){ show('markets'); };
+  renderList();
+
+  /* Install tip */
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var dismissed = false; try { dismissed = localStorage.getItem('im_install_x') === '1'; } catch(e){}
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var deferred = null;
+  if (!standalone && !dismissed && isIOS){ $('installTip').hidden = false; }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred = e;
+    if (standalone || dismissed) return;
+    $('installText').textContent = 'Open it like an app, right from your phone.';
+    $('installBtn').hidden = false; $('installTip').hidden = false;
+  });
+  $('installBtn').onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; $('installTip').hidden = true; }); };
+  $('installClose').onclick = function(){ $('installTip').hidden = true; try { localStorage.setItem('im_install_x','1'); } catch(e){} };
+
+  if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }
+})();
+</script>
+</body>
+</html>
