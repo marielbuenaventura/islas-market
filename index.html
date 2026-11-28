@@ -446,7 +446,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
           <div class="field">
             <label class="l" for="f-lang" data-i18n="f.lang">Preferred language</label>
             <select class="f" id="f-lang" name="language">
-              <option value="en">English</option><option value="ar">العربية (Arabic)</option><option value="tl">Tagalog</option><option value="hi">हिन्दी (Hindi)</option><option value="ru">Русский (Russian)</option><option value="fr">Français (French)</option>
+              <option value="en">English</option><option value="ar">العربية (Arabic)</option><option value="tl">Tagalog</option><option value="hi">हिन्दी (Hindi)</option><option value="ru">Русский (Russian)</option><option value="fr">Français (French)</option><option value="zh">中文 (Chinese)</option>
             </select>
           </div>
         </div>
@@ -625,10 +625,10 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
   var ENTRY = { interested:'entry.549332869', role:'entry.133024150', name:'entry.211957240', email:'entry.226919426', whatsapp:'entry.1763596027',
                 business:'entry.10102861', city:'entry.955398165', language:'entry.805559588', heard:'entry.1692181925', consent:'entry.549832161', hook:'entry.1348395958' };
   /* Choices that exist in the Google Form. Anything else goes in as that question's "Other" answer. */
-  var CHOICES = { role:['Creator','Organizer','Sponsor','Supplier','Chef','Attendee','Investor'], heard:['Expand North Star','GITEX','Dubai Event','A Market Organizer','Instagram','LinkedIn','A friend'] };
+  var CHOICES = { language:['English','Arabic','Tagalog','Hindi','Russian','French'], role:['Creator','Organizer','Sponsor','Supplier','Chef','Attendee','Investor'], heard:['Expand North Star','GITEX','Dubai Event','A Market Organizer','Instagram','LinkedIn','A friend'] };
   var CONSENT_TEXT = 'I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.';
   var ROLE_LABEL = { creator:'Creator', organizer:'Organizer', sponsor:'Sponsor', supplier:'Supplier', chef:'Chef', attendee:'Attendee', investor:'Investor' };
-  var LANG_LABEL = { en:'English', ar:'Arabic', tl:'Tagalog', hi:'Hindi', ru:'Russian', fr:'French' };
+  var LANG_LABEL = { en:'English', ar:'Arabic', tl:'Tagalog', hi:'Hindi', ru:'Russian', fr:'French', zh:'Chinese' };
   function sendToForm(e){
     if (!FORM_ACTION) return;
     var vals = { interested:'Islas Market', role:ROLE_LABEL[e.role], name:e.name, email:e.email, whatsapp:e.whatsapp, business:e.business,
