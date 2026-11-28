@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Islas Market</title>
-<meta name="description" content="Find food and artisan markets in Dubai, Abu Dhabi, London, Paris, Hong Kong, Taipei, Singapore, Kuala Lumpur, Mumbai, Moscow, Manila, Munich, Zurich and Toronto. Early preview of the Islas Market app, by Islas Tech.">
+<meta name="description" content="Find food and artisan markets in Dubai, Abu Dhabi, London, Paris, Hong Kong, Taipei, Singapore, Kuala Lumpur, Mumbai, Moscow, Manila, Munich, Zurich, Barcelona, Milan, Tokyo, Seoul, Shanghai and Toronto. Early preview of the Islas Market app, by Islas Tech.">
 <meta name="theme-color" content="#0A4F4C">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -191,7 +191,8 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
   /* ---------- Languages (non-English = beta, not yet native-speaker reviewed) ---------- */
   var LANGS = {
     en:{ name:'English', loc:'en-GB' }, ar:{ name:'العربية', loc:'ar-AE-u-nu-latn', rtl:true }, tl:{ name:'Tagalog', loc:'fil' },
-    hi:{ name:'हिन्दी', loc:'hi-IN' }, ru:{ name:'Русский', loc:'ru' }, fr:{ name:'Français', loc:'fr' }, zh:{ name:'中文', loc:'zh-CN' }
+    hi:{ name:'हिन्दी', loc:'hi-IN' }, ru:{ name:'Русский', loc:'ru' }, fr:{ name:'Français', loc:'fr' }, zh:{ name:'中文', loc:'zh-CN' },
+    es:{ name:'Español', loc:'es' }, de:{ name:'Deutsch', loc:'de' }, it:{ name:'Italiano', loc:'it' }, ja:{ name:'日本語', loc:'ja' }, ko:{ name:'한국어', loc:'ko' }
   };
   var T = {
     en:{city:'City',lang:'Language',all:'All',market:'Markets',festival:'Festivals',trade:'Trade shows',weekly:'Every week',now:'On now',pub:'Public listing',meet:'Meet Islas',notpartner:'Not a partner',
@@ -326,6 +327,96 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
       follow:'关注',following:'已关注',followNote:'预览：账户开放前，关注保存在此手机上。',mypass:'我的通行证',demo:'演示模式：不会发送任何内容。',ended:'活动已结束。感谢光临！',atEvent:'你在 {E}',open2:'打开我的通行证'}
   };
   Object.keys(T2).forEach(function(k){ for (var x in T2[k]) T[k][x] = T2[k][x]; });
+  /* ---------- Spanish, German, Italian, Japanese, Korean (beta, not native-speaker reviewed) ---------- */
+  var T3 = {
+    es:{city:'Ciudad',lang:'Idioma',all:'Todo',market:'Mercados',festival:'Festivales',trade:'Ferias profesionales',weekly:'Cada semana',now:'Ahora',pub:'Evento público',meet:'Conoce a Islas',notpartner:'No es socio',
+      beta:'Traducción beta. Los nombres y detalles de los eventos siguen en inglés por ahora.',
+      note:'Eventos públicos de fuentes publicadas. Islas Market no es socio de estos eventos. Consulta la fuente antes de ir.',
+      more:'Llegarán más eventos a medida que se unan organizadores.',when:'Cuándo',where:'Dónde',hours:'Horario',entry:'Entrada',source:'Ver la fuente',save:'Guardar este evento',share:'Compartir con un amigo',copied:'Enlace copiado',
+      join:'Unirse a la lista de espera',notnow:'Ahora no',soon:'Próximamente',savetxt:'Guardar eventos llegará con tu cuenta gratuita. Únete a la lista de espera y te invitaremos.',
+      t_markets:'Mercados',t_tools:'Herramientas',t_profile:'Perfiles',t_join:'Unirse',inst_t:'Añade Islas Market a tu pantalla de inicio',inst_ios:'Toca Compartir y luego «Añadir a pantalla de inicio».',inst_and:'Ábrela como una app, desde tu móvil.',inst_btn:'Instalar',
+      suggest:'¿Ver la app en {L}?',sw:'Cambiar',empty:'Aún no hay nada. Prueba otro filtro.',
+      tools_t:'Herramientas gratis',tools_s:'Pon el precio correcto antes del día de mercado. Estas abren las herramientas de Islas Tech.',calc:'Calculadora de coste y margen',calc_d:'Ingredientes, mermas, envases y mano de obra. El coste real de cada plato.',
+      quote:'App de presupuestos para eventos',quote_d:'Convierte el mensaje de un cliente en tres presupuestos basados en tus costes reales.',open:'Abrir ↗',back:'Atrás',
+      weekend:'Este fin de semana',saved:'Guardados',nearme:'Cerca de mí',locating:'Buscando tu ciudad…',nogeo:'No pudimos obtener tu ubicación. Elige una ciudad arriba.',saveOn:'Guardado ✓',cal:'Añadir al calendario',
+      p_hi:'Bienvenido a Islas Market en {E}',p_sub:'Regístrate gratis y gira la ruleta. Cada giro gana algo.',f_name:'Tu nombre',f_email:'Correo electrónico',f_city:'Ciudad',f_go:'Regístrate gratis',
+      e_name:'Añade tu nombre para saber a quién buscar.',e_email:'Revisa tu correo. Debe ser como name@example.com.',e_consent:'Marca la casilla para que podamos escribirte.',
+      w_title:'Gira y gana',w_spin:'Girar',w_spinning:'Mucha suerte…',w_won:'Has ganado',w_show:'Muestra esta pantalla en {H} para recogerlo.',w_hold:'Personal: mantén pulsado para marcar como entregado',w_claimed:'Entregado ✓',
+      w_more:'Comparte Islas Market con un amigo y gana otro giro',w_rules:'Regalo inmediato. Sin compra necesaria. Un giro por persona y otro por compartir. Hasta agotar existencias.',w_left:'Giros restantes: {N}',
+      pp_title:'Pasaporte del mercado',pp_sub:'Consigue {N} sellos de puestos para obtener {R}.',pp_got:'Sello añadido: {S}',pp_done:'¡Tarjeta completa! Muéstrala en {H} para recoger {R}.',pp_need:'Regístrate primero y luego escanea los QR de los puestos.',
+      j_title:'Únete a Islas Market',j_sub:'Gratis para visitantes. Encuentra mercados en cada ciudad y entérate primero del lanzamiento.',j_done:'Estás en la lista. Te escribiremos antes del lanzamiento. ¿Conoces a alguien a quien le interese? Envíale la app.',
+      follow:'Seguir',following:'Siguiendo',followNote:'Vista previa: lo que sigues se guarda en este móvil hasta que abran las cuentas.',mypass:'Mi pase',demo:'Modo demo: no se envía nada.',ended:'Este evento ha terminado. ¡Gracias por venir!',atEvent:'Estás en {E}',open2:'Abrir mi pase'},
+    de:{city:'Stadt',lang:'Sprache',all:'Alle',market:'Märkte',festival:'Festivals',trade:'Fachmessen',weekly:'Jede Woche',now:'Jetzt geöffnet',pub:'Öffentliche Veranstaltung',meet:'Triff Islas',notpartner:'Kein Partner',
+      beta:'Beta-Übersetzung. Namen und Details der Veranstaltungen sind vorerst auf Englisch.',
+      note:'Öffentliche Veranstaltungen aus veröffentlichten Quellen. Islas Market ist kein Partner dieser Veranstaltungen. Prüfe die Quelle, bevor du hingehst.',
+      more:'Weitere Veranstaltungen folgen, sobald Veranstalter dazukommen.',when:'Wann',where:'Wo',hours:'Öffnungszeiten',entry:'Eintritt',source:'Quelle ansehen',save:'Veranstaltung speichern',share:'Mit Freunden teilen',copied:'Link kopiert',
+      join:'Auf die Warteliste',notnow:'Nicht jetzt',soon:'Bald verfügbar',savetxt:'Speichern gibt es mit deinem kostenlosen Konto. Trag dich in die Warteliste ein und wir laden dich ein.',
+      t_markets:'Märkte',t_tools:'Tools',t_profile:'Profile',t_join:'Mitmachen',inst_t:'Islas Market zum Startbildschirm hinzufügen',inst_ios:'Tippe auf Teilen, dann „Zum Home-Bildschirm“.',inst_and:'Öffne es wie eine App, direkt vom Handy.',inst_btn:'Installieren',
+      suggest:'App auf {L} anzeigen?',sw:'Wechseln',empty:'Noch nichts hier. Probier einen anderen Filter.',
+      tools_t:'Kostenlose Tools',tools_s:'Den richtigen Preis vor dem Markttag finden. Diese Links öffnen die Islas-Tech-Tools.',calc:'Kosten- und Margenrechner',calc_d:'Zutaten, Schwund, Verpackung und Arbeit. Die echten Kosten jedes Gerichts.',
+      quote:'Angebots-App für Events',quote_d:'Mach aus der Nachricht eines Kunden drei Angebote auf Basis deiner echten Kosten.',open:'Öffnen ↗',back:'Zurück',
+      weekend:'Dieses Wochenende',saved:'Gespeichert',nearme:'In meiner Nähe',locating:'Suche deine Stadt…',nogeo:'Standort nicht verfügbar. Wähle oben eine Stadt.',saveOn:'Gespeichert ✓',cal:'Zum Kalender hinzufügen',
+      p_hi:'Willkommen bei Islas Market auf der {E}',p_sub:'Kostenlos anmelden, dann am Glücksrad drehen. Jeder Dreh gewinnt.',f_name:'Dein Name',f_email:'E-Mail',f_city:'Stadt',f_go:'Kostenlos anmelden',
+      e_name:'Gib deinen Namen an, damit wir wissen, wen wir suchen.',e_email:'Prüfe deine E-Mail. Sie sollte so aussehen: name@example.com.',e_consent:'Setz das Häkchen, damit wir dir schreiben dürfen.',
+      w_title:'Drehen und gewinnen',w_spin:'Drehen',w_spinning:'Viel Glück…',w_won:'Du hast gewonnen',w_show:'Zeig diesen Bildschirm bei {H}, um deinen Preis abzuholen.',w_hold:'Team: gedrückt halten, um als abgeholt zu markieren',w_claimed:'Abgeholt ✓',
+      w_more:'Teile Islas Market mit Freunden für einen weiteren Dreh',w_rules:'Sofortgeschenk. Kein Kauf nötig. Ein Dreh pro Person, plus einer fürs Teilen. Solange der Vorrat reicht.',w_left:'Verbleibende Drehs: {N}',
+      pp_title:'Marktpass',pp_sub:'Sammle {N} Stempel an den Ständen und erhalte {R}.',pp_got:'Stempel hinzugefügt: {S}',pp_done:'Karte voll! Zeig sie bei {H}, um {R} abzuholen.',pp_need:'Erst anmelden, dann die QR-Codes an den Ständen scannen.',
+      j_title:'Bei Islas Market mitmachen',j_sub:'Kostenlos für Besucher. Märkte in jeder Stadt finden und als Erste vom Start erfahren.',j_done:'Du stehst auf der Liste. Wir melden uns vor dem Start. Kennst du jemanden, für den das passt? Schick ihm die App.',
+      follow:'Folgen',following:'Folge ich',followNote:'Vorschau: Gefolgte Profile werden auf diesem Handy gespeichert, bis Konten starten.',mypass:'Mein Pass',demo:'Demo-Modus: Es wird nichts gesendet.',ended:'Diese Veranstaltung ist vorbei. Danke für deinen Besuch!',atEvent:'Du bist bei {E}',open2:'Meinen Pass öffnen'},
+    it:{city:'Città',lang:'Lingua',all:'Tutto',market:'Mercati',festival:'Festival',trade:'Fiere di settore',weekly:'Ogni settimana',now:'In corso',pub:'Evento pubblico',meet:'Incontra Islas',notpartner:'Non partner',
+      beta:'Traduzione beta. Nomi e dettagli degli eventi restano in inglese per ora.',
+      note:'Eventi pubblici da fonti pubblicate. Islas Market non è partner di questi eventi. Controlla la fonte prima di andare.',
+      more:'Altri eventi in arrivo man mano che si uniscono gli organizzatori.',when:'Quando',where:'Dove',hours:'Orari',entry:'Ingresso',source:'Vedi la fonte',save:'Salva questo evento',share:'Condividi con un amico',copied:'Link copiato',
+      join:"Iscriviti alla lista d'attesa",notnow:'Non ora',soon:'In arrivo',savetxt:"Il salvataggio arriva con il tuo account gratuito. Iscriviti alla lista d'attesa e ti inviteremo.",
+      t_markets:'Mercati',t_tools:'Strumenti',t_profile:'Profili',t_join:'Iscriviti',inst_t:'Aggiungi Islas Market alla schermata Home',inst_ios:'Tocca Condividi, poi «Aggiungi alla schermata Home».',inst_and:"Aprila come un'app, dal tuo telefono.",inst_btn:'Installa',
+      suggest:"Vedere l'app in {L}?",sw:'Cambia',empty:'Ancora niente qui. Prova un altro filtro.',
+      tools_t:'Strumenti gratuiti',tools_s:'Fissa il prezzo giusto prima del giorno di mercato. Questi link aprono gli strumenti Islas Tech.',calc:'Calcolatore di costi e margini',calc_d:'Ingredienti, scarti, imballaggi e manodopera. Il costo reale di ogni piatto.',
+      quote:'App preventivi per eventi',quote_d:'Trasforma il messaggio di un cliente in tre preventivi basati sui tuoi costi reali.',open:'Apri ↗',back:'Indietro',
+      weekend:'Questo weekend',saved:'Salvati',nearme:'Vicino a me',locating:'Cerco la tua città…',nogeo:'Impossibile trovare la tua posizione. Scegli una città in alto.',saveOn:'Salvato ✓',cal:'Aggiungi al calendario',
+      p_hi:'Benvenuto da Islas Market a {E}',p_sub:'Iscriviti gratis, poi gira la ruota. Ogni giro vince qualcosa.',f_name:'Il tuo nome',f_email:'Email',f_city:'Città',f_go:'Iscriviti gratis',
+      e_name:'Aggiungi il tuo nome così sappiamo chi cercare.',e_email:"Controlla l'email. Deve essere tipo name@example.com.",e_consent:'Spunta la casella così possiamo scriverti.',
+      w_title:'Gira e vinci',w_spin:'Gira',w_spinning:'Buona fortuna…',w_won:'Hai vinto',w_show:'Mostra questa schermata a {H} per ritirarlo.',w_hold:'Staff: tieni premuto per segnare come ritirato',w_claimed:'Ritirato ✓',
+      w_more:'Condividi Islas Market con un amico per un altro giro',w_rules:'Omaggio immediato. Nessun acquisto richiesto. Un giro a persona, più uno per la condivisione. Fino a esaurimento scorte.',w_left:'Giri rimasti: {N}',
+      pp_title:'Passaporto del mercato',pp_sub:'Raccogli {N} timbri dai banchi per ottenere {R}.',pp_got:'Timbro aggiunto: {S}',pp_done:'Tessera completa! Mostrala a {H} per ritirare {R}.',pp_need:'Prima iscriviti, poi scansiona i QR dei banchi.',
+      j_title:'Unisciti a Islas Market',j_sub:'Gratis per i visitatori. Trova mercati in ogni città e scopri per primo il lancio.',j_done:"Sei nella lista. Ti scriveremo prima del lancio. Conosci qualcuno a cui interessa? Mandagli l'app.",
+      follow:'Segui',following:'Segui già',followNote:'Anteprima: i profili seguiti restano su questo telefono finché non aprono gli account.',mypass:'Il mio pass',demo:'Modalità demo: non viene inviato nulla.',ended:'Questo evento è terminato. Grazie della visita!',atEvent:'Sei a {E}',open2:'Apri il mio pass'},
+    ja:{city:'都市',lang:'言語',all:'すべて',market:'マーケット',festival:'フェスティバル',trade:'見本市',weekly:'毎週',now:'開催中',pub:'公開イベント',meet:'Islasに会おう',notpartner:'提携先ではありません',
+      beta:'ベータ版の翻訳です。イベント名と詳細は当面英語のままです。',
+      note:'公開された情報源からの公開イベントです。Islas Marketはこれらのイベントの提携先ではありません。お出かけ前に情報源をご確認ください。',
+      more:'主催者の参加にあわせてイベントを追加していきます。',when:'日程',where:'場所',hours:'営業時間',entry:'入場',source:'情報源を見る',save:'イベントを保存',share:'友だちにシェア',copied:'リンクをコピーしました',
+      join:'ウェイトリストに登録',notnow:'今はしない',soon:'近日公開',savetxt:'イベントの保存は無料アカウントで使えるようになります。ウェイトリストに登録すると招待をお送りします。',
+      t_markets:'マーケット',t_tools:'ツール',t_profile:'プロフィール',t_join:'登録',inst_t:'Islas Marketをホーム画面に追加',inst_ios:'共有をタップし、「ホーム画面に追加」を選んでください。',inst_and:'スマホからアプリのように開けます。',inst_btn:'インストール',
+      suggest:'{L}で表示しますか？',sw:'切り替え',empty:'まだ何もありません。別のフィルターをお試しください。',
+      tools_t:'無料ツール',tools_s:'マーケット当日の前に適正価格を決めましょう。Islas Techのツールが開きます。',calc:'原価・利益率計算ツール',calc_d:'材料、ロス、包装、人件費。一皿ごとの本当の原価がわかります。',
+      quote:'イベント見積もりアプリ',quote_d:'お客様のメッセージを、実際の原価にもとづく3つの見積もり案に変えます。',open:'開く ↗',back:'戻る',
+      weekend:'今週末',saved:'保存済み',nearme:'現在地の近く',locating:'都市を探しています…',nogeo:'現在地を取得できませんでした。上で都市を選んでください。',saveOn:'保存しました ✓',cal:'カレンダーに追加',
+      p_hi:'{E}のIslas Marketへようこそ',p_sub:'無料で登録して、ルーレットを回しましょう。毎回何かが当たります。',f_name:'お名前',f_email:'メールアドレス',f_city:'都市',f_go:'無料で登録',
+      e_name:'お名前を入力してください。',e_email:'メールアドレスをご確認ください。例：name@example.com',e_consent:'メールをお送りするため、チェックを入れてください。',
+      w_title:'ルーレットで当てよう',w_spin:'回す',w_spinning:'幸運を…',w_won:'当たりました',w_show:'{H}でこの画面を見せて受け取ってください。',w_hold:'スタッフ用：長押しで受け取り済みにする',w_claimed:'受け取り済み ✓',
+      w_more:'友だちにIslas Marketをシェアしてもう1回',w_rules:'その場でもらえるプレゼントです。購入不要。お一人様1回、シェアでさらに1回。なくなり次第終了。',w_left:'残り回数：{N}',
+      pp_title:'マーケットパスポート',pp_sub:'出店ブースのスタンプを{N}個集めると{R}がもらえます。',pp_got:'スタンプを追加しました：{S}',pp_done:'スタンプ完成！{H}で見せて{R}を受け取ってください。',pp_need:'まず登録してから、ブースのQRコードを読み取ってください。',
+      j_title:'Islas Marketに参加',j_sub:'来場者は無料。どの都市でもマーケットが見つかり、リリース情報をいち早くお届けします。',j_done:'リストに登録されました。リリース前にご連絡します。興味がありそうな人がいたら、アプリを送ってください。',
+      follow:'フォロー',following:'フォロー中',followNote:'プレビュー：アカウント開始までは、フォローはこのスマホに保存されます。',mypass:'マイパス',demo:'デモモード：何も送信されません。',ended:'このイベントは終了しました。ご来場ありがとうございました！',atEvent:'{E}に来ています',open2:'マイパスを開く'},
+    ko:{city:'도시',lang:'언어',all:'전체',market:'마켓',festival:'축제',trade:'박람회',weekly:'매주',now:'진행 중',pub:'공개 행사',meet:'Islas 만나기',notpartner:'파트너 아님',
+      beta:'베타 번역입니다. 행사 이름과 세부 정보는 당분간 영어로 표시됩니다.',
+      note:'공개된 출처의 공개 행사입니다. Islas Market은 이 행사들의 파트너가 아닙니다. 방문 전에 출처를 확인하세요.',
+      more:'주최자가 합류하면 더 많은 행사가 추가됩니다.',when:'일정',where:'장소',hours:'운영 시간',entry:'입장',source:'출처 보기',save:'행사 저장',share:'친구에게 공유',copied:'링크가 복사되었습니다',
+      join:'대기자 명단 등록',notnow:'나중에',soon:'곧 제공',savetxt:'행사 저장은 무료 계정과 함께 제공됩니다. 대기자 명단에 등록하시면 초대해 드릴게요.',
+      t_markets:'마켓',t_tools:'도구',t_profile:'프로필',t_join:'등록',inst_t:'Islas Market을 홈 화면에 추가하세요',inst_ios:'공유를 누른 다음 "홈 화면에 추가"를 선택하세요.',inst_and:'휴대폰에서 앱처럼 바로 열 수 있어요.',inst_btn:'설치',
+      suggest:'{L}(으)로 보시겠어요?',sw:'변경',empty:'아직 아무것도 없어요. 다른 필터를 선택해 보세요.',
+      tools_t:'무료 도구',tools_s:'마켓 당일 전에 가격을 제대로 정하세요. Islas Tech 도구가 열립니다.',calc:'원가·마진 계산기',calc_d:'재료, 손실, 포장, 인건비까지. 메뉴별 실제 원가를 확인하세요.',
+      quote:'행사 견적 앱',quote_d:'고객 메시지를 실제 원가에 기반한 견적 세 가지로 바꿔 줍니다.',open:'열기 ↗',back:'뒤로',
+      weekend:'이번 주말',saved:'저장됨',nearme:'내 주변',locating:'도시를 찾는 중…',nogeo:'위치를 가져올 수 없어요. 위에서 도시를 선택하세요.',saveOn:'저장됨 ✓',cal:'캘린더에 추가',
+      p_hi:'{E}의 Islas Market에 오신 것을 환영합니다',p_sub:'무료로 가입하고 룰렛을 돌리세요. 매번 무언가에 당첨돼요.',f_name:'이름',f_email:'이메일',f_city:'도시',f_go:'무료 가입',
+      e_name:'누구를 찾아야 할지 알 수 있도록 이름을 입력하세요.',e_email:'이메일을 확인하세요. name@example.com 형식이어야 해요.',e_consent:'이메일을 보내 드릴 수 있도록 체크해 주세요.',
+      w_title:'룰렛 돌리기',w_spin:'돌리기',w_spinning:'행운을 빌어요…',w_won:'당첨',w_show:'{H}에서 이 화면을 보여 주고 받아 가세요.',w_hold:'직원용: 길게 눌러 수령 완료로 표시',w_claimed:'수령 완료 ✓',
+      w_more:'친구에게 Islas Market을 공유하고 한 번 더 돌리기',w_rules:'즉석 증정입니다. 구매 필요 없음. 1인 1회, 공유 시 1회 추가. 재고 소진 시 종료.',w_left:'남은 횟수: {N}',
+      pp_title:'마켓 패스포트',pp_sub:'부스 스탬프 {N}개를 모으면 {R}을(를) 받을 수 있어요.',pp_got:'스탬프 추가: {S}',pp_done:'스탬프 완성! {H}에서 보여 주고 {R}을(를) 받으세요.',pp_need:'먼저 가입한 다음 부스의 QR 코드를 스캔하세요.',
+      j_title:'Islas Market 참여하기',j_sub:'방문객은 무료. 모든 도시의 마켓을 찾고 출시 소식을 가장 먼저 받아 보세요.',j_done:'명단에 등록되었습니다. 출시 전에 연락드릴게요. 관심 있을 만한 분이 있다면 앱을 보내 주세요.',
+      follow:'팔로우',following:'팔로잉',followNote:'미리보기: 계정이 열리기 전까지 팔로우는 이 휴대폰에 저장됩니다.',mypass:'내 패스',demo:'데모 모드: 아무것도 전송되지 않습니다.',ended:'이 행사는 종료되었습니다. 방문해 주셔서 감사합니다!',atEvent:'{E}에 계시네요',open2:'내 패스 열기'}
+  };
+  Object.keys(T3).forEach(function(k){ T[k] = T3[k]; });
+
 
   /* ---------- Cities: big visitor cities, one per language ---------- */
   var CITIES = [
@@ -341,8 +432,13 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
     { id:'taipei', lat:25.03, lon:121.56, name:'Taipei', native:'台北', lang:'zh' },
     { id:'singapore', lat:1.29, lon:103.85, name:'Singapore', native:'新加坡', lang:'en' },
     { id:'kualalumpur', lat:3.14, lon:101.69, name:'Kuala Lumpur', native:'', lang:'en' },
-    { id:'munich', lat:48.14, lon:11.58, name:'Munich', native:'München', lang:'en' },
-    { id:'zurich', lat:47.37, lon:8.54, name:'Zurich', native:'Zürich', lang:'en' }
+    { id:'munich', lat:48.14, lon:11.58, name:'Munich', native:'München', lang:'de' },
+    { id:'zurich', lat:47.37, lon:8.54, name:'Zurich', native:'Zürich', lang:'de' },
+    { id:'barcelona', lat:41.39, lon:2.17, name:'Barcelona', native:'', lang:'es' },
+    { id:'milan', lat:45.46, lon:9.19, name:'Milan', native:'Milano', lang:'it' },
+    { id:'tokyo', lat:35.68, lon:139.69, name:'Tokyo', native:'東京', lang:'ja' },
+    { id:'seoul', lat:37.57, lon:126.98, name:'Seoul', native:'서울', lang:'ko' },
+    { id:'shanghai', lat:31.23, lon:121.47, name:'Shanghai', native:'上海', lang:'zh' }
   ];
 
   /* ---------- Events: real public listings, each with its published source. Not partners. ---------- */
@@ -357,6 +453,10 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
   var WOAD = 'https://whatson.ae/2026/09/7-brilliant-winter-festivals-coming-back-to-abu-dhabi/';
   var AHK = 'https://taiwan.ahk.de/en/event-2026/2026-german-christmas-market-new-taipei-taipei-taoyuan';
   var B247 = 'https://www.buro247.my/lifestyle/news/weekend-events-kl-pj-28-29-november-2026.html';
+  var BCN = 'https://barcelonahacks.com/barcelona-christmas-markets/';
+  var MIL = 'https://radicalstorage.com/travel/milan-christmas-market/';
+  var TCM = 'https://tokyocheapo.com/events/tokyo-christmas-market/';
+  var SEL = 'https://magister1318.blog/en/gwanghwamun-christmas-market-2026-seoul-winter-festival/';
   var TOX = 'https://toronto.christmas/toronto-christmas-markets/';
   var DTO = 'https://www.destinationtoronto.com/leisure-blog/post/distillery-winter-village-guide/';
   var EVENTS = [
@@ -445,7 +545,36 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
       hours:'Mon–Fri from 2pm, Sat–Sun from 11am', entry:'Free entry to the grounds (some shows ticketed)', about:'Winter festival with an international food and crafts market and shows.', src:'https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/tollwood-winterfestival-2026' },
     // Zurich
     { id:'polarzauber', city:'zurich', type:'market', start:'2026-11-19', end:'2026-12-24', title:'Polarzauber Christmas Market', where:'Zurich Main Station (Haupthalle)',
-      hours:'Market Sun–Wed 11am–9pm, Thu–Sat 11am–10pm (food until later)', entry:'Free', about:'Indoor Christmas market in the main hall of Zurich HB.', src:'https://www.myswitzerland.com/en/experiences/events/polarzauber/' }
+      hours:'Market Sun–Wed 11am–9pm, Thu–Sat 11am–10pm (food until later)', entry:'Free', about:'Indoor Christmas market in the main hall of Zurich HB.', src:'https://www.myswitzerland.com/en/experiences/events/polarzauber/' },
+    // Barcelona
+    { id:'santallucia', city:'barcelona', type:'market', start:'2026-11-27', end:'2026-12-23', title:'Fira de Santa Llúcia', where:'Pla de la Seu, by Barcelona Cathedral',
+      about:'Barcelona\'s oldest Christmas market, with crafts, nativity figures and gifts.', src:BCN },
+    { id:'sagrada', city:'barcelona', type:'market', start:'2026-11-21', end:'2026-12-23', title:'Sagrada Família Christmas Market', where:'Plaça de la Sagrada Família',
+      hours:'Daily 10am–9pm', about:'Christmas market beside the basilica.', src:BCN },
+    { id:'portvell', city:'barcelona', type:'festival', start:'2026-11-27', end:'2027-01-06', title:'Port Vell Christmas Market', where:'Moll de la Fusta, Port Vell',
+      hours:'Daily 11am–11pm', about:'Waterfront Christmas market with food stalls and evening light shows.', src:BCN },
+    { id:'reis', city:'barcelona', type:'market', start:'2026-12-16', end:'2027-01-06', title:'Fira de Reis (Kings\' Market)', where:'Gran Via',
+      hours:'Daily 10am–9pm (10pm Saturdays and holiday eves)', about:'Three Kings market for toys, gifts and sweets.', src:BCN },
+    // Milan
+    { id:'duomoxmas', city:'milan', type:'market', start:'2026-12-01', end:'2027-01-06', title:'Duomo Christmas Market', where:'Piazza del Duomo and Corso Vittorio Emanuele II',
+      when:'About Dec 1, 2026 – Jan 6, 2027 (expected)', entry:'Free', about:'Christmas stalls around the cathedral. Dates are expected and not yet official, so check before you go.', src:MIL },
+    { id:'villaggio', city:'milan', type:'festival', start:'2026-11-15', end:'2027-01-06', title:'Villaggio delle Meraviglie', where:'Giardini Indro Montanelli, Porta Venezia',
+      when:'Mid-Nov 2026 – Jan 6, 2027 (expected)', entry:'Free (ice rink paid)', about:'Christmas village in the park with stalls and an ice rink. Dates are expected and not yet official.', src:MIL },
+    // Tokyo
+    { id:'tcm-toyosu', city:'tokyo', type:'market', start:'2026-11-20', end:'2026-12-25', title:'Tokyo Christmas Market (Shin-Toyosu)', where:'2 min from Shin-Toyosu Station',
+      hours:'11:00–21:30 (last entry 20:30)', entry:'¥1,000 weekdays, ¥1,500 weekends, ¥2,000 Dec 24–25', about:'German-style Christmas market with food, mulled wine and gifts.', src:TCM },
+    { id:'tcm-shiba', city:'tokyo', type:'market', start:'2026-12-04', end:'2026-12-25', title:'Tokyo Christmas Market (Shiba Park)', where:'Shiba Park, by Onarimon Station',
+      hours:'11:00–22:00 (last entry 21:00)', entry:'¥1,000 weekdays, ¥1,500 weekends, ¥2,000 Dec 24–25', about:'Second site of the Tokyo Christmas Market, near Tokyo Tower.', src:TCM },
+    { id:'roppongi', city:'tokyo', type:'market', start:'2026-11-21', end:'2026-12-25', title:'Roppongi Hills Christmas Market', where:'Oyane Plaza, Roppongi Hills',
+      hours:'11am–9pm', about:'Christmas market with German food and gifts, under the Keyakizaka lights.', src:'https://www.haveagood-holiday.com/en/articles/roppongi-hills-christmas-2026' },
+    // Seoul
+    { id:'gwanghwamun', city:'seoul', type:'market', start:'2026-12-11', end:'2027-01-10', title:'Gwanghwamun Christmas Market', where:'Gwanghwamun Square (south) and Sejongno Park',
+      hours:'Sun–Thu 5:30–10pm, Fri–Sat 5:30–10:30pm', entry:'Free', about:'Christmas market in the heart of Seoul, part of the Seoul Winter Festa.', src:SEL },
+    { id:'lantern', city:'seoul', type:'festival', start:'2026-12-11', end:'2027-01-31', title:'Seoul Lantern Festival', where:'Cheonggyecheon Stream',
+      hours:'Nightly 6–11pm', about:'Lantern displays along the stream.', src:SEL },
+    // Shanghai
+    { id:'bundxmas', city:'shanghai', type:'market', start:'2026-11-18', end:'2026-12-28', title:'Christkindlmarkt on the Bund', where:'YiFeng Galleria, Yuanmingyuan Lu',
+      hours:'Wed–Fri 3–10pm, Sat–Sun 12–10pm', entry:'RMB 30 pre-sale, RMB 40 at the door', about:'German-style Christmas market by the Bund.', src:'https://www.smartshanghai.com/event/christkindlmarkt-on-the-bund-2026-at-yifeng-galleria' }
   ];
 
   var $ = function(id){ return document.getElementById(id); };
@@ -619,7 +748,7 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
                 business:'entry.10102861', city:'entry.955398165', language:'entry.805559588', heard:'entry.1692181925', consent:'entry.549832161', hook:'entry.1348395958' };
   var CHOICES = { language:['English','Arabic','Tagalog','Hindi','Russian','French'], heard:['Expand North Star','GITEX','Dubai Event','A Market Organizer','Instagram','LinkedIn','A friend'] };
   var CONSENT_TEXT = 'I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.';
-  var LANG_LABEL = { en:'English', ar:'Arabic', tl:'Tagalog', hi:'Hindi', ru:'Russian', fr:'French', zh:'Chinese' };
+  var LANG_LABEL = { en:'English', ar:'Arabic', tl:'Tagalog', hi:'Hindi', ru:'Russian', fr:'French', zh:'Chinese', es:'Spanish', de:'German', it:'Italian', ja:'Japanese', ko:'Korean' };
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function postForm(v){
     var fd = new FormData();
