@@ -80,6 +80,38 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
 .cta.line{background:#fff;color:var(--lagoon);border:2px solid var(--lagoon)}
 .sugg{background:var(--chip);border:1px solid #CFE0DC;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:.9rem}
 .sugg .chip{margin-inline-start:auto}
+.tools-row{display:flex;gap:8px;flex-wrap:wrap}
+.form{display:grid;gap:10px}
+.form label{display:grid;gap:4px;font-size:.88rem;font-weight:600}
+.form input[type=text],.form input[type=email],.form select{font:400 1rem var(--body);min-height:48px;border:1px solid #CFC3AE;border-radius:12px;padding:0 12px;background:#fff;color:var(--ink);width:100%}
+.form .check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.85rem}
+.form .check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--lagoon)}
+.err{color:#9A3A22;font-size:.85rem;font-weight:600;min-height:1em}
+.hero{background:var(--deep);color:var(--sand);border-radius:18px;padding:18px;display:grid;gap:6px}
+.hero h2{font-family:var(--display);font-weight:650;margin:0;font-size:1.45rem;line-height:1.2}
+.hero p{margin:0;opacity:.9;font-size:.92rem}
+.wheel-wrap{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:8px auto 0}
+.wheel{width:100%;height:100%;border-radius:50%;border:6px solid var(--deep);box-shadow:0 8px 24px rgba(10,40,38,.2);transition:transform 4.2s cubic-bezier(.12,.7,.12,1);position:relative;overflow:hidden}
+.wheel .lbl{position:absolute;left:50%;top:50%;width:50%;height:0;transform-origin:0 0;direction:ltr}
+.wheel .lbl b{position:absolute;left:34px;right:10px;top:0;transform:translateY(-50%);color:#fff;font:700 .74rem var(--body);text-align:right;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.wheel .lbl.flip b{transform:translateY(-50%) rotate(180deg);text-align:left}
+.wheel-wrap .pin{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:24px solid var(--ink);z-index:2}
+.wheel-wrap .hub{position:absolute;left:50%;top:50%;width:54px;height:54px;transform:translate(-50%,-50%);border-radius:50%;background:var(--sand);border:4px solid var(--deep);display:grid;place-items:center;font:700 .7rem var(--body);color:var(--deep);z-index:2}
+.prize{background:#fff;border:3px solid var(--mango);border-radius:18px;padding:18px;text-align:center;display:grid;gap:6px}
+.prize .big{font-family:var(--display);font-size:1.6rem;font-weight:650;color:var(--deep);line-height:1.2}
+.prize .code{font:700 1.5rem ui-monospace,Menlo,monospace;letter-spacing:.12em;color:var(--lagoon)}
+.prize .clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--soft)}
+.prize .live{display:inline-block;width:10px;height:10px;border-radius:50%;background:#3B9E5A;margin-inline-end:6px;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hold{position:relative;overflow:hidden;background:#fff;border:2px dashed var(--soft);color:var(--soft);border-radius:999px;min-height:50px;font:600 .9rem var(--body);cursor:pointer;width:100%;user-select:none;-webkit-user-select:none;touch-action:none}
+.hold i{position:absolute;inset:0 auto 0 0;width:0;background:rgba(15,110,106,.18);transition:none}
+.claimed{background:#E3EED9;color:#3B5E22;border-radius:999px;min-height:50px;display:grid;place-items:center;font-weight:700}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed #CFC3AE;display:grid;place-items:center;text-align:center;font-size:.62rem;font-weight:700;color:var(--soft);padding:6px;line-height:1.1}
+.stamp.on{border:3px solid var(--lagoon);background:var(--chip);color:var(--lagoon)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--sand);padding:10px 16px;border-radius:999px;font-size:.88rem;z-index:30;max-width:90vw;text-align:center}
+.follow{border:2px solid var(--lagoon);background:#fff;color:var(--lagoon);border-radius:999px;min-height:40px;padding:0 16px;font:600 .9rem var(--body);cursor:pointer;margin-inline-start:auto}
+.follow[aria-pressed="true"]{background:var(--lagoon);color:var(--sand)}
 </style>
 </head>
 <body>
@@ -108,7 +140,11 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
       <button class="chip" type="button" data-f="market" aria-pressed="false" data-i="market">Markets</button>
       <button class="chip" type="button" data-f="festival" aria-pressed="false" data-i="festival">Festivals</button>
       <button class="chip" type="button" data-f="trade" aria-pressed="false" data-i="trade">Trade shows</button>
+      <button class="chip" type="button" data-f="weekend" aria-pressed="false" data-i="weekend">This weekend</button>
+      <button class="chip" type="button" data-f="saved" aria-pressed="false" data-i="saved">Saved</button>
     </div>
+    <div class="tools-row"><button type="button" class="chip" id="nearBtn">📍 <span data-i="nearme">Near me</span></button></div>
+    <div class="hero" id="evBanner" hidden></div>
     <div id="evlist" style="display:grid;gap:10px"></div>
     <p class="fine" data-i="note"></p>
     <p class="fine" data-i="more"></p>
@@ -125,28 +161,13 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
     <a class="tool" href="https://www.islastech.tech/booth" target="_blank" rel="noopener"><b data-i="quote"></b><span data-i="quote_d"></span><i data-i="open"></i></a>
   </section>
 
-  <!-- Profile -->
-  <section class="wrap" id="v-profile" hidden>
-    <div class="card" style="background:#FDF0D5;border-color:#F2D9A4">
-      <h3 data-i="claim_t"></h3>
-      <p style="margin:0;font-size:.9rem" data-i="claim_d"></p>
-      <a class="cta alt" href="/#join" data-i="join"></a>
-    </div>
-    <p class="fine" style="margin:4px 0 0" data-i="sample"></p>
-    <div class="prof">
-      <div class="avatar">L</div>
-      <div><b style="font-size:1.05rem">Lea's Ube Kitchen</b><div class="fine">Home baker · Dubai</div><span class="tag sample">Sample profile</span></div>
-    </div>
-    <p style="margin:0;font-size:.92rem" dir="ltr">Ube cakes and Filipino treats, baked to order. I sell at weekend markets and take party orders by DM.</p>
-    <div class="card" dir="ltr">
-      <h3>Menu</h3>
-      <div class="row fine" style="font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem"><span>Dish</span><span>Price</span><span>Margin</span></div>
-      <div class="row"><span>Ube cheese pandesal (6)</span><span>AED 35</span><span class="ok">62%</span></div>
-      <div class="row"><span>Ube crinkle cookies (box)</span><span>AED 28</span><span class="ok">58%</span></div>
-      <div class="row"><span>Ube leche flan cake</span><span>AED 120</span><span class="low">31%</span></div>
-      <p class="fine" style="margin:0">Example numbers from the Cost &amp; Margin Calculator.</p>
-    </div>
-  </section>
+  <!-- Pass: event check-in, wheel, passport, or general sign-up -->
+  <section class="wrap" id="v-pass" hidden></section>
+
+  <!-- Profiles: browse, follow, create -->
+  <section class="wrap" id="v-profile" hidden></section>
+  <section class="wrap" id="v-vprof" hidden></section>
+  <section class="wrap" id="v-create" hidden></section>
 </main>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
@@ -160,9 +181,11 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
   <button type="button" data-tab="markets" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i="t_markets">Markets</span></button>
   <button type="button" data-tab="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg><span data-i="t_tools">Tools</span></button>
   <button type="button" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i="t_profile">Profile</span></button>
-  <a href="/#join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i="t_join">Join</span></a>
+  <button type="button" data-tab="pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/><path d="M12 9l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 11.3l2-.3z"/></svg><span id="passTab" data-i="t_join">Join</span></button>
 </nav>
 
+<script src="/app/promos.js?v=1"></script>
+<script src="/app/profiles.js?v=1"></script>
 <script>
 (function(){
   /* ---------- Languages (non-English = beta, not yet native-speaker reviewed) ---------- */
@@ -176,7 +199,7 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
       note:'Public listings from published sources. Islas Market is not a partner of these events. Check the source before you go.',
       more:'More events coming as organizers join.',when:'When',where:'Where',hours:'Hours',entry:'Entry',source:'See the source',save:'Save this event',share:'Share with a friend',copied:'Link copied',
       join:'Join the waitlist',notnow:'Not now',soon:'Coming soon',savetxt:"Saving events comes with your free account. Join the waitlist and we'll invite you.",
-      t_markets:'Markets',t_tools:'Tools',t_profile:'Profile',t_join:'Join',inst_t:'Add Islas Market to your home screen',inst_ios:'Tap Share, then "Add to Home Screen".',inst_and:'Open it like an app, right from your phone.',inst_btn:'Install',
+      t_markets:'Markets',t_tools:'Tools',t_profile:'Profiles',t_join:'Join',inst_t:'Add Islas Market to your home screen',inst_ios:'Tap Share, then "Add to Home Screen".',inst_and:'Open it like an app, right from your phone.',inst_btn:'Install',
       suggest:'Read the app in {L}?',sw:'Switch',empty:'Nothing here yet. Try another filter.',
       tools_t:'Free tools',tools_s:'Price it right before market day. These open the live Islas Tech tools.',calc:'Cost & Margin Calculator',calc_d:'Ingredients, waste, packaging and labour. See the real cost of every dish.',
       quote:'Event Quote App',quote_d:"Turn a customer's message into three quote options built on your real costs.",open:'Open ↗',
@@ -243,16 +266,77 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
       claim_t:'领取你的摊主主页',claim_d:'主页将首先向迪拜创作者开放。加入候补名单，我们会邀请你。',sample:'主页示例：',back:'返回'}
   };
 
+  /* ---------- Event-feature strings (beta outside English) ---------- */
+  var T2 = {
+    en:{weekend:'This weekend',saved:'Saved',nearme:'Near me',locating:'Finding your city…',nogeo:"Couldn't get your location. Pick a city above.",saveOn:'Saved ✓',cal:'Add to calendar',
+      p_hi:'Welcome to Islas Market at {E}',p_sub:'Sign up free, then spin the wheel. Every spin wins something.',f_name:'Your name',f_email:'Email',f_city:'City',f_go:'Sign up free',
+      e_name:'Add your name so we know who to look for.',e_email:'Check your email. It should look like name@example.com.',e_consent:'Tick the box so we can email you.',
+      w_title:'Spin to win',w_spin:'Spin',w_spinning:'Good luck…',w_won:'You won',w_show:'Show this screen at {H} to collect.',w_hold:'Staff: press and hold to mark collected',w_claimed:'Collected ✓',
+      w_more:'Share Islas Market with a friend for one more spin',w_rules:'Instant giveaway. No purchase needed. One spin per person, plus one for sharing. While stocks last.',w_left:'Spins left: {N}',
+      pp_title:'Market passport',pp_sub:'Collect {N} stall stamps to unlock {R}.',pp_got:'Stamp added: {S}',pp_done:'Card full! Show this at {H} to collect {R}.',pp_need:'Sign up first, then scan stall QR codes to collect stamps.',
+      j_title:'Join Islas Market',j_sub:'Free for attendees. Find markets in every city and hear first when we launch.',j_done:"You're on the list. We'll be in touch before launch. Know someone who should be here? Send them the app.",
+      follow:'Follow',following:'Following',followNote:'Preview: follows are saved on this phone until accounts open.',mypass:'My pass',demo:'Demo mode: nothing is sent.',ended:'This event has ended. Thanks for stopping by!',atEvent:'You\'re at {E}',open2:'Open my pass'},
+    ar:{weekend:'نهاية هذا الأسبوع',saved:'المحفوظة',nearme:'بالقرب مني',locating:'جارٍ تحديد مدينتك…',nogeo:'تعذّر تحديد موقعك. اختر مدينة من الأعلى.',saveOn:'تم الحفظ ✓',cal:'أضف إلى التقويم',
+      p_hi:'مرحبًا بك في Islas Market في {E}',p_sub:'سجّل مجانًا ثم أدر العجلة. كل دورة تربح شيئًا.',f_name:'اسمك',f_email:'البريد الإلكتروني',f_city:'المدينة',f_go:'سجّل مجانًا',
+      e_name:'أضف اسمك لنعرف من نبحث عنه.',e_email:'تحقق من بريدك. يجب أن يكون مثل name@example.com.',e_consent:'ضع علامة في المربع لنتمكن من مراسلتك.',
+      w_title:'أدر واربح',w_spin:'أدر',w_spinning:'حظًا موفقًا…',w_won:'ربحت',w_show:'اعرض هذه الشاشة في {H} للاستلام.',w_hold:'للموظفين: اضغط مطولًا لتأكيد الاستلام',w_claimed:'تم الاستلام ✓',
+      w_more:'شارك Islas Market مع صديق لتحصل على دورة إضافية',w_rules:'هدية فورية. لا يلزم الشراء. دورة واحدة لكل شخص، وأخرى عند المشاركة. حتى نفاد الكمية.',w_left:'الدورات المتبقية: {N}',
+      pp_title:'جواز السوق',pp_sub:'اجمع {N} أختام من الأكشاك لتحصل على {R}.',pp_got:'تمت إضافة ختم: {S}',pp_done:'اكتملت البطاقة! اعرضها في {H} لاستلام {R}.',pp_need:'سجّل أولًا، ثم امسح رموز QR في الأكشاك لجمع الأختام.',
+      j_title:'انضم إلى Islas Market',j_sub:'مجاني للزوار. اعثر على الأسواق في كل مدينة وكن أول من يعرف عند الإطلاق.',j_done:'أنت على القائمة. سنتواصل معك قبل الإطلاق. تعرف شخصًا يجب أن يكون هنا؟ أرسل له التطبيق.',
+      follow:'متابعة',following:'تتابعه',followNote:'معاينة: تُحفظ المتابعات على هذا الهاتف حتى تفتح الحسابات.',mypass:'بطاقتي',demo:'وضع تجريبي: لا يتم إرسال أي شيء.',ended:'انتهت هذه الفعالية. شكرًا لزيارتك!',atEvent:'أنت في {E}',open2:'افتح بطاقتي'},
+    tl:{weekend:'Ngayong weekend',saved:'Naka-save',nearme:'Malapit sa akin',locating:'Hinahanap ang lungsod mo…',nogeo:'Hindi makuha ang lokasyon mo. Pumili ng lungsod sa itaas.',saveOn:'Naka-save ✓',cal:'Idagdag sa kalendaryo',
+      p_hi:'Welcome sa Islas Market sa {E}',p_sub:'Mag-sign up nang libre, tapos paikutin ang wheel. May panalo sa bawat ikot.',f_name:'Pangalan mo',f_email:'Email',f_city:'Lungsod',f_go:'Mag-sign up nang libre',
+      e_name:'Ilagay ang pangalan mo para alam namin kung sino ka.',e_email:'Tingnan ang email mo. Dapat ganito: name@example.com.',e_consent:'I-tick ang box para ma-email ka namin.',
+      w_title:'Paikutin at manalo',w_spin:'Paikutin',w_spinning:'Good luck…',w_won:'Nanalo ka ng',w_show:'Ipakita ang screen na ito sa {H} para makuha.',w_hold:'Staff: pindutin nang matagal para markahang nakuha na',w_claimed:'Nakuha na ✓',
+      w_more:'I-share ang Islas Market sa kaibigan para sa isa pang ikot',w_rules:'Instant giveaway. Hindi kailangang bumili. Isang ikot bawat tao, dagdag isa kapag nag-share. Habang may stock.',w_left:'Natitirang ikot: {N}',
+      pp_title:'Market passport',pp_sub:'Mangolekta ng {N} stamp mula sa mga stall para makuha ang {R}.',pp_got:'Nadagdag ang stamp: {S}',pp_done:'Puno na ang card! Ipakita ito sa {H} para makuha ang {R}.',pp_need:'Mag-sign up muna, tapos i-scan ang QR ng mga stall para sa stamp.',
+      j_title:'Sumali sa Islas Market',j_sub:'Libre para sa mga bisita. Maghanap ng market sa bawat lungsod at maunang makaalam sa launch.',j_done:'Nasa listahan ka na. Magpaparamdam kami bago ang launch. May kilala kang dapat nandito? Ipadala sa kanila ang app.',
+      follow:'I-follow',following:'Fina-follow',followNote:'Preview: naka-save sa phone na ito ang follows hanggang magbukas ang accounts.',mypass:'Pass ko',demo:'Demo mode: walang ipinapadala.',ended:'Tapos na ang event na ito. Salamat sa pagbisita!',atEvent:'Nasa {E} ka',open2:'Buksan ang pass ko'},
+    hi:{weekend:'इस वीकेंड',saved:'सेव किए गए',nearme:'मेरे पास',locating:'आपका शहर ढूँढ रहे हैं…',nogeo:'आपकी लोकेशन नहीं मिली। ऊपर से शहर चुनें।',saveOn:'सेव हो गया ✓',cal:'कैलेंडर में जोड़ें',
+      p_hi:'{E} में Islas Market पर आपका स्वागत है',p_sub:'मुफ़्त साइन अप करें, फिर व्हील घुमाएँ। हर बार कुछ न कुछ जीतें।',f_name:'आपका नाम',f_email:'ईमेल',f_city:'शहर',f_go:'मुफ़्त साइन अप करें',
+      e_name:'अपना नाम लिखें ताकि हम आपको पहचान सकें।',e_email:'ईमेल जाँचें। यह name@example.com जैसा होना चाहिए।',e_consent:'बॉक्स पर टिक करें ताकि हम आपको ईमेल कर सकें।',
+      w_title:'घुमाएँ और जीतें',w_spin:'घुमाएँ',w_spinning:'शुभकामनाएँ…',w_won:'आपने जीता',w_show:'लेने के लिए यह स्क्रीन {H} पर दिखाएँ।',w_hold:'स्टाफ़: लिया गया मार्क करने के लिए दबाकर रखें',w_claimed:'ले लिया ✓',
+      w_more:'एक और स्पिन के लिए Islas Market किसी दोस्त के साथ शेयर करें',w_rules:'तुरंत उपहार। कोई ख़रीद ज़रूरी नहीं। हर व्यक्ति को एक स्पिन, शेयर करने पर एक और। स्टॉक रहने तक।',w_left:'बचे स्पिन: {N}',
+      pp_title:'मार्केट पासपोर्ट',pp_sub:'{R} पाने के लिए {N} स्टॉल स्टैम्प जमा करें।',pp_got:'स्टैम्प जुड़ा: {S}',pp_done:'कार्ड पूरा! {R} लेने के लिए इसे {H} पर दिखाएँ।',pp_need:'पहले साइन अप करें, फिर स्टैम्प के लिए स्टॉल के QR स्कैन करें।',
+      j_title:'Islas Market से जुड़ें',j_sub:'आगंतुकों के लिए मुफ़्त। हर शहर में बाज़ार खोजें और लॉन्च की ख़बर सबसे पहले पाएँ।',j_done:'आप सूची में हैं। लॉन्च से पहले हम संपर्क करेंगे। किसी को जानते हैं जिसे यहाँ होना चाहिए? उन्हें ऐप भेजें।',
+      follow:'फ़ॉलो करें',following:'फ़ॉलो कर रहे हैं',followNote:'प्रीव्यू: अकाउंट खुलने तक फ़ॉलो इसी फ़ोन पर सेव रहते हैं।',mypass:'मेरा पास',demo:'डेमो मोड: कुछ भी नहीं भेजा जाता।',ended:'यह कार्यक्रम ख़त्म हो गया। आने के लिए धन्यवाद!',atEvent:'आप {E} में हैं',open2:'मेरा पास खोलें'},
+    ru:{weekend:'В эти выходные',saved:'Сохранённые',nearme:'Рядом со мной',locating:'Определяем ваш город…',nogeo:'Не удалось определить местоположение. Выберите город вверху.',saveOn:'Сохранено ✓',cal:'Добавить в календарь',
+      p_hi:'Добро пожаловать в Islas Market на {E}',p_sub:'Зарегистрируйтесь бесплатно и крутите колесо. Каждый поворот с призом.',f_name:'Ваше имя',f_email:'Эл. почта',f_city:'Город',f_go:'Зарегистрироваться бесплатно',
+      e_name:'Укажите имя, чтобы мы знали, кого искать.',e_email:'Проверьте почту. Формат: name@example.com.',e_consent:'Отметьте галочку, чтобы мы могли писать вам.',
+      w_title:'Крути и выигрывай',w_spin:'Крутить',w_spinning:'Удачи…',w_won:'Ваш приз',w_show:'Покажите этот экран: {H}, чтобы получить приз.',w_hold:'Для персонала: нажмите и удерживайте, чтобы отметить выдачу',w_claimed:'Выдано ✓',
+      w_more:'Поделитесь Islas Market с другом и получите ещё один поворот',w_rules:'Мгновенный подарок. Покупка не нужна. Один поворот на человека и ещё один за репост. Пока есть в наличии.',w_left:'Осталось поворотов: {N}',
+      pp_title:'Паспорт ярмарки',pp_sub:'Соберите {N} штампов у стендов и получите {R}.',pp_got:'Штамп добавлен: {S}',pp_done:'Карта заполнена! Покажите её: {H}, чтобы получить {R}.',pp_need:'Сначала зарегистрируйтесь, затем сканируйте QR у стендов.',
+      j_title:'Присоединяйтесь к Islas Market',j_sub:'Бесплатно для посетителей. Ярмарки в каждом городе и первые новости о запуске.',j_done:'Вы в списке. Мы свяжемся с вами до запуска. Знаете, кому это пригодится? Отправьте им приложение.',
+      follow:'Подписаться',following:'Вы подписаны',followNote:'Предпросмотр: подписки хранятся на этом телефоне, пока не откроются аккаунты.',mypass:'Мой пропуск',demo:'Демо-режим: ничего не отправляется.',ended:'Событие завершилось. Спасибо, что зашли!',atEvent:'Вы на {E}',open2:'Открыть пропуск'},
+    fr:{weekend:'Ce week-end',saved:'Enregistrés',nearme:'Près de moi',locating:'Recherche de votre ville…',nogeo:"Impossible d'obtenir votre position. Choisissez une ville en haut.",saveOn:'Enregistré ✓',cal:'Ajouter au calendrier',
+      p_hi:'Bienvenue chez Islas Market à {E}',p_sub:'Inscrivez-vous gratuitement, puis tournez la roue. Chaque tour gagne quelque chose.',f_name:'Votre nom',f_email:'E-mail',f_city:'Ville',f_go:"S'inscrire gratuitement",
+      e_name:'Ajoutez votre nom pour que nous sachions qui chercher.',e_email:'Vérifiez votre e-mail. Il doit ressembler à name@example.com.',e_consent:'Cochez la case pour que nous puissions vous écrire.',
+      w_title:'Tournez et gagnez',w_spin:'Tourner',w_spinning:'Bonne chance…',w_won:'Vous gagnez',w_show:'Montrez cet écran à {H} pour récupérer votre lot.',w_hold:'Équipe : appuyez longuement pour marquer comme remis',w_claimed:'Remis ✓',
+      w_more:'Partagez Islas Market avec un ami pour un tour de plus',w_rules:"Cadeau immédiat. Sans obligation d'achat. Un tour par personne, plus un pour un partage. Dans la limite des stocks.",w_left:'Tours restants : {N}',
+      pp_title:'Passeport du marché',pp_sub:'Collectez {N} tampons de stands pour obtenir {R}.',pp_got:'Tampon ajouté : {S}',pp_done:'Carte complète ! Montrez-la à {H} pour obtenir {R}.',pp_need:"Inscrivez-vous d'abord, puis scannez les QR des stands.",
+      j_title:'Rejoindre Islas Market',j_sub:'Gratuit pour les visiteurs. Des marchés dans chaque ville, et les premières nouvelles du lancement.',j_done:"Vous êtes sur la liste. Nous vous écrirons avant le lancement. Vous connaissez quelqu'un que ça intéresse ? Envoyez-lui l'appli.",
+      follow:'Suivre',following:'Suivi',followNote:"Aperçu : les abonnements restent sur ce téléphone jusqu'à l'ouverture des comptes.",mypass:'Mon pass',demo:"Mode démo : rien n'est envoyé.",ended:'Cet événement est terminé. Merci de votre visite !',atEvent:'Vous êtes à {E}',open2:'Ouvrir mon pass'},
+    zh:{weekend:'本周末',saved:'已收藏',nearme:'附近',locating:'正在定位你的城市…',nogeo:'无法获取你的位置。请在上方选择城市。',saveOn:'已收藏 ✓',cal:'添加到日历',
+      p_hi:'欢迎来到 {E} 的 Islas Market',p_sub:'免费注册，然后转动转盘。每次都有奖品。',f_name:'你的名字',f_email:'电子邮箱',f_city:'城市',f_go:'免费注册',
+      e_name:'请填写名字，方便我们找到你。',e_email:'请检查邮箱，格式应为 name@example.com。',e_consent:'请勾选此框，以便我们给你发邮件。',
+      w_title:'转盘抽奖',w_spin:'转动',w_spinning:'祝你好运…',w_won:'你赢得了',w_show:'请在{H}出示此页面领取。',w_hold:'工作人员：长按标记为已领取',w_claimed:'已领取 ✓',
+      w_more:'分享 Islas Market 给朋友，再转一次',w_rules:'即时赠品。无需购买。每人一次，分享后再加一次。送完即止。',w_left:'剩余次数：{N}',
+      pp_title:'市集护照',pp_sub:'集齐 {N} 个摊位印章即可获得{R}。',pp_got:'已盖章：{S}',pp_done:'集章完成！请在{H}出示领取{R}。',pp_need:'请先注册，再扫描摊位二维码集章。',
+      j_title:'加入 Islas Market',j_sub:'参观者免费。发现每个城市的市集，第一时间获知上线消息。',j_done:'你已在名单中。上线前我们会联系你。认识应该来这里的人？把应用发给他们。',
+      follow:'关注',following:'已关注',followNote:'预览：账户开放前，关注保存在此手机上。',mypass:'我的通行证',demo:'演示模式：不会发送任何内容。',ended:'活动已结束。感谢光临！',atEvent:'你在 {E}',open2:'打开我的通行证'}
+  };
+  Object.keys(T2).forEach(function(k){ for (var x in T2[k]) T[k][x] = T2[k][x]; });
+
   /* ---------- Cities: big visitor cities, one per language ---------- */
   var CITIES = [
-    { id:'dubai', name:'Dubai', native:'دبي', lang:'ar' },
-    { id:'london', name:'London', native:'', lang:'en' },
-    { id:'paris', name:'Paris', native:'', lang:'fr' },
-    { id:'hongkong', name:'Hong Kong', native:'香港', lang:'zh' },
-    { id:'mumbai', name:'Mumbai', native:'मुंबई', lang:'hi' },
-    { id:'moscow', name:'Moscow', native:'Москва', lang:'ru' },
-    { id:'manila', name:'Manila', native:'Maynila', lang:'tl' },
-    { id:'toronto', name:'Toronto', native:'', lang:'en' }
+    { id:'dubai', lat:25.20, lon:55.27, name:'Dubai', native:'دبي', lang:'ar' },
+    { id:'london', lat:51.51, lon:-0.13, name:'London', native:'', lang:'en' },
+    { id:'paris', lat:48.86, lon:2.35, name:'Paris', native:'', lang:'fr' },
+    { id:'hongkong', lat:22.32, lon:114.17, name:'Hong Kong', native:'香港', lang:'zh' },
+    { id:'mumbai', lat:19.08, lon:72.88, name:'Mumbai', native:'मुंबई', lang:'hi' },
+    { id:'moscow', lat:55.76, lon:37.62, name:'Moscow', native:'Москва', lang:'ru' },
+    { id:'manila', lat:14.60, lon:120.98, name:'Manila', native:'Maynila', lang:'tl' },
+    { id:'toronto', lat:43.65, lon:-79.38, name:'Toronto', native:'', lang:'en' }
   ];
 
   /* ---------- Events: real public listings, each with its published source. Not partners. ---------- */
@@ -382,8 +466,10 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
   function visible(){
     return EVENTS.filter(function(e){
       if (e.city !== city) return false;
-      if (filter !== 'all' && e.type !== filter) return false;
       if (e.end && D(e.end) < today) return false;
+      if (filter === 'saved') return savedIds().indexOf(e.id) >= 0;
+      if (filter === 'weekend') return onWeekend(e);
+      if (filter !== 'all' && e.type !== filter) return false;
       return true;
     }).sort(function(a, b){
       if (!!a.weekly !== !!b.weekly) return a.weekly ? -1 : 1;
@@ -420,7 +506,9 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
     var c = CITIES.filter(function(x){ return x.id===city; })[0];
     $('citySel').value = city;
     $('cityName').textContent = c.name; $('cityNative').textContent = c.native;
-    renderList(); suggest();
+    renderList(); suggest(); paintBanner(); paintPassTab();
+    if (curView === 'pass') renderPass();
+    if (curView === 'profile') renderProfileTab();
     var open = !$('v-detail').hidden && $('v-detail').dataset.id;
     if (open) openDetail(open, true);
   }
@@ -433,13 +521,18 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
   });
 
   /* ---------- Views ---------- */
-  var VIEWS = ['markets','detail','tools','profile'];
+  var VIEWS = ['markets','detail','tools','profile','pass','vprof','create'];
+  var curView = 'markets', prevView = 'markets', SUB = { detail:1, vprof:1, create:1 };
   function show(name){
+    if (SUB[name] && !SUB[curView]) prevView = curView;
+    curView = name;
     VIEWS.forEach(function(v){ $('v-'+v).hidden = v !== name; });
-    var tab = name==='detail' ? 'markets' : name;
+    var tab = SUB[name] ? prevView : name;
     document.querySelectorAll('nav.tabs button').forEach(function(b){ if (b.dataset.tab===tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
-    $('backBtn').hidden = name !== 'detail';
+    $('backBtn').hidden = !SUB[name];
+    if (name === 'profile') renderProfileTab();
     if (name !== 'detail') $('v-detail').dataset.id = '';
+    if (name === 'pass') renderPass();
     $('main').scrollTop = 0;
     closeSheet();
   }
@@ -456,11 +549,17 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
       '<div class="card"><dl class="kv">'+kv.map(function(p){ return '<dt>'+esc(p[0])+'</dt><dd dir="auto">'+esc(p[1])+'</dd>'; }).join('')+'</dl></div>'+
       '<p style="margin:0" dir="auto">'+esc(e.about)+'</p>'+
       '<div class="btns"><button type="button" class="cta" id="saveBtn">'+esc(t('save'))+'</button>'+
+      '<button type="button" class="cta line" id="calBtn">'+esc(t('cal'))+'</button>'+
       '<button type="button" class="cta alt" id="shareBtn">'+esc(t('share'))+'</button>'+
       '<a class="cta line" href="'+esc(e.src)+'" target="_blank" rel="noopener">'+esc(t('source'))+' ↗</a></div>'+
-      '<p class="fine" style="margin:0">'+esc(host(e.src))+'</p>';
+      '<p class="fine" style="margin:0">'+esc(host(e.src))+'</p>' + eventProfilesHTML(e.id);
     if (!keep) show('detail');
-    $('saveBtn').onclick = function(){ openSheet(t('soon'), t('savetxt')); };
+    v.querySelectorAll('[data-prof]').forEach(function(b){ b.onclick = function(){ openProfile(b.dataset.prof); }; });
+    var sb = $('saveBtn');
+    function paintSave(){ sb.textContent = savedIds().indexOf(e.id) >= 0 ? t('saveOn') : t('save'); }
+    paintSave();
+    sb.onclick = function(){ toggleSaved(e.id); paintSave(); };
+    $('calBtn').onclick = function(){ downloadICS(e); };
     $('shareBtn').onclick = function(){
       var url = location.origin + '/app/?city=' + e.city + '&e=' + e.id + (lang !== 'en' ? '&lang=' + lang : '');
       var btn = this;
@@ -473,7 +572,433 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
   $('sheetClose').onclick = closeSheet;
   $('evlist').addEventListener('click', function(ev){ var b = ev.target.closest('.ev'); if (b) openDetail(b.dataset.id); });
   document.querySelectorAll('nav.tabs button').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.tab); }); });
-  $('backBtn').onclick = function(){ show('markets'); };
+  $('backBtn').onclick = function(){ show(prevView); };
+
+  /* ================= Event features, profiles, sign-up ================= */
+  var PROMOS = window.ISLAS_PROMOS || {};
+  var PROFILES = window.ISLAS_PROFILES || [];
+  var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScO6pzkaxvSYK7EfbfuvefyibZfAfKhQ3WWP3fFbywtKxubKw/formResponse';
+  var ENTRY = { interested:'entry.549332869', role:'entry.133024150', name:'entry.211957240', email:'entry.226919426', whatsapp:'entry.1763596027',
+                business:'entry.10102861', city:'entry.955398165', language:'entry.805559588', heard:'entry.1692181925', consent:'entry.549832161', hook:'entry.1348395958' };
+  var CHOICES = { language:['English','Arabic','Tagalog','Hindi','Russian','French'], heard:['Expand North Star','GITEX','Dubai Event','A Market Organizer','Instagram','LinkedIn','A friend'] };
+  var CONSENT_TEXT = 'I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.';
+  var LANG_LABEL = { en:'English', ar:'Arabic', tl:'Tagalog', hi:'Hindi', ru:'Russian', fr:'French', zh:'Chinese' };
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function postForm(v){
+    var fd = new FormData();
+    Object.keys(v).forEach(function(k){
+      var val = v[k]; if (!val || !ENTRY[k]) return;
+      if (CHOICES[k] && CHOICES[k].indexOf(val) < 0){ fd.append(ENTRY[k], '__other_option__'); fd.append(ENTRY[k] + '.other_option_response', val); }
+      else fd.append(ENTRY[k], val);
+    });
+    return fetch(FORM_ACTION, { method:'POST', mode:'no-cors', body:fd }).catch(function(){});
+  }
+  function fill(s, o){ return String(s).replace(/\{(\w)\}/g, function(m, k){ return o[k] != null ? o[k] : m; }); }
+  function toast(msg){
+    var el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); el.textContent = msg;
+    document.body.appendChild(el); setTimeout(function(){ el.remove(); }, 2800);
+  }
+  function getJSON(k, d){ try { var v = JSON.parse(store(k)); return v == null ? d : v; } catch(e){ return d; } }
+  function setJSON(k, v){ store(k, JSON.stringify(v)); }
+
+  /* ---- Saved events + calendar reminder ---- */
+  function savedIds(){ return getJSON('im_saved', []); }
+  function toggleSaved(id){
+    var s = savedIds(), i = s.indexOf(id);
+    if (i >= 0) s.splice(i, 1); else s.push(id);
+    setJSON('im_saved', s); toast(i >= 0 ? t('save') : t('saveOn'));
+    if (filter === 'saved') renderList();
+  }
+  function ymd(d){ return d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0'); }
+  function addDays(d, n){ var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function downloadICS(e){
+    var BY = ['SU','MO','TU','WE','TH','FR','SA'];
+    var start, end, rule = '';
+    if (e.weekly){
+      start = new Date(today); if (e.start && D(e.start) > start) start = D(e.start);
+      while (e.weekly.indexOf(start.getDay()) < 0) start = addDays(start, 1);
+      end = addDays(start, 1);
+      rule = 'RRULE:FREQ=WEEKLY;BYDAY=' + e.weekly.map(function(d){ return BY[d]; }).join(',') + (e.end ? ';UNTIL=' + ymd(D(e.end)) : '') + '\r\n';
+    } else { start = D(e.start); end = addDays(D(e.end), 1); }
+    var ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Islas Market//App//EN\r\nBEGIN:VEVENT\r\nUID:' + e.id + '@islasmarket.com\r\nDTSTAMP:' + ymd(new Date()) + 'T000000Z\r\n' +
+      'DTSTART;VALUE=DATE:' + ymd(start) + '\r\nDTEND;VALUE=DATE:' + ymd(end) + '\r\n' + rule +
+      'SUMMARY:' + e.title.replace(/[,;]/g, ' ') + '\r\nLOCATION:' + e.where.replace(/[,;]/g, ' ') + '\r\nURL:' + e.src + '\r\n' +
+      'DESCRIPTION:Public listing. Check the source before you go. Saved from Islas Market.\r\n' +
+      'BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:' + e.title.replace(/[,;]/g, ' ') + ' tomorrow\r\nTRIGGER:-PT12H\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type:'text/calendar' })); a.download = e.id + '.ics';
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  /* ---- This weekend ---- */
+  function weekend(){
+    var d = today.getDay();
+    var sat = d === 6 ? today : d === 0 ? addDays(today, -1) : addDays(today, 6 - d);
+    return [sat, addDays(sat, 1)];
+  }
+  function onWeekend(e){
+    var w = weekend();
+    if (e.weekly) return (e.weekly.indexOf(6) >= 0 || e.weekly.indexOf(0) >= 0) && (!e.start || D(e.start) <= w[1]);
+    return D(e.start) <= w[1] && D(e.end) >= w[0];
+  }
+
+  /* ---- Near me ---- */
+  $('nearBtn').onclick = function(){
+    if (!navigator.geolocation){ toast(t('nogeo')); return; }
+    toast(t('locating'));
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var la = pos.coords.latitude, lo = pos.coords.longitude, best = null, bd = 1e9;
+      CITIES.forEach(function(c){
+        var dx = (c.lon - lo) * Math.cos((c.lat + la) * Math.PI / 360), dy = c.lat - la, dd = dx*dx + dy*dy;
+        if (dd < bd){ bd = dd; best = c; }
+      });
+      city = best.id; store('im_city', city);
+      filter = 'weekend';
+      document.querySelectorAll('.chip[data-f]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.f === 'weekend' ? 'true' : 'false'); });
+      renderAll(); toast(best.name);
+    }, function(){ toast(t('nogeo')); }, { timeout:10000, maximumAge:600000 });
+  };
+
+  /* ---- Follow (saved on this phone until accounts open) ---- */
+  function follows(){ return getJSON('im_follow', []); }
+  function toggleFollow(id){
+    var f = follows(), i = f.indexOf(id);
+    if (i >= 0) f.splice(i, 1); else f.push(id);
+    setJSON('im_follow', f); return i < 0;
+  }
+
+  /* ---- Event check-in state ---- */
+  var activeId = qs.get('ev') || store('im_active_ev') || '';
+  if (!PROMOS[activeId]) activeId = '';
+  if (activeId) store('im_active_ev', activeId);
+  function evState(id){ return getJSON('im_ev_' + id, { signed:false, used:0, extra:false, wins:[], stamps:[], card:null }); }
+  function saveEv(id, s){ setJSON('im_ev_' + id, s); }
+  function promoEnded(P){ return D(P.end) < today; }
+  function code(id){
+    var A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint32Array(4), out = '';
+    (window.crypto || window.msCrypto).getRandomValues(r);
+    for (var i = 0; i < 4; i++) out += A[r[i] % A.length];
+    return id.slice(0, 3).toUpperCase() + '-' + out;
+  }
+  function rand(){ var r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] / 4294967296; }
+  function paintPassTab(){ $('passTab').textContent = activeId || store('im_joined') ? t('mypass') : t('t_join'); }
+
+  /* stall QR: ?ev=<id>&stamp=<token> */
+  var pendingStamp = null;
+  (function(){
+    var tok = qs.get('stamp'); if (!activeId || !tok) return;
+    var P = PROMOS[activeId], st = (P.stamps || []).filter(function(x){ return x.id === tok; })[0]; if (!st) return;
+    var s = evState(activeId);
+    if (s.stamps.indexOf(tok) < 0){ s.stamps.push(tok); saveEv(activeId, s); }
+    pendingStamp = st;
+  })();
+
+  /* ---- Pass view ---- */
+  var clockTimer = null;
+  function tick(){ var now = new Date(); document.querySelectorAll('.clock').forEach(function(c){ c.textContent = now.toLocaleTimeString(LANGS[lang].loc, { hour:'2-digit', minute:'2-digit', second:'2-digit' }); }); }
+  function prizeCard(label, c, claimed, key){
+    return '<div class="prize"><div class="fine">'+esc(t('w_won'))+'</div><div class="big" dir="auto">'+esc(label)+'</div>'+
+      '<div class="code">'+esc(c)+'</div><div><span class="live"></span><span class="clock"></span></div>'+
+      (claimed ? '<div class="claimed">'+esc(t('w_claimed'))+' · '+esc(claimed)+'</div>' :
+        '<p class="fine" style="margin:0">'+esc(fill(t('w_show'), { H: PROMOS[activeId].host }))+'</p><button type="button" class="hold" data-hold="'+key+'"><i></i><span>'+esc(t('w_hold'))+'</span></button>')+'</div>';
+  }
+  function signupForm(id, defCity, goLabel){
+    return '<form class="form" id="'+id+'" novalidate>'+
+      '<label>'+esc(t('f_name'))+'<input type="text" name="name" autocomplete="name" required></label>'+
+      '<label>'+esc(t('f_email'))+'<input type="email" name="email" autocomplete="email" inputmode="email" required></label>'+
+      '<label>'+esc(t('f_city'))+'<input type="text" name="city" value="'+esc(defCity)+'" autocomplete="address-level2"></label>'+
+      '<label class="check"><input type="checkbox" name="consent"><span dir="ltr">'+esc(CONSENT_TEXT)+'</span></label>'+
+      '<div class="err" aria-live="polite"></div><button class="cta" type="submit">'+esc(goLabel)+'</button></form>';
+  }
+  function readSignup(f){
+    var v = { name:f.name.value.trim(), email:f.email.value.trim(), city:f.city.value.trim(), consent:f.consent.checked }, err = f.querySelector('.err');
+    if (!v.name){ err.textContent = t('e_name'); f.name.focus(); return null; }
+    if (!EMAIL_RE.test(v.email)){ err.textContent = t('e_email'); f.email.focus(); return null; }
+    if (!v.consent){ err.textContent = t('e_consent'); return null; }
+    err.textContent = ''; return v;
+  }
+  function renderPass(){
+    var v = $('v-pass'), html = '';
+    clearInterval(clockTimer);
+    if (!activeId){
+      var cityName = (CITIES.filter(function(x){ return x.id===city; })[0] || {}).name || '';
+      html = '<div class="hero"><h2>'+esc(t('j_title'))+'</h2><p>'+esc(t('j_sub'))+'</p></div>';
+      html += store('im_joined') ? '<div class="card"><p style="margin:0">'+esc(t('j_done'))+'</p><button type="button" class="cta alt" id="shareApp">'+esc(t('share'))+'</button></div>' : signupForm('joinForm', cityName, t('join'));
+      v.innerHTML = html;
+      var jf = $('joinForm');
+      if (jf) jf.onsubmit = function(ev){
+        ev.preventDefault(); var d = readSignup(jf); if (!d) return;
+        postForm({ interested:'Islas Market', role:'Attendee', name:d.name, email:d.email, city:d.city, language:LANG_LABEL[lang], consent:CONSENT_TEXT, hook:'App sign-up' });
+        store('im_joined', '1'); paintPassTab(); renderPass();
+      };
+      var sa = $('shareApp'); if (sa) sa.onclick = function(){ shareLink(location.origin + '/app/', 'Islas Market', function(){}); };
+      return;
+    }
+    var P = PROMOS[activeId], s = evState(activeId);
+    html += '<div class="hero"><h2>'+esc(fill(t('p_hi'), { E: P.name }))+'</h2><p>'+esc(P.where)+'</p>'+(P.demo ? '<p><b>'+esc(t('demo'))+'</b></p>' : '')+'</div>';
+    if (promoEnded(P)){
+      html += '<div class="card"><p style="margin:0">'+esc(t('ended'))+'</p></div>';
+    } else if (!s.signed){
+      html += '<p style="margin:0">'+esc(t('p_sub'))+'</p>' + signupForm('evForm', P.city, t('f_go'));
+      if ((P.stamps || []).length && s.stamps.length) html += '<p class="fine">'+esc(t('pp_need'))+'</p>';
+    } else {
+      if ((P.prizes || []).length){
+        var left = 1 + (s.extra ? 1 : 0) - s.used;
+        html += '<h2 class="title">'+esc(t('w_title'))+'</h2>';
+        if (left > 0) html += wheelHTML(P) + '<button type="button" class="cta alt" id="spinBtn">'+esc(t('w_spin'))+'</button><p class="fine" style="margin:0;text-align:center">'+esc(fill(t('w_left'), { N:left }))+'</p>';
+        s.wins.slice().reverse().forEach(function(w, i){ html += prizeCard(w.label, w.code, w.claimed, 'w' + (s.wins.length - 1 - i)); });
+        if (!s.extra) html += '<button type="button" class="cta line" id="extraBtn">'+esc(t('w_more'))+'</button>';
+        html += '<p class="fine" style="margin:0">'+esc(t('w_rules'))+'</p>';
+      }
+      if ((P.stamps || []).length) html += passportHTML(P, s);
+    }
+    v.innerHTML = html;
+    tick(); clockTimer = setInterval(tick, 1000);
+    var f = $('evForm');
+    if (f) f.onsubmit = function(ev){
+      ev.preventDefault(); var d = readSignup(f); if (!d) return;
+      if (!P.demo) postForm({ interested:'Islas Market', role:'Attendee', name:d.name, email:d.email, city:d.city, language:LANG_LABEL[lang],
+        heard: P.heard || P.name, consent:CONSENT_TEXT, hook:'App check-in: ' + P.name });
+      s.signed = true; s.name = d.name; saveEv(activeId, s); store('im_joined', '1'); paintPassTab(); renderPass(); $('main').scrollTop = 0;
+    };
+    var sb = $('spinBtn'); if (sb) sb.onclick = function(){ spin(P, s, sb); };
+    var eb = $('extraBtn'); if (eb) eb.onclick = function(){
+      shareLink(location.origin + '/app/', 'Islas Market', function(){ s.extra = true; saveEv(activeId, s); renderPass(); });
+    };
+    v.querySelectorAll('[data-hold]').forEach(function(b){ holdToClaim(b, function(){
+      var k = b.dataset.hold, now = new Date().toLocaleTimeString(LANGS[lang].loc, { hour:'2-digit', minute:'2-digit' });
+      if (k === 'card') s.card.claimed = now; else s.wins[+k.slice(1)].claimed = now;
+      saveEv(activeId, s); renderPass();
+    }); });
+    v.querySelectorAll('[data-prof]').forEach(function(a){ a.onclick = function(){ openProfile(a.dataset.prof); }; });
+  }
+  function wheelHTML(P){
+    var tot = P.prizes.reduce(function(a, p){ return a + p.w; }, 0), acc = 0, stops = [], labels = '';
+    P.prizes.forEach(function(p){
+      var a0 = acc / tot * 360; acc += p.w; var a1 = acc / tot * 360, mid = (a0 + a1) / 2;
+      stops.push(p.color + ' ' + a0.toFixed(2) + 'deg ' + a1.toFixed(2) + 'deg');
+      var rot = mid - 90, flip = rot > 90 && rot < 270;
+      labels += '<span class="lbl' + (flip ? ' flip' : '') + '" style="transform:rotate(' + rot.toFixed(2) + 'deg)"><b>' + esc(p.label) + '</b></span>';
+    });
+    return '<div class="wheel-wrap"><div class="pin"></div><div class="wheel" id="wheel" style="background:conic-gradient(' + stops.join(',') + ')">' + labels + '</div><div class="hub">Islas</div></div>';
+  }
+  function spin(P, s, btn){
+    btn.disabled = true; btn.textContent = t('w_spinning');
+    var tot = P.prizes.reduce(function(a, p){ return a + p.w; }, 0), r = rand() * tot, acc = 0, idx = 0;
+    for (var i = 0; i < P.prizes.length; i++){ acc += P.prizes[i].w; if (r < acc){ idx = i; break; } }
+    var a0 = 0; for (var j = 0; j < idx; j++) a0 += P.prizes[j].w / tot * 360;
+    var span = P.prizes[idx].w / tot * 360, land = a0 + span * (0.2 + rand() * 0.6);
+    var w = $('wheel'), turn = 360 * 6 + (360 - land);
+    w.style.transform = 'rotate(' + turn + 'deg)';
+    s.used += 1; s.wins.push({ label:P.prizes[idx].label, code:code(activeId), at:Date.now() }); saveEv(activeId, s);
+    var done = false; function fin(){ if (done) return; done = true; renderPass(); }
+    w.addEventListener('transitionend', fin); setTimeout(fin, 4600);
+  }
+  function holdToClaim(b, cb){
+    var bar = b.querySelector('i'), timer = null;
+    function start(e){ e.preventDefault(); bar.style.transition = 'width 1.4s linear'; bar.style.width = '100%'; timer = setTimeout(cb, 1400); }
+    function stop(){ clearTimeout(timer); bar.style.transition = 'none'; bar.style.width = '0'; }
+    b.addEventListener('pointerdown', start); ['pointerup','pointerleave','pointercancel'].forEach(function(n){ b.addEventListener(n, stop); });
+    b.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  }
+  function passportHTML(P, s){
+    var got = P.stamps.filter(function(x){ return s.stamps.indexOf(x.id) >= 0; });
+    var h = '<h2 class="title">'+esc(t('pp_title'))+'</h2><p style="margin:0">'+esc(fill(t('pp_sub'), { N:P.stampGoal, R:P.stampReward }))+'</p><div class="stamps">';
+    P.stamps.forEach(function(x){ var on = s.stamps.indexOf(x.id) >= 0; h += '<div class="stamp'+(on ? ' on' : '')+'">'+(on ? '✓<br>' : '')+esc(x.name)+'</div>'; });
+    h += '</div>';
+    got.forEach(function(x){ if (x.vendor && profileById(x.vendor)) h += '<button type="button" class="chip" data-prof="'+esc(x.vendor)+'">'+esc(profileById(x.vendor).name)+' →</button>'; });
+    if (got.length >= P.stampGoal){
+      if (!s.card){ s.card = { code:code(activeId) }; saveEv(activeId, s); }
+      h += '<p style="margin:0;font-weight:600">'+esc(fill(t('pp_done'), { H:P.host, R:P.stampReward }))+'</p>' + prizeCard(P.stampReward, s.card.code, s.card.claimed, 'card');
+    }
+    return h;
+  }
+  function shareLink(url, title, ok){
+    if (navigator.share){ navigator.share({ title:title, text:'Find food and artisan markets with Islas Market', url:url }).then(ok, function(){}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ toast(t('copied')); ok(); }, function(){ toast(url); });
+  }
+
+  /* ---- Event banner on the Markets tab ---- */
+  function paintBanner(){
+    var b = $('evBanner');
+    if (!activeId || promoEnded(PROMOS[activeId])){ b.hidden = true; return; }
+    b.innerHTML = '<h2>'+esc(fill(t('atEvent'), { E:PROMOS[activeId].name }))+'</h2><p>'+esc(t('p_sub'))+'</p><button type="button" class="cta alt" id="toPass">'+esc(t('open2'))+'</button>';
+    b.hidden = false; $('toPass').onclick = function(){ show('pass'); };
+  }
+
+  /* ================= Profiles: vendors and organizers ================= */
+  function profileById(id){ return PROFILES.filter(function(p){ return p.id === id; })[0]; }
+  function avatar(p, size){
+    size = size || 56;
+    return p.logo ? '<img src="'+esc(p.logo)+'" alt="" width="'+size+'" height="'+size+'" style="border-radius:50%;object-fit:cover;flex:none;background:#fff">' :
+      '<div class="avatar" style="width:'+size+'px;height:'+size+'px;font-size:'+(size/2.6)+'px">'+esc(p.name.charAt(0))+'</div>';
+  }
+  var KIND = { vendor:'Vendor', organizer:'Organizer', supplier:'Supplier' };
+  var SUP_CATS = ['Packaging','Ingredients','Equipment','Tents & displays','Printing & signage','Other'];
+  function kindTag(p){ return '<span class="tag ws">'+KIND[p.kind]+(p.category ? ' · '+esc(p.category) : '')+'</span>' + (p.sample ? '<span class="tag sample">Sample profile</span>' : ''); }
+  var profKind = 'all', supCat = '';
+  function profRow(p){
+    return '<button type="button" class="ev" data-prof="'+esc(p.id)+'" style="grid-template-columns:56px 1fr">'+avatar(p)+'<span><span class="t" dir="auto">'+esc(p.name)+'</span><br><span class="m" dir="auto">'+esc(p.tagline || '')+'</span><br>'+kindTag(p)+'</span></button>';
+  }
+  function profilesAt(eventId){ return PROFILES.filter(function(p){ return (p.events || []).indexOf(eventId) >= 0; }); }
+  function renderProfileTab(){
+    var v = $('v-profile'), c = CITIES.filter(function(x){ return x.id===city; })[0], f = follows(), html = '';
+    var mine = PROFILES.filter(function(p){ return f.indexOf(p.id) >= 0; });
+    var here = PROFILES.filter(function(p){
+      var area = (p.city + ' ' + (p.area || '')).toLowerCase();
+      if (area.indexOf(c.name.toLowerCase()) < 0) return false;
+      if (profKind !== 'all' && p.kind !== profKind) return false;
+      if (profKind === 'supplier' && supCat && p.category !== supCat) return false;
+      return true;
+    });
+    if (mine.length) html += '<div class="month">'+esc(t('following'))+'</div>' + mine.map(profRow).join('');
+    html += '<div class="month">On Islas Market · ' + esc(c.name) + '</div>';
+    html += '<div class="chips" role="group" aria-label="Profile type">' + [['all','All'],['vendor','Vendors'],['organizer','Organizers'],['supplier','Suppliers']].map(function(k){
+      return '<button type="button" class="chip" data-kind="'+k[0]+'" aria-pressed="'+(profKind===k[0])+'">'+k[1]+'</button>'; }).join('') + '</div>';
+    if (profKind === 'supplier') html += '<div class="chips" role="group" aria-label="Supplier category">' + [''].concat(SUP_CATS).map(function(k){
+      return '<button type="button" class="chip" data-cat="'+esc(k)+'" aria-pressed="'+(supCat===k)+'">'+esc(k || 'All categories')+'</button>'; }).join('') + '</div>';
+    html += here.length ? here.map(profRow).join('') : '<p class="fine" style="margin:0">No profiles here yet. Be the first in ' + esc(c.name) + '.</p>';
+    html += '<div class="card" style="background:#FDF0D5;border-color:#F2D9A4"><h3>Sell at markets?</h3><p style="margin:0;font-size:.9rem">Create a free vendor profile. Attendees can follow you and tap through to your Instagram, TikTok and WhatsApp, at the event and after.</p><button type="button" class="cta alt" data-create="vendor">Create your vendor profile</button></div>';
+    html += '<div class="card" style="background:var(--chip);border-color:#CFE0DC"><h3>Run markets or events?</h3><p style="margin:0;font-size:.9rem">Create an organizer page with your events, photos and socials. Vendors and attendees can follow you.</p><button type="button" class="cta" data-create="organizer">Create your organizer page</button></div>';
+    html += '<div class="card"><h3>Supply vendors and organizers?</h3><p style="margin:0;font-size:.9rem">Packaging, ingredients, equipment, tents, printing and more. Show what you offer so organizers, vendors and attendees can follow you.</p><button type="button" class="cta line" data-create="supplier">Create your supplier profile</button></div>';
+    html += '<p class="fine" style="margin:0">Profiles are early. We review each one before it goes live.</p>';
+    v.innerHTML = html;
+    v.querySelectorAll('[data-prof]').forEach(function(b){ b.onclick = function(){ openProfile(b.dataset.prof); }; });
+    v.querySelectorAll('[data-create]').forEach(function(b){ b.onclick = function(){ openCreate(b.dataset.create, ''); }; });
+    v.querySelectorAll('[data-kind]').forEach(function(b){ b.onclick = function(){ profKind = b.dataset.kind; supCat = ''; renderProfileTab(); }; });
+    v.querySelectorAll('[data-cat]').forEach(function(b){ b.onclick = function(){ supCat = b.dataset.cat; renderProfileTab(); }; });
+  }
+  function linkBtns(L){
+    var out = [];
+    if (L.instagram) out.push(['Instagram', 'https://instagram.com/' + encodeURIComponent(L.instagram)]);
+    if (L.tiktok) out.push(['TikTok', 'https://www.tiktok.com/@' + encodeURIComponent(L.tiktok)]);
+    if (L.whatsapp) out.push(['WhatsApp', 'https://wa.me/' + String(L.whatsapp).replace(/\D/g, '')]);
+    if (L.website && /^https:\/\//.test(L.website)) out.push(['Website', L.website]);
+    return out.map(function(x){ return '<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="'+esc(x[1])+'" target="_blank" rel="noopener">'+x[0]+' ↗</a>'; }).join('');
+  }
+  function eventName(id){
+    var e = EVENTS.filter(function(x){ return x.id === id; })[0]; if (e) return { name:e.title, when:whenOf(e), id:id, ev:true };
+    var P = PROMOS[id]; if (P) return { name:P.name, when:range({ start:P.start, end:P.end }), id:id };
+    return null;
+  }
+  function openProfile(id){
+    var p = profileById(id); if (!p) return;
+    var on = follows().indexOf(p.id) >= 0, v = $('v-vprof');
+    var html = '<div class="prof">'+avatar(p, 72)+'<div style="min-width:0"><h2 class="title" style="margin:0" dir="auto">'+esc(p.name)+'</h2><div class="fine">'+esc(p.city)+(p.area ? ' · Serves '+esc(p.area) : '')+'</div>'+kindTag(p)+'</div></div>';
+    if (pendingStamp && pendingStamp.vendor === id){ html += '<div class="banner"><div><b>✓ '+esc(fill(t('pp_got'), { S:pendingStamp.name }))+'</b></div></div>'; }
+    html += '<button type="button" class="follow" id="pFollow" aria-pressed="'+on+'" style="margin:0;justify-self:start">'+esc(on ? t('following') : t('follow'))+'</button>';
+    html += '<p class="fine" id="pFollowNote" style="margin:0"'+(on ? '' : ' hidden')+'>'+esc(t('followNote'))+'</p>';
+    if (p.tagline) html += '<p style="margin:0;font-weight:600" dir="auto">'+esc(p.tagline)+'</p>';
+    if (p.about) html += '<p style="margin:0" dir="auto">'+esc(p.about)+'</p>';
+    var lb = linkBtns(p.links || {}); if (lb) html += '<div class="tools-row">'+lb+'</div>';
+    if ((p.gallery || []).length) html += '<div class="stamps" style="grid-template-columns:repeat(3,1fr)">'+p.gallery.map(function(g){ return '<img src="'+esc(g)+'" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px">'; }).join('')+'</div>';
+    if (p.menu) html += '<div class="card" dir="ltr"><h3>Menu</h3>'+p.menu.map(function(m){ return '<div class="row" style="grid-template-columns:1fr auto"><span>'+esc(m[0])+'</span><span>'+esc(m[1])+'</span></div>'; }).join('')+'</div>';
+    var evs = (p.events || []).map(eventName).filter(Boolean);
+    if (evs.length) html += '<div class="card"><h3>'+(p.kind === 'organizer' ? 'Events' : 'Where to find them')+'</h3>'+evs.map(function(e){ return '<div'+(e.ev ? ' data-ev="'+esc(e.id)+'" style="cursor:pointer"' : '')+'><b dir="auto">'+esc(e.name)+'</b> <span class="fine">'+esc(e.when)+(p.role ? ' · '+esc(p.role) : '')+'</span></div>'; }).join('')+'</div>';
+    if (p.offers) html += '<div class="card"><h3>What they offer</h3>'+p.offers.map(function(o){ return '<div class="row" style="grid-template-columns:1fr"><span dir="auto">'+esc(o)+'</span></div>'; }).join('')+'</div>';
+    if (p.kind === 'organizer') html += '<button type="button" class="cta alt" id="applyBtn">Vendors: apply to their next market</button>';
+    if (p.kind === 'supplier') html += '<button type="button" class="cta alt" id="quoteBtn">Request a quote</button>';
+    if (p.sample) html += '<p class="fine" style="margin:0">This is a sample to show what a profile looks like. It is not a real business.</p>';
+    v.innerHTML = html; show('vprof');
+    pendingStamp = null;
+    $('pFollow').onclick = function(){ var now = toggleFollow(p.id); this.setAttribute('aria-pressed', now); this.textContent = now ? t('following') : t('follow'); $('pFollowNote').hidden = !now; };
+    var qb = $('quoteBtn'); if (qb) qb.onclick = function(){
+      var L = p.links || {};
+      if (L.whatsapp) window.open('https://wa.me/' + String(L.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hi ' + p.name + ', I found you on Islas Market and would like a quote.'), '_blank', 'noopener');
+      else openSheet(t('soon'), 'Quote requests open in the app soon. Join the waitlist and we\'ll tell you when ' + p.name + ' takes requests here.');
+    };
+    var ab = $('applyBtn'); if (ab) ab.onclick = function(){ openSheet(t('soon'), 'Stall applications open in the app soon. Join the waitlist as a vendor and we\'ll tell you when ' + p.name + ' opens applications.'); };
+    v.querySelectorAll('[data-ev]').forEach(function(d){ d.onclick = function(){ openDetail(d.dataset.ev); }; });
+  }
+
+  /* ---- Create a vendor or organizer profile (request, reviewed before publishing) ---- */
+  function openCreate(kind, invite){
+    var P = PROMOS[invite], v = $('v-create'), isV = kind === 'vendor', isS = kind === 'supplier';
+    if (isS) return openCreateSupplier(P, v);
+    var cityName = P ? P.city : ((CITIES.filter(function(x){ return x.id===city; })[0] || {}).name || '');
+    v.innerHTML = '<div class="hero"><h2>'+(isV ? 'Create your vendor profile' : 'Create your organizer page')+'</h2><p>'+
+      (P ? 'For ' + esc(P.name) + '. ' : '') + (isV ? 'Attendees can follow you and tap through to your socials.' : 'Vendors and attendees can follow you and see your events.') + ' Free while we\'re early.</p></div>'+
+      '<form class="form" id="cForm" novalidate>'+
+      '<label>'+(isV ? 'Business name' : 'Organization or market name')+'<input type="text" name="business" required></label>'+
+      (isV ? '<label>What best describes you<select name="role"><option>Creator</option><option>Chef</option></select></label>' : '')+
+      '<label>'+(isV ? 'What you sell' : 'What kind of events you run')+'<input type="text" name="sells" placeholder="'+(isV ? 'e.g. Filipino desserts, handmade candles' : 'e.g. monthly night market, 40 stalls')+'"></label>'+
+      '<label>Your name<input type="text" name="name" autocomplete="name" required></label>'+
+      '<label>Email<input type="email" name="email" autocomplete="email" inputmode="email" required></label>'+
+      '<label>WhatsApp (optional)<input type="text" name="whatsapp" inputmode="tel" placeholder="+971…"></label>'+
+      '<label>City<input type="text" name="city" value="'+esc(cityName)+'"></label>'+
+      '<label>Instagram (optional)<input type="text" name="ig" placeholder="@yourhandle"></label>'+
+      '<label>TikTok (optional)<input type="text" name="tt" placeholder="@yourhandle"></label>'+
+      '<label>Website (optional)<input type="text" name="web" inputmode="url" placeholder="https://"></label>'+
+      '<label class="check"><input type="checkbox" name="consent"><span>'+esc(CONSENT_TEXT)+'</span></label>'+
+      '<div class="err" aria-live="polite"></div><button class="cta" type="submit">Send for review</button></form>'+
+      '<p class="fine" style="margin:0">We check every profile before it goes live. Your email stays private.</p>';
+    show('create');
+    var f = $('cForm');
+    f.onsubmit = function(ev){
+      ev.preventDefault(); var err = f.querySelector('.err');
+      var d = { business:f.business.value.trim(), name:f.name.value.trim(), email:f.email.value.trim() };
+      if (!d.business){ err.textContent = 'Add your business name.'; f.business.focus(); return; }
+      if (!d.name){ err.textContent = t('e_name'); f.name.focus(); return; }
+      if (!EMAIL_RE.test(d.email)){ err.textContent = t('e_email'); f.email.focus(); return; }
+      if (!f.consent.checked){ err.textContent = t('e_consent'); return; }
+      var parts = [(isV ? 'Vendor' : 'Organizer') + ' profile request' + (P ? ' (' + P.name + ')' : '')];
+      if (f.sells.value.trim()) parts.push((isV ? 'Sells: ' : 'Runs: ') + f.sells.value.trim());
+      if (f.ig.value.trim()) parts.push('IG: ' + f.ig.value.trim());
+      if (f.tt.value.trim()) parts.push('TikTok: ' + f.tt.value.trim());
+      if (f.web.value.trim()) parts.push('Web: ' + f.web.value.trim());
+      if (!(P && P.demo)) postForm({ interested:'Islas Market', role: isV ? f.role.value : 'Organizer', name:d.name, email:d.email, whatsapp:f.whatsapp.value.trim(),
+        business:d.business, city:f.city.value.trim(), language:LANG_LABEL[lang], heard: P ? (P.heard || P.name) : '', consent:CONSENT_TEXT, hook: parts.join(' · ') });
+      var subj = encodeURIComponent('Profile photos: ' + d.business);
+      v.innerHTML = '<div class="hero"><h2>Thanks, ' + esc(d.name.split(' ')[0]) + '!</h2><p>Your ' + (isV ? 'vendor profile' : 'organizer page') + ' is pending review. We\'ll email you when it\'s live.</p></div>'+
+        '<div class="card"><h3>Next: send your photos</h3><p style="margin:0;font-size:.92rem">Email your logo and 3 to 6 photos of your ' + (isV ? 'products or stall' : 'past events') + ' to info@islastech.tech. We\'ll add them to your page.</p>'+
+        '<a class="cta alt" href="mailto:info@islastech.tech?subject=' + subj + '">Email my photos</a></div>' + (P && P.demo ? '<p class="fine">'+esc(t('demo'))+'</p>' : '');
+    };
+  }
+
+  /* ---- Event detail: who's on Islas at this event ---- */
+  function eventProfilesHTML(id){
+    var ps = profilesAt(id); if (!ps.length) return '';
+    return '<div class="month">On Islas Market</div>' + ps.map(profRow).join('');
+  }
+
+  function openCreateSupplier(P, v){
+    var cityName = P ? P.city : ((CITIES.filter(function(x){ return x.id===city; })[0] || {}).name || '');
+    v.innerHTML = '<div class="hero"><h2>Create your supplier profile</h2><p>'+(P ? 'For ' + esc(P.name) + '. ' : '')+'Show organizers, vendors and attendees what you offer. Free while we\'re early.</p></div>'+
+      '<form class="form" id="sForm" novalidate>'+
+      '<label>Business name<input type="text" name="business" required></label>'+
+      '<label>Category<select name="cat">'+SUP_CATS.map(function(c){ return '<option>'+esc(c)+'</option>'; }).join('')+'</select></label>'+
+      '<label>What you offer<input type="text" name="offer" placeholder="e.g. compostable food boxes, min. order 200"></label>'+
+      '<label>Service area<input type="text" name="area" value="'+esc(cityName)+'" placeholder="e.g. Dubai and Sharjah"></label>'+
+      '<label>Your name<input type="text" name="name" autocomplete="name" required></label>'+
+      '<label>Email<input type="email" name="email" autocomplete="email" inputmode="email" required></label>'+
+      '<label>WhatsApp (optional)<input type="text" name="whatsapp" inputmode="tel" placeholder="+971…"></label>'+
+      '<label>Instagram (optional)<input type="text" name="ig" placeholder="@yourhandle"></label>'+
+      '<label>Website or catalog link (optional)<input type="text" name="web" inputmode="url" placeholder="https://"></label>'+
+      '<label class="check"><input type="checkbox" name="consent"><span>'+esc(CONSENT_TEXT)+'</span></label>'+
+      '<div class="err" aria-live="polite"></div><button class="cta" type="submit">Send for review</button></form>'+
+      '<p class="fine" style="margin:0">We check every profile before it goes live. Your email stays private.</p>';
+    show('create');
+    var f = $('sForm');
+    f.onsubmit = function(ev){
+      ev.preventDefault(); var err = f.querySelector('.err');
+      var d = { business:f.business.value.trim(), name:f.name.value.trim(), email:f.email.value.trim() };
+      if (!d.business){ err.textContent = 'Add your business name.'; f.business.focus(); return; }
+      if (!d.name){ err.textContent = t('e_name'); f.name.focus(); return; }
+      if (!EMAIL_RE.test(d.email)){ err.textContent = t('e_email'); f.email.focus(); return; }
+      if (!f.consent.checked){ err.textContent = t('e_consent'); return; }
+      var parts = ['Supplier profile request' + (P ? ' (' + P.name + ')' : ''), 'Category: ' + f.cat.value];
+      if (f.offer.value.trim()) parts.push('Offers: ' + f.offer.value.trim());
+      if (f.area.value.trim()) parts.push('Area: ' + f.area.value.trim());
+      if (f.ig.value.trim()) parts.push('IG: ' + f.ig.value.trim());
+      if (f.web.value.trim()) parts.push('Web: ' + f.web.value.trim());
+      if (!(P && P.demo)) postForm({ interested:'Islas Market', role:'Supplier', name:d.name, email:d.email, whatsapp:f.whatsapp.value.trim(),
+        business:d.business, city:f.area.value.trim(), language:LANG_LABEL[lang], heard: P ? (P.heard || P.name) : '', consent:CONSENT_TEXT, hook: parts.join(' · ') });
+      var subj = encodeURIComponent('Profile photos: ' + d.business);
+      v.innerHTML = '<div class="hero"><h2>Thanks, ' + esc(d.name.split(' ')[0]) + '!</h2><p>Your supplier profile is pending review. We\'ll email you when it\'s live.</p></div>'+
+        '<div class="card"><h3>Next: send your catalog</h3><p style="margin:0;font-size:.92rem">Email your logo, 3 to 6 product photos and a price list or catalog (PDF is fine) to info@islastech.tech. We\'ll add them to your page.</p>'+
+        '<a class="cta alt" href="mailto:info@islastech.tech?subject=' + subj + '">Email my catalog</a></div>';
+    };
+  }
 
   /* ---------- Install tip ---------- */
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
@@ -491,7 +1016,11 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
   $('installClose').onclick = function(){ $('installTip').hidden = true; store('im_install_x','1'); };
 
   applyLang(); renderAll();
-  if (qs.get('e')) openDetail(qs.get('e'));
+  if (qs.get('create') && /^(vendor|organizer|supplier)$/.test(qs.get('create'))) openCreate(qs.get('create'), qs.get('invite') || '');
+  else if (pendingStamp && pendingStamp.vendor && profileById(pendingStamp.vendor) && evState(activeId).signed) openProfile(pendingStamp.vendor);
+  else if (pendingStamp){ show('pass'); toast(fill(t('pp_got'), { S:pendingStamp.name })); pendingStamp = null; }
+  else if (qs.get('ev') && activeId) show('pass');
+  else if (qs.get('e')) openDetail(qs.get('e'));
 
   if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }
 })();

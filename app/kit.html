@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islas Booth Kit</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,650&family=Noto+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--lagoon:#0F6E6A;--deep:#0A4F4C;--sand:#FBF6EE;--ink:#1F2A27;--soft:#4A5753;--mango:#F2A31B;--line:#E4D9C6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:"Noto Sans",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:650;margin:0}
+h1{font-size:1.8rem}h2{font-size:1.3rem}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 20px}
+select,button{font:600 1rem "Noto Sans",sans-serif;min-height:44px;border-radius:999px;border:1px solid #CFC3AE;padding:0 16px;background:#fff;color:var(--ink);cursor:pointer}
+button.primary{background:var(--lagoon);color:var(--sand);border-color:var(--lagoon)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:8px;justify-items:center;text-align:center;break-inside:avoid}
+.card.big{grid-column:1/-1}
+.qr{background:#fff;padding:10px;border-radius:12px}
+.qr img,.qr canvas{display:block}
+.url{font-size:.78rem;color:var(--soft);word-break:break-all}
+.lead{font-size:1.1rem;font-weight:700}
+.note{font-size:.9rem;color:var(--soft);max-width:640px}
+.sec{margin:28px 0 10px}
+@media print{.noprint{display:none}body{background:#fff}.card{border:2px solid #000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Islas booth kit</h1>
+  <p class="note">QR codes for your event. Show the check-in code on a tablet or laptop at the stand, or print this page. Stall codes go on each stall's table for the market passport.</p>
+  <div class="bar noprint">
+    <label>Event <select id="ev"></select></label>
+    <button type="button" class="primary" onclick="window.print()">Print</button>
+  </div>
+  <div id="out"></div>
+</div>
+<script src="/app/qrcode.js"></script>
+<script src="/app/promos.js?v=1"></script>
+<script>
+(function(){
+  var P = window.ISLAS_PROMOS || {}, BASE = 'https://www.islasmarket.com';
+  var sel = document.getElementById('ev'), out = document.getElementById('out');
+  var q = new URLSearchParams(location.search).get('ev');
+  Object.keys(P).forEach(function(k){ var o = document.createElement('option'); o.value = k; o.textContent = P[k].name; sel.appendChild(o); });
+  if (q && P[q]) sel.value = q;
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function card(title, sub, url, size, big){
+    var id = 'q' + Math.random().toString(36).slice(2);
+    return { html:'<div class="card'+(big ? ' big' : '')+'"><div class="lead">'+esc(title)+'</div><div class="qr" id="'+id+'"></div><div>'+esc(sub)+'</div><div class="url">'+esc(url)+'</div></div>', id:id, url:url, size:size };
+  }
+  function render(){
+    var k = sel.value, e = P[k], cards = [];
+    history.replaceState(null, '', '?ev=' + k);
+    cards.push(card('Scan to join free and spin to win', e.name + (e.demo ? ' (demo: sign-ups are not sent)' : ''), BASE + '/app/?ev=' + k, 280, true));
+    var html = '<div class="grid">' + cards[0].html + '</div>';
+    var inv = [card('Vendors: create your profile', 'Free vendor profile for ' + e.name, BASE + '/app/?create=vendor&invite=' + k, 180),
+               card('Organizers: create your page', 'Free organizer page', BASE + '/app/?create=organizer&invite=' + k, 180),
+               card('Suppliers: create your profile', 'Free supplier profile', BASE + '/app/?create=supplier&invite=' + k, 180)];
+    html += '<h2 class="sec">Profile invites</h2><p class="note">Share these with vendors, organizers and suppliers at this event. Profiles are reviewed before they go live.</p><div class="grid">' + inv.map(function(c){ return c.html; }).join('') + '</div>';
+    cards = cards.concat(inv);
+    if ((e.stamps || []).length){
+      var st = e.stamps.map(function(s){ return card(s.name, 'Market passport stamp', BASE + '/app/?ev=' + k + '&stamp=' + s.id, 180); });
+      html += '<h2 class="sec">Market passport: stall codes</h2><p class="note">Collect ' + e.stampGoal + ' stamps to unlock ' + esc(e.stampReward) + '. One code per stall.</p><div class="grid">' + st.map(function(c){ return c.html; }).join('') + '</div>';
+      cards = cards.concat(st);
+    }
+    out.innerHTML = html;
+    cards.forEach(function(c){
+      var qr = qrcode(0, 'M'); qr.addData(c.url); qr.make();
+      var n = qr.getModuleCount(), cell = Math.max(2, Math.floor(c.size / (n + 8)));
+      document.getElementById(c.id).innerHTML = qr.createSvgTag({ cellSize:cell, margin:cell * 4, scalable:false });
+    });
+  }
+  sel.onchange = render; render();
+})();
+</script>
+</body>
+</html>
