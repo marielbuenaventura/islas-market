@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Islas Market</title>
-<meta name="description" content="Find food and artisan markets in Dubai. Early preview of the Islas Market app, by Islas Tech.">
+<meta name="description" content="Find food and artisan markets in Dubai, London, Paris, Hong Kong, Mumbai, Moscow, Manila and Toronto. Early preview of the Islas Market app, by Islas Tech.">
 <meta name="theme-color" content="#0A4F4C">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -24,7 +24,7 @@ html,body{height:100%;margin:0}
 body{background:var(--sand);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;display:flex;flex-direction:column;overscroll-behavior-y:none}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--mango);outline-offset:2px;border-radius:6px}
-.bar{background:var(--deep);color:var(--sand);padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px}
+.bar{background:var(--deep);color:var(--sand);padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .bar h1{font-family:var(--display);font-size:1.3rem;margin:0;font-weight:650}
 .bar h1 span{color:#8FD6CC}
 .bar .city{margin-inline-start:auto;font-size:.82rem;font-weight:600;border:1px solid rgba(251,246,238,.4);border-radius:999px;padding:5px 12px}
@@ -66,31 +66,52 @@ nav.tabs button,nav.tabs a{border:0;background:transparent;display:grid;justify-
 nav.tabs svg{width:24px;height:24px}
 nav.tabs [aria-current="page"]{color:var(--lagoon)}
 .fine{font-size:.8rem;color:var(--soft)}
+.picks{display:flex;gap:8px;margin-inline-start:auto;min-width:0}
+.pick{position:relative;display:flex;align-items:center}
+.pick select{appearance:none;-webkit-appearance:none;background:rgba(251,246,238,.12);color:var(--sand);border:1px solid rgba(251,246,238,.4);border-radius:999px;font:600 .85rem var(--body);min-height:40px;padding:0 28px 0 12px;max-width:44vw;cursor:pointer}
+[dir="rtl"] .pick select{padding:0 12px 0 28px}
+.pick select option{color:var(--ink);background:#fff}
+.pick::after{content:"";position:absolute;inset-inline-end:11px;top:50%;width:7px;height:7px;border-right:2px solid var(--sand);border-bottom:2px solid var(--sand);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.tag.pub{background:#E3EED9;color:#3B5E22}.tag.meet{background:var(--mango);color:var(--ink)}
+.cityhead{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cityhead .native{color:var(--soft);font-size:.95rem}
+.src{font-size:.82rem;color:var(--lagoon);font-weight:600;word-break:break-word}
+.btns{display:grid;gap:10px}
+.cta.line{background:#fff;color:var(--lagoon);border:2px solid var(--lagoon)}
+.sugg{background:var(--chip);border:1px solid #CFE0DC;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:.9rem}
+.sugg .chip{margin-inline-start:auto}
 </style>
 </head>
 <body>
 <header class="bar" id="bar">
-  <button class="back" id="backBtn" type="button" aria-label="Back to markets" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="back" id="backBtn" type="button" aria-label="Back" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <h1 id="barTitle"><span>Islas</span> Market</h1>
-  <span class="city">Dubai</span>
+  <div class="picks">
+    <label class="pick"><span class="sr" hidden data-i="city">City</span><select id="citySel" aria-label="City"></select></label>
+    <label class="pick"><span class="sr" hidden data-i="lang">Language</span><select id="langSel" aria-label="Language"></select></label>
+  </div>
 </header>
 
 <main id="main">
   <!-- Markets -->
   <section class="wrap" id="v-markets">
+    <div class="banner" id="betaTip" hidden><div><b>β</b><span data-i="beta"></span></div></div>
+    <div class="sugg" id="sugg" hidden><span id="suggText"></span><button type="button" class="chip" id="suggBtn"></button><button type="button" class="ghost" id="suggX" aria-label="Dismiss" style="min-height:32px">×</button></div>
     <div class="banner" id="installTip" hidden>
-      <div><b>Add Islas Market to your home screen</b><span id="installText">Tap Share, then "Add to Home Screen".</span></div>
-      <button type="button" id="installBtn" class="chip" hidden>Install</button>
+      <div><b data-i="inst_t">Add Islas Market to your home screen</b><span id="installText"></span></div>
+      <button type="button" id="installBtn" class="chip" hidden data-i="inst_btn">Install</button>
       <button type="button" id="installClose" aria-label="Dismiss">×</button>
     </div>
+    <div class="cityhead"><h2 class="title" id="cityName">Dubai</h2><span class="native" id="cityNative"></span></div>
     <div class="chips" role="group" aria-label="Filter">
-      <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
-      <button class="chip" type="button" data-f="market" aria-pressed="false">Markets</button>
-      <button class="chip" type="button" data-f="trade" aria-pressed="false">Trade shows</button>
-      <button class="chip" type="button" data-f="workshop" aria-pressed="false">Workshops</button>
+      <button class="chip" type="button" data-f="all" aria-pressed="true" data-i="all">All</button>
+      <button class="chip" type="button" data-f="market" aria-pressed="false" data-i="market">Markets</button>
+      <button class="chip" type="button" data-f="festival" aria-pressed="false" data-i="festival">Festivals</button>
+      <button class="chip" type="button" data-f="trade" aria-pressed="false" data-i="trade">Trade shows</button>
     </div>
     <div id="evlist" style="display:grid;gap:10px"></div>
-    <p class="fine">Early preview. Events marked "Sample" are placeholders until organizers list their markets.</p>
+    <p class="fine" data-i="note"></p>
+    <p class="fine" data-i="more"></p>
   </section>
 
   <!-- Detail -->
@@ -98,27 +119,26 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
 
   <!-- Tools -->
   <section class="wrap" id="v-tools" hidden>
-    <h2 class="title">Free tools</h2>
-    <p style="margin:0">Price it right before market day. These open the live Islas Tech tools.</p>
-    <a class="tool" href="https://www.islastech.tech/booth" target="_blank" rel="noopener"><b>Cost &amp; Margin Calculator</b><span>Ingredients, waste, packaging and labour. See the real cost of every dish.</span><i>Open the calculator ↗</i></a>
-    <a class="tool" href="https://www.islastech.tech/booth" target="_blank" rel="noopener"><b>Event Quote App</b><span>Turn a customer's message into three quote options built on your real costs.</span><i>Open the quote app ↗</i></a>
-    <div class="card" style="background:var(--chip);border-color:#CFE0DC"><h3>AI drafts, you decide.</h3><p style="margin:0;font-size:.88rem">The math runs in plain code. You approve every price before it goes out.</p></div>
+    <h2 class="title" data-i="tools_t">Free tools</h2>
+    <p style="margin:0" data-i="tools_s"></p>
+    <a class="tool" href="https://www.islastech.tech/booth" target="_blank" rel="noopener"><b data-i="calc"></b><span data-i="calc_d"></span><i data-i="open"></i></a>
+    <a class="tool" href="https://www.islastech.tech/booth" target="_blank" rel="noopener"><b data-i="quote"></b><span data-i="quote_d"></span><i data-i="open"></i></a>
   </section>
 
   <!-- Profile -->
   <section class="wrap" id="v-profile" hidden>
     <div class="card" style="background:#FDF0D5;border-color:#F2D9A4">
-      <h3>Claim your vendor profile</h3>
-      <p style="margin:0;font-size:.9rem">Profiles open to Dubai creators first. Join the waitlist and we'll invite you.</p>
-      <a class="cta alt" href="/#join">Join the waitlist</a>
+      <h3 data-i="claim_t"></h3>
+      <p style="margin:0;font-size:.9rem" data-i="claim_d"></p>
+      <a class="cta alt" href="/#join" data-i="join"></a>
     </div>
-    <p class="fine" style="margin:4px 0 0">Here's what a profile looks like:</p>
+    <p class="fine" style="margin:4px 0 0" data-i="sample"></p>
     <div class="prof">
       <div class="avatar">L</div>
       <div><b style="font-size:1.05rem">Lea's Ube Kitchen</b><div class="fine">Home baker · Dubai</div><span class="tag sample">Sample profile</span></div>
     </div>
-    <p style="margin:0;font-size:.92rem">Ube cakes and Filipino treats, baked to order. I sell at weekend markets and take party orders by DM.</p>
-    <div class="card">
+    <p style="margin:0;font-size:.92rem" dir="ltr">Ube cakes and Filipino treats, baked to order. I sell at weekend markets and take party orders by DM.</p>
+    <div class="card" dir="ltr">
       <h3>Menu</h3>
       <div class="row fine" style="font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.72rem"><span>Dish</span><span>Price</span><span>Margin</span></div>
       <div class="row"><span>Ube cheese pandesal (6)</span><span>AED 35</span><span class="ok">62%</span></div>
@@ -126,62 +146,283 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
       <div class="row"><span>Ube leche flan cake</span><span>AED 120</span><span class="low">31%</span></div>
       <p class="fine" style="margin:0">Example numbers from the Cost &amp; Margin Calculator.</p>
     </div>
-    <div class="card"><h3>Where I'll be next</h3><div style="font-size:.92rem">Ripe Market, Academy Park · weekends</div></div>
   </section>
 </main>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
-  <h3 id="sheetTitle">Coming soon</h3>
+  <h3 id="sheetTitle"></h3>
   <p id="sheetText" style="margin:0"></p>
-  <a class="cta" href="/#join">Join the waitlist</a>
-  <button type="button" class="ghost" id="sheetClose">Not now</button>
+  <a class="cta" href="/#join" data-i="join"></a>
+  <button type="button" class="ghost" id="sheetClose" data-i="notnow"></button>
 </div>
 
 <nav class="tabs" aria-label="App">
-  <button type="button" data-tab="markets" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Markets</button>
-  <button type="button" data-tab="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg>Tools</button>
-  <button type="button" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</button>
-  <a href="/#join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Join</a>
+  <button type="button" data-tab="markets" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i="t_markets">Markets</span></button>
+  <button type="button" data-tab="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg><span data-i="t_tools">Tools</span></button>
+  <button type="button" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i="t_profile">Profile</span></button>
+  <a href="/#join"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span data-i="t_join">Join</span></a>
 </nav>
 
 <script>
 (function(){
-  var EVENTS = [
-    { id:'ens', type:'trade', day:'8', mon:'Dec', month:'December 2026', title:'Expand North Star', meta:'Dec 8–10 · Expo City Dubai', tags:['open'],
-      kv:[['When','Dec 8–10, 2026'],['Where','Expo City Dubai'],['Islas Market','Canadian Pavilion, Hall 44, Stand H44-C15']],
-      about:'Startup and tech show. Come say hi at our stand and see the app.', action:'cal' },
-    { id:'ripe', type:'market', day:'Sat', mon:'& Sun', month:'Weekends, Oct 2026 – May 2027', title:'Ripe Market', meta:'Academy Park · Sat & Sun', tags:['open'],
-      kv:[['When','Every Sat & Sun, Oct 10, 2026 – May 2, 2027'],['Where','Academy Park, Dubai'],['Stall fee','Ask the organizer'],['Vendor deadline','Ask the organizer']],
-      about:'Weekend outdoor market with food, produce and makers. One of the biggest dates in the Dubai season.', action:'apply' },
-    { id:'ws1', type:'workshop', day:'—', mon:'Jan', month:'January 2027', title:'Price your menu before market day', meta:'Online · Meetup · date TBC', tags:['ws','sample'],
-      kv:[['When','January 2027, date to be set'],['Where','Online, on Meetup'],['Cost','Free']],
-      about:'A one-hour prep workshop. Cost three dishes live, set your stall price, and plan your first market day.', action:'seat' },
-    { id:'night', type:'market', day:'—', mon:'Feb', month:'February 2027', title:'Community night market', meta:'Dubai · organizer to confirm', tags:['sample'],
-      kv:[['When','To be confirmed'],['Where','Dubai'],['Stall fee','To be confirmed']],
-      about:'Placeholder for an organizer who joins as a founding partner. Your market could be here.', action:'apply' },
-    { id:'gulfood', type:'trade', day:'15', mon:'Mar', month:'March 2027', title:'Gulfood', meta:'Mar 15–19 · Dubai', tags:['open'],
-      kv:[['When','Mar 15–19, 2027'],['Where','Dubai']],
-      about:'The region\'s big food and drink trade show. Good for meeting suppliers and sponsors.', action:'cal' }
-  ];
-  var ACTIONS = {
-    apply:['Apply for a stall','Stall applications open once organizers list their markets. Join the waitlist and we\'ll tell you first.'],
-    seat:['Save my seat','Workshop dates are being set with organizers. Join the waitlist and we\'ll send you the date.'],
-    cal:['Add to my calendar','Saving events comes with your free account. Join the waitlist and we\'ll invite you.']
+  /* ---------- Languages (non-English = beta, not yet native-speaker reviewed) ---------- */
+  var LANGS = {
+    en:{ name:'English', loc:'en-GB' }, ar:{ name:'العربية', loc:'ar-AE-u-nu-latn', rtl:true }, tl:{ name:'Tagalog', loc:'fil' },
+    hi:{ name:'हिन्दी', loc:'hi-IN' }, ru:{ name:'Русский', loc:'ru' }, fr:{ name:'Français', loc:'fr' }, zh:{ name:'中文', loc:'zh-CN' }
   };
-  var TAGTXT = { open:['open','Listed'], sample:['sample','Sample'], ws:['ws','Workshop'] };
-  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function tags(t){ return t.map(function(x){ var d=TAGTXT[x]; return '<span class="tag '+d[0]+'">'+d[1]+'</span>'; }).join(''); }
-  var $ = function(id){ return document.getElementById(id); };
+  var T = {
+    en:{city:'City',lang:'Language',all:'All',market:'Markets',festival:'Festivals',trade:'Trade shows',weekly:'Every week',now:'On now',pub:'Public listing',meet:'Meet Islas',notpartner:'Not a partner',
+      beta:'Beta translation. Event names and details stay in English for now.',
+      note:'Public listings from published sources. Islas Market is not a partner of these events. Check the source before you go.',
+      more:'More events coming as organizers join.',when:'When',where:'Where',hours:'Hours',entry:'Entry',source:'See the source',save:'Save this event',share:'Share with a friend',copied:'Link copied',
+      join:'Join the waitlist',notnow:'Not now',soon:'Coming soon',savetxt:"Saving events comes with your free account. Join the waitlist and we'll invite you.",
+      t_markets:'Markets',t_tools:'Tools',t_profile:'Profile',t_join:'Join',inst_t:'Add Islas Market to your home screen',inst_ios:'Tap Share, then "Add to Home Screen".',inst_and:'Open it like an app, right from your phone.',inst_btn:'Install',
+      suggest:'Read the app in {L}?',sw:'Switch',empty:'Nothing here yet. Try another filter.',
+      tools_t:'Free tools',tools_s:'Price it right before market day. These open the live Islas Tech tools.',calc:'Cost & Margin Calculator',calc_d:'Ingredients, waste, packaging and labour. See the real cost of every dish.',
+      quote:'Event Quote App',quote_d:"Turn a customer's message into three quote options built on your real costs.",open:'Open ↗',
+      claim_t:'Claim your vendor profile',claim_d:"Profiles open to Dubai creators first. Join the waitlist and we'll invite you.",sample:"Here's what a profile looks like:",back:'Back'},
+    ar:{city:'المدينة',lang:'اللغة',all:'الكل',market:'الأسواق',festival:'المهرجانات',trade:'المعارض التجارية',weekly:'كل أسبوع',now:'جارية الآن',pub:'فعالية عامة',meet:'قابل Islas',notpartner:'ليس شريكًا',
+      beta:'ترجمة تجريبية. أسماء الفعاليات وتفاصيلها بالإنجليزية حاليًا.',
+      note:'فعاليات عامة من مصادر منشورة. Islas Market ليس شريكًا في هذه الفعاليات. تحقق من المصدر قبل الذهاب.',
+      more:'المزيد من الفعاليات مع انضمام المنظمين.',when:'الموعد',where:'المكان',hours:'الساعات',entry:'الدخول',source:'عرض المصدر',save:'احفظ هذه الفعالية',share:'شاركها مع صديق',copied:'تم نسخ الرابط',
+      join:'انضم إلى قائمة الانتظار',notnow:'ليس الآن',soon:'قريبًا',savetxt:'حفظ الفعاليات متاح مع حسابك المجاني. انضم إلى قائمة الانتظار وسندعوك.',
+      t_markets:'الأسواق',t_tools:'الأدوات',t_profile:'الملف',t_join:'انضم',inst_t:'أضف Islas Market إلى شاشتك الرئيسية',inst_ios:'اضغط مشاركة، ثم "إضافة إلى الشاشة الرئيسية".',inst_and:'افتحه كتطبيق من هاتفك مباشرة.',inst_btn:'تثبيت',
+      suggest:'هل تريد قراءة التطبيق بـ{L}؟',sw:'تبديل',empty:'لا شيء هنا بعد. جرّب فلترًا آخر.',
+      tools_t:'أدوات مجانية',tools_s:'سعّر بشكل صحيح قبل يوم السوق. تفتح هذه الروابط أدوات Islas Tech.',calc:'حاسبة التكلفة والهامش',calc_d:'المكونات والهدر والتغليف والعمل. اعرف التكلفة الحقيقية لكل طبق.',
+      quote:'تطبيق عروض أسعار الفعاليات',quote_d:'حوّل رسالة العميل إلى ثلاثة عروض أسعار مبنية على تكاليفك الحقيقية.',open:'افتح ↗',
+      claim_t:'احجز ملفك كبائع',claim_d:'تفتح الملفات لصنّاع دبي أولًا. انضم إلى قائمة الانتظار وسندعوك.',sample:'هكذا يبدو الملف:',back:'رجوع'},
+    tl:{city:'Lungsod',lang:'Wika',all:'Lahat',market:'Mga market',festival:'Mga festival',trade:'Trade show',weekly:'Linggu-linggo',now:'Bukas ngayon',pub:'Pampublikong event',meet:'Kitain ang Islas',notpartner:'Hindi partner',
+      beta:'Beta na salin. Nasa Ingles muna ang pangalan at detalye ng mga event.',
+      note:'Mga pampublikong event mula sa mga nailathalang source. Hindi partner ang Islas Market ng mga event na ito. Tingnan ang source bago pumunta.',
+      more:'May darating pang mga event habang sumasali ang mga organizer.',when:'Kailan',where:'Saan',hours:'Oras',entry:'Pasok',source:'Tingnan ang source',save:'I-save ang event',share:'I-share sa kaibigan',copied:'Nakopya ang link',
+      join:'Sumali sa waitlist',notnow:'Mamaya na',soon:'Malapit na',savetxt:'Kasama ang pag-save ng event sa libre mong account. Sumali sa waitlist at iimbitahan ka namin.',
+      t_markets:'Market',t_tools:'Tools',t_profile:'Profile',t_join:'Sumali',inst_t:'Idagdag ang Islas Market sa home screen mo',inst_ios:'I-tap ang Share, tapos "Add to Home Screen".',inst_and:'Buksan ito na parang app, mula sa phone mo.',inst_btn:'I-install',
+      suggest:'Basahin ang app sa {L}?',sw:'Palitan',empty:'Wala pa dito. Subukan ang ibang filter.',
+      tools_t:'Libreng tools',tools_s:'Tamang presyo bago ang market day. Binubuksan nito ang Islas Tech tools.',calc:'Cost & Margin Calculator',calc_d:'Sangkap, sayang, packaging at labor. Alamin ang totoong gastos ng bawat ulam.',
+      quote:'Event Quote App',quote_d:'Gawing tatlong quote option ang mensahe ng customer, batay sa totoo mong gastos.',open:'Buksan ↗',
+      claim_t:'I-claim ang vendor profile mo',claim_d:'Unang bubuksan ang profiles sa mga creator sa Dubai. Sumali sa waitlist at iimbitahan ka namin.',sample:'Ganito ang itsura ng profile:',back:'Bumalik'},
+    hi:{city:'शहर',lang:'भाषा',all:'सभी',market:'बाज़ार',festival:'उत्सव',trade:'ट्रेड शो',weekly:'हर हफ़्ते',now:'अभी चल रहा है',pub:'सार्वजनिक कार्यक्रम',meet:'Islas से मिलें',notpartner:'साझेदार नहीं',
+      beta:'बीटा अनुवाद। कार्यक्रमों के नाम और विवरण अभी अंग्रेज़ी में हैं।',
+      note:'प्रकाशित स्रोतों से सार्वजनिक कार्यक्रम। Islas Market इन कार्यक्रमों का साझेदार नहीं है। जाने से पहले स्रोत देख लें।',
+      more:'आयोजकों के जुड़ने पर और कार्यक्रम आएँगे।',when:'कब',where:'कहाँ',hours:'समय',entry:'प्रवेश',source:'स्रोत देखें',save:'यह कार्यक्रम सेव करें',share:'दोस्त के साथ शेयर करें',copied:'लिंक कॉपी हो गया',
+      join:'वेटलिस्ट से जुड़ें',notnow:'अभी नहीं',soon:'जल्द आ रहा है',savetxt:'कार्यक्रम सेव करना आपके मुफ़्त अकाउंट के साथ आएगा। वेटलिस्ट से जुड़ें, हम आपको बुलाएँगे।',
+      t_markets:'बाज़ार',t_tools:'टूल्स',t_profile:'प्रोफ़ाइल',t_join:'जुड़ें',inst_t:'Islas Market को होम स्क्रीन पर जोड़ें',inst_ios:'Share दबाएँ, फिर "Add to Home Screen"।',inst_and:'इसे अपने फ़ोन से ऐप की तरह खोलें।',inst_btn:'इंस्टॉल करें',
+      suggest:'ऐप {L} में पढ़ें?',sw:'बदलें',empty:'अभी यहाँ कुछ नहीं। कोई और फ़िल्टर आज़माएँ।',
+      tools_t:'मुफ़्त टूल्स',tools_s:'बाज़ार के दिन से पहले सही दाम तय करें। ये Islas Tech के टूल खोलते हैं।',calc:'लागत और मार्जिन कैलकुलेटर',calc_d:'सामग्री, बर्बादी, पैकेजिंग और मेहनत। हर डिश की असली लागत देखें।',
+      quote:'इवेंट कोटेशन ऐप',quote_d:'ग्राहक के संदेश को आपकी असली लागत पर बने तीन कोटेशन में बदलें।',open:'खोलें ↗',
+      claim_t:'अपनी विक्रेता प्रोफ़ाइल लें',claim_d:'प्रोफ़ाइल पहले दुबई के क्रिएटर्स के लिए खुलेंगी। वेटलिस्ट से जुड़ें, हम आपको बुलाएँगे।',sample:'प्रोफ़ाइल ऐसी दिखती है:',back:'वापस'},
+    ru:{city:'Город',lang:'Язык',all:'Все',market:'Рынки',festival:'Фестивали',trade:'Выставки',weekly:'Каждую неделю',now:'Идёт сейчас',pub:'Открытое событие',meet:'Встреча с Islas',notpartner:'Не партнёр',
+      beta:'Бета-перевод. Названия и детали событий пока на английском.',
+      note:'Открытые события из опубликованных источников. Islas Market не является партнёром этих событий. Проверьте источник перед поездкой.',
+      more:'Новые события появятся, когда подключатся организаторы.',when:'Когда',where:'Где',hours:'Часы',entry:'Вход',source:'Открыть источник',save:'Сохранить событие',share:'Поделиться с другом',copied:'Ссылка скопирована',
+      join:'Встать в лист ожидания',notnow:'Не сейчас',soon:'Скоро',savetxt:'Сохранение событий появится в вашем бесплатном аккаунте. Встаньте в лист ожидания, и мы вас пригласим.',
+      t_markets:'Рынки',t_tools:'Инструменты',t_profile:'Профиль',t_join:'Вступить',inst_t:'Добавьте Islas Market на главный экран',inst_ios:'Нажмите «Поделиться», затем «На экран „Домой“».',inst_and:'Открывайте как приложение прямо с телефона.',inst_btn:'Установить',
+      suggest:'Открыть приложение на языке: {L}?',sw:'Сменить',empty:'Пока пусто. Попробуйте другой фильтр.',
+      tools_t:'Бесплатные инструменты',tools_s:'Назначьте правильную цену до дня ярмарки. Ссылки открывают инструменты Islas Tech.',calc:'Калькулятор себестоимости и маржи',calc_d:'Ингредиенты, потери, упаковка и труд. Реальная себестоимость каждого блюда.',
+      quote:'Сметы на мероприятия',quote_d:'Превратите сообщение клиента в три варианта сметы на основе ваших реальных затрат.',open:'Открыть ↗',
+      claim_t:'Получите профиль продавца',claim_d:'Профили сначала откроются для авторов из Дубая. Встаньте в лист ожидания, и мы вас пригласим.',sample:'Так выглядит профиль:',back:'Назад'},
+    fr:{city:'Ville',lang:'Langue',all:'Tout',market:'Marchés',festival:'Festivals',trade:'Salons pros',weekly:'Chaque semaine',now:'En ce moment',pub:'Événement public',meet:'Rencontrez Islas',notpartner:'Pas un partenaire',
+      beta:"Traduction bêta. Les noms et détails des événements restent en anglais pour l'instant.",
+      note:"Événements publics issus de sources publiées. Islas Market n'est pas partenaire de ces événements. Vérifiez la source avant d'y aller.",
+      more:"D'autres événements arrivent avec les organisateurs.",when:'Quand',where:'Où',hours:'Horaires',entry:'Entrée',source:'Voir la source',save:'Enregistrer cet événement',share:'Partager avec un ami',copied:'Lien copié',
+      join:"Rejoindre la liste d'attente",notnow:'Plus tard',soon:'Bientôt',savetxt:"L'enregistrement arrive avec votre compte gratuit. Rejoignez la liste d'attente et nous vous inviterons.",
+      t_markets:'Marchés',t_tools:'Outils',t_profile:'Profil',t_join:'Rejoindre',inst_t:"Ajoutez Islas Market à votre écran d'accueil",inst_ios:"Touchez Partager, puis « Sur l'écran d'accueil ».",inst_and:'Ouvrez-le comme une appli, depuis votre téléphone.',inst_btn:'Installer',
+      suggest:"Lire l'appli en {L} ?",sw:'Changer',empty:"Rien ici pour l'instant. Essayez un autre filtre.",
+      tools_t:'Outils gratuits',tools_s:'Fixez le bon prix avant le jour du marché. Ces liens ouvrent les outils Islas Tech.',calc:'Calculateur de coût et de marge',calc_d:"Ingrédients, pertes, emballage et main-d'œuvre. Le vrai coût de chaque plat.",
+      quote:'Appli de devis événementiel',quote_d:"Transformez le message d'un client en trois devis basés sur vos vrais coûts.",open:'Ouvrir ↗',
+      claim_t:'Réclamez votre profil vendeur',claim_d:"Les profils ouvrent d'abord aux créateurs de Dubaï. Rejoignez la liste d'attente et nous vous inviterons.",sample:'Voici à quoi ressemble un profil :',back:'Retour'},
+    zh:{city:'城市',lang:'语言',all:'全部',market:'市集',festival:'节庆',trade:'展会',weekly:'每周',now:'正在进行',pub:'公开活动',meet:'与 Islas 见面',notpartner:'非合作方',
+      beta:'测试版翻译。活动名称和详情暂为英文。',
+      note:'公开活动信息来自已发布的来源。Islas Market 不是这些活动的合作方。出发前请查看来源。',
+      more:'更多活动将随主办方加入而上线。',when:'时间',where:'地点',hours:'开放时间',entry:'入场',source:'查看来源',save:'收藏此活动',share:'分享给朋友',copied:'链接已复制',
+      join:'加入候补名单',notnow:'以后再说',soon:'即将推出',savetxt:'收藏活动功能将随免费账户推出。加入候补名单，我们会邀请你。',
+      t_markets:'市集',t_tools:'工具',t_profile:'主页',t_join:'加入',inst_t:'将 Islas Market 添加到主屏幕',inst_ios:'点按“分享”，然后选择“添加到主屏幕”。',inst_and:'在手机上像应用一样打开。',inst_btn:'安装',
+      suggest:'用{L}浏览应用？',sw:'切换',empty:'这里暂时没有内容。试试其他筛选。',
+      tools_t:'免费工具',tools_s:'市集日前定好价格。这些链接打开 Islas Tech 工具。',calc:'成本与利润计算器',calc_d:'食材、损耗、包装和人工。看清每道菜的真实成本。',
+      quote:'活动报价应用',quote_d:'把客户的消息变成基于真实成本的三个报价方案。',open:'打开 ↗',
+      claim_t:'领取你的摊主主页',claim_d:'主页将首先向迪拜创作者开放。加入候补名单，我们会邀请你。',sample:'主页示例：',back:'返回'}
+  };
 
+  /* ---------- Cities: big visitor cities, one per language ---------- */
+  var CITIES = [
+    { id:'dubai', name:'Dubai', native:'دبي', lang:'ar' },
+    { id:'london', name:'London', native:'', lang:'en' },
+    { id:'paris', name:'Paris', native:'', lang:'fr' },
+    { id:'hongkong', name:'Hong Kong', native:'香港', lang:'zh' },
+    { id:'mumbai', name:'Mumbai', native:'मुंबई', lang:'hi' },
+    { id:'moscow', name:'Moscow', native:'Москва', lang:'ru' },
+    { id:'manila', name:'Manila', native:'Maynila', lang:'tl' },
+    { id:'toronto', name:'Toronto', native:'', lang:'en' }
+  ];
+
+  /* ---------- Events: real public listings, each with its published source. Not partners. ---------- */
+  var WO1 = 'https://whatson.ae/2026/10/dates-announced-for-madinat-jumeirah-christmas-market-2026/';
+  var WO2 = 'https://whatson.ae/2026/11/dubai-shopping-festival-2026-heres-what-were-most-looking-forward-to/';
+  var LTG = 'https://www.londontravelgeek.co.uk/articles/christmas-markets-london/';
+  var NYE = 'https://www.nye.london/en/london-christmas-markets.html';
+  var SAP = 'https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/321079-these-xxl-christmas-markets-are-waiting-for-you-in-paris-and-ile-de-france-this-winter-2026-2027';
+  var TUI = 'https://www.sortiraparis.com/en/what-to-visit-in-paris/walks/articles/46357-tuileries-christmas-market-2026-dates-for-the-gourmet-fair';
+  var DHK = 'https://www.discoverhongkong.com/eng/events/hong-kong-winterfest/winter-wonderland-in-central.html';
+  var MNL = 'https://whatsonmnl.com/blog/weekend-markets-in-manila';
+  var TOX = 'https://toronto.christmas/toronto-christmas-markets/';
+  var DTO = 'https://www.destinationtoronto.com/leisure-blog/post/distillery-winter-village-guide/';
+  var EVENTS = [
+    // Dubai
+    { id:'ens', city:'dubai', type:'trade', meet:true, start:'2026-12-08', end:'2026-12-10', title:'Expand North Star', where:'Expo City Dubai',
+      extra:[['Islas Market','Canadian Pavilion, Hall 44, Stand H44-C15']], about:'Startup and tech show. Come say hi at our stand and see the app.', src:'https://expandnorthstar.com' },
+    { id:'madinat', city:'dubai', type:'market', start:'2026-12-04', end:'2026-12-27', title:'Madinat Jumeirah Festive Market', where:'Fort Island, Madinat Jumeirah',
+      hours:'From 3pm Mon–Thu, from 12pm Fri–Sun', entry:'Free', about:'Festive market with food stalls, gifts and lights by the waterways.', src:WO1 },
+    { id:'canteen', city:'dubai', type:'festival', start:'2026-12-10', end:'2026-12-27', title:'Beach Canteen (Dubai Shopping Festival)', where:'Nessnass Beach, Jumeirah',
+      about:'Beachside food festival with 50+ food concepts and cooking demos.', src:WO2 },
+    { id:'dsf', city:'dubai', type:'festival', start:'2026-12-04', end:'2027-01-17', title:'Dubai Shopping Festival', where:'Across Dubai',
+      about:'The city\'s big winter festival: shopping, pop-up markets, food and shows.', src:WO2 },
+    { id:'ripe', city:'dubai', type:'market', weekly:[6,0], start:'2026-10-10', end:'2027-05-02', title:'Ripe Market', where:'Academy Park, Dubai',
+      when:'Every Sat & Sun, Oct 10, 2026 – May 2, 2027', about:'Weekend outdoor market with food, produce and makers.', src:'https://www.ripe.me' },
+    { id:'gulfood', city:'dubai', type:'trade', start:'2027-03-15', end:'2027-03-19', title:'Gulfood', where:'Dubai',
+      about:'The region\'s big food and drink trade show. Good for meeting suppliers and sponsors.', src:'https://www.gulfood.com' },
+    // London
+    { id:'borough', city:'london', type:'market', start:'2026-11-30', end:'2026-12-31', title:'Borough Market at Christmas', where:'Borough Market, Southwark',
+      when:'Open daily from Nov 30, 2026 (closed Dec 25–27 and Jan 1)', hours:'Mon–Fri 10am–5pm, Sat 9am–5pm, Sun 10am–4pm', about:'London\'s famous food market, with extra festive days.', src:LTG },
+    { id:'southbank', city:'london', type:'market', start:'2026-11-02', end:'2027-01-02', title:'Southbank Centre Winter Market', where:'Queen\'s Walk, South Bank',
+      when:'Nov 2, 2026 – early Jan 2027', about:'Riverside chalets with street food, drinks and gifts.', src:NYE },
+    { id:'kingscross', city:'london', type:'market', start:'2026-11-26', end:'2027-01-03', title:'King\'s Cross Winter Market', where:'Granary Square, King\'s Cross',
+      about:'Winter market with independent makers and food.', src:LTG },
+    { id:'winterriver', city:'london', type:'festival', start:'2026-11-10', end:'2027-01-03', title:'Winter by the River', where:'London Bridge City',
+      about:'Free winter festival by the Thames, with food and drink stalls.', src:NYE },
+    // Paris
+    { id:'tuileries', city:'paris', type:'market', start:'2026-11-14', end:'2027-01-03', title:'Tuileries Christmas Market', where:'Jardin des Tuileries, 75001 Paris',
+      entry:'Free (rides, food and shopping paid)', about:'Big gourmet Christmas fair in the Tuileries garden.', src:TUI },
+    { id:'champs', city:'paris', type:'market', start:'2026-11-22', end:'2027-01-04', title:'Champs-Élysées Christmas Market', where:'Lower Champs-Élysées, 8th arr.',
+      about:'Christmas chalets on the lower avenue.', src:TUI },
+    { id:'defense', city:'paris', type:'market', start:'2026-11-12', end:'2026-12-31', title:'La Défense Christmas Market', where:'La Défense (Hauts-de-Seine)',
+      about:'One of the largest Christmas markets in the Paris region.', src:SAP },
+    { id:'provins', city:'paris', type:'festival', start:'2026-12-12', end:'2026-12-13', title:'Provins Medieval Christmas Market', where:'Provins, Île-de-France',
+      entry:'Free', about:'A medieval-themed Christmas market, a day trip from Paris.', src:SAP },
+    // Hong Kong
+    { id:'winterwonder', city:'hongkong', type:'festival', start:'2026-11-18', end:'2027-01-05', title:'Winter Wonderland in Central (HK WinterFest)', where:'Statue Square Gardens, Central',
+      hours:'Mon–Fri 4pm–11:30pm, Sat–Sun 11am–11:30pm (later on holidays)', entry:'Free', about:'Christmas town and light show in the heart of Central.', src:DHK },
+    { id:'centralmkt', city:'hongkong', type:'market', start:'2026-11-18', end:'2027-01-03', title:'Christmas Market at Statue Square', where:'Statue Square Gardens, Central',
+      hours:'Thu 4–8pm, Fri 4–9pm, Sat, Sun & holidays 12–10pm', about:'Festive market inside Winter Wonderland in Central.', src:DHK },
+    // Mumbai
+    { id:'kalaghoda', city:'mumbai', type:'festival', start:'2027-01-30', end:'2027-02-07', title:'Kala Ghoda Arts Festival 2027', where:'Kala Ghoda, South Mumbai',
+      about:'Nine-day arts festival across Cross Maidan, Jehangir Art Gallery, CSMVS and Horniman Circle. Theme: MultipliCity.', src:'https://www.timeout.com/mumbai/news/kala-ghoda-arts-festivals-2027-dates-and-theme-are-out-what-to-know-072126' },
+    // Moscow
+    { id:'journey', city:'moscow', type:'festival', start:'2026-12-11', end:'2027-01-10', title:'Journey to Christmas', where:'Manezhnaya Square, Moscow',
+      hours:'Daily 10:00–21:00', entry:'Free', about:'Moscow\'s winter festival with food chalets, crafts and shows.', src:'https://www.kp.ru/afisha/msk/festivali/festival-puteshestvie-v-rozhdestvo-na-manezhnoj-ploshhadi/' },
+    // Manila
+    { id:'salcedo', city:'manila', type:'market', weekly:[6], title:'Salcedo Saturday Market', where:'Jaime C. Velasquez Park, Makati', when:'Every Saturday', hours:'7am–2pm',
+      about:'Much-loved weekend food market with Filipino and global dishes.', src:MNL },
+    { id:'legazpi', city:'manila', type:'market', weekly:[0], title:'Legazpi Sunday Market', where:'Legazpi Village, Makati', when:'Every Sunday', hours:'About 7am–2pm',
+      about:'Sunday market for local food, produce and crafts.', src:MNL },
+    { id:'greenfield', city:'manila', type:'market', weekly:[6,0], title:'Greenfield Weekend Market', where:'Greenfield District, Mandaluyong', when:'Sat & Sun, plus Fridays until Dec 27, 2026', hours:'4pm–midnight',
+      about:'Night food market with dozens of stalls.', src:MNL },
+    { id:'goodfood', city:'manila', type:'market', weekly:[0], title:'Good Food Sundays', where:'Mandala Park, Mandaluyong', when:'Every Sunday', hours:'10am–5pm',
+      about:'Sunday food market in the park.', src:MNL },
+    // Toronto
+    { id:'distillery', city:'toronto', type:'market', start:'2026-11-12', end:'2027-01-03', title:'Distillery Winter Village', where:'55 Mill St, Distillery District',
+      entry:'Tickets Fri–Sun after 4pm', about:'Winter village with 40+ food and gift cabins.', src:DTO },
+    { id:'stlawrence', city:'toronto', type:'market', start:'2026-11-19', end:'2026-12-22', title:'St. Lawrence Winter Market', where:'Market Street, St. Lawrence',
+      when:'Thu–Sun, Nov 19 – Dec 22, 2026', entry:'Free', about:'Outdoor winter market by St. Lawrence Market.', src:TOX },
+    { id:'oneofakind', city:'toronto', type:'market', start:'2026-11-27', end:'2026-12-06', title:'One of a Kind Christmas Show', where:'Enercare Centre, Exhibition Place',
+      about:'Big makers\' show with artisans and food producers.', src:TOX }
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+  var qs = new URLSearchParams(location.search);
+  var city = qs.get('city') || store('im_city') || 'dubai';
+  if (!CITIES.some(function(c){ return c.id===city; })) city = 'dubai';
+  var lang = qs.get('lang') || store('im_lang') || 'en';
+  if (!T[lang]) lang = 'en';
   var filter = 'all';
+  function t(k){ return (T[lang] && T[lang][k]) || T.en[k] || ''; }
+  function D(iso){ var p = iso.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function fmt(o){ try { return new Intl.DateTimeFormat(LANGS[lang].loc, o); } catch(e){ return new Intl.DateTimeFormat('en-GB', o); } }
+  function range(e){
+    var f = fmt({ day:'numeric', month:'short', year:'numeric' });
+    if (e.start === e.end) return f.format(D(e.start));
+    try { return f.formatRange(D(e.start), D(e.end)); } catch(x){ return f.format(D(e.start)) + ' – ' + f.format(D(e.end)); }
+  }
+  var today = new Date(); today.setHours(0,0,0,0);
+
+  /* ---------- Pickers ---------- */
+  $('citySel').innerHTML = CITIES.map(function(c){ return '<option value="'+c.id+'">'+esc(c.name + (c.native ? ' · ' + c.native : ''))+'</option>'; }).join('');
+  $('langSel').innerHTML = Object.keys(LANGS).map(function(k){ return '<option value="'+k+'">'+esc(LANGS[k].name)+(k==='en'?'':' (beta)')+'</option>'; }).join('');
+  $('citySel').onchange = function(){ city = this.value; store('im_city', city); store('im_sugg_x', ''); renderAll(); show('markets'); };
+  $('langSel').onchange = function(){ setLang(this.value, true); };
+  function setLang(l, manual){ lang = l; store('im_lang', l); if (manual) store('im_lang_set', '1'); applyLang(); renderAll(); }
+
+  function applyLang(){
+    var L = LANGS[lang];
+    document.documentElement.lang = lang === 'tl' ? 'fil' : lang;
+    document.documentElement.dir = L.rtl ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i]').forEach(function(el){ el.textContent = t(el.dataset.i); });
+    $('citySel').setAttribute('aria-label', t('city')); $('langSel').setAttribute('aria-label', t('lang'));
+    $('backBtn').setAttribute('aria-label', t('back'));
+    $('langSel').value = lang;
+    $('betaTip').hidden = lang === 'en';
+    $('installText').textContent = deferred ? t('inst_and') : t('inst_ios');
+  }
+
+  function suggest(){
+    var c = CITIES.filter(function(x){ return x.id===city; })[0];
+    var s = $('sugg');
+    if (!c || c.lang === lang || store('im_sugg_x') === city){ s.hidden = true; return; }
+    var L = c.lang;
+    $('suggText').textContent = T[L].suggest.replace('{L}', LANGS[L].name);
+    $('suggBtn').textContent = T[L].sw;
+    s.dir = LANGS[L].rtl ? 'rtl' : 'ltr';
+    s.hidden = false;
+    $('suggBtn').onclick = function(){ s.hidden = true; setLang(L, true); };
+  }
+  $('suggX').onclick = function(){ $('sugg').hidden = true; store('im_sugg_x', city); };
+
+  /* ---------- List ---------- */
+  function visible(){
+    return EVENTS.filter(function(e){
+      if (e.city !== city) return false;
+      if (filter !== 'all' && e.type !== filter) return false;
+      if (e.end && D(e.end) < today) return false;
+      return true;
+    }).sort(function(a, b){
+      if (!!a.weekly !== !!b.weekly) return a.weekly ? -1 : 1;
+      return (a.start||'').localeCompare(b.start||'');
+    });
+  }
+  function groupOf(e){
+    if (e.weekly) return t('weekly');
+    if (D(e.start) <= today) return t('now');
+    return fmt({ month:'long', year:'numeric' }).format(D(e.start));
+  }
+  function box(e){
+    if (e.weekly){
+      var wd = fmt({ weekday:'short' });
+      var names = e.weekly.map(function(d){ return wd.format(new Date(2026, 10, 1 + d)); }); // Nov 1, 2026 is a Sunday
+      return '<b style="font-size:1rem">'+esc(names[0])+'</b><span>'+esc(names[1] || '')+'</span>';
+    }
+    var d = D(e.start);
+    return '<b>'+esc(fmt({ day:'numeric' }).format(d))+'</b><span>'+esc(fmt({ month:'short' }).format(d))+'</span>';
+  }
+  function tagsOf(e){ return e.meet ? '<span class="tag meet">'+esc(t('meet'))+'</span>' : '<span class="tag pub">'+esc(t('pub'))+'</span>'; }
+  function whenOf(e){ return e.weekly || (e.when && lang === 'en') ? (e.when || range(e)) : range(e); }
   function renderList(){
     var html = '', last = '';
-    EVENTS.filter(function(e){ return filter==='all' || e.type===filter; }).forEach(function(e){
-      if (e.month !== last){ html += '<div class="month">'+esc(e.month)+'</div>'; last = e.month; }
-      html += '<button type="button" class="ev" data-id="'+e.id+'"><span class="d"><b>'+esc(e.day)+'</b><span>'+esc(e.mon)+'</span></span>'+
-              '<span><span class="t">'+esc(e.title)+'</span><br><span class="m">'+esc(e.meta)+'</span><br>'+tags(e.tags)+'</span></button>';
+    visible().forEach(function(e){
+      var g = groupOf(e);
+      if (g !== last){ html += '<div class="month">'+esc(g)+'</div>'; last = g; }
+      html += '<button type="button" class="ev" data-id="'+e.id+'"><span class="d">'+box(e)+'</span>'+
+              '<span><span class="t" dir="auto">'+esc(e.title)+'</span><br><span class="m"><bdi>'+esc(whenOf(e))+'</bdi> · <bdi>'+esc(e.where)+'</bdi></span><br>'+tagsOf(e)+'</span></button>';
     });
-    $('evlist').innerHTML = html || '<p class="fine">Nothing here yet.</p>';
+    $('evlist').innerHTML = html || '<p class="fine">'+esc(t('empty'))+'</p>';
+  }
+  function renderAll(){
+    var c = CITIES.filter(function(x){ return x.id===city; })[0];
+    $('citySel').value = city;
+    $('cityName').textContent = c.name; $('cityNative').textContent = c.native;
+    renderList(); suggest();
+    var open = !$('v-detail').hidden && $('v-detail').dataset.id;
+    if (open) openDetail(open, true);
   }
   document.querySelectorAll('.chip[data-f]').forEach(function(c){
     c.addEventListener('click', function(){
@@ -191,49 +432,66 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
     });
   });
 
+  /* ---------- Views ---------- */
   var VIEWS = ['markets','detail','tools','profile'];
   function show(name){
     VIEWS.forEach(function(v){ $('v-'+v).hidden = v !== name; });
     var tab = name==='detail' ? 'markets' : name;
     document.querySelectorAll('nav.tabs button').forEach(function(b){ if (b.dataset.tab===tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
     $('backBtn').hidden = name !== 'detail';
+    if (name !== 'detail') $('v-detail').dataset.id = '';
     $('main').scrollTop = 0;
     closeSheet();
   }
-  function openDetail(id){
+  function host(u){ try { return new URL(u).hostname.replace(/^www\./, ''); } catch(e){ return u; } }
+  function openDetail(id, keep){
     var e = EVENTS.filter(function(x){ return x.id===id; })[0]; if (!e) return;
-    var kv = e.kv.map(function(p){ return '<dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd>'; }).join('');
-    var a = ACTIONS[e.action];
-    $('v-detail').innerHTML = '<h2 class="title">'+esc(e.title)+'</h2><div>'+tags(e.tags)+'</div><div class="card"><dl class="kv">'+kv+'</dl></div>'+
-      '<p style="margin:0">'+esc(e.about)+'</p>'+
-      (e.type==='market' ? '<div class="card" style="background:#FDF0D5;border-color:#F2D9A4"><h3>Before you apply</h3><p style="margin:0;font-size:.9rem">Check your margins so the stall fee pays off.</p><button type="button" class="cta alt" id="toTools">Cost my menu</button></div>' : '')+
-      '<button type="button" class="cta" id="actBtn">'+esc(a[0])+'</button>';
-    show('detail');
-    var tt = $('toTools'); if (tt) tt.onclick = function(){ show('tools'); };
-    $('actBtn').onclick = function(){ openSheet(a[0], a[1]); };
+    var kv = [[t('when'), whenOf(e)], [t('where'), e.where]];
+    if (e.hours) kv.push([t('hours'), e.hours]);
+    if (e.entry) kv.push([t('entry'), e.entry]);
+    (e.extra || []).forEach(function(p){ kv.push(p); });
+    var v = $('v-detail');
+    v.dataset.id = id;
+    v.innerHTML = '<h2 class="title" dir="auto">'+esc(e.title)+'</h2><div>'+tagsOf(e)+(e.meet ? '' : '<span class="tag sample">'+esc(t('notpartner'))+'</span>')+'</div>'+
+      '<div class="card"><dl class="kv">'+kv.map(function(p){ return '<dt>'+esc(p[0])+'</dt><dd dir="auto">'+esc(p[1])+'</dd>'; }).join('')+'</dl></div>'+
+      '<p style="margin:0" dir="auto">'+esc(e.about)+'</p>'+
+      '<div class="btns"><button type="button" class="cta" id="saveBtn">'+esc(t('save'))+'</button>'+
+      '<button type="button" class="cta alt" id="shareBtn">'+esc(t('share'))+'</button>'+
+      '<a class="cta line" href="'+esc(e.src)+'" target="_blank" rel="noopener">'+esc(t('source'))+' ↗</a></div>'+
+      '<p class="fine" style="margin:0">'+esc(host(e.src))+'</p>';
+    if (!keep) show('detail');
+    $('saveBtn').onclick = function(){ openSheet(t('soon'), t('savetxt')); };
+    $('shareBtn').onclick = function(){
+      var url = location.origin + '/app/?city=' + e.city + '&e=' + e.id + (lang !== 'en' ? '&lang=' + lang : '');
+      var btn = this;
+      if (navigator.share){ navigator.share({ title: e.title + ' · Islas Market', text: e.title + ', ' + e.where, url: url }).catch(function(){}); return; }
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ btn.textContent = t('copied'); }, function(){ prompt('', url); });
+    };
   }
-  function openSheet(t, txt){ $('sheetTitle').textContent = t; $('sheetText').textContent = txt; $('sheet').hidden = false; }
+  function openSheet(ti, txt){ $('sheetTitle').textContent = ti; $('sheetText').textContent = txt; $('sheet').hidden = false; }
   function closeSheet(){ $('sheet').hidden = true; }
   $('sheetClose').onclick = closeSheet;
   $('evlist').addEventListener('click', function(ev){ var b = ev.target.closest('.ev'); if (b) openDetail(b.dataset.id); });
   document.querySelectorAll('nav.tabs button').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.tab); }); });
   $('backBtn').onclick = function(){ show('markets'); };
-  renderList();
 
-  /* Install tip */
+  /* ---------- Install tip ---------- */
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  var dismissed = false; try { dismissed = localStorage.getItem('im_install_x') === '1'; } catch(e){}
+  var dismissed = store('im_install_x') === '1';
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   var deferred = null;
   if (!standalone && !dismissed && isIOS){ $('installTip').hidden = false; }
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault(); deferred = e;
     if (standalone || dismissed) return;
-    $('installText').textContent = 'Open it like an app, right from your phone.';
+    $('installText').textContent = t('inst_and');
     $('installBtn').hidden = false; $('installTip').hidden = false;
   });
   $('installBtn').onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; $('installTip').hidden = true; }); };
-  $('installClose').onclick = function(){ $('installTip').hidden = true; try { localStorage.setItem('im_install_x','1'); } catch(e){} };
+  $('installClose').onclick = function(){ $('installTip').hidden = true; store('im_install_x','1'); };
+
+  applyLang(); renderAll();
+  if (qs.get('e')) openDetail(qs.get('e'));
 
   if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }
 })();
