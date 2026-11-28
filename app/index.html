@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Islas Market</title>
-<meta name="description" content="Find food and artisan markets in Dubai, London, Paris, Hong Kong, Mumbai, Moscow, Manila and Toronto. Early preview of the Islas Market app, by Islas Tech.">
+<meta name="description" content="Find food and artisan markets in Dubai, Abu Dhabi, London, Paris, Hong Kong, Taipei, Singapore, Kuala Lumpur, Mumbai, Moscow, Manila, Munich, Zurich and Toronto. Early preview of the Islas Market app, by Islas Tech.">
 <meta name="theme-color" content="#0A4F4C">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -330,13 +330,19 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
   /* ---------- Cities: big visitor cities, one per language ---------- */
   var CITIES = [
     { id:'dubai', lat:25.20, lon:55.27, name:'Dubai', native:'دبي', lang:'ar' },
+    { id:'abudhabi', lat:24.45, lon:54.38, name:'Abu Dhabi', native:'أبوظبي', lang:'ar' },
     { id:'london', lat:51.51, lon:-0.13, name:'London', native:'', lang:'en' },
     { id:'paris', lat:48.86, lon:2.35, name:'Paris', native:'', lang:'fr' },
     { id:'hongkong', lat:22.32, lon:114.17, name:'Hong Kong', native:'香港', lang:'zh' },
     { id:'mumbai', lat:19.08, lon:72.88, name:'Mumbai', native:'मुंबई', lang:'hi' },
     { id:'moscow', lat:55.76, lon:37.62, name:'Moscow', native:'Москва', lang:'ru' },
     { id:'manila', lat:14.60, lon:120.98, name:'Manila', native:'Maynila', lang:'tl' },
-    { id:'toronto', lat:43.65, lon:-79.38, name:'Toronto', native:'', lang:'en' }
+    { id:'toronto', lat:43.65, lon:-79.38, name:'Toronto', native:'', lang:'en' },
+    { id:'taipei', lat:25.03, lon:121.56, name:'Taipei', native:'台北', lang:'zh' },
+    { id:'singapore', lat:1.29, lon:103.85, name:'Singapore', native:'新加坡', lang:'en' },
+    { id:'kualalumpur', lat:3.14, lon:101.69, name:'Kuala Lumpur', native:'', lang:'en' },
+    { id:'munich', lat:48.14, lon:11.58, name:'Munich', native:'München', lang:'en' },
+    { id:'zurich', lat:47.37, lon:8.54, name:'Zurich', native:'Zürich', lang:'en' }
   ];
 
   /* ---------- Events: real public listings, each with its published source. Not partners. ---------- */
@@ -348,6 +354,9 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
   var TUI = 'https://www.sortiraparis.com/en/what-to-visit-in-paris/walks/articles/46357-tuileries-christmas-market-2026-dates-for-the-gourmet-fair';
   var DHK = 'https://www.discoverhongkong.com/eng/events/hong-kong-winterfest/winter-wonderland-in-central.html';
   var MNL = 'https://whatsonmnl.com/blog/weekend-markets-in-manila';
+  var WOAD = 'https://whatson.ae/2026/09/7-brilliant-winter-festivals-coming-back-to-abu-dhabi/';
+  var AHK = 'https://taiwan.ahk.de/en/event-2026/2026-german-christmas-market-new-taipei-taipei-taoyuan';
+  var B247 = 'https://www.buro247.my/lifestyle/news/weekend-events-kl-pj-28-29-november-2026.html';
   var TOX = 'https://toronto.christmas/toronto-christmas-markets/';
   var DTO = 'https://www.destinationtoronto.com/leisure-blog/post/distillery-winter-village-guide/';
   var EVENTS = [
@@ -408,7 +417,35 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
     { id:'stlawrence', city:'toronto', type:'market', start:'2026-11-19', end:'2026-12-22', title:'St. Lawrence Winter Market', where:'Market Street, St. Lawrence',
       when:'Thu–Sun, Nov 19 – Dec 22, 2026', entry:'Free', about:'Outdoor winter market by St. Lawrence Market.', src:TOX },
     { id:'oneofakind', city:'toronto', type:'market', start:'2026-11-27', end:'2026-12-06', title:'One of a Kind Christmas Show', where:'Enercare Centre, Exhibition Place',
-      about:'Big makers\' show with artisans and food producers.', src:TOX }
+      about:'Big makers\' show with artisans and food producers.', src:TOX },
+    // Abu Dhabi
+    { id:'liwa', city:'abudhabi', type:'festival', start:'2026-12-11', end:'2027-01-03', title:'Liwa International Festival', where:'Tal Moreeb, Liwa',
+      about:'Desert winter festival with food, heritage and family activities.', src:WOAD },
+    { id:'motn', city:'abudhabi', type:'festival', start:'2026-12-09', end:'2027-01-03', title:'M.O.T.N Abu Dhabi', where:'Abu Dhabi',
+      about:'Winter festival with food, rides and shows.', src:WOAD },
+    // Taipei
+    { id:'christmasland', city:'taipei', type:'festival', start:'2026-11-13', end:'2026-12-27', title:'Christmasland in New Taipei City', where:'New Taipei City Hall, Banqiao',
+      about:'Big winter festival. Christmas markets with food and souvenirs run daily at New Taipei City Plaza and Banqiao Station Plaza, and on weekends at Fuzhong Plaza.', src:'https://focustaiwan.tw/culture/202611110010' },
+    { id:'gxm-ntpc', city:'taipei', type:'market', start:'2026-12-04', end:'2026-12-06', title:'German Christmas Market (New Taipei)', where:'New Taipei City Plaza, Banqiao',
+      hours:'Fri–Sat 11am–10pm, Sun 11am–9pm', about:'German-style Christmas market with food and gifts.', src:AHK },
+    { id:'gxm-tpe', city:'taipei', type:'market', start:'2026-12-11', end:'2026-12-13', title:'German Christmas Market (Taipei)', where:'Corridor Plaza, Taipei Expo Park',
+      hours:'Fri–Sat 11am–9pm, Sun 11am–8pm', about:'German-style Christmas market with food and gifts.', src:AHK },
+    // Singapore
+    { id:'worldxmas', city:'singapore', type:'market', start:'2026-12-10', end:'2027-01-03', title:'A Christmas Story by World Christmas Market', where:'Fort Canning Park',
+      entry:'Free', about:'Festive market with food stalls, gifts and lights in the park.', src:'https://eatbook.sg/world-christmas-market-2026/' },
+    // Kuala Lumpur
+    { id:'sunnyside', city:'kualalumpur', type:'market', start:'2026-11-27', end:'2026-11-29', title:'Sunny Side Up Christmas Market', where:'GMBB, Bukit Bintang',
+      hours:'11am–8pm', entry:'Free', about:'Christmas market with independent local brands.', src:B247 },
+    { id:'maaket', city:'kualalumpur', type:'market', start:'2026-11-27', end:'2026-11-29', title:'Maa.Ket Vol. 6', where:'Heritage Valley KL',
+      hours:'12pm till late', entry:'Free', about:'Vintage market.', src:B247 },
+    // Munich
+    { id:'christkindl', city:'munich', type:'market', start:'2026-11-20', end:'2026-12-24', title:'Munich Christkindlmarkt', where:'Marienplatz and Rindermarkt',
+      hours:'Mon–Sat 10am–9pm, Sun 10am–8pm, Dec 24 10am–2pm (closed Nov 22)', about:'Munich\'s main Christmas market in the old town, with a nativity market by St. Peter\'s.', src:'https://www.muenchen.de/en/events/munich-christkindlmarkt-info-about-christmas-market' },
+    { id:'tollwood', city:'munich', type:'festival', start:'2026-11-24', end:'2026-12-23', title:'Tollwood Winter Festival', where:'Theresienwiese',
+      hours:'Mon–Fri from 2pm, Sat–Sun from 11am', entry:'Free entry to the grounds (some shows ticketed)', about:'Winter festival with an international food and crafts market and shows.', src:'https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/tollwood-winterfestival-2026' },
+    // Zurich
+    { id:'polarzauber', city:'zurich', type:'market', start:'2026-11-19', end:'2026-12-24', title:'Polarzauber Christmas Market', where:'Zurich Main Station (Haupthalle)',
+      hours:'Market Sun–Wed 11am–9pm, Thu–Sat 11am–10pm (food until later)', entry:'Free', about:'Indoor Christmas market in the main hall of Zurich HB.', src:'https://www.myswitzerland.com/en/experiences/events/polarzauber/' }
   ];
 
   var $ = function(id){ return document.getElementById(id); };
