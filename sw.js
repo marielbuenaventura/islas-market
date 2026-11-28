@@ -1,5 +1,5 @@
 /* Islas Market service worker: offline app shell, network-first for pages. */
-const CACHE = 'islas-market-v1';
+const CACHE = 'islas-market-v2';
 const SHELL = ['/app/', '/', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
