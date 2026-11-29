@@ -182,6 +182,12 @@ footer{padding-block:40px;border-top:1px solid var(--line);color:var(--muted);fo
 footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;align-items:center}
 .fcol{display:grid;gap:4px}.fine{font-size:.82rem}
 .flinks{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+footer .fwrap{display:grid;gap:24px;justify-content:stretch}
+.fgroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.fgroup{display:grid;gap:6px;align-content:start}
+.fgroup h4{margin:0 0 2px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg)}
+.fgroup small{font-size:.8rem}
+.flegal{margin:0}
 .evlink{display:inline-block;margin-top:4px;color:var(--mango);font-weight:600;font-size:.88rem}
 .wordmark small{display:block;font-family:var(--body);font-size:.68rem;font-weight:500;letter-spacing:.04em;color:#CFE0DC;margin-top:-2px}
 .lang-banner{background:var(--mango);color:#1F2A27;font-size:.9rem;font-weight:500}
@@ -495,19 +501,34 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="fcol">
-      <span><b style="color:var(--fg)">Islas Market</b> · by <a href="https://www.islastech.tech" target="_blank" rel="noopener">Islas Tech</a></span>
-      <span class="fine">Free costing tools at <a href="https://www.islastech.tech/booth" target="_blank" rel="noopener">islastech.tech/booth</a></span>
-      <span class="fine">© 2026 Islas Tech, a business name of 1001561700 Ontario Inc., Toronto, Canada. Islas Market is a product of Islas Tech.</span>
+  <div class="wrap fwrap">
+    <div class="fgroups">
+      <div class="fgroup">
+        <h4>Islas Tech</h4>
+        <span>Islas Market <small>(this site)</small></span>
+        <a href="https://islastech.tech/try" target="_blank" rel="noopener">Free tools</a>
+        <a href="https://islastech.tech" target="_blank" rel="noopener">Islas Tech</a>
+      </div>
+      <div class="fgroup">
+        <h4>Our heritage</h4>
+        <a href="https://islasto.com" target="_blank" rel="noopener">Islas Hospitality Group</a>
+        <small>Where our story began: Filipino events and dinners in Toronto</small>
+        <a href="https://www.instagram.com/islasto/" target="_blank" rel="noopener">Instagram @islasto</a>
+      </div>
+      <div class="fgroup">
+        <h4>The people</h4>
+        <a href="https://marielbuenaventura.com" target="_blank" rel="noopener">Mariel Buenaventura, Founder</a>
+        <a href="https://marcbuen.com" target="_blank" rel="noopener">Chef Marc Buenaventura, Chef and first tester</a>
+      </div>
     </div>
     <nav class="flinks" aria-label="Contact">
-      <a href="https://www.instagram.com/islasmarket/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.instagram.com/islasmarket/" target="_blank" rel="noopener">Instagram @islasmarket</a>
       <a href="https://www.linkedin.com/company/145312602/" target="_blank" rel="noopener">Islas Tech on LinkedIn</a>
       <a href="https://calendly.com/mariel-islastech" target="_blank" rel="noopener" title="We're open to conversations with partners and investors. Book a chat.">For investors</a>
       <a href="#privacy">Privacy</a>
       <a href="mailto:info@islastech.tech">info@islastech.tech</a>
     </nav>
+    <p class="fine flegal">© 2026 Islas Tech, a business name of 1001561700 Ontario Inc., Toronto, Canada. Islas Market is a product of Islas Tech.</p>
   </div>
 </footer>
 
