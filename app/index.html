@@ -746,17 +746,25 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
   var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScO6pzkaxvSYK7EfbfuvefyibZfAfKhQ3WWP3fFbywtKxubKw/formResponse';
   var ENTRY = { interested:'entry.549332869', role:'entry.133024150', name:'entry.211957240', email:'entry.226919426', whatsapp:'entry.1763596027',
                 business:'entry.10102861', city:'entry.955398165', language:'entry.805559588', heard:'entry.1692181925', consent:'entry.549832161', hook:'entry.1348395958' };
-  var CHOICES = { language:['English','Arabic','Tagalog','Hindi','Russian','French'], heard:['Expand North Star','GITEX','Dubai Event','A Market Organizer','Instagram','LinkedIn','A friend'] };
+  var CHOICES = { language:['English','Arabic','Tagalog','Hindi','Russian','French','Chinese'], heard:['Expand North Star','GITEX','Dubai Event','A Market Organizer','Instagram','LinkedIn','A friend'] };
   var CONSENT_TEXT = 'I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.';
   var LANG_LABEL = { en:'English', ar:'Arabic', tl:'Tagalog', hi:'Hindi', ru:'Russian', fr:'French', zh:'Chinese', es:'Spanish', de:'German', it:'Italian', ja:'Japanese', ko:'Korean' };
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function postForm(v){
-    var fd = new FormData();
+    if (!v.city) v.city = 'Not given'; /* City is required in the form */
+    if (!v.language) v.language = 'English';
+    var fd = new FormData(), extra = [];
     Object.keys(v).forEach(function(k){
-      var val = v[k]; if (!val || !ENTRY[k]) return;
-      if (CHOICES[k] && CHOICES[k].indexOf(val) < 0){ fd.append(ENTRY[k], '__other_option__'); fd.append(ENTRY[k] + '.other_option_response', val); }
-      else fd.append(ENTRY[k], val);
+      var val = v[k]; if (!val || !ENTRY[k] || k === 'hook') return;
+      if (CHOICES[k] && CHOICES[k].indexOf(val) < 0){
+        /* Not an option in the form (and the form has no "Other"): never send it there, or Google drops the whole sign-up. Keep it in Headline seen instead. */
+        extra.push((k === 'language' ? 'Lang: ' : 'Heard: ') + val);
+        if (k === 'language') fd.append(ENTRY[k], 'English');
+        return;
+      }
+      fd.append(ENTRY[k], val);
     });
+    var hk = [v.hook].concat(extra).filter(Boolean).join(' · '); if (hk) fd.append(ENTRY.hook, hk);
     return fetch(FORM_ACTION, { method:'POST', mode:'no-cors', body:fd }).catch(function(){});
   }
   function fill(s, o){ return String(s).replace(/\{(\w)\}/g, function(m, k){ return o[k] != null ? o[k] : m; }); }

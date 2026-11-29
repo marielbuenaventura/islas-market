@@ -654,7 +654,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
   var ENTRY = { interested:'entry.549332869', role:'entry.133024150', name:'entry.211957240', email:'entry.226919426', whatsapp:'entry.1763596027',
                 business:'entry.10102861', city:'entry.955398165', language:'entry.805559588', heard:'entry.1692181925', consent:'entry.549832161', hook:'entry.1348395958' };
   /* Choices that exist in the Google Form. Anything else goes in as that question's "Other" answer. */
-  var CHOICES = { language:['English','Arabic','Tagalog','Hindi','Russian','French'], role:['Creator','Organizer','Sponsor','Supplier','Chef','Attendee','Investor'], heard:['Expand North Star','GITEX','Dubai Event','A Market Organizer','Instagram','LinkedIn','A friend'] };
+  var CHOICES = { language:['English','Arabic','Tagalog','Hindi','Russian','French','Chinese'], role:['Creator','Organizer','Sponsor','Supplier','Chef','Attendee','Investor'], heard:['Expand North Star','GITEX','Dubai Event','A Market Organizer','Instagram','LinkedIn','A friend'] };
   var CONSENT_TEXT = 'I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.';
   var ROLE_LABEL = { creator:'Creator', organizer:'Organizer', sponsor:'Sponsor', supplier:'Supplier', chef:'Chef', attendee:'Attendee', investor:'Investor' };
   var LANG_LABEL = { en:'English', ar:'Arabic', tl:'Tagalog', hi:'Hindi', ru:'Russian', fr:'French', zh:'Chinese', es:'Spanish', de:'German', it:'Italian', ja:'Japanese', ko:'Korean' };
@@ -663,12 +663,18 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
     var vals = { interested:'Islas Market', role:ROLE_LABEL[e.role], name:e.name, email:e.email, whatsapp:e.whatsapp, business:e.business,
                  city:e.city || 'Dubai', language:LANG_LABEL[e.language], heard:e.heard, consent:CONSENT_TEXT,
                  hook: e.hook === 'a' ? 'A: Know your numbers' : 'B: Find your next market' };
-    var fd = new FormData();
+    var fd = new FormData(), extra = [];
     Object.keys(ENTRY).forEach(function(k){
-      var v = vals[k]; if (!v) return;
-      if (CHOICES[k] && CHOICES[k].indexOf(v) < 0){ fd.append(ENTRY[k], '__other_option__'); fd.append(ENTRY[k] + '.other_option_response', v); }
-      else fd.append(ENTRY[k], v);
+      var v = vals[k]; if (!v || k === 'hook') return;
+      if (CHOICES[k] && CHOICES[k].indexOf(v) < 0){
+        /* Not an option in the form (and the form has no "Other"): never send it there, or Google drops the whole sign-up. Keep it in Headline seen instead. */
+        extra.push((k === 'language' ? 'Lang: ' : 'Heard: ') + v);
+        if (k === 'language') fd.append(ENTRY[k], 'English');
+        return;
+      }
+      fd.append(ENTRY[k], v);
     });
+    var hk = [vals.hook].concat(extra).filter(Boolean).join(' · '); if (hk) fd.append(ENTRY.hook, hk);
     try { fetch(FORM_ACTION, { method:'POST', mode:'no-cors', body:fd }).catch(function(){}); } catch(err){}
   }
   var form = document.getElementById('wlForm');
