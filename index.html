@@ -278,7 +278,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
       <article class="role">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16l-1.5 8.5a1 1 0 0 1-1 .5h-11a1 1 0 0 1-1-.5Z"/><path d="M8 11a4 4 0 0 1 8 0"/></svg></span>
         <h3 data-i18n="r.creator">Food & artisan creators</h3>
-        <p data-i18n="r.creator.d">Home bakers, caterers, pop-up cooks and makers. Find markets in your city and price every dish for profit.</p>
+        <p data-i18n="r.creator.d">Home bakers, caterers, pop-up cooks and makers. Find markets in your city and price every dish with confidence.</p>
         <span class="get" data-i18n="r.creator.g">Free calendar and costing tools</span>
       </article>
       <article class="role">
@@ -322,9 +322,9 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
       <h2 data-i18n="how.title">Know your numbers before you sell your first plate.</h2>
     </div>
     <ol class="loop">
-      <li><h3 data-i18n="how.1">Cost your menu</h3><p data-i18n="how.1d">Add ingredients, waste, packaging and labour once. See your real margin on every dish.</p></li>
+      <li><h3 data-i18n="how.1">Cost your menu</h3><p data-i18n="how.1d">Add ingredients, waste, packaging and labour once. See what every dish really costs.</p></li>
       <li><h3 data-i18n="how.2">Find your market</h3><p data-i18n="how.2d">Browse food and artisan markets in your city, with dates and vendor deadlines in one calendar.</p></li>
-      <li><h3 data-i18n="how.3">Grow with sponsors</h3><p data-i18n="how.3d">Join prep workshops, apply for stalls, and get picked for brand-sponsored cooking demos.</p></li>
+      <li><h3 data-i18n="how.3">Grow with sponsors</h3><p data-i18n="how.3d">Join prep workshops, apply for stalls, and soon lead cooking demos with brands (coming 2027).</p></li>
     </ol>
     <div class="toolstrip">
       <p><b data-i18n="tools.t">The costing tools are live today.</b> <span data-i18n="tools.d">Try the Cost &amp; Margin Calculator and the Event Quote App from Islas Tech. Free.</span></p>
@@ -441,6 +441,10 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 
     <form class="wl-form" id="wlForm" novalidate>
       <div id="formFields" style="display:grid;gap:18px">
+        <div class="row2">
+          <div class="field"><label class="l" for="f-name" data-i18n="f.name">Your name</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label class="l" for="f-email" data-i18n="f.email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
+        </div>
         <fieldset>
           <legend data-i18n="f.role">I am a…</legend>
           <div class="rolepick">
@@ -454,12 +458,8 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
           </div>
         </fieldset>
         <div class="row2">
-          <div class="field"><label class="l" for="f-name" data-i18n="f.name">Your name</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
-          <div class="field"><label class="l" for="f-email" data-i18n="f.email">Email</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
-        </div>
-        <div class="row2">
           <div class="field"><label class="l" for="f-biz" id="bizLabel">Business name (optional)</label><input type="text" id="f-biz" name="business" autocomplete="organization"></div>
-          <div class="field"><label class="l" for="f-city" data-i18n="f.city">City</label><input type="text" id="f-city" name="city" value="Dubai" autocomplete="address-level2"></div>
+          <div class="field"><label class="l" for="f-city" data-i18n="f.city">City</label><input type="text" id="f-city" name="city" placeholder="e.g. Dubai" autocomplete="address-level2" required></div>
         </div>
         <div class="row2">
           <div class="field"><label class="l" for="f-wa" data-i18n="f.wa">WhatsApp (optional)</label><input type="text" id="f-wa" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="+971 …"></div>
@@ -474,7 +474,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
           <label class="l" for="f-heard" data-i18n="f.heard">How did you hear about us?</label>
           <select class="f" id="f-heard" name="heard">
             <option value="">Choose one</option>
-            <option>Expand North Star</option><option>GITEX</option><option>Dubai Event</option><option>A Market Organizer</option><option>Instagram</option><option>LinkedIn</option><option>A friend</option><option>Other</option>
+            <option>Expand North Star</option><option>GITEX</option><option>Dubai Event</option><option>A Market Organizer</option><option>Instagram</option><option>LinkedIn</option><option>A friend</option><option>Market visit</option><option>Flyer / QR Code</option>
           </select>
         </div>
         <label class="consent"><input type="checkbox" id="f-consent" name="consent"><span data-i18n="f.consent">I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.</span></label>
@@ -565,7 +565,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
     { id:'ens', type:'trade', day:'8', mon:'Dec', month:'December 2026', title:'Expand North Star', meta:'Dec 8–10 · Dubai', tags:['open'],
       kv:[['When','Dec 8–10, 2026'],['Where','Dubai'],['Islas Market','Canadian Pavilion, Stand H44-C15']],
       about:'Startup and tech show. Come say hi at our stand and see the app.', action:'Add to my calendar' },
-    { id:'ripe', type:'market', day:'12', mon:'Dec', month:'December 2026', title:'Ripe Market', meta:'Academy Park · Sat & Sun', tags:['open'],
+    { id:'ripe', type:'market', day:'12', mon:'Dec', month:'December 2026', title:'Ripe Market', meta:'Academy Park · Sat & Sun', tags:['sample'],
       kv:[['When','Every Sat & Sun, Oct 10, 2026 – May 2, 2027'],['Where','Academy Park, Dubai'],['Stall fee','Ask the organizer'],['Vendor deadline','Ask the organizer']],
       about:'Weekend outdoor market with food, produce and makers. One of the biggest dates in the Dubai season.', action:'Apply for a stall' },
     { id:'ws1', type:'workshop', day:'—', mon:'Jan', month:'January 2027', title:'Price your menu before market day', meta:'Online · Meetup · date TBC', tags:['ws','sample'],
@@ -654,15 +654,16 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
   var ENTRY = { interested:'entry.549332869', role:'entry.133024150', name:'entry.211957240', email:'entry.226919426', whatsapp:'entry.1763596027',
                 business:'entry.10102861', city:'entry.955398165', language:'entry.805559588', heard:'entry.1692181925', consent:'entry.549832161', hook:'entry.1348395958' };
   /* Choices that exist in the Google Form. Anything else goes in as that question's "Other" answer. */
-  var CHOICES = { language:['English','Arabic','Tagalog','Hindi','Russian','French','Chinese','Spanish','German','Italian','Japanese','Korean'], role:['Creator','Organizer','Sponsor','Supplier','Chef','Attendee','Investor'], heard:['Expand North Star','GITEX','Dubai Event','A Market Organizer','Instagram','LinkedIn','A friend'] };
+  var CHOICES = { language:['English','Arabic','Tagalog','Hindi','Russian','French','Chinese','Spanish','German','Italian','Japanese','Korean'], role:['Creator','Organizer','Sponsor','Supplier','Chef','Attendee','Investor'], heard:['Expand North Star','GITEX','Dubai Event','A Market Organizer','Instagram','LinkedIn','A friend','Market visit','Flyer / QR Code'] };
   var CONSENT_TEXT = 'I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.';
   var ROLE_LABEL = { creator:'Creator', organizer:'Organizer', sponsor:'Sponsor', supplier:'Supplier', chef:'Chef', attendee:'Attendee', investor:'Investor' };
   var LANG_LABEL = { en:'English', ar:'Arabic', tl:'Tagalog', hi:'Hindi', ru:'Russian', fr:'French', zh:'Chinese', es:'Spanish', de:'German', it:'Italian', ja:'Japanese', ko:'Korean' };
+  var SRC = ''; try { SRC = (new URLSearchParams(location.search).get('src') || '').replace(/[^\w.\-]/g, '').slice(0, 40); } catch(x){}
   function sendToForm(e){
     if (!FORM_ACTION) return;
     var vals = { interested:'Islas Market', role:ROLE_LABEL[e.role], name:e.name, email:e.email, whatsapp:e.whatsapp, business:e.business,
                  city:e.city || 'Dubai', language:LANG_LABEL[e.language], heard:e.heard, consent:CONSENT_TEXT,
-                 hook: e.hook === 'a' ? 'A: Know your numbers' : 'B: Find your next market' };
+                 hook: (e.hook === 'a' ? 'A: Know your numbers' : 'B: Find your next market') + (SRC ? ' · src=' + SRC : '') };
     var fd = new FormData(), extra = [];
     Object.keys(ENTRY).forEach(function(k){
       var v = vals[k]; if (!v || k === 'hook') return;
@@ -691,6 +692,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
     if (!name){ err.textContent = 'Add your name so we know who to look for.'; err.hidden = false; document.getElementById('f-name').focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = 'Check your email. It should look like name@example.com.'; err.hidden = false; document.getElementById('f-email').focus(); return; }
     if (role()==='organizer' && !orgName){ err.textContent = 'Add your market or event name.'; err.hidden = false; document.getElementById('f-biz').focus(); return; }
+    if (!document.getElementById('f-city').value.trim()){ err.textContent = 'Add your city.'; err.hidden = false; document.getElementById('f-city').focus(); return; }
     if (!document.getElementById('f-consent').checked){ err.textContent = 'Tick the box so we can email you.'; err.hidden = false; return; }
     err.hidden = true;
     /* Record shape for the real backend: */
@@ -704,7 +706,6 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
   });
   document.getElementById('again').addEventListener('click', function(){
     form.reset(); updBiz();
-    document.getElementById('f-city').value = 'Dubai';
     document.getElementById('formFields').hidden = false;
     document.getElementById('done').hidden = true;
   });
