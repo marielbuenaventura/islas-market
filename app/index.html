@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Islas Market</title>
 <meta name="description" content="Find food and artisan markets in Dubai, Abu Dhabi, London, Paris, Hong Kong, Taipei, Singapore, Kuala Lumpur, Mumbai, Moscow, Manila, Munich, Zurich, Barcelona, Milan, Tokyo, Seoul, Shanghai and Toronto. Early preview of the Islas Market app, by Islas Tech.">
-<meta name="theme-color" content="#0A4F4C">
+<meta name="theme-color" content="#0E4F55">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -874,7 +874,8 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
       '<label>'+esc(t('f_email'))+'<input type="email" name="email" autocomplete="email" inputmode="email" required></label>'+
       '<label>'+esc(t('f_city'))+'<input type="text" name="city" value="'+esc(defCity)+'" autocomplete="address-level2"></label>'+
       '<label class="check"><input type="checkbox" name="consent"><span dir="ltr">'+esc(CONSENT_TEXT)+'</span></label>'+
-      '<div class="err" aria-live="polite"></div><button class="cta" type="submit">'+esc(goLabel)+'</button></form>';
+      '<div class="err" aria-live="polite"></div><button class="cta" type="submit">'+esc(goLabel)+'</button></form>'+
+      '<p class="fine" style="margin:0" dir="ltr">We only use your details to tell you about Islas Market and early access. We never sell them. Email <a href="mailto:info@islastech.tech">info@islastech.tech</a> to be removed.</p>';
   }
   function readSignup(f){
     var v = { name:f.name.value.trim(), email:f.email.value.trim(), city:f.city.value.trim(), consent:f.consent.checked }, err = f.querySelector('.err');
@@ -1097,7 +1098,7 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
       '<label>Website (optional)<input type="text" name="web" inputmode="url" placeholder="https://"></label>'+
       '<label class="check"><input type="checkbox" name="consent"><span>'+esc(CONSENT_TEXT)+'</span></label>'+
       '<div class="err" aria-live="polite"></div><button class="cta" type="submit">Send for review</button></form>'+
-      '<p class="fine" style="margin:0">We check every profile before it goes live. Your email stays private.</p>';
+      '<p class="fine" style="margin:0">We check every profile before it goes live.</p>'+'<p class="fine" style="margin:0" dir="ltr">We only use your details to tell you about Islas Market and early access. We never sell them. Email <a href="mailto:info@islastech.tech">info@islastech.tech</a> to be removed.</p>';
     show('create');
     var f = $('cForm');
     f.onsubmit = function(ev){
@@ -1142,7 +1143,7 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
       '<label>Website or catalog link (optional)<input type="text" name="web" inputmode="url" placeholder="https://"></label>'+
       '<label class="check"><input type="checkbox" name="consent"><span>'+esc(CONSENT_TEXT)+'</span></label>'+
       '<div class="err" aria-live="polite"></div><button class="cta" type="submit">Send for review</button></form>'+
-      '<p class="fine" style="margin:0">We check every profile before it goes live. Your email stays private.</p>';
+      '<p class="fine" style="margin:0">We check every profile before it goes live.</p>'+'<p class="fine" style="margin:0" dir="ltr">We only use your details to tell you about Islas Market and early access. We never sell them. Email <a href="mailto:info@islastech.tech">info@islastech.tech</a> to be removed.</p>';
     show('create');
     var f = $('sForm');
     f.onsubmit = function(ev){
