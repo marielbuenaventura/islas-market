@@ -167,7 +167,10 @@ legend,label.l{font-weight:600;font-size:.95rem;margin-bottom:2px}
 @media (max-width:560px){.row2{grid-template-columns:1fr}}
 .field{display:grid;gap:6px;min-width:0}
 input[type=text],input[type=email],select.f{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);padding:0 14px;font:400 1rem var(--body)}
-input:focus,select.f:focus{border-color:var(--brand);outline:none}
+textarea.f{width:100%;min-height:110px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);padding:12px 14px;font:400 1rem/1.5 var(--body);resize:vertical}
+.hint{font-size:.85rem;color:var(--muted);margin:-2px 0 2px}
+.teambox{border:1.5px dashed var(--brand);border-radius:12px;padding:10px 12px}
+input:focus,select.f:focus,textarea.f:focus{border-color:var(--brand);outline:none}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;color:var(--muted)}
 .consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--lagoon)}
 .err{color:var(--coral);font-size:.88rem;font-weight:600}
@@ -483,6 +486,12 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
             <option>Expand North Star</option><option>GITEX</option><option>Dubai Event</option><option>A Market Organizer</option><option>Instagram</option><option>LinkedIn</option><option>A friend</option><option>Market visit</option><option>Flyer / QR Code</option>
           </select>
         </div>
+        <div class="field">
+          <label class="l" for="f-feedback" data-i18n="f.fb">Tried our tools? Tell us what you think (optional)</label>
+          <p class="hint" id="f-feedback-hint" data-i18n="f.fbh">What worked, what was confusing, what you wish it did.</p>
+          <textarea class="f" id="f-feedback" name="feedback" rows="4" maxlength="2000" aria-describedby="f-feedback-hint"></textarea>
+        </div>
+        <label class="consent teambox" id="teamRow" hidden><input type="checkbox" id="f-team" name="team" checked><span>Entered by Islas team after interview</span></label>
         <label class="consent"><input type="checkbox" id="f-consent" name="consent"><span data-i18n="f.consent">I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.</span></label>
         <p class="err" id="err" hidden></p>
         <button class="btn btn-mango" type="submit" style="width:100%" data-i18n="cta.join">Join the waitlist</button>
@@ -673,17 +682,19 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
      Multiple-choice answers in the Google Form must match these labels exactly. */
   var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScO6pzkaxvSYK7EfbfuvefyibZfAfKhQ3WWP3fFbywtKxubKw/formResponse';
   var ENTRY = { interested:'entry.549332869', role:'entry.133024150', name:'entry.211957240', email:'entry.226919426', whatsapp:'entry.1763596027',
-                business:'entry.10102861', city:'entry.955398165', language:'entry.805559588', heard:'entry.1692181925', consent:'entry.549832161', hook:'entry.1348395958' };
+                business:'entry.10102861', city:'entry.955398165', language:'entry.805559588', heard:'entry.1692181925', consent:'entry.549832161', hook:'entry.1348395958', feedback:'entry.515857539' };
   /* Choices that exist in the Google Form. Anything else goes in as that question's "Other" answer. */
   var CHOICES = { language:['English','Arabic','Tagalog','Hindi','Russian','French','Chinese','Spanish','German','Italian','Japanese','Korean'], role:['Creator','Organizer','Sponsor','Supplier','Chef','Attendee','Investor'], heard:['Expand North Star','GITEX','Dubai Event','A Market Organizer','Instagram','LinkedIn','A friend','Market visit','Flyer / QR Code'] };
   var CONSENT_TEXT = 'I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.';
   var ROLE_LABEL = { creator:'Creator', organizer:'Organizer', sponsor:'Sponsor', supplier:'Supplier', chef:'Chef', attendee:'Attendee', investor:'Investor' };
   var LANG_LABEL = { en:'English', ar:'Arabic', tl:'Tagalog', hi:'Hindi', ru:'Russian', fr:'French', zh:'Chinese', es:'Spanish', de:'German', it:'Italian', ja:'Japanese', ko:'Korean' };
+  var TEAM = false; try { TEAM = new URLSearchParams(location.search).get('team') === '1'; } catch(x){}
+  if (TEAM) document.getElementById('teamRow').hidden = false;
   var SRC = ''; try { SRC = (new URLSearchParams(location.search).get('src') || '').replace(/[^\w.\-]/g, '').slice(0, 40); } catch(x){}
   function sendToForm(e){
     if (!FORM_ACTION) return;
     var vals = { interested:'Islas Market', role:ROLE_LABEL[e.role], name:e.name, email:e.email, whatsapp:e.whatsapp, business:e.business,
-                 city:e.city || 'Dubai', language:LANG_LABEL[e.language], heard:e.heard, consent:CONSENT_TEXT,
+                 city:e.city || 'Dubai', language:LANG_LABEL[e.language], heard:e.heard, consent:CONSENT_TEXT, feedback:e.feedback,
                  hook: (e.hook === 'a' ? 'A: Know your numbers' : 'B: Find your next market') + (SRC ? ' · src=' + SRC : '') };
     var fd = new FormData(), extra = [];
     Object.keys(ENTRY).forEach(function(k){
@@ -696,7 +707,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
       }
       fd.append(ENTRY[k], v);
     });
-    var hk = [vals.hook].concat(extra).filter(Boolean).join(' · '); if (hk) fd.append(ENTRY.hook, hk);
+    var hk = [vals.hook].concat(extra).filter(Boolean).join(' · ') + (e.team ? ' | Team interview' : ''); if (hk) fd.append(ENTRY.hook, hk);
     try { fetch(FORM_ACTION, { method:'POST', mode:'no-cors', body:fd }).catch(function(){}); } catch(err){}
   }
   var form = document.getElementById('wlForm');
@@ -719,7 +730,8 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
     /* Record shape for the real backend: */
     var entry = { role: role(), name: name, email: email, business: orgName, city: document.getElementById('f-city').value.trim(),
                   whatsapp: document.getElementById('f-wa').value.trim(), language: document.getElementById('f-lang').value,
-                  heard: document.getElementById('f-heard').value, hook: variant, source: 'landing', at: new Date().toISOString() };
+                  heard: document.getElementById('f-heard').value, hook: variant, feedback: document.getElementById('f-feedback').value.trim(),
+                  team: TEAM && document.getElementById('f-team').checked, source: 'landing', at: new Date().toISOString() };
     sendToForm(entry);
     document.getElementById('doneText').textContent = THANKS[entry.role];
     document.getElementById('formFields').hidden = true;
