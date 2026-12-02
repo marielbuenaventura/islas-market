@@ -148,6 +148,7 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
     <div id="evlist" style="display:grid;gap:10px"></div>
     <p class="fine" data-i="note"></p>
     <p class="fine" data-i="more"></p>
+    <p class="fine" id="evUpdated"></p>
   </section>
 
   <!-- Detail -->
@@ -186,6 +187,7 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
 
 <script src="/app/promos.js?v=1"></script>
 <script src="/app/profiles.js?v=1"></script>
+<script src="/app/events.js"></script>
 <script>
 (function(){
   /* ---------- Languages (non-English = beta, not yet native-speaker reviewed) ---------- */
@@ -198,7 +200,7 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
     en:{city:'City',lang:'Language',all:'All',market:'Markets',festival:'Festivals',trade:'Trade shows',weekly:'Every week',now:'On now',pub:'Public listing',meet:'Meet Islas',notpartner:'Not a partner',
       beta:'Beta translation. Event names and details stay in English for now.',
       note:'Public listings from published sources. Islas Market is not a partner of these events. Check the source before you go.',
-      more:'More events coming as organizers join.',when:'When',where:'Where',hours:'Hours',entry:'Entry',source:'See the source',save:'Save this event',share:'Share with a friend',copied:'Link copied',
+      more:'More events coming as organizers join.',updated:'Events checked {D}. We refresh the list every day.',when:'When',where:'Where',hours:'Hours',entry:'Entry',source:'See the source',save:'Save this event',share:'Share with a friend',copied:'Link copied',
       join:'Join the waitlist',notnow:'Not now',soon:'Coming soon',savetxt:"Saving events comes with your free account. Join the waitlist and we'll invite you.",
       t_markets:'Markets',t_tools:'Tools',t_profile:'Profiles',t_join:'Join',inst_t:'Add Islas Market to your home screen',inst_ios:'Tap Share, then "Add to Home Screen".',inst_and:'Open it like an app, right from your phone.',inst_btn:'Install',
       suggest:'Read the app in {L}?',sw:'Switch',empty:'Nothing here yet. Try another filter.',
@@ -441,141 +443,9 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
     { id:'shanghai', lat:31.23, lon:121.47, name:'Shanghai', native:'上海', lang:'zh' }
   ];
 
-  /* ---------- Events: real public listings, each with its published source. Not partners. ---------- */
-  var WO1 = 'https://whatson.ae/2026/10/dates-announced-for-madinat-jumeirah-christmas-market-2026/';
-  var WO2 = 'https://whatson.ae/2026/11/dubai-shopping-festival-2026-heres-what-were-most-looking-forward-to/';
-  var LTG = 'https://www.londontravelgeek.co.uk/articles/christmas-markets-london/';
-  var NYE = 'https://www.nye.london/en/london-christmas-markets.html';
-  var SAP = 'https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/321079-these-xxl-christmas-markets-are-waiting-for-you-in-paris-and-ile-de-france-this-winter-2026-2027';
-  var TUI = 'https://www.sortiraparis.com/en/what-to-visit-in-paris/walks/articles/46357-tuileries-christmas-market-2026-dates-for-the-gourmet-fair';
-  var DHK = 'https://www.discoverhongkong.com/eng/events/hong-kong-winterfest/winter-wonderland-in-central.html';
-  var MNL = 'https://whatsonmnl.com/blog/weekend-markets-in-manila';
-  var WOAD = 'https://whatson.ae/2026/09/7-brilliant-winter-festivals-coming-back-to-abu-dhabi/';
-  var AHK = 'https://taiwan.ahk.de/en/event-2026/2026-german-christmas-market-new-taipei-taipei-taoyuan';
-  var B247 = 'https://www.buro247.my/lifestyle/news/weekend-events-kl-pj-28-29-november-2026.html';
-  var BCN = 'https://barcelonahacks.com/barcelona-christmas-markets/';
-  var MIL = 'https://radicalstorage.com/travel/milan-christmas-market/';
-  var TCM = 'https://tokyocheapo.com/events/tokyo-christmas-market/';
-  var SEL = 'https://magister1318.blog/en/gwanghwamun-christmas-market-2026-seoul-winter-festival/';
-  var TOX = 'https://toronto.christmas/toronto-christmas-markets/';
-  var DTO = 'https://www.destinationtoronto.com/leisure-blog/post/distillery-winter-village-guide/';
-  var EVENTS = [
-    // Dubai
-    { id:'ens', city:'dubai', type:'trade', meet:true, start:'2026-12-08', end:'2026-12-10', title:'Expand North Star', where:'Expo City Dubai',
-      extra:[['Islas Market','Canadian Pavilion, Hall 44, Stand H44-C15']], about:'Startup and tech show. Come say hi at our stand and see the app.', src:'https://expandnorthstar.com' },
-    { id:'madinat', city:'dubai', type:'market', start:'2026-12-04', end:'2026-12-27', title:'Madinat Jumeirah Festive Market', where:'Fort Island, Madinat Jumeirah',
-      hours:'From 3pm Mon–Thu, from 12pm Fri–Sun', entry:'Free', about:'Festive market with food stalls, gifts and lights by the waterways.', src:WO1 },
-    { id:'canteen', city:'dubai', type:'festival', start:'2026-12-10', end:'2026-12-27', title:'Beach Canteen (Dubai Shopping Festival)', where:'Nessnass Beach, Jumeirah',
-      about:'Beachside food festival with 50+ food concepts and cooking demos.', src:WO2 },
-    { id:'dsf', city:'dubai', type:'festival', start:'2026-12-04', end:'2027-01-17', title:'Dubai Shopping Festival', where:'Across Dubai',
-      about:'The city\'s big winter festival: shopping, pop-up markets, food and shows.', src:WO2 },
-    { id:'ripe', city:'dubai', type:'market', sample:true, weekly:[6,0], start:'2026-10-10', end:'2027-05-02', title:'Ripe Market', where:'Academy Park, Dubai',
-      when:'Every Sat & Sun, Oct 10, 2026 – May 2, 2027', about:'Weekend outdoor market with food, produce and makers.', src:'https://www.ripe.me' },
-    { id:'gulfood', city:'dubai', type:'trade', start:'2027-03-15', end:'2027-03-19', title:'Gulfood', where:'Dubai',
-      about:'The region\'s big food and drink trade show. Good for meeting suppliers and sponsors.', src:'https://www.gulfood.com' },
-    // London
-    { id:'borough', city:'london', type:'market', start:'2026-11-30', end:'2026-12-31', title:'Borough Market at Christmas', where:'Borough Market, Southwark',
-      when:'Open daily from Nov 30, 2026 (closed Dec 25–27 and Jan 1)', hours:'Mon–Fri 10am–5pm, Sat 9am–5pm, Sun 10am–4pm', about:'London\'s famous food market, with extra festive days.', src:LTG },
-    { id:'southbank', city:'london', type:'market', start:'2026-11-02', end:'2027-01-02', title:'Southbank Centre Winter Market', where:'Queen\'s Walk, South Bank',
-      when:'Nov 2, 2026 – early Jan 2027', about:'Riverside chalets with street food, drinks and gifts.', src:NYE },
-    { id:'kingscross', city:'london', type:'market', start:'2026-11-26', end:'2027-01-03', title:'King\'s Cross Winter Market', where:'Granary Square, King\'s Cross',
-      about:'Winter market with independent makers and food.', src:LTG },
-    { id:'winterriver', city:'london', type:'festival', start:'2026-11-10', end:'2027-01-03', title:'Winter by the River', where:'London Bridge City',
-      about:'Free winter festival by the Thames, with food and drink stalls.', src:NYE },
-    // Paris
-    { id:'tuileries', city:'paris', type:'market', start:'2026-11-14', end:'2027-01-03', title:'Tuileries Christmas Market', where:'Jardin des Tuileries, 75001 Paris',
-      entry:'Free (rides, food and shopping paid)', about:'Big gourmet Christmas fair in the Tuileries garden.', src:TUI },
-    { id:'champs', city:'paris', type:'market', start:'2026-11-22', end:'2027-01-04', title:'Champs-Élysées Christmas Market', where:'Lower Champs-Élysées, 8th arr.',
-      about:'Christmas chalets on the lower avenue.', src:TUI },
-    { id:'defense', city:'paris', type:'market', start:'2026-11-12', end:'2026-12-31', title:'La Défense Christmas Market', where:'La Défense (Hauts-de-Seine)',
-      about:'One of the largest Christmas markets in the Paris region.', src:SAP },
-    { id:'provins', city:'paris', type:'festival', start:'2026-12-12', end:'2026-12-13', title:'Provins Medieval Christmas Market', where:'Provins, Île-de-France',
-      entry:'Free', about:'A medieval-themed Christmas market, a day trip from Paris.', src:SAP },
-    // Hong Kong
-    { id:'winterwonder', city:'hongkong', type:'festival', start:'2026-11-18', end:'2027-01-05', title:'Winter Wonderland in Central (HK WinterFest)', where:'Statue Square Gardens, Central',
-      hours:'Mon–Fri 4pm–11:30pm, Sat–Sun 11am–11:30pm (later on holidays)', entry:'Free', about:'Christmas town and light show in the heart of Central.', src:DHK },
-    { id:'centralmkt', city:'hongkong', type:'market', start:'2026-11-18', end:'2027-01-03', title:'Christmas Market at Statue Square', where:'Statue Square Gardens, Central',
-      hours:'Thu 4–8pm, Fri 4–9pm, Sat, Sun & holidays 12–10pm', about:'Festive market inside Winter Wonderland in Central.', src:DHK },
-    // Mumbai
-    { id:'kalaghoda', city:'mumbai', type:'festival', start:'2027-01-30', end:'2027-02-07', title:'Kala Ghoda Arts Festival 2027', where:'Kala Ghoda, South Mumbai',
-      about:'Nine-day arts festival across Cross Maidan, Jehangir Art Gallery, CSMVS and Horniman Circle. Theme: MultipliCity.', src:'https://www.timeout.com/mumbai/news/kala-ghoda-arts-festivals-2027-dates-and-theme-are-out-what-to-know-072126' },
-    // Moscow
-    { id:'journey', city:'moscow', type:'festival', start:'2026-12-11', end:'2027-01-10', title:'Journey to Christmas', where:'Manezhnaya Square, Moscow',
-      hours:'Daily 10:00–21:00', entry:'Free', about:'Moscow\'s winter festival with food chalets, crafts and shows.', src:'https://www.kp.ru/afisha/msk/festivali/festival-puteshestvie-v-rozhdestvo-na-manezhnoj-ploshhadi/' },
-    // Manila
-    { id:'salcedo', city:'manila', type:'market', weekly:[6], title:'Salcedo Saturday Market', where:'Jaime C. Velasquez Park, Makati', when:'Every Saturday', hours:'7am–2pm',
-      about:'Much-loved weekend food market with Filipino and global dishes.', src:MNL },
-    { id:'legazpi', city:'manila', type:'market', weekly:[0], title:'Legazpi Sunday Market', where:'Legazpi Village, Makati', when:'Every Sunday', hours:'About 7am–2pm',
-      about:'Sunday market for local food, produce and crafts.', src:MNL },
-    { id:'greenfield', city:'manila', type:'market', weekly:[6,0], title:'Greenfield Weekend Market', where:'Greenfield District, Mandaluyong', when:'Sat & Sun, plus Fridays until Dec 27, 2026', hours:'4pm–midnight',
-      about:'Night food market with dozens of stalls.', src:MNL },
-    { id:'goodfood', city:'manila', type:'market', weekly:[0], title:'Good Food Sundays', where:'Mandala Park, Mandaluyong', when:'Every Sunday', hours:'10am–5pm',
-      about:'Sunday food market in the park.', src:MNL },
-    // Toronto
-    { id:'distillery', city:'toronto', type:'market', start:'2026-11-12', end:'2027-01-03', title:'Distillery Winter Village', where:'55 Mill St, Distillery District',
-      entry:'Tickets Fri–Sun after 4pm', about:'Winter village with 40+ food and gift cabins.', src:DTO },
-    { id:'stlawrence', city:'toronto', type:'market', start:'2026-11-19', end:'2026-12-22', title:'St. Lawrence Winter Market', where:'Market Street, St. Lawrence',
-      when:'Thu–Sun, Nov 19 – Dec 22, 2026', entry:'Free', about:'Outdoor winter market by St. Lawrence Market.', src:TOX },
-    { id:'oneofakind', city:'toronto', type:'market', start:'2026-11-27', end:'2026-12-06', title:'One of a Kind Christmas Show', where:'Enercare Centre, Exhibition Place',
-      about:'Big makers\' show with artisans and food producers.', src:TOX },
-    // Abu Dhabi
-    { id:'liwa', city:'abudhabi', type:'festival', start:'2026-12-11', end:'2027-01-03', title:'Liwa International Festival', where:'Tal Moreeb, Liwa',
-      about:'Desert winter festival with food, heritage and family activities.', src:WOAD },
-    { id:'motn', city:'abudhabi', type:'festival', start:'2026-12-09', end:'2027-01-03', title:'M.O.T.N Abu Dhabi', where:'Abu Dhabi',
-      about:'Winter festival with food, rides and shows.', src:WOAD },
-    // Taipei
-    { id:'christmasland', city:'taipei', type:'festival', start:'2026-11-13', end:'2026-12-27', title:'Christmasland in New Taipei City', where:'New Taipei City Hall, Banqiao',
-      about:'Big winter festival. Christmas markets with food and souvenirs run daily at New Taipei City Plaza and Banqiao Station Plaza, and on weekends at Fuzhong Plaza.', src:'https://focustaiwan.tw/culture/202611110010' },
-    { id:'gxm-ntpc', city:'taipei', type:'market', start:'2026-12-04', end:'2026-12-06', title:'German Christmas Market (New Taipei)', where:'New Taipei City Plaza, Banqiao',
-      hours:'Fri–Sat 11am–10pm, Sun 11am–9pm', about:'German-style Christmas market with food and gifts.', src:AHK },
-    { id:'gxm-tpe', city:'taipei', type:'market', start:'2026-12-11', end:'2026-12-13', title:'German Christmas Market (Taipei)', where:'Corridor Plaza, Taipei Expo Park',
-      hours:'Fri–Sat 11am–9pm, Sun 11am–8pm', about:'German-style Christmas market with food and gifts.', src:AHK },
-    // Singapore
-    { id:'worldxmas', city:'singapore', type:'market', start:'2026-12-10', end:'2027-01-03', title:'A Christmas Story by World Christmas Market', where:'Fort Canning Park',
-      entry:'Free', about:'Festive market with food stalls, gifts and lights in the park.', src:'https://eatbook.sg/world-christmas-market-2026/' },
-    // Kuala Lumpur
-    { id:'sunnyside', city:'kualalumpur', type:'market', start:'2026-11-27', end:'2026-11-29', title:'Sunny Side Up Christmas Market', where:'GMBB, Bukit Bintang',
-      hours:'11am–8pm', entry:'Free', about:'Christmas market with independent local brands.', src:B247 },
-    { id:'maaket', city:'kualalumpur', type:'market', start:'2026-11-27', end:'2026-11-29', title:'Maa.Ket Vol. 6', where:'Heritage Valley KL',
-      hours:'12pm till late', entry:'Free', about:'Vintage market.', src:B247 },
-    // Munich
-    { id:'christkindl', city:'munich', type:'market', start:'2026-11-20', end:'2026-12-24', title:'Munich Christkindlmarkt', where:'Marienplatz and Rindermarkt',
-      hours:'Mon–Sat 10am–9pm, Sun 10am–8pm, Dec 24 10am–2pm (closed Nov 22)', about:'Munich\'s main Christmas market in the old town, with a nativity market by St. Peter\'s.', src:'https://www.muenchen.de/en/events/munich-christkindlmarkt-info-about-christmas-market' },
-    { id:'tollwood', city:'munich', type:'festival', start:'2026-11-24', end:'2026-12-23', title:'Tollwood Winter Festival', where:'Theresienwiese',
-      hours:'Mon–Fri from 2pm, Sat–Sun from 11am', entry:'Free entry to the grounds (some shows ticketed)', about:'Winter festival with an international food and crafts market and shows.', src:'https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/tollwood-winterfestival-2026' },
-    // Zurich
-    { id:'polarzauber', city:'zurich', type:'market', start:'2026-11-19', end:'2026-12-24', title:'Polarzauber Christmas Market', where:'Zurich Main Station (Haupthalle)',
-      hours:'Market Sun–Wed 11am–9pm, Thu–Sat 11am–10pm (food until later)', entry:'Free', about:'Indoor Christmas market in the main hall of Zurich HB.', src:'https://www.myswitzerland.com/en/experiences/events/polarzauber/' },
-    // Barcelona
-    { id:'santallucia', city:'barcelona', type:'market', start:'2026-11-27', end:'2026-12-23', title:'Fira de Santa Llúcia', where:'Pla de la Seu, by Barcelona Cathedral',
-      about:'Barcelona\'s oldest Christmas market, with crafts, nativity figures and gifts.', src:BCN },
-    { id:'sagrada', city:'barcelona', type:'market', start:'2026-11-21', end:'2026-12-23', title:'Sagrada Família Christmas Market', where:'Plaça de la Sagrada Família',
-      hours:'Daily 10am–9pm', about:'Christmas market beside the basilica.', src:BCN },
-    { id:'portvell', city:'barcelona', type:'festival', start:'2026-11-27', end:'2027-01-06', title:'Port Vell Christmas Market', where:'Moll de la Fusta, Port Vell',
-      hours:'Daily 11am–11pm', about:'Waterfront Christmas market with food stalls and evening light shows.', src:BCN },
-    { id:'reis', city:'barcelona', type:'market', start:'2026-12-16', end:'2027-01-06', title:'Fira de Reis (Kings\' Market)', where:'Gran Via',
-      hours:'Daily 10am–9pm (10pm Saturdays and holiday eves)', about:'Three Kings market for toys, gifts and sweets.', src:BCN },
-    // Milan
-    { id:'duomoxmas', city:'milan', type:'market', start:'2026-12-01', end:'2027-01-06', title:'Duomo Christmas Market', where:'Piazza del Duomo and Corso Vittorio Emanuele II',
-      when:'About Dec 1, 2026 – Jan 6, 2027 (expected)', entry:'Free', about:'Christmas stalls around the cathedral. Dates are expected and not yet official, so check before you go.', src:MIL },
-    { id:'villaggio', city:'milan', type:'festival', start:'2026-11-15', end:'2027-01-06', title:'Villaggio delle Meraviglie', where:'Giardini Indro Montanelli, Porta Venezia',
-      when:'Mid-Nov 2026 – Jan 6, 2027 (expected)', entry:'Free (ice rink paid)', about:'Christmas village in the park with stalls and an ice rink. Dates are expected and not yet official.', src:MIL },
-    // Tokyo
-    { id:'tcm-toyosu', city:'tokyo', type:'market', start:'2026-11-20', end:'2026-12-25', title:'Tokyo Christmas Market (Shin-Toyosu)', where:'2 min from Shin-Toyosu Station',
-      hours:'11:00–21:30 (last entry 20:30)', entry:'¥1,000 weekdays, ¥1,500 weekends, ¥2,000 Dec 24–25', about:'German-style Christmas market with food, mulled wine and gifts.', src:TCM },
-    { id:'tcm-shiba', city:'tokyo', type:'market', start:'2026-12-04', end:'2026-12-25', title:'Tokyo Christmas Market (Shiba Park)', where:'Shiba Park, by Onarimon Station',
-      hours:'11:00–22:00 (last entry 21:00)', entry:'¥1,000 weekdays, ¥1,500 weekends, ¥2,000 Dec 24–25', about:'Second site of the Tokyo Christmas Market, near Tokyo Tower.', src:TCM },
-    { id:'roppongi', city:'tokyo', type:'market', start:'2026-11-21', end:'2026-12-25', title:'Roppongi Hills Christmas Market', where:'Oyane Plaza, Roppongi Hills',
-      hours:'11am–9pm', about:'Christmas market with German food and gifts, under the Keyakizaka lights.', src:'https://www.haveagood-holiday.com/en/articles/roppongi-hills-christmas-2026' },
-    // Seoul
-    { id:'gwanghwamun', city:'seoul', type:'market', start:'2026-12-11', end:'2027-01-10', title:'Gwanghwamun Christmas Market', where:'Gwanghwamun Square (south) and Sejongno Park',
-      hours:'Sun–Thu 5:30–10pm, Fri–Sat 5:30–10:30pm', entry:'Free', about:'Christmas market in the heart of Seoul, part of the Seoul Winter Festa.', src:SEL },
-    { id:'lantern', city:'seoul', type:'festival', start:'2026-12-11', end:'2027-01-31', title:'Seoul Lantern Festival', where:'Cheonggyecheon Stream',
-      hours:'Nightly 6–11pm', about:'Lantern displays along the stream.', src:SEL },
-    // Shanghai
-    { id:'bundxmas', city:'shanghai', type:'market', start:'2026-11-18', end:'2026-12-28', title:'Christkindlmarkt on the Bund', where:'YiFeng Galleria, Yuanmingyuan Lu',
-      hours:'Wed–Fri 3–10pm, Sat–Sun 12–10pm', entry:'RMB 30 pre-sale, RMB 40 at the door', about:'German-style Christmas market by the Bund.', src:'https://www.smartshanghai.com/event/christkindlmarkt-on-the-bund-2026-at-yifeng-galleria' }
-  ];
+  /* ---------- Events: loaded from /app/events.js (refreshed daily). Real public listings, each with its published source. Not partners. ---------- */
+  var EVDATA = window.ISLAS_EVENTS || { events: [] };
+  var EVENTS = EVDATA.events || [];
 
   var $ = function(id){ return document.getElementById(id); };
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -667,6 +537,7 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
               '<span><span class="t" dir="auto">'+esc(e.title)+'</span><br><span class="m"><bdi>'+esc(whenOf(e))+'</bdi> · <bdi>'+esc(e.where)+'</bdi></span><br>'+tagsOf(e)+'</span></button>';
     });
     $('evlist').innerHTML = html || '<p class="fine">'+esc(t('empty'))+'</p>';
+    $('evUpdated').textContent = EVDATA.updated ? t('updated').replace('{D}', fmt({ day:'numeric', month:'short', year:'numeric' }).format(D(EVDATA.updated))) : '';
   }
   function renderAll(){
     var c = CITIES.filter(function(x){ return x.id===city; })[0];
