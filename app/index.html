@@ -119,28 +119,105 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--sand);padding:10px 16px;border-radius:999px;font-size:.88rem;z-index:30;max-width:90vw;text-align:center}
 .follow{border:2px solid var(--lagoon);background:#fff;color:var(--lagoon);border-radius:999px;min-height:40px;padding:0 16px;font:600 .9rem var(--body);cursor:pointer;margin-inline-start:auto}
 .follow[aria-pressed="true"]{background:var(--lagoon);color:var(--sand)}
+/* ---------- Home: one question, one input ---------- */
+.menu{border:0;background:transparent;color:inherit;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;margin-inline-start:-6px}
+.menu svg{width:22px;height:22px}
+.bar h1 button{all:unset;cursor:pointer}
+.joinpill{margin-inline-start:auto;border:0;background:var(--deep);color:var(--sand);border-radius:999px;min-height:40px;padding:0 18px;font:600 .9rem var(--body);cursor:pointer}
+.bar .joinpill{display:none}
+body.at-home .bar{background:var(--sand);color:var(--ink)}
+body.at-home .bar h1 span{color:var(--lagoon)}
+body.at-home .bar .picks{display:none}
+body.at-home .bar .joinpill{display:block}
+body.at-home nav.tabs{display:none}
+.home{min-height:100%;display:flex;flex-direction:column;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(16px,env(safe-area-inset-left,0px))}
+.home-in{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;width:100%;max-width:560px;margin:0 auto;padding-bottom:9vh}
+.home h2{font-family:var(--display);font-weight:650;font-size:clamp(1.85rem,7.4vw,2.4rem);line-height:1.15;margin:0;text-align:center;color:var(--ink)}
+.home .sub{margin:-6px 0 4px;text-align:center;color:var(--soft);font-size:.98rem}
+.ask{position:relative}
+.askbox{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;box-shadow:0 6px 24px rgba(10,40,38,.08)}
+[dir="rtl"] .askbox{padding:6px 16px 6px 6px}
+.askbox:focus-within{border-color:var(--lagoon);box-shadow:0 6px 24px rgba(15,110,106,.18)}
+.askbox>svg{width:20px;height:20px;color:var(--lagoon);flex:none}
+.askbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 1.05rem var(--body);color:var(--ink);min-height:44px;padding:0 4px}
+.askbox input::placeholder{color:#8A938F}
+.iconbtn{border:0;background:transparent;color:var(--soft);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none}
+.iconbtn svg{width:22px;height:22px}
+.gobtn{border:0;background:var(--lagoon);color:var(--sand);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none}
+.gobtn svg{width:22px;height:22px}
+[dir="rtl"] .gobtn svg{transform:scaleX(-1)}
+.matches{position:absolute;inset-inline:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 32px rgba(10,40,38,.14);padding:6px;z-index:5;display:grid}
+.matches button{all:unset;display:flex;align-items:baseline;gap:8px;padding:12px 12px;border-radius:12px;cursor:pointer;font-size:1rem}
+.matches button:hover,.matches button[aria-selected="true"]{background:var(--chip)}
+.matches small{color:var(--soft);font-size:.85rem}
+.matches em{margin-inline-start:auto;font-style:normal;font-size:.8rem;color:var(--lagoon);font-weight:600;white-space:nowrap}
+.quick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.quick .chip{min-height:42px}
+.sell{display:block;text-align:center;font-size:.9rem;color:var(--soft);text-decoration:none;margin-top:4px}
+.sell b{color:var(--lagoon);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.home .fine{text-align:center;max-width:460px;margin:0 auto}
+/* ---------- Side menu ---------- */
+.scrim{position:fixed;inset:0;background:rgba(10,30,28,.42);z-index:40}
+.drawer{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(330px,86vw);background:#fff;z-index:41;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px calc(env(safe-area-inset-bottom,0px) + 16px);overflow-y:auto;box-shadow:8px 0 40px rgba(10,40,38,.22);animation:din .22s ease-out}
+[dir="rtl"] .drawer{animation-name:dinr}
+@keyframes din{from{transform:translateX(-100%)}}
+@keyframes dinr{from{transform:translateX(100%)}}
+.dhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.dhead b{font-family:var(--display);font-size:1.45rem;font-weight:650}
+.dhead b span{color:var(--lagoon)}
+.dhead .iconbtn{margin-inline-start:auto;background:var(--sand)}
+.dnav{display:grid}
+.dnav button,.dnav a{all:unset;display:flex;align-items:center;gap:14px;padding:12px 4px;font-size:1.04rem;font-weight:500;color:var(--ink);cursor:pointer;border-radius:10px}
+.dnav button:focus-visible,.dnav a:focus-visible{outline:3px solid var(--mango)}
+.dnav svg{width:24px;height:24px;color:var(--lagoon);flex:none}
+.dnav .hl{color:var(--deep);font-weight:600}
+.dnav .hl svg{color:var(--mango)}
+.dsec{border-top:1px solid var(--line);margin-top:10px;padding-top:14px;display:grid;gap:10px}
+.dsec h3{margin:0;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.tip{background:var(--sand);border-radius:14px;padding:12px 14px;font-size:.9rem;line-height:1.45}
+.tip b{display:block;margin-bottom:2px}
+.tip.ens{background:#FDF0D5}
+.tip .chip{margin-top:8px;min-height:36px}
+.dlang{display:grid;gap:6px;font-size:.88rem;font-weight:600}
+.dlang select{font:500 1rem var(--body);min-height:46px;border:1px solid #CFC3AE;border-radius:12px;padding:0 12px;background:#fff;color:var(--ink)}
+.drawer .fine{margin-top:auto;padding-top:14px}
 </style>
 </head>
-<body>
+<body class="at-home">
 <header class="bar" id="bar">
+  <button class="menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg></button>
   <button class="back" id="backBtn" type="button" aria-label="Back" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <h1 id="barTitle"><span>Islas</span> Market</h1>
+  <h1 id="barTitle"><button type="button" id="homeBtn"><span>Islas</span> Market</button></h1>
   <div class="picks">
     <label class="pick"><span class="sr" hidden data-i="city">City</span><select id="citySel" aria-label="City"></select></label>
-    <label class="pick"><span class="sr" hidden data-i="lang">Language</span><select id="langSel" aria-label="Language"></select></label>
   </div>
+  <button type="button" class="joinpill" id="joinPill" data-i="t_join">Join</button>
 </header>
 
 <main id="main">
-  <!-- Markets -->
-  <section class="wrap" id="v-markets">
-    <div class="banner" id="betaTip" hidden><div><b>β</b><span data-i="beta"></span></div></div>
-    <div class="sugg" id="sugg" hidden><span id="suggText"></span><button type="button" class="chip" id="suggBtn"></button><button type="button" class="ghost" id="suggX" aria-label="Dismiss" style="min-height:32px">×</button></div>
-    <div class="banner" id="installTip" hidden>
-      <div><b data-i="inst_t">Add Islas Market to your home screen</b><span id="installText"></span></div>
-      <button type="button" id="installBtn" class="chip" hidden data-i="inst_btn">Install</button>
-      <button type="button" id="installClose" aria-label="Dismiss">×</button>
+  <!-- Home: one warm question -->
+  <section class="home" id="v-home">
+    <div class="home-in">
+      <h2 data-i="h_q">Where are you heading?</h2>
+      <p class="sub" data-i="h_s"></p>
+      <form class="ask" id="askForm" role="search" autocomplete="off">
+        <div class="askbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <input id="askIn" type="text" enterkeyhint="go" autocapitalize="words" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="askList">
+          <button type="button" class="iconbtn" id="askNear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+          <button type="submit" class="gobtn" id="askGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="matches" id="askList" role="listbox" hidden></div>
+      </form>
+      <div class="quick" id="quick"></div>
+      <a class="sell" id="sellLink" href="https://www.islastech.tech/try/dish-cost.html" target="_blank" rel="noopener"><span data-i="h_sell">Selling food?</span> <b data-i="cost_t">Cost your menu free</b></a>
     </div>
+    <p class="fine" data-i="note"></p>
+  </section>
+
+  <!-- Markets -->
+  <section class="wrap" id="v-markets" hidden>
+    <div class="sugg" id="sugg" hidden><span id="suggText"></span><button type="button" class="chip" id="suggBtn"></button><button type="button" class="ghost" id="suggX" aria-label="Dismiss" style="min-height:32px">×</button></div>
     <a class="costlink" id="costLink" href="https://www.islastech.tech/try/dish-cost.html" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg></span><span><b data-i="cost_t">Cost your menu free</b><span data-i="cost_s">Know what every dish costs. Then find your next market below.</span></span><i aria-hidden="true">→</i></a>
     <div class="cityhead"><h2 class="title" id="cityName">Dubai</h2><span class="native" id="cityNative"></span></div>
     <div class="chips" role="group" aria-label="Filter">
@@ -185,6 +262,34 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
   <a class="cta" href="/#join" data-i="join"></a>
   <button type="button" class="ghost" id="sheetClose" data-i="notnow"></button>
 </div>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Menu" hidden>
+  <div class="dhead"><b><span>Islas</span> Market</b><button type="button" class="iconbtn" id="drawerX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav class="dnav">
+    <button type="button" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i="m_find">Choose a city</span></button>
+    <button type="button" data-go="markets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="dMarkets"></span></button>
+    <button type="button" data-go="pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/><path d="M12 9l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 11.3l2-.3z"/></svg><span id="dPass"></span></button>
+    <button type="button" data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i="t_profile">Profiles</span></button>
+    <button type="button" data-go="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg><span data-i="tools_t">Free tools</span></button>
+    <a class="hl" href="https://www.islastech.tech/try/dish-cost.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.4 4.5 3.2-2 3-4.5 3-4.5-1.3-4.5-3"/></svg><span data-i="cost_t">Cost your menu free</span></a>
+  </nav>
+  <div class="dsec">
+    <h3 data-i="m_tips">Helpful tips</h3>
+    <div class="tip ens" id="ensTip" hidden><b data-i="tip_ens_t">At Expand North Star?</b><span data-i="tip_ens"></span></div>
+    <div class="tip" id="installTip" hidden>
+      <b data-i="inst_t">Add Islas Market to your home screen</b><span id="installText"></span>
+      <div><button type="button" id="installBtn" class="chip" hidden data-i="inst_btn">Install</button></div>
+    </div>
+    <div class="tip" data-i="tip_tap"></div>
+    <div class="tip" data-i="tip_near"></div>
+    <div class="tip" id="betaTip" hidden><b>β</b><span data-i="beta"></span></div>
+  </div>
+  <div class="dsec">
+    <label class="dlang"><span data-i="lang">Language</span><select id="langSel" aria-label="Language"></select></label>
+  </div>
+  <p class="fine" data-i="m_by">Islas Market, by Islas Tech.</p>
+</aside>
 
 <nav class="tabs" aria-label="App">
   <button type="button" data-tab="markets" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i="t_markets">Markets</span></button>
@@ -444,6 +549,47 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
   };
   Object.keys(TC).forEach(function(k){ if (T[k]) Object.keys(TC[k]).forEach(function(x){ T[k][x] = TC[k][x]; }); });
 
+  /* ---------- Home question + side menu strings (non-English = beta) ---------- */
+  var TH = {
+    en:{h_q:'Where are you heading?',h_s:"Pick a city. We'll show you the markets and food events there.",h_ph:'Type a city, like Dubai',h_go:'Show events',h_near:'Use my location',h_none:"We're not in {X} yet. Try a city from the list.",h_n:'{N} events',h_sell:'Selling food?',
+      m_menu:'Menu',m_close:'Close menu',m_find:'Choose a city',m_markets:'Events in {C}',m_tips:'Helpful tips',m_by:'Islas Market, by Islas Tech. Public listings, not partners.',
+      tip_ens_t:'At Expand North Star?',tip_ens:'Dec 8–10. Say hi at Hall 44, Stand H44-C15. We’ll show you the app.',tip_tap:'Tap any event for hours, entry and the source link.',tip_near:'The target button in the search box finds the city closest to you.'},
+    ar:{h_q:'إلى أين وجهتك؟',h_s:'اختر مدينة. سنريك الأسواق وفعاليات الطعام فيها.',h_ph:'اكتب مدينة، مثل دبي',h_go:'اعرض الفعاليات',h_near:'استخدم موقعي',h_none:'لسنا في {X} بعد. جرّب مدينة من القائمة.',h_n:'{N} فعاليات',h_sell:'تبيع الطعام؟',
+      m_menu:'القائمة',m_close:'أغلق القائمة',m_find:'اختر مدينة',m_markets:'فعاليات {C}',m_tips:'نصائح مفيدة',m_by:'Islas Market من Islas Tech. فعاليات عامة، ليست شراكات.',
+      tip_ens_t:'في Expand North Star؟',tip_ens:'8–10 ديسمبر. زورونا في القاعة 44، الجناح H44-C15. سنريك التطبيق.',tip_tap:'اضغط على أي فعالية لترى الساعات والدخول ورابط المصدر.',tip_near:'زر الموقع يجد أقرب مدينة إليك.'},
+    tl:{h_q:'Saan ka papunta?',h_s:'Pumili ng lungsod. Ipapakita namin ang mga market at food event doon.',h_ph:'Mag-type ng lungsod, gaya ng Dubai',h_go:'Ipakita ang mga event',h_near:'Gamitin ang lokasyon ko',h_none:'Wala pa kami sa {X}. Pumili ng lungsod sa listahan.',h_n:'{N} event',h_sell:'Nagbebenta ng pagkain?',
+      m_menu:'Menu',m_close:'Isara ang menu',m_find:'Pumili ng lungsod',m_markets:'Mga event sa {C}',m_tips:'Mga tip',m_by:'Islas Market, gawa ng Islas Tech. Pampublikong listahan, hindi partner.',
+      tip_ens_t:'Nasa Expand North Star ka?',tip_ens:'Dec 8–10. Dumaan sa Hall 44, Stand H44-C15. Ipapakita namin ang app.',tip_tap:'I-tap ang event para sa oras, bayad at source link.',tip_near:'Hinahanap ng pin button ang pinakamalapit na lungsod.'},
+    hi:{h_q:'आप किस शहर जा रहे हैं?',h_s:'शहर चुनें। हम वहाँ के बाज़ार और फ़ूड इवेंट दिखाएँगे।',h_ph:'शहर लिखें, जैसे Dubai',h_go:'इवेंट देखें',h_near:'मेरी लोकेशन लें',h_none:'हम अभी {X} में नहीं हैं। सूची से कोई शहर चुनें।',h_n:'{N} इवेंट',h_sell:'खाना बेचते हैं?',
+      m_menu:'मेन्यू',m_close:'मेन्यू बंद करें',m_find:'शहर चुनें',m_markets:'{C} के इवेंट',m_tips:'काम की बातें',m_by:'Islas Market, Islas Tech की ओर से। सार्वजनिक सूची, साझेदार नहीं।',
+      tip_ens_t:'Expand North Star में हैं?',tip_ens:'8–10 दिसंबर। Hall 44, Stand H44-C15 पर मिलें। हम ऐप दिखाएँगे।',tip_tap:'समय, प्रवेश और स्रोत के लिए किसी भी इवेंट पर टैप करें।',tip_near:'पिन बटन आपके सबसे पास का शहर ढूँढता है।'},
+    ru:{h_q:'Куда вы едете?',h_s:'Выберите город. Мы покажем ярмарки и гастрособытия там.',h_ph:'Введите город, например Dubai',h_go:'Показать события',h_near:'Моё местоположение',h_none:'Нас пока нет в {X}. Выберите город из списка.',h_n:'событий: {N}',h_sell:'Продаёте еду?',
+      m_menu:'Меню',m_close:'Закрыть меню',m_find:'Выбрать город',m_markets:'События: {C}',m_tips:'Полезные советы',m_by:'Islas Market от Islas Tech. Открытые события, не партнёры.',
+      tip_ens_t:'Вы на Expand North Star?',tip_ens:'8–10 декабря. Ждём вас в Hall 44, стенд H44-C15. Покажем приложение.',tip_tap:'Нажмите на событие, чтобы увидеть часы, вход и источник.',tip_near:'Кнопка с меткой найдёт ближайший город.'},
+    fr:{h_q:'Où allez-vous ?',h_s:'Choisissez une ville. On vous montre ses marchés et événements food.',h_ph:'Tapez une ville, comme Dubai',h_go:'Voir les événements',h_near:'Utiliser ma position',h_none:'Pas encore à {X}. Choisissez une ville de la liste.',h_n:'{N} événements',h_sell:'Vous vendez à manger ?',
+      m_menu:'Menu',m_close:'Fermer le menu',m_find:'Choisir une ville',m_markets:'Événements à {C}',m_tips:'Astuces',m_by:'Islas Market, par Islas Tech. Événements publics, pas des partenaires.',
+      tip_ens_t:'À Expand North Star ?',tip_ens:'8–10 déc. Passez au Hall 44, stand H44-C15. On vous montre l’appli.',tip_tap:'Touchez un événement pour les horaires, l’entrée et la source.',tip_near:'Le bouton cible trouve la ville la plus proche.'},
+    zh:{h_q:'你要去哪个城市？',h_s:'选一个城市，我们为你展示那里的市集和美食活动。',h_ph:'输入城市，如 Dubai',h_go:'查看活动',h_near:'使用我的位置',h_none:'我们暂未覆盖 {X}。请从列表中选择城市。',h_n:'{N} 个活动',h_sell:'你在卖美食？',
+      m_menu:'菜单',m_close:'关闭菜单',m_find:'选择城市',m_markets:'{C}的活动',m_tips:'小贴士',m_by:'Islas Market，由 Islas Tech 出品。公开活动，非合作方。',
+      tip_ens_t:'在 Expand North Star？',tip_ens:'12月8–10日。欢迎来 Hall 44，H44-C15 展位，看看这个应用。',tip_tap:'点开任一活动，查看时间、门票和来源。',tip_near:'定位按钮会找到离你最近的城市。'},
+    es:{h_q:'¿A dónde vas?',h_s:'Elige una ciudad. Te mostramos sus mercados y eventos de comida.',h_ph:'Escribe una ciudad, como Dubai',h_go:'Ver eventos',h_near:'Usar mi ubicación',h_none:'Aún no estamos en {X}. Elige una ciudad de la lista.',h_n:'{N} eventos',h_sell:'¿Vendes comida?',
+      m_menu:'Menú',m_close:'Cerrar menú',m_find:'Elegir ciudad',m_markets:'Eventos en {C}',m_tips:'Consejos',m_by:'Islas Market, de Islas Tech. Eventos públicos, no socios.',
+      tip_ens_t:'¿En Expand North Star?',tip_ens:'8–10 dic. Pasa por el Hall 44, stand H44-C15. Te enseñamos la app.',tip_tap:'Toca un evento para ver horario, entrada y fuente.',tip_near:'El botón de ubicación encuentra la ciudad más cercana.'},
+    de:{h_q:'Wohin geht’s?',h_s:'Wähle eine Stadt. Wir zeigen dir Märkte und Food-Events dort.',h_ph:'Stadt eingeben, z. B. Dubai',h_go:'Events zeigen',h_near:'Meinen Standort nutzen',h_none:'In {X} sind wir noch nicht. Wähle eine Stadt aus der Liste.',h_n:'{N} Events',h_sell:'Du verkaufst Essen?',
+      m_menu:'Menü',m_close:'Menü schließen',m_find:'Stadt wählen',m_markets:'Events in {C}',m_tips:'Tipps',m_by:'Islas Market, von Islas Tech. Öffentliche Events, keine Partner.',
+      tip_ens_t:'Auf der Expand North Star?',tip_ens:'8.–10. Dez. Komm zu Halle 44, Stand H44-C15. Wir zeigen dir die App.',tip_tap:'Tippe auf ein Event für Zeiten, Eintritt und Quelle.',tip_near:'Der Standort-Button findet die nächste Stadt.'},
+    it:{h_q:'Dove sei diretto?',h_s:'Scegli una città. Ti mostriamo mercati ed eventi food.',h_ph:'Scrivi una città, come Dubai',h_go:'Vedi eventi',h_near:'Usa la mia posizione',h_none:'Non siamo ancora a {X}. Scegli una città dalla lista.',h_n:'{N} eventi',h_sell:'Vendi cibo?',
+      m_menu:'Menu',m_close:'Chiudi menu',m_find:'Scegli una città',m_markets:'Eventi a {C}',m_tips:'Consigli utili',m_by:'Islas Market, di Islas Tech. Eventi pubblici, non partner.',
+      tip_ens_t:'A Expand North Star?',tip_ens:'8–10 dic. Passa alla Hall 44, stand H44-C15. Ti mostriamo l’app.',tip_tap:'Tocca un evento per orari, ingresso e fonte.',tip_near:'Il pulsante posizione trova la città più vicina.'},
+    ja:{h_q:'どの都市へ行きますか？',h_s:'都市を選ぶと、その街のマーケットやフードイベントが見られます。',h_ph:'都市名を入力（例: Dubai）',h_go:'イベントを見る',h_near:'現在地を使う',h_none:'{X} はまだ対応していません。リストから選んでください。',h_n:'{N} 件',h_sell:'食べ物を販売していますか？',
+      m_menu:'メニュー',m_close:'メニューを閉じる',m_find:'都市を選ぶ',m_markets:'{C}のイベント',m_tips:'便利なヒント',m_by:'Islas Market（Islas Tech）。公開情報で、提携ではありません。',
+      tip_ens_t:'Expand North Star にお越しですか？',tip_ens:'12月8〜10日。Hall 44、H44-C15 ブースでアプリをお見せします。',tip_tap:'イベントをタップすると時間・入場・情報元が見られます。',tip_near:'ピンのボタンで一番近い都市を探せます。'},
+    ko:{h_q:'어느 도시로 가세요?',h_s:'도시를 고르면 그곳의 마켓과 푸드 이벤트를 보여드려요.',h_ph:'도시 입력 (예: Dubai)',h_go:'이벤트 보기',h_near:'내 위치 사용',h_none:'아직 {X}에는 없어요. 목록에서 도시를 골라 주세요.',h_n:'이벤트 {N}개',h_sell:'음식을 판매하시나요?',
+      m_menu:'메뉴',m_close:'메뉴 닫기',m_find:'도시 선택',m_markets:'{C} 이벤트',m_tips:'유용한 팁',m_by:'Islas Market, Islas Tech 제공. 공개 정보이며 제휴가 아닙니다.',
+      tip_ens_t:'Expand North Star에 오셨나요?',tip_ens:'12월 8–10일. Hall 44, H44-C15 부스에서 앱을 보여드려요.',tip_tap:'이벤트를 누르면 시간, 입장, 출처를 볼 수 있어요.',tip_near:'위치 버튼으로 가장 가까운 도시를 찾아요.'}
+  };
+  Object.keys(TH).forEach(function(k){ if (T[k]) Object.keys(TH[k]).forEach(function(x){ T[k][x] = TH[k][x]; }); });
+
 
   /* ---------- Cities: big visitor cities, one per language ---------- */
   var CITIES = [
@@ -507,6 +653,11 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
     $('backBtn').setAttribute('aria-label', t('back'));
     $('langSel').value = lang;
     $('betaTip').hidden = lang === 'en';
+    $('askIn').placeholder = t('h_ph'); $('askIn').setAttribute('aria-label', t('h_q'));
+    $('askNear').setAttribute('aria-label', t('h_near')); $('askNear').title = t('h_near');
+    $('askGo').setAttribute('aria-label', t('h_go'));
+    $('menuBtn').setAttribute('aria-label', t('m_menu')); $('drawerX').setAttribute('aria-label', t('m_close'));
+    $('drawer').setAttribute('aria-label', t('m_menu'));
     $('installText').textContent = deferred ? t('inst_and') : t('inst_ios');
   }
 
@@ -568,7 +719,8 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
     var c = CITIES.filter(function(x){ return x.id===city; })[0];
     $('citySel').value = city;
     $('cityName').textContent = c.name; $('cityNative').textContent = c.native;
-    renderList(); suggest(); paintBanner(); paintPassTab();
+    renderList(); suggest(); paintBanner(); paintPassTab(); paintHome();
+    $('dMarkets').textContent = fill(t('m_markets'), { C:c.name });
     if (curView === 'pass') renderPass();
     if (curView === 'profile') renderProfileTab();
     var open = !$('v-detail').hidden && $('v-detail').dataset.id;
@@ -583,7 +735,7 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
   });
 
   /* ---------- Views ---------- */
-  var VIEWS = ['markets','detail','tools','profile','pass','vprof','create'];
+  var VIEWS = ['home','markets','detail','tools','profile','pass','vprof','create'];
   var curView = 'markets', prevView = 'markets', SUB = { detail:1, vprof:1, create:1 };
   function show(name){
     if (SUB[name] && !SUB[curView]) prevView = curView;
@@ -591,13 +743,79 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
     VIEWS.forEach(function(v){ $('v-'+v).hidden = v !== name; });
     var tab = SUB[name] ? prevView : name;
     document.querySelectorAll('nav.tabs button').forEach(function(b){ if (b.dataset.tab===tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
-    $('backBtn').hidden = !SUB[name];
+    $('backBtn').hidden = !SUB[name]; $('menuBtn').hidden = !!SUB[name];
     if (name === 'profile') renderProfileTab();
     if (name !== 'detail') $('v-detail').dataset.id = '';
     if (name === 'pass') renderPass();
     $('main').scrollTop = 0;
-    closeSheet();
+    document.body.classList.toggle('at-home', name === 'home');
+    if (name !== 'home') closeMatches();
+    closeSheet(); closeDrawer();
   }
+
+  /* ---------- Home: "Where are you heading?" ---------- */
+  function norm(x){ return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\u0080-\uffff]+/g, ''); }
+  function countIn(id){ return EVENTS.filter(function(e){ return e.city === id && !(e.end && D(e.end) < today); }).length; }
+  function findCities(q){
+    var n = norm(q); if (!n) return [];
+    var starts = [], has = [];
+    CITIES.forEach(function(c){
+      var keys = [c.name, c.native, c.id].map(norm);
+      if (keys.some(function(k){ return k && k.indexOf(n) === 0; })) starts.push(c);
+      else if (keys.some(function(k){ return k && k.indexOf(n) > 0; })) has.push(c);
+    });
+    return starts.concat(has).slice(0, 6);
+  }
+  var hits = [], hi = -1;
+  function goCity(id){ city = id; store('im_city', city); store('im_sugg_x', ''); filter = 'all';
+    document.querySelectorAll('.chip[data-f]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.f === 'all' ? 'true' : 'false'); });
+    $('askIn').value = ''; closeMatches(); renderAll(); show('markets'); }
+  function closeMatches(){ $('askList').hidden = true; $('askIn').setAttribute('aria-expanded', 'false'); hi = -1; }
+  function paintMatches(){
+    var L = $('askList');
+    if (!hits.length){ closeMatches(); return; }
+    L.innerHTML = hits.map(function(c, i){ var n = countIn(c.id);
+      return '<button type="button" role="option" id="opt'+i+'" data-c="'+c.id+'" aria-selected="'+(i===hi)+'"><span>'+esc(c.name)+'</span>'+(c.native && c.native !== c.name ? '<small>'+esc(c.native)+'</small>' : '')+(n ? '<em>'+esc(fill(t('h_n'), { N:n }))+'</em>' : '')+'</button>'; }).join('');
+    L.hidden = false; $('askIn').setAttribute('aria-expanded', 'true');
+    if (hi >= 0) $('askIn').setAttribute('aria-activedescendant', 'opt'+hi); else $('askIn').removeAttribute('aria-activedescendant');
+  }
+  $('askIn').addEventListener('input', function(){ hits = findCities(this.value); hi = hits.length ? 0 : -1; paintMatches(); });
+  $('askIn').addEventListener('keydown', function(e){
+    if (!hits.length || $('askList').hidden) return;
+    if (e.key === 'ArrowDown'){ e.preventDefault(); hi = (hi + 1) % hits.length; paintMatches(); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); hi = (hi - 1 + hits.length) % hits.length; paintMatches(); }
+    else if (e.key === 'Escape'){ closeMatches(); }
+  });
+  $('askList').addEventListener('mousedown', function(e){ e.preventDefault(); });
+  $('askList').addEventListener('click', function(e){ var b = e.target.closest('button[data-c]'); if (b) goCity(b.dataset.c); });
+  $('askForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var q = $('askIn').value.trim();
+    if (!q){ $('askIn').focus(); return; }
+    var m = hits.length ? hits[Math.max(hi, 0)] : findCities(q)[0];
+    if (m) goCity(m.id); else toast(fill(t('h_none'), { X:q }));
+  });
+  document.addEventListener('click', function(e){ if (!e.target.closest('#askForm')) closeMatches(); });
+  function paintHome(){
+    var ids = [], last = store('im_city');
+    if (last && CITIES.some(function(c){ return c.id === last; })) ids.push(last);
+    ['dubai', 'abudhabi', 'toronto', 'london', 'manila'].forEach(function(id){ if (ids.length < 3 && ids.indexOf(id) < 0 && CITIES.some(function(c){ return c.id === id; })) ids.push(id); });
+    $('quick').innerHTML = ids.map(function(id){ var c = CITIES.filter(function(x){ return x.id === id; })[0]; return '<button type="button" class="chip" data-c="'+id+'">'+esc(c.name)+'</button>'; }).join('');
+    $('ensTip').hidden = today > D('2026-12-10');
+  }
+  $('quick').addEventListener('click', function(e){ var b = e.target.closest('button[data-c]'); if (b) goCity(b.dataset.c); });
+
+  /* ---------- Side menu ---------- */
+  var lastFocus = null;
+  function openDrawer(){ lastFocus = document.activeElement; $('drawer').hidden = false; $('scrim').hidden = false; $('menuBtn').setAttribute('aria-expanded', 'true'); $('drawerX').focus(); }
+  function closeDrawer(){ if ($('drawer').hidden) return; $('drawer').hidden = true; $('scrim').hidden = true; $('menuBtn').setAttribute('aria-expanded', 'false'); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  $('menuBtn').onclick = openDrawer;
+  $('drawerX').onclick = closeDrawer;
+  $('scrim').onclick = closeDrawer;
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeDrawer(); });
+  document.querySelectorAll('.dnav [data-go]').forEach(function(b){ b.addEventListener('click', function(){ lastFocus = null; show(b.dataset.go); if (b.dataset.go === 'home') setTimeout(function(){ $('askIn').focus(); }, 50); }); });
+  $('homeBtn').onclick = function(){ show('home'); };
+  $('joinPill').onclick = function(){ show('pass'); };
   function host(u){ try { return new URL(u).hostname.replace(/^www\./, ''); } catch(e){ return u; } }
   function openDetail(id, keep){
     var e = EVENTS.filter(function(x){ return x.id===id; })[0]; if (!e) return;
@@ -713,6 +931,19 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
   }
 
   /* ---- Near me ---- */
+  function locate(done){
+    if (!navigator.geolocation){ toast(t('nogeo')); return; }
+    toast(t('locating'));
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var la = pos.coords.latitude, lo = pos.coords.longitude, best = null, bd = 1e9;
+      CITIES.forEach(function(c){
+        var dx = (c.lon - lo) * Math.cos((c.lat + la) * Math.PI / 360), dy = c.lat - la, dd = dx*dx + dy*dy;
+        if (dd < bd){ bd = dd; best = c; }
+      });
+      done(best);
+    }, function(){ toast(t('nogeo')); }, { timeout:10000, maximumAge:600000 });
+  }
+  $('askNear').onclick = function(){ locate(function(best){ goCity(best.id); toast(best.name); }); };
   $('nearBtn').onclick = function(){
     if (!navigator.geolocation){ toast(t('nogeo')); return; }
     toast(t('locating'));
@@ -751,7 +982,7 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
     return id.slice(0, 3).toUpperCase() + '-' + out;
   }
   function rand(){ var r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] / 4294967296; }
-  function paintPassTab(){ $('passTab').textContent = activeId || store('im_joined') ? t('mypass') : t('t_join'); }
+  function paintPassTab(){ var l = activeId || store('im_joined') ? t('mypass') : t('t_join'); $('passTab').textContent = l; $('dPass').textContent = l; $('joinPill').textContent = l; }
 
   /* stall QR: ?ev=<id>&stamp=<token> */
   var pendingStamp = null;
@@ -1073,7 +1304,7 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
 
   /* ---------- Install tip ---------- */
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  var dismissed = store('im_install_x') === '1';
+  var dismissed = false; // tip lives in the side menu now, so no dismiss
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   var deferred = null;
   if (!standalone && !dismissed && isIOS){ $('installTip').hidden = false; }
@@ -1084,7 +1315,6 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
     $('installBtn').hidden = false; $('installTip').hidden = false;
   });
   $('installBtn').onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; $('installTip').hidden = true; }); };
-  $('installClose').onclick = function(){ $('installTip').hidden = true; store('im_install_x','1'); };
 
   applyLang(); renderAll();
   if (qs.get('create') && /^(vendor|organizer|supplier)$/.test(qs.get('create'))) openCreate(qs.get('create'), qs.get('invite') || '');
@@ -1092,6 +1322,8 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
   else if (pendingStamp){ show('pass'); toast(fill(t('pp_got'), { S:pendingStamp.name })); pendingStamp = null; }
   else if (qs.get('ev') && activeId) show('pass');
   else if (qs.get('e')) openDetail(qs.get('e'));
+  else if (qs.get('city') || qs.get('view') === 'markets') show('markets');
+  else show('home');
 
   if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }
 })();
