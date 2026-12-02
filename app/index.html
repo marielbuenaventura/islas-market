@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Islas Market</title>
-<meta name="description" content="Find food and artisan markets in Dubai, Abu Dhabi, London, Paris, Hong Kong, Taipei, Singapore, Kuala Lumpur, Mumbai, Moscow, Manila, Munich, Zurich, Barcelona, Milan, Tokyo, Seoul, Shanghai and Toronto. Early preview of the Islas Market app, by Islas Tech.">
+<meta name="description" content="Find food and artisan markets. Starting in Dubai, then Toronto. Coming later: Abu Dhabi, London, Paris, Hong Kong, Taipei, Singapore, Kuala Lumpur, Mumbai, Moscow, Manila, Munich, Zurich, Barcelona, Milan, Tokyo, Seoul and Shanghai. Early preview of the Islas Market app, by Islas Tech.">
 <meta name="theme-color" content="#0E4F55">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -210,7 +210,7 @@ body.at-home nav.tabs{display:none}
         <div class="matches" id="askList" role="listbox" hidden></div>
       </form>
       <div class="quick" id="quick"></div>
-      <a class="sell" id="sellLink" href="https://www.islastech.tech/try/dish-cost.html" target="_blank" rel="noopener"><span data-i="h_sell">Selling food?</span> <b data-i="cost_t">Cost your menu free</b></a>
+      <a class="sell" id="sellLink" href="https://www.islastech.tech/app" target="_blank" rel="noopener"><span data-i="h_sell">Selling food?</span> <b data-i="cost_t">Cost your menu free</b></a>
     </div>
     <p class="fine" data-i="note"></p>
   </section>
@@ -218,7 +218,7 @@ body.at-home nav.tabs{display:none}
   <!-- Markets -->
   <section class="wrap" id="v-markets" hidden>
     <div class="sugg" id="sugg" hidden><span id="suggText"></span><button type="button" class="chip" id="suggBtn"></button><button type="button" class="ghost" id="suggX" aria-label="Dismiss" style="min-height:32px">×</button></div>
-    <a class="costlink" id="costLink" href="https://www.islastech.tech/try/dish-cost.html" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg></span><span><b data-i="cost_t">Cost your menu free</b><span data-i="cost_s">Know what every dish costs. Then find your next market below.</span></span><i aria-hidden="true">→</i></a>
+    <a class="costlink" id="costLink" href="https://www.islastech.tech/app" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg></span><span><b data-i="cost_t">Cost your menu free</b><span data-i="cost_s">Know what every dish costs. Then find your next market below.</span></span><i aria-hidden="true">→</i></a>
     <div class="cityhead"><h2 class="title" id="cityName">Dubai</h2><span class="native" id="cityNative"></span></div>
     <div class="chips" role="group" aria-label="Filter">
       <button class="chip" type="button" data-f="all" aria-pressed="true" data-i="all">All</button>
@@ -243,8 +243,7 @@ body.at-home nav.tabs{display:none}
   <section class="wrap" id="v-tools" hidden>
     <h2 class="title" data-i="tools_t">Free tools</h2>
     <p style="margin:0" data-i="tools_s"></p>
-    <a class="tool" href="https://www.islastech.tech/booth" target="_blank" rel="noopener"><b data-i="calc"></b><span data-i="calc_d"></span><i data-i="open"></i></a>
-    <a class="tool" href="https://www.islastech.tech/booth" target="_blank" rel="noopener"><b data-i="quote"></b><span data-i="quote_d"></span><i data-i="open"></i></a>
+    <a class="tool" href="https://www.islastech.tech/app" target="_blank" rel="noopener"><b data-i="app_t"></b><span data-i="calc_d"></span><i data-i="app_open"></i></a>
   </section>
 
   <!-- Pass: event check-in, wheel, passport, or general sign-up -->
@@ -272,7 +271,7 @@ body.at-home nav.tabs{display:none}
     <button type="button" data-go="pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/><path d="M12 9l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 11.3l2-.3z"/></svg><span id="dPass"></span></button>
     <button type="button" data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i="t_profile">Profiles</span></button>
     <button type="button" data-go="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg><span data-i="tools_t">Free tools</span></button>
-    <a class="hl" href="https://www.islastech.tech/try/dish-cost.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.4 4.5 3.2-2 3-4.5 3-4.5-1.3-4.5-3"/></svg><span data-i="cost_t">Cost your menu free</span></a>
+    <a class="hl" href="https://www.islastech.tech/app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.4 4.5 3.2-2 3-4.5 3-4.5-1.3-4.5-3"/></svg><span data-i="cost_t">Cost your menu free</span></a>
   </nav>
   <div class="dsec">
     <h3 data-i="m_tips">Helpful tips</h3>
@@ -317,8 +316,8 @@ body.at-home nav.tabs{display:none}
       join:'Join the waitlist',notnow:'Not now',soon:'Coming soon',savetxt:"Saving events comes with your free account. Join the waitlist and we'll invite you.",
       t_markets:'Markets',t_tools:'Tools',t_profile:'Profiles',t_join:'Join',inst_t:'Add Islas Market to your home screen',inst_ios:'Tap Share, then "Add to Home Screen".',inst_and:'Open it like an app, right from your phone.',inst_btn:'Install',
       suggest:'Read the app in {L}?',sw:'Switch',empty:'Nothing here yet. Try another filter.',
-      tools_t:'Free tools',tools_s:'Price it right before market day. These open the live Islas Tech tools.',calc:'Cost & Margin Calculator',calc_d:'Ingredients, waste, packaging and labour. See the real cost of every dish.',
-      quote:'Event Quote App',quote_d:"Turn a customer's message into three quote options built on your real costs.",open:'Open ↗',
+      tools_t:'Free tools',tools_s:'Price it right before market day. These open the live Islas Tech tools.',calc_d:'Ingredients, waste, packaging and labour. See the real cost of every dish.',
+      open:'Open ↗',
       claim_t:'Claim your vendor profile',claim_d:"Profiles open to Dubai creators first. Join the waitlist and we'll invite you.",sample:"Here's what a profile looks like:",back:'Back'},
     ar:{city:'المدينة',lang:'اللغة',all:'الكل',market:'الأسواق',festival:'المهرجانات',trade:'المعارض التجارية',weekly:'كل أسبوع',now:'جارية الآن',pub:'فعالية عامة',meet:'قابل Islas',notpartner:'ليس شريكًا',
       beta:'ترجمة تجريبية. أسماء الفعاليات وتفاصيلها بالإنجليزية حاليًا.',
@@ -327,8 +326,8 @@ body.at-home nav.tabs{display:none}
       join:'انضم إلى قائمة الانتظار',notnow:'ليس الآن',soon:'قريبًا',savetxt:'حفظ الفعاليات متاح مع حسابك المجاني. انضم إلى قائمة الانتظار وسندعوك.',
       t_markets:'الأسواق',t_tools:'الأدوات',t_profile:'الملف',t_join:'انضم',inst_t:'أضف Islas Market إلى شاشتك الرئيسية',inst_ios:'اضغط مشاركة، ثم "إضافة إلى الشاشة الرئيسية".',inst_and:'افتحه كتطبيق من هاتفك مباشرة.',inst_btn:'تثبيت',
       suggest:'هل تريد قراءة التطبيق بـ{L}؟',sw:'تبديل',empty:'لا شيء هنا بعد. جرّب فلترًا آخر.',
-      tools_t:'أدوات مجانية',tools_s:'سعّر بشكل صحيح قبل يوم السوق. تفتح هذه الروابط أدوات Islas Tech.',calc:'حاسبة التكلفة والهامش',calc_d:'المكونات والهدر والتغليف والعمل. اعرف التكلفة الحقيقية لكل طبق.',
-      quote:'تطبيق عروض أسعار الفعاليات',quote_d:'حوّل رسالة العميل إلى ثلاثة عروض أسعار مبنية على تكاليفك الحقيقية.',open:'افتح ↗',
+      tools_t:'أدوات مجانية',tools_s:'سعّر بشكل صحيح قبل يوم السوق. تفتح هذه الروابط أدوات Islas Tech.',calc_d:'المكونات والهدر والتغليف والعمل. اعرف التكلفة الحقيقية لكل طبق.',
+      open:'افتح ↗',
       claim_t:'احجز ملفك كبائع',claim_d:'تفتح الملفات لصنّاع دبي أولًا. انضم إلى قائمة الانتظار وسندعوك.',sample:'هكذا يبدو الملف:',back:'رجوع'},
     tl:{city:'Lungsod',lang:'Wika',all:'Lahat',market:'Mga market',festival:'Mga festival',trade:'Trade show',weekly:'Linggu-linggo',now:'Bukas ngayon',pub:'Pampublikong event',meet:'Kitain ang Islas',notpartner:'Hindi partner',
       beta:'Beta na salin. Nasa Ingles muna ang pangalan at detalye ng mga event.',
@@ -337,8 +336,8 @@ body.at-home nav.tabs{display:none}
       join:'Sumali sa waitlist',notnow:'Mamaya na',soon:'Malapit na',savetxt:'Kasama ang pag-save ng event sa libre mong account. Sumali sa waitlist at iimbitahan ka namin.',
       t_markets:'Market',t_tools:'Tools',t_profile:'Profile',t_join:'Sumali',inst_t:'Idagdag ang Islas Market sa home screen mo',inst_ios:'I-tap ang Share, tapos "Add to Home Screen".',inst_and:'Buksan ito na parang app, mula sa phone mo.',inst_btn:'I-install',
       suggest:'Basahin ang app sa {L}?',sw:'Palitan',empty:'Wala pa dito. Subukan ang ibang filter.',
-      tools_t:'Libreng tools',tools_s:'Tamang presyo bago ang market day. Binubuksan nito ang Islas Tech tools.',calc:'Cost & Margin Calculator',calc_d:'Sangkap, sayang, packaging at labor. Alamin ang totoong gastos ng bawat ulam.',
-      quote:'Event Quote App',quote_d:'Gawing tatlong quote option ang mensahe ng customer, batay sa totoo mong gastos.',open:'Buksan ↗',
+      tools_t:'Libreng tools',tools_s:'Tamang presyo bago ang market day. Binubuksan nito ang Islas Tech tools.',calc_d:'Sangkap, sayang, packaging at labor. Alamin ang totoong gastos ng bawat ulam.',
+      open:'Buksan ↗',
       claim_t:'I-claim ang vendor profile mo',claim_d:'Unang bubuksan ang profiles sa mga creator sa Dubai. Sumali sa waitlist at iimbitahan ka namin.',sample:'Ganito ang itsura ng profile:',back:'Bumalik'},
     hi:{city:'शहर',lang:'भाषा',all:'सभी',market:'बाज़ार',festival:'उत्सव',trade:'ट्रेड शो',weekly:'हर हफ़्ते',now:'अभी चल रहा है',pub:'सार्वजनिक कार्यक्रम',meet:'Islas से मिलें',notpartner:'साझेदार नहीं',
       beta:'बीटा अनुवाद। कार्यक्रमों के नाम और विवरण अभी अंग्रेज़ी में हैं।',
@@ -347,8 +346,8 @@ body.at-home nav.tabs{display:none}
       join:'वेटलिस्ट से जुड़ें',notnow:'अभी नहीं',soon:'जल्द आ रहा है',savetxt:'कार्यक्रम सेव करना आपके मुफ़्त अकाउंट के साथ आएगा। वेटलिस्ट से जुड़ें, हम आपको बुलाएँगे।',
       t_markets:'बाज़ार',t_tools:'टूल्स',t_profile:'प्रोफ़ाइल',t_join:'जुड़ें',inst_t:'Islas Market को होम स्क्रीन पर जोड़ें',inst_ios:'Share दबाएँ, फिर "Add to Home Screen"।',inst_and:'इसे अपने फ़ोन से ऐप की तरह खोलें।',inst_btn:'इंस्टॉल करें',
       suggest:'ऐप {L} में पढ़ें?',sw:'बदलें',empty:'अभी यहाँ कुछ नहीं। कोई और फ़िल्टर आज़माएँ।',
-      tools_t:'मुफ़्त टूल्स',tools_s:'बाज़ार के दिन से पहले सही दाम तय करें। ये Islas Tech के टूल खोलते हैं।',calc:'लागत और मार्जिन कैलकुलेटर',calc_d:'सामग्री, बर्बादी, पैकेजिंग और मेहनत। हर डिश की असली लागत देखें।',
-      quote:'इवेंट कोटेशन ऐप',quote_d:'ग्राहक के संदेश को आपकी असली लागत पर बने तीन कोटेशन में बदलें।',open:'खोलें ↗',
+      tools_t:'मुफ़्त टूल्स',tools_s:'बाज़ार के दिन से पहले सही दाम तय करें। ये Islas Tech के टूल खोलते हैं।',calc_d:'सामग्री, बर्बादी, पैकेजिंग और मेहनत। हर डिश की असली लागत देखें।',
+      open:'खोलें ↗',
       claim_t:'अपनी विक्रेता प्रोफ़ाइल लें',claim_d:'प्रोफ़ाइल पहले दुबई के क्रिएटर्स के लिए खुलेंगी। वेटलिस्ट से जुड़ें, हम आपको बुलाएँगे।',sample:'प्रोफ़ाइल ऐसी दिखती है:',back:'वापस'},
     ru:{city:'Город',lang:'Язык',all:'Все',market:'Рынки',festival:'Фестивали',trade:'Выставки',weekly:'Каждую неделю',now:'Идёт сейчас',pub:'Открытое событие',meet:'Встреча с Islas',notpartner:'Не партнёр',
       beta:'Бета-перевод. Названия и детали событий пока на английском.',
@@ -357,8 +356,8 @@ body.at-home nav.tabs{display:none}
       join:'Встать в лист ожидания',notnow:'Не сейчас',soon:'Скоро',savetxt:'Сохранение событий появится в вашем бесплатном аккаунте. Встаньте в лист ожидания, и мы вас пригласим.',
       t_markets:'Рынки',t_tools:'Инструменты',t_profile:'Профиль',t_join:'Вступить',inst_t:'Добавьте Islas Market на главный экран',inst_ios:'Нажмите «Поделиться», затем «На экран „Домой“».',inst_and:'Открывайте как приложение прямо с телефона.',inst_btn:'Установить',
       suggest:'Открыть приложение на языке: {L}?',sw:'Сменить',empty:'Пока пусто. Попробуйте другой фильтр.',
-      tools_t:'Бесплатные инструменты',tools_s:'Назначьте правильную цену до дня ярмарки. Ссылки открывают инструменты Islas Tech.',calc:'Калькулятор себестоимости и маржи',calc_d:'Ингредиенты, потери, упаковка и труд. Реальная себестоимость каждого блюда.',
-      quote:'Сметы на мероприятия',quote_d:'Превратите сообщение клиента в три варианта сметы на основе ваших реальных затрат.',open:'Открыть ↗',
+      tools_t:'Бесплатные инструменты',tools_s:'Назначьте правильную цену до дня ярмарки. Ссылки открывают инструменты Islas Tech.',calc_d:'Ингредиенты, потери, упаковка и труд. Реальная себестоимость каждого блюда.',
+      open:'Открыть ↗',
       claim_t:'Получите профиль продавца',claim_d:'Профили сначала откроются для авторов из Дубая. Встаньте в лист ожидания, и мы вас пригласим.',sample:'Так выглядит профиль:',back:'Назад'},
     fr:{city:'Ville',lang:'Langue',all:'Tout',market:'Marchés',festival:'Festivals',trade:'Salons pros',weekly:'Chaque semaine',now:'En ce moment',pub:'Événement public',meet:'Rencontrez Islas',notpartner:'Pas un partenaire',
       beta:"Traduction bêta. Les noms et détails des événements restent en anglais pour l'instant.",
@@ -367,8 +366,8 @@ body.at-home nav.tabs{display:none}
       join:"Rejoindre la liste d'attente",notnow:'Plus tard',soon:'Bientôt',savetxt:"L'enregistrement arrive avec votre compte gratuit. Rejoignez la liste d'attente et nous vous inviterons.",
       t_markets:'Marchés',t_tools:'Outils',t_profile:'Profil',t_join:'Rejoindre',inst_t:"Ajoutez Islas Market à votre écran d'accueil",inst_ios:"Touchez Partager, puis « Sur l'écran d'accueil ».",inst_and:'Ouvrez-le comme une appli, depuis votre téléphone.',inst_btn:'Installer',
       suggest:"Lire l'appli en {L} ?",sw:'Changer',empty:"Rien ici pour l'instant. Essayez un autre filtre.",
-      tools_t:'Outils gratuits',tools_s:'Fixez le bon prix avant le jour du marché. Ces liens ouvrent les outils Islas Tech.',calc:'Calculateur de coût et de marge',calc_d:"Ingrédients, pertes, emballage et main-d'œuvre. Le vrai coût de chaque plat.",
-      quote:'Appli de devis événementiel',quote_d:"Transformez le message d'un client en trois devis basés sur vos vrais coûts.",open:'Ouvrir ↗',
+      tools_t:'Outils gratuits',tools_s:'Fixez le bon prix avant le jour du marché. Ces liens ouvrent les outils Islas Tech.',calc_d:"Ingrédients, pertes, emballage et main-d'œuvre. Le vrai coût de chaque plat.",
+      open:'Ouvrir ↗',
       claim_t:'Réclamez votre profil vendeur',claim_d:"Les profils ouvrent d'abord aux créateurs de Dubaï. Rejoignez la liste d'attente et nous vous inviterons.",sample:'Voici à quoi ressemble un profil :',back:'Retour'},
     zh:{city:'城市',lang:'语言',all:'全部',market:'市集',festival:'节庆',trade:'展会',weekly:'每周',now:'正在进行',pub:'公开活动',meet:'与 Islas 见面',notpartner:'非合作方',
       beta:'测试版翻译。活动名称和详情暂为英文。',
@@ -377,8 +376,8 @@ body.at-home nav.tabs{display:none}
       join:'加入候补名单',notnow:'以后再说',soon:'即将推出',savetxt:'收藏活动功能将随免费账户推出。加入候补名单，我们会邀请你。',
       t_markets:'市集',t_tools:'工具',t_profile:'主页',t_join:'加入',inst_t:'将 Islas Market 添加到主屏幕',inst_ios:'点按“分享”，然后选择“添加到主屏幕”。',inst_and:'在手机上像应用一样打开。',inst_btn:'安装',
       suggest:'用{L}浏览应用？',sw:'切换',empty:'这里暂时没有内容。试试其他筛选。',
-      tools_t:'免费工具',tools_s:'市集日前定好价格。这些链接打开 Islas Tech 工具。',calc:'成本与利润计算器',calc_d:'食材、损耗、包装和人工。看清每道菜的真实成本。',
-      quote:'活动报价应用',quote_d:'把客户的消息变成基于真实成本的三个报价方案。',open:'打开 ↗',
+      tools_t:'免费工具',tools_s:'市集日前定好价格。这些链接打开 Islas Tech 工具。',calc_d:'食材、损耗、包装和人工。看清每道菜的真实成本。',
+      open:'打开 ↗',
       claim_t:'领取你的摊主主页',claim_d:'主页将首先向迪拜创作者开放。加入候补名单，我们会邀请你。',sample:'主页示例：',back:'返回'}
   };
 
@@ -451,8 +450,8 @@ body.at-home nav.tabs{display:none}
       join:'Unirse a la lista de espera',notnow:'Ahora no',soon:'Próximamente',savetxt:'Guardar eventos llegará con tu cuenta gratuita. Únete a la lista de espera y te invitaremos.',
       t_markets:'Mercados',t_tools:'Herramientas',t_profile:'Perfiles',t_join:'Unirse',inst_t:'Añade Islas Market a tu pantalla de inicio',inst_ios:'Toca Compartir y luego «Añadir a pantalla de inicio».',inst_and:'Ábrela como una app, desde tu móvil.',inst_btn:'Instalar',
       suggest:'¿Ver la app en {L}?',sw:'Cambiar',empty:'Aún no hay nada. Prueba otro filtro.',
-      tools_t:'Herramientas gratis',tools_s:'Pon el precio correcto antes del día de mercado. Estas abren las herramientas de Islas Tech.',calc:'Calculadora de coste y margen',calc_d:'Ingredientes, mermas, envases y mano de obra. El coste real de cada plato.',
-      quote:'App de presupuestos para eventos',quote_d:'Convierte el mensaje de un cliente en tres presupuestos basados en tus costes reales.',open:'Abrir ↗',back:'Atrás',
+      tools_t:'Herramientas gratis',tools_s:'Pon el precio correcto antes del día de mercado. Estas abren las herramientas de Islas Tech.',calc_d:'Ingredientes, mermas, envases y mano de obra. El coste real de cada plato.',
+      open:'Abrir ↗',back:'Atrás',
       weekend:'Este fin de semana',saved:'Guardados',nearme:'Cerca de mí',locating:'Buscando tu ciudad…',nogeo:'No pudimos obtener tu ubicación. Elige una ciudad arriba.',saveOn:'Guardado ✓',cal:'Añadir al calendario',
       p_hi:'Bienvenido a Islas Market en {E}',p_sub:'Regístrate gratis y gira la ruleta. Cada giro gana algo.',f_name:'Tu nombre',f_email:'Correo electrónico',f_city:'Ciudad',f_go:'Regístrate gratis',
       e_name:'Añade tu nombre para saber a quién buscar.',e_email:'Revisa tu correo. Debe ser como name@example.com.',e_consent:'Marca la casilla para que podamos escribirte.',
@@ -468,8 +467,8 @@ body.at-home nav.tabs{display:none}
       join:'Auf die Warteliste',notnow:'Nicht jetzt',soon:'Bald verfügbar',savetxt:'Speichern gibt es mit deinem kostenlosen Konto. Trag dich in die Warteliste ein und wir laden dich ein.',
       t_markets:'Märkte',t_tools:'Tools',t_profile:'Profile',t_join:'Mitmachen',inst_t:'Islas Market zum Startbildschirm hinzufügen',inst_ios:'Tippe auf Teilen, dann „Zum Home-Bildschirm“.',inst_and:'Öffne es wie eine App, direkt vom Handy.',inst_btn:'Installieren',
       suggest:'App auf {L} anzeigen?',sw:'Wechseln',empty:'Noch nichts hier. Probier einen anderen Filter.',
-      tools_t:'Kostenlose Tools',tools_s:'Den richtigen Preis vor dem Markttag finden. Diese Links öffnen die Islas-Tech-Tools.',calc:'Kosten- und Margenrechner',calc_d:'Zutaten, Schwund, Verpackung und Arbeit. Die echten Kosten jedes Gerichts.',
-      quote:'Angebots-App für Events',quote_d:'Mach aus der Nachricht eines Kunden drei Angebote auf Basis deiner echten Kosten.',open:'Öffnen ↗',back:'Zurück',
+      tools_t:'Kostenlose Tools',tools_s:'Den richtigen Preis vor dem Markttag finden. Diese Links öffnen die Islas-Tech-Tools.',calc_d:'Zutaten, Schwund, Verpackung und Arbeit. Die echten Kosten jedes Gerichts.',
+      open:'Öffnen ↗',back:'Zurück',
       weekend:'Dieses Wochenende',saved:'Gespeichert',nearme:'In meiner Nähe',locating:'Suche deine Stadt…',nogeo:'Standort nicht verfügbar. Wähle oben eine Stadt.',saveOn:'Gespeichert ✓',cal:'Zum Kalender hinzufügen',
       p_hi:'Willkommen bei Islas Market auf der {E}',p_sub:'Kostenlos anmelden, dann am Glücksrad drehen. Jeder Dreh gewinnt.',f_name:'Dein Name',f_email:'E-Mail',f_city:'Stadt',f_go:'Kostenlos anmelden',
       e_name:'Gib deinen Namen an, damit wir wissen, wen wir suchen.',e_email:'Prüfe deine E-Mail. Sie sollte so aussehen: name@example.com.',e_consent:'Setz das Häkchen, damit wir dir schreiben dürfen.',
@@ -485,8 +484,8 @@ body.at-home nav.tabs{display:none}
       join:"Iscriviti alla lista d'attesa",notnow:'Non ora',soon:'In arrivo',savetxt:"Il salvataggio arriva con il tuo account gratuito. Iscriviti alla lista d'attesa e ti inviteremo.",
       t_markets:'Mercati',t_tools:'Strumenti',t_profile:'Profili',t_join:'Iscriviti',inst_t:'Aggiungi Islas Market alla schermata Home',inst_ios:'Tocca Condividi, poi «Aggiungi alla schermata Home».',inst_and:"Aprila come un'app, dal tuo telefono.",inst_btn:'Installa',
       suggest:"Vedere l'app in {L}?",sw:'Cambia',empty:'Ancora niente qui. Prova un altro filtro.',
-      tools_t:'Strumenti gratuiti',tools_s:'Fissa il prezzo giusto prima del giorno di mercato. Questi link aprono gli strumenti Islas Tech.',calc:'Calcolatore di costi e margini',calc_d:'Ingredienti, scarti, imballaggi e manodopera. Il costo reale di ogni piatto.',
-      quote:'App preventivi per eventi',quote_d:'Trasforma il messaggio di un cliente in tre preventivi basati sui tuoi costi reali.',open:'Apri ↗',back:'Indietro',
+      tools_t:'Strumenti gratuiti',tools_s:'Fissa il prezzo giusto prima del giorno di mercato. Questi link aprono gli strumenti Islas Tech.',calc_d:'Ingredienti, scarti, imballaggi e manodopera. Il costo reale di ogni piatto.',
+      open:'Apri ↗',back:'Indietro',
       weekend:'Questo weekend',saved:'Salvati',nearme:'Vicino a me',locating:'Cerco la tua città…',nogeo:'Impossibile trovare la tua posizione. Scegli una città in alto.',saveOn:'Salvato ✓',cal:'Aggiungi al calendario',
       p_hi:'Benvenuto da Islas Market a {E}',p_sub:'Iscriviti gratis, poi gira la ruota. Ogni giro vince qualcosa.',f_name:'Il tuo nome',f_email:'Email',f_city:'Città',f_go:'Iscriviti gratis',
       e_name:'Aggiungi il tuo nome così sappiamo chi cercare.',e_email:"Controlla l'email. Deve essere tipo name@example.com.",e_consent:'Spunta la casella così possiamo scriverti.',
@@ -502,8 +501,8 @@ body.at-home nav.tabs{display:none}
       join:'ウェイトリストに登録',notnow:'今はしない',soon:'近日公開',savetxt:'イベントの保存は無料アカウントで使えるようになります。ウェイトリストに登録すると招待をお送りします。',
       t_markets:'マーケット',t_tools:'ツール',t_profile:'プロフィール',t_join:'登録',inst_t:'Islas Marketをホーム画面に追加',inst_ios:'共有をタップし、「ホーム画面に追加」を選んでください。',inst_and:'スマホからアプリのように開けます。',inst_btn:'インストール',
       suggest:'{L}で表示しますか？',sw:'切り替え',empty:'まだ何もありません。別のフィルターをお試しください。',
-      tools_t:'無料ツール',tools_s:'マーケット当日の前に適正価格を決めましょう。Islas Techのツールが開きます。',calc:'原価・利益率計算ツール',calc_d:'材料、ロス、包装、人件費。一皿ごとの本当の原価がわかります。',
-      quote:'イベント見積もりアプリ',quote_d:'お客様のメッセージを、実際の原価にもとづく3つの見積もり案に変えます。',open:'開く ↗',back:'戻る',
+      tools_t:'無料ツール',tools_s:'マーケット当日の前に適正価格を決めましょう。Islas Techのツールが開きます。',calc_d:'材料、ロス、包装、人件費。一皿ごとの本当の原価がわかります。',
+      open:'開く ↗',back:'戻る',
       weekend:'今週末',saved:'保存済み',nearme:'現在地の近く',locating:'都市を探しています…',nogeo:'現在地を取得できませんでした。上で都市を選んでください。',saveOn:'保存しました ✓',cal:'カレンダーに追加',
       p_hi:'{E}のIslas Marketへようこそ',p_sub:'無料で登録して、ルーレットを回しましょう。毎回何かが当たります。',f_name:'お名前',f_email:'メールアドレス',f_city:'都市',f_go:'無料で登録',
       e_name:'お名前を入力してください。',e_email:'メールアドレスをご確認ください。例：name@example.com',e_consent:'メールをお送りするため、チェックを入れてください。',
@@ -519,8 +518,8 @@ body.at-home nav.tabs{display:none}
       join:'대기자 명단 등록',notnow:'나중에',soon:'곧 제공',savetxt:'행사 저장은 무료 계정과 함께 제공됩니다. 대기자 명단에 등록하시면 초대해 드릴게요.',
       t_markets:'마켓',t_tools:'도구',t_profile:'프로필',t_join:'등록',inst_t:'Islas Market을 홈 화면에 추가하세요',inst_ios:'공유를 누른 다음 "홈 화면에 추가"를 선택하세요.',inst_and:'휴대폰에서 앱처럼 바로 열 수 있어요.',inst_btn:'설치',
       suggest:'{L}(으)로 보시겠어요?',sw:'변경',empty:'아직 아무것도 없어요. 다른 필터를 선택해 보세요.',
-      tools_t:'무료 도구',tools_s:'마켓 당일 전에 가격을 제대로 정하세요. Islas Tech 도구가 열립니다.',calc:'원가·마진 계산기',calc_d:'재료, 손실, 포장, 인건비까지. 메뉴별 실제 원가를 확인하세요.',
-      quote:'행사 견적 앱',quote_d:'고객 메시지를 실제 원가에 기반한 견적 세 가지로 바꿔 줍니다.',open:'열기 ↗',back:'뒤로',
+      tools_t:'무료 도구',tools_s:'마켓 당일 전에 가격을 제대로 정하세요. Islas Tech 도구가 열립니다.',calc_d:'재료, 손실, 포장, 인건비까지. 메뉴별 실제 원가를 확인하세요.',
+      open:'열기 ↗',back:'뒤로',
       weekend:'이번 주말',saved:'저장됨',nearme:'내 주변',locating:'도시를 찾는 중…',nogeo:'위치를 가져올 수 없어요. 위에서 도시를 선택하세요.',saveOn:'저장됨 ✓',cal:'캘린더에 추가',
       p_hi:'{E}의 Islas Market에 오신 것을 환영합니다',p_sub:'무료로 가입하고 룰렛을 돌리세요. 매번 무언가에 당첨돼요.',f_name:'이름',f_email:'이메일',f_city:'도시',f_go:'무료 가입',
       e_name:'누구를 찾아야 할지 알 수 있도록 이름을 입력하세요.',e_email:'이메일을 확인하세요. name@example.com 형식이어야 해요.',e_consent:'이메일을 보내 드릴 수 있도록 체크해 주세요.',
@@ -548,6 +547,23 @@ body.at-home nav.tabs{display:none}
     ko:{cost_t:'메뉴 원가를 무료로 계산하세요',cost_s:'메뉴별 원가를 확인하고, 아래에서 다음 마켓을 찾아보세요.'}
   };
   Object.keys(TC).forEach(function(k){ if (T[k]) Object.keys(TC[k]).forEach(function(x){ T[k][x] = TC[k][x]; }); });
+
+  /* ---------- One free Islas Tech app (replaces the two tool cards; beta outside English) ---------- */
+  var TA = {
+    en:{"tools_t": "The Islas Tech app (free)", "tools_s": "Price it right before market day. Free to use today (early version).", "app_t": "Cost your menu free in the Islas Tech app", "app_open": "Open the Islas Tech app (free) ↗"},
+    ar:{"tools_t": "تطبيق Islas Tech (مجاني)", "tools_s": "سعّر بشكل صحيح قبل يوم السوق. مجاني للاستخدام اليوم (نسخة أولى).", "app_t": "احسب تكلفة قائمتك مجانًا في تطبيق Islas Tech", "app_open": "افتح تطبيق Islas Tech (مجاني) ↗"},
+    tl:{"tools_t": "Ang Islas Tech app (libre)", "tools_s": "Tamang presyo bago ang market day. Libreng gamitin ngayon (maagang bersyon).", "app_t": "I-cost ang menu mo nang libre sa Islas Tech app", "app_open": "Buksan ang Islas Tech app (libre) ↗"},
+    hi:{"tools_t": "Islas Tech ऐप (मुफ़्त)", "tools_s": "बाज़ार के दिन से पहले सही दाम तय करें। आज से मुफ़्त में इस्तेमाल करें (शुरुआती वर्ज़न)।", "app_t": "Islas Tech ऐप में अपने मेन्यू की लागत मुफ़्त में निकालें", "app_open": "Islas Tech ऐप खोलें (मुफ़्त) ↗"},
+    ru:{"tools_t": "Приложение Islas Tech (бесплатно)", "tools_s": "Назначьте верную цену до дня ярмарки. Уже можно пользоваться бесплатно (ранняя версия).", "app_t": "Посчитайте себестоимость меню бесплатно в приложении Islas Tech", "app_open": "Открыть приложение Islas Tech (бесплатно) ↗"},
+    fr:{"tools_t": "L’app Islas Tech (gratuite)", "tools_s": "Fixez le bon prix avant le jour du marché. Gratuite dès aujourd’hui (première version).", "app_t": "Calculez le coût de votre menu gratuitement dans l’app Islas Tech", "app_open": "Ouvrir l’app Islas Tech (gratuite) ↗"},
+    zh:{"tools_t": "Islas Tech 应用（免费）", "tools_s": "市集日之前定好价格。现在即可免费使用（早期版本）。", "app_t": "在 Islas Tech 应用中免费计算菜单成本", "app_open": "打开 Islas Tech 应用（免费）↗"},
+    es:{"tools_t": "La app de Islas Tech (gratis)", "tools_s": "Pon el precio justo antes del día de mercado. Gratis desde hoy (versión inicial).", "app_t": "Calcula el coste de tu menú gratis en la app de Islas Tech", "app_open": "Abrir la app de Islas Tech (gratis) ↗"},
+    de:{"tools_t": "Die Islas Tech App (kostenlos)", "tools_s": "Kalkuliere richtig vor dem Markttag. Ab heute kostenlos nutzbar (frühe Version).", "app_t": "Kalkuliere dein Menü kostenlos in der Islas Tech App", "app_open": "Islas Tech App öffnen (kostenlos) ↗"},
+    it:{"tools_t": "L’app Islas Tech (gratis)", "tools_s": "Fissa il prezzo giusto prima del giorno di mercato. Gratis da oggi (prima versione).", "app_t": "Calcola il costo del tuo menù gratis nell’app Islas Tech", "app_open": "Apri l’app Islas Tech (gratis) ↗"},
+    ja:{"tools_t": "Islas Tech アプリ（無料）", "tools_s": "マーケット当日の前に、正しい価格を決めましょう。今日から無料で使えます（初期版）。", "app_t": "Islas Tech アプリでメニューの原価を無料で計算", "app_open": "Islas Tech アプリを開く（無料）↗"},
+    ko:{"tools_t": "Islas Tech 앱 (무료)", "tools_s": "마켓 날 전에 가격을 제대로 정하세요. 오늘부터 무료로 쓸 수 있어요 (초기 버전).", "app_t": "Islas Tech 앱에서 메뉴 원가를 무료로 계산하세요", "app_open": "Islas Tech 앱 열기 (무료) ↗"}
+  };
+  Object.keys(TA).forEach(function(k){ if (T[k]) Object.keys(TA[k]).forEach(function(x){ T[k][x] = TA[k][x]; }); });
 
   /* ---------- Home question + side menu strings (non-English = beta) ---------- */
   var TH = {
@@ -1010,7 +1026,7 @@ body.at-home nav.tabs{display:none}
       '<label>'+esc(t('f_city'))+'<input type="text" name="city" value="'+esc(defCity)+'" autocomplete="address-level2"></label>'+
       '<label class="check"><input type="checkbox" name="consent"><span dir="ltr">'+esc(CONSENT_TEXT)+'</span></label>'+
       '<div class="err" aria-live="polite"></div><button class="cta" type="submit">'+esc(goLabel)+'</button></form>'+
-      '<p class="fine" style="margin:0" dir="ltr">We only use your details to tell you about Islas Market and early access. We never sell them. Email <a href="mailto:info@islastech.tech">info@islastech.tech</a> to be removed.</p>';
+      '<p class="fine" style="margin:0" dir="ltr">We only use your details to tell you about Islas Market and early access. We never sell them. Email <a href="mailto:info@islastech.tech">info@islastech.tech</a> to be removed. <a href="/#privacy">Privacy</a></p>';
   }
   function readSignup(f){
     var v = { name:f.name.value.trim(), email:f.email.value.trim(), city:f.city.value.trim(), consent:f.consent.checked }, err = f.querySelector('.err');
@@ -1233,7 +1249,7 @@ body.at-home nav.tabs{display:none}
       '<label>Website (optional)<input type="text" name="web" inputmode="url" placeholder="https://"></label>'+
       '<label class="check"><input type="checkbox" name="consent"><span>'+esc(CONSENT_TEXT)+'</span></label>'+
       '<div class="err" aria-live="polite"></div><button class="cta" type="submit">Send for review</button></form>'+
-      '<p class="fine" style="margin:0">We check every profile before it goes live.</p>'+'<p class="fine" style="margin:0" dir="ltr">We only use your details to tell you about Islas Market and early access. We never sell them. Email <a href="mailto:info@islastech.tech">info@islastech.tech</a> to be removed.</p>';
+      '<p class="fine" style="margin:0">We check every profile before it goes live.</p>'+'<p class="fine" style="margin:0" dir="ltr">We only use your details to tell you about Islas Market and early access. We never sell them. Email <a href="mailto:info@islastech.tech">info@islastech.tech</a> to be removed. <a href="/#privacy">Privacy</a></p>';
     show('create');
     var f = $('cForm');
     f.onsubmit = function(ev){
@@ -1278,7 +1294,7 @@ body.at-home nav.tabs{display:none}
       '<label>Website or catalog link (optional)<input type="text" name="web" inputmode="url" placeholder="https://"></label>'+
       '<label class="check"><input type="checkbox" name="consent"><span>'+esc(CONSENT_TEXT)+'</span></label>'+
       '<div class="err" aria-live="polite"></div><button class="cta" type="submit">Send for review</button></form>'+
-      '<p class="fine" style="margin:0">We check every profile before it goes live.</p>'+'<p class="fine" style="margin:0" dir="ltr">We only use your details to tell you about Islas Market and early access. We never sell them. Email <a href="mailto:info@islastech.tech">info@islastech.tech</a> to be removed.</p>';
+      '<p class="fine" style="margin:0">We check every profile before it goes live.</p>'+'<p class="fine" style="margin:0" dir="ltr">We only use your details to tell you about Islas Market and early access. We never sell them. Email <a href="mailto:info@islastech.tech">info@islastech.tech</a> to be removed. <a href="/#privacy">Privacy</a></p>';
     show('create');
     var f = $('sForm');
     f.onsubmit = function(ev){
