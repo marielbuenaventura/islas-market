@@ -54,6 +54,13 @@ main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .title{font-family:var(--display);font-size:1.5rem;margin:4px 0 0;font-weight:650}
 .tool{display:grid;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:var(--ink)}
 .tool b{font-size:1.02rem}.tool span{font-size:.88rem;color:var(--soft)}.tool i{font-style:normal;font-size:.88rem;font-weight:600;color:var(--lagoon)}
+.costlink{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--mango);color:var(--ink);border-radius:16px;padding:14px 16px;text-decoration:none}
+.costlink .ic{width:40px;height:40px;border-radius:12px;background:var(--deep);color:var(--sand);display:grid;place-items:center;flex:none}
+.costlink .ic svg{width:22px;height:22px}
+.costlink b{display:block;font-family:var(--display);font-size:1.12rem;font-weight:650;line-height:1.2}
+.costlink span{display:block;font-size:.85rem;opacity:.85}
+.costlink i{font-style:normal;font-weight:700;font-size:1.3rem}
+[dir="rtl"] .costlink i{transform:scaleX(-1)}
 .prof{display:flex;gap:14px;align-items:center}
 .avatar{width:64px;height:64px;border-radius:50%;background:var(--coral);color:var(--sand);display:grid;place-items:center;font-family:var(--display);font-size:1.6rem;flex:none}
 .row{display:grid;grid-template-columns:1fr auto auto;gap:12px;font-size:.9rem;padding:6px 0;border-bottom:1px solid #F0E8DA;font-variant-numeric:tabular-nums}
@@ -134,6 +141,7 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
       <button type="button" id="installBtn" class="chip" hidden data-i="inst_btn">Install</button>
       <button type="button" id="installClose" aria-label="Dismiss">×</button>
     </div>
+    <a class="costlink" id="costLink" href="https://www.islastech.tech/try/dish-cost.html" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg></span><span><b data-i="cost_t">Cost your menu free</b><span data-i="cost_s">Know what every dish costs. Then find your next market below.</span></span><i aria-hidden="true">→</i></a>
     <div class="cityhead"><h2 class="title" id="cityName">Dubai</h2><span class="native" id="cityNative"></span></div>
     <div class="chips" role="group" aria-label="Filter">
       <button class="chip" type="button" data-f="all" aria-pressed="true" data-i="all">All</button>
@@ -418,6 +426,23 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
       follow:'팔로우',following:'팔로잉',followNote:'미리보기: 계정이 열리기 전까지 팔로우는 이 휴대폰에 저장됩니다.',mypass:'내 패스',demo:'데모 모드: 아무것도 전송되지 않습니다.',ended:'이 행사는 종료되었습니다. 방문해 주셔서 감사합니다!',atEvent:'{E}에 계시네요',open2:'내 패스 열기'}
   };
   Object.keys(T3).forEach(function(k){ T[k] = T3[k]; });
+
+  /* ---------- "Cost your menu" link to the free Islas Tech calculator (beta outside English) ---------- */
+  var TC = {
+    en:{cost_t:'Cost your menu free',cost_s:'Know what every dish costs. Then find your next market below.'},
+    ar:{cost_t:'احسب تكلفة قائمتك مجانًا',cost_s:'اعرف تكلفة كل طبق. ثم اعثر على سوقك التالي في الأسفل.'},
+    tl:{cost_t:'I-cost ang menu mo, libre',cost_s:'Alamin ang gastos ng bawat ulam. Tapos hanapin ang susunod mong market sa ibaba.'},
+    hi:{cost_t:'अपने मेन्यू की लागत मुफ़्त में निकालें',cost_s:'हर डिश की लागत जानें। फिर नीचे अपना अगला बाज़ार खोजें।'},
+    ru:{cost_t:'Посчитайте себестоимость меню бесплатно',cost_s:'Узнайте, сколько стоит каждое блюдо. А ниже найдите свою следующую ярмарку.'},
+    fr:{cost_t:'Calculez le coût de votre menu, gratuit',cost_s:'Sachez ce que coûte chaque plat. Puis trouvez votre prochain marché plus bas.'},
+    zh:{cost_t:'免费计算菜单成本',cost_s:'算清每道菜的成本。再在下方找到你的下一个市集。'},
+    es:{cost_t:'Calcula el coste de tu menú gratis',cost_s:'Sabe cuánto cuesta cada plato. Luego encuentra tu próximo mercado abajo.'},
+    de:{cost_t:'Kalkuliere dein Menü kostenlos',cost_s:'Wisse, was jedes Gericht kostet. Dann finde unten deinen nächsten Markt.'},
+    it:{cost_t:'Calcola il costo del tuo menù, gratis',cost_s:'Scopri quanto costa ogni piatto. Poi trova qui sotto il tuo prossimo mercato.'},
+    ja:{cost_t:'メニューの原価を無料で計算',cost_s:'一皿ごとの原価がわかります。次のマーケットは下で探せます。'},
+    ko:{cost_t:'메뉴 원가를 무료로 계산하세요',cost_s:'메뉴별 원가를 확인하고, 아래에서 다음 마켓을 찾아보세요.'}
+  };
+  Object.keys(TC).forEach(function(k){ if (T[k]) Object.keys(TC[k]).forEach(function(x){ T[k][x] = TC[k][x]; }); });
 
 
   /* ---------- Cities: big visitor cities, one per language ---------- */
