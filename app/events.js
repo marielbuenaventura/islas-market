@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "events": [
   {
    "id": "ens",
@@ -316,10 +316,10 @@ window.ISLAS_EVENTS = {
    "type": "market",
    "start": "2026-11-27",
    "end": "2026-12-06",
-   "title": "One of a Kind Christmas Show",
+   "title": "One of a Kind Winter Show",
    "where": "Enercare Centre, Exhibition Place",
-   "about": "Big makers' show with artisans and food producers.",
-   "src": "https://toronto.christmas/toronto-christmas-markets/"
+   "about": "Big makers' show with 800+ vendors, including emerging makers.",
+   "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto"
   },
   {
    "id": "liwa",
@@ -688,6 +688,245 @@ window.ISLAS_EVENTS = {
    "entry": "Park entry AED 5",
    "about": "Big outdoor community flea market.",
    "src": "https://dubai-fleamarket.com/events/"
+  },
+  {
+   "id": "dxbfarmers",
+   "city": "dubai",
+   "type": "market",
+   "weekly": [
+    6,
+    0
+   ],
+   "start": "2026-11-28",
+   "end": "2027-01-31",
+   "title": "Dubai Farmers' Market",
+   "where": "Quranic Park, Al Khawaneej",
+   "when": "Every Sat & Sun, Nov 28, 2026 – Jan 31, 2027",
+   "about": "Emirati farmers and local businesses selling home-grown produce, with family activities.",
+   "src": "https://www.khaleejtimes.com/uae/dubai-farmers-market-quranic-park-november-28"
+  },
+  {
+   "id": "freej-nadalsheba",
+   "city": "dubai",
+   "type": "market",
+   "start": "2026-12-11",
+   "end": "2026-12-20",
+   "title": "Souk Al Freej (Nad Al Sheba)",
+   "where": "Nad Al Sheba Rose Garden",
+   "hours": "Daily 4:30pm–10pm",
+   "about": "Community market with homemade food, crafts and small local brands.",
+   "src": "https://www.khaleejtimes.com/uae/registration-now-open-souk-al-freej-community-market-2026"
+  },
+  {
+   "id": "freej-barsha",
+   "city": "dubai",
+   "type": "market",
+   "start": "2026-12-25",
+   "end": "2027-01-03",
+   "title": "Souk Al Freej (Al Barsha)",
+   "where": "Al Barsha Pond Park",
+   "hours": "Daily 4:30pm–10pm",
+   "about": "Community market with homemade food, crafts and small local brands.",
+   "src": "https://www.khaleejtimes.com/uae/registration-now-open-souk-al-freej-community-market-2026"
+  },
+  {
+   "id": "freej-warqa",
+   "city": "dubai",
+   "type": "market",
+   "start": "2027-01-08",
+   "end": "2027-01-17",
+   "title": "Souk Al Freej (Al Warqa)",
+   "where": "Al Warqa Park",
+   "hours": "Daily 4:30pm–10pm",
+   "about": "Community market with homemade food, crafts and small local brands.",
+   "src": "https://www.khaleejtimes.com/uae/registration-now-open-souk-al-freej-community-market-2026"
+  },
+  {
+   "id": "torontomade",
+   "city": "toronto",
+   "type": "market",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "title": "Toronto Made Holiday Market",
+   "where": "Daniels Spectrum, 585 Dundas St E",
+   "hours": "11am–7pm",
+   "entry": "Free (Eventbrite ticket)",
+   "about": "75+ local makers and small businesses with handmade gifts.",
+   "src": "https://www.destinationtoronto.com/events/toronto-made-holiday-market-6af4e1009bbe5c76ab206db4"
+  },
+  {
+   "id": "evergreen",
+   "city": "toronto",
+   "type": "market",
+   "weekly": [
+    0
+   ],
+   "start": "2026-11-29",
+   "end": "2026-12-20",
+   "title": "Evergreen Winter Market",
+   "where": "Evergreen Brick Works, 550 Bayview Ave",
+   "when": "Sundays, Nov 29 – Dec 20, 2026",
+   "hours": "11am–5pm",
+   "entry": "Pay what you can (suggested $5, $20 per family)",
+   "about": "Sunday market with artisan and vintage vendors, holiday food, workshops and music.",
+   "src": "https://ma.to/event/evergreens-winter-market-13-dec-2026"
+  },
+  {
+   "id": "harbourfrost",
+   "city": "toronto",
+   "type": "festival",
+   "start": "2026-11-20",
+   "end": "2026-12-20",
+   "title": "HarbourFrost",
+   "where": "Harbourfront Centre",
+   "when": "Fri–Sun, Nov 20 – Dec 20, 2026",
+   "about": "Waterfront winter festival with a vendor marketplace and a Maker's Market.",
+   "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto"
+  },
+  {
+   "id": "stackt",
+   "city": "toronto",
+   "type": "market",
+   "start": "2026-11-13",
+   "end": "2027-01-03",
+   "title": "STACKT Holiday Hills",
+   "where": "STACKT Market, King West",
+   "about": "Holiday shopping from independent retailers, with lights, music and drinks.",
+   "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto"
+  },
+  {
+   "id": "sankofa",
+   "city": "toronto",
+   "type": "market",
+   "start": "2026-12-10",
+   "end": "2026-12-20",
+   "title": "Holiday Fair in the Square",
+   "where": "Sankofa Square (Yonge & Dundas)",
+   "when": "Dec 10–20, 2026 (closed Dec 14)",
+   "about": "Indie holiday marketplace with live music, drinks and snacks.",
+   "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto"
+  },
+  {
+   "id": "ritzmkt",
+   "city": "toronto",
+   "type": "market",
+   "start": "2026-11-05",
+   "end": "2026-12-30",
+   "title": "Ritz-Carlton Holiday Market",
+   "where": "The Ritz-Carlton, Entertainment District",
+   "about": "European-style festive market with makers, seasonal sweets and firepits.",
+   "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto"
+  },
+  {
+   "id": "joykids",
+   "city": "kualalumpur",
+   "type": "market",
+   "start": "2026-12-05",
+   "end": "2026-12-05",
+   "title": "JoyKids Christmas Charity Bazaar",
+   "where": "The Club by M (Olympia Hall), Petaling Jaya",
+   "hours": "9am–1pm",
+   "entry": "RM10 per person",
+   "about": "Charity bazaar with stalls of gifts and festive goodies.",
+   "src": "https://www.rallytakesthetrain.com/christmas-events/petaling-jaya-my"
+  },
+  {
+   "id": "centralmktkl",
+   "city": "kualalumpur",
+   "type": "market",
+   "start": "2026-12-18",
+   "end": "2026-12-21",
+   "title": "Christmas Wonderland at Central Market",
+   "where": "Central Market, Kuala Lumpur",
+   "about": "Festive pop-up with gifts and local crafts.",
+   "src": "https://www.expatgo.com/2026/10/30/christmas-bazaars-in-kuala-lumpur-2026/"
+  },
+  {
+   "id": "christmaslah",
+   "city": "kualalumpur",
+   "type": "market",
+   "start": "2026-12-25",
+   "end": "2026-12-27",
+   "title": "Christmas Lah",
+   "where": "SINI, Level 2, Sungei Wang Plaza, Bukit Bintang",
+   "hours": "10am–8pm",
+   "about": "Christmas market with local crafts, food, drinks and live shows.",
+   "src": "https://www.rallytakesthetrain.com/christmas-events/kuala-lumpur-my"
+  },
+  {
+   "id": "bellevuenoel",
+   "city": "zurich",
+   "type": "market",
+   "start": "2026-11-19",
+   "end": "2026-12-23",
+   "title": "Bellevue Noël",
+   "where": "Sechseläutenplatz, by the Opera House",
+   "hours": "Mon–Sat 11am–10pm, Sun 11am–8pm",
+   "about": "About 100 stalls of local products and food, a walkable Advent wreath and a fondue chalet.",
+   "src": "https://www.tour-switzerland.ch/guides/zurich-christmas-markets/"
+  },
+  {
+   "id": "doerfli",
+   "city": "zurich",
+   "type": "market",
+   "start": "2026-11-19",
+   "end": "2026-12-23",
+   "title": "Christmas Market Dörfli",
+   "where": "Niederdorfstrasse, Old Town",
+   "hours": "Mon–Thu 11am–9pm, Fri–Sat 11am–10pm, Sun 11am–8pm",
+   "entry": "Free",
+   "about": "Zurich's oldest Christmas market, with crafts, food and mulled wine in the old lanes.",
+   "src": "https://www.tour-switzerland.ch/guides/zurich-christmas-markets/"
+  },
+  {
+   "id": "annapoorna",
+   "city": "mumbai",
+   "type": "trade",
+   "start": "2026-12-09",
+   "end": "2026-12-11",
+   "title": "Annapoorna Inter Food 2026",
+   "where": "Bombay Exhibition Centre",
+   "about": "Food and drink trade fair for makers, importers, retailers and chefs.",
+   "src": "https://www.foodtechbiz.com/events-list/annapoorna-inter-food-9-to-11-december-2026-at-bombay-exhibition-center-mumbai"
+  },
+  {
+   "id": "paulaner",
+   "city": "shanghai",
+   "type": "market",
+   "start": "2026-12-04",
+   "end": "2026-12-27",
+   "title": "Paulaner Christkindlmarkt at the North Bund",
+   "where": "Paulaner Wirtshaus, 500 Dongdaming Lu",
+   "when": "Fri–Sun, Dec 4–27, plus Dec 24 & 25",
+   "entry": "RMB 30, redeemable for food and drink",
+   "about": "German-style market over three floors with crafts, festive food and Glühwein.",
+   "src": "https://www.smartshanghai.com/event/2026-paulaner-christkindlmarkt-at-the-north-bund"
+  },
+  {
+   "id": "eurocampus",
+   "city": "shanghai",
+   "type": "market",
+   "start": "2026-12-06",
+   "end": "2026-12-06",
+   "title": "LFS Yangpu Eurocampus Christmas Market",
+   "where": "788 Jiangwancheng Lu, Yangpu",
+   "hours": "12pm–7pm",
+   "entry": "Free",
+   "about": "School Christmas market with handmade crafts, sweet treats and hot drinks.",
+   "src": "https://www.smartshanghai.com/event/yangpu-eurocampus-christmas-market-2026-12-06"
+  },
+  {
+   "id": "lfsqingpu",
+   "city": "shanghai",
+   "type": "market",
+   "start": "2026-12-12",
+   "end": "2026-12-12",
+   "title": "LFS Qingpu Christmas Market",
+   "where": "350 Gaoguang Lu, Qingpu",
+   "hours": "12pm–7pm",
+   "entry": "Free",
+   "about": "Family fair with raclette, crêpes, mulled wine and handmade craft stalls.",
+   "src": "https://www.smartshanghai.com/event/lfs-qingpu-christmas-market-2026-12-12"
   }
  ]
 };
