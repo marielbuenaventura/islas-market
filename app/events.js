@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "events": [
   {
    "id": "ens",
@@ -927,6 +927,168 @@ window.ISLAS_EVENTS = {
    "entry": "Free",
    "about": "Family fair with raclette, crêpes, mulled wine and handmade craft stalls.",
    "src": "https://www.smartshanghai.com/event/lfs-qingpu-christmas-market-2026-12-12"
+  },
+  {
+   "id": "cocacolawinter",
+   "city": "dubai",
+   "type": "market",
+   "start": "2026-12-19",
+   "end": "2026-12-20",
+   "title": "Coca-Cola Arena Winter Market",
+   "where": "Outdoor Plaza, Coca-Cola Arena",
+   "hours": "1pm–10pm",
+   "about": "Two-day festive market with local makers, food, music and a vintage car show.",
+   "src": "https://www.visitdubai.com/en/festivals-and-events/dubai-events-calendar/coca-cola-arena-winter-market"
+  },
+  {
+   "id": "stackedstore",
+   "city": "singapore",
+   "type": "market",
+   "start": "2026-12-04",
+   "end": "2026-12-06",
+   "title": "Stacked Store Christmas Market",
+   "where": "IMBA Theatre, Gardens by the Bay",
+   "hours": "10am–8pm",
+   "entry": "Free",
+   "about": "21 independent vendors with food, drinks and handmade goods.",
+   "src": "https://www.herworld.com/life/christmas-markets-singapore-shopping-gift-decoration-festive-treat"
+  },
+  {
+   "id": "gbtbwonder",
+   "city": "singapore",
+   "type": "festival",
+   "start": "2026-11-27",
+   "end": "2027-01-03",
+   "title": "Christmas Wonderland",
+   "where": "Supertree Grove and The Meadow, Gardens by the Bay",
+   "entry": "From S$9 adults, S$7 children",
+   "about": "Festive fair with gift stalls and food vendors under the Supertrees.",
+   "src": "https://www.herworld.com/life/christmas-markets-singapore-shopping-gift-decoration-festive-treat"
+  },
+  {
+   "id": "publicgarden",
+   "city": "singapore",
+   "type": "market",
+   "start": "2026-12-19",
+   "end": "2026-12-20",
+   "title": "Public Garden Christmas",
+   "where": "Suntec Convention Hall 405–406, Level 4",
+   "hours": "1pm–7pm",
+   "entry": "Free",
+   "about": "Independent brands and young designers from Singapore and across Asia.",
+   "src": "https://www.herworld.com/life/christmas-markets-singapore-shopping-gift-decoration-festive-treat"
+  },
+  {
+   "id": "harbourxmas",
+   "city": "hongkong",
+   "type": "market",
+   "start": "2026-12-09",
+   "end": "2027-02-14",
+   "title": "Harbour Christmas Market",
+   "where": "Anchor Plaza, Central (opposite Central Pier 9)",
+   "hours": "Noon–9pm daily",
+   "entry": "Free",
+   "about": "300+ rotating vendors: vintage, vinyl, antiques and makers by the harbour.",
+   "src": "https://thebeat.asia/hong-kong/the-list/events/harbour-christmas-market"
+  },
+  {
+   "id": "stanleyxmas",
+   "city": "hongkong",
+   "type": "market",
+   "start": "2026-12-18",
+   "end": "2026-12-27",
+   "when": "Dec 18–20 and 24–27",
+   "title": "Stanley Christmas Market",
+   "where": "Stanley Plaza and Murray House",
+   "entry": "Free",
+   "about": "100+ stalls with food, craft beer, wine, ornaments and live music by the sea.",
+   "src": "https://thebeat.asia/hong-kong/the-list/events/stanley-christmas-market-2026"
+  },
+  {
+   "id": "westkxmas",
+   "city": "hongkong",
+   "type": "market",
+   "start": "2026-12-04",
+   "end": "2027-01-03",
+   "title": "WestK Christmas Market",
+   "where": "Harbourside East Lawn, West Kowloon Cultural District",
+   "about": "Waterfront market with local and international food and lifestyle brands.",
+   "src": "https://www.thestandard.com.hk/leisure/article/350071/WestK-brings-waterfront-festive-magic-with-giant-tree-and-market-from-Friday"
+  },
+  {
+   "id": "nordicxmas",
+   "city": "hongkong",
+   "type": "market",
+   "start": "2026-12-04",
+   "end": "2026-12-06",
+   "title": "Nordic Christmas Market",
+   "where": "Lee Tung Avenue, Wan Chai",
+   "hours": "Noon–8pm",
+   "about": "20+ Nordic and local makers with food, gifts and gingerbread decorating.",
+   "src": "https://thebeat.asia/hong-kong/the-list/whats-on/christmas-markets-2026"
+  },
+  {
+   "id": "lilflea",
+   "city": "mumbai",
+   "type": "market",
+   "start": "2026-12-04",
+   "end": "2026-12-06",
+   "title": "The Lil Flea",
+   "where": "Jio World Garden, BKC",
+   "hours": "Gates open 3pm",
+   "entry": "From ₹599",
+   "about": "400+ homegrown brands and 60+ food and dessert stalls over three days.",
+   "src": "https://www.district.in/events/the-lil-flea-mumbai-2026-buy-tickets"
+  },
+  {
+   "id": "btwflea",
+   "city": "mumbai",
+   "type": "market",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "title": "Christmas Flea by BTW",
+   "where": "Khar Gymkhana Ground",
+   "hours": "Gates open 4pm",
+   "entry": "From ₹199",
+   "about": "Christmas flea with homegrown brands, food, drinks, workshops and music.",
+   "src": "https://www.district.in/events/christmas-flea-by-btw-dec13-2026-buy-tickets"
+  },
+  {
+   "id": "ohbej",
+   "city": "milan",
+   "type": "market",
+   "start": "2026-12-05",
+   "end": "2026-12-08",
+   "title": "Oh Bej! Oh Bej!",
+   "where": "Castello Sforzesco",
+   "hours": "9am–6pm daily",
+   "about": "Milan's Sant'Ambrogio fair: crafts, gifts, decorations and food specialties.",
+   "src": "https://www.mentelocale.it/milano/149002-fiera-degli-oh-bej-oh-bej-2026-a-milano-il-tradizionale-mercatino-di-sant-ambrogio.htm"
+  },
+  {
+   "id": "artigiano",
+   "city": "milan",
+   "type": "trade",
+   "start": "2026-12-05",
+   "end": "2026-12-13",
+   "title": "Artigiano in Fiera",
+   "where": "Fieramilano Rho",
+   "hours": "10am–10pm daily",
+   "entry": "Free (request a pass online)",
+   "about": "Huge artisan fair with makers and food from about 80 countries.",
+   "src": "https://www.mentelocale.it/milano/149190-artigiano-in-fiera-2026-sostenibilit-bellezza-e-bont-da-ottanta-paesi-del-mondo.htm"
+  },
+  {
+   "id": "adventsspektakel",
+   "city": "munich",
+   "type": "market",
+   "start": "2026-11-20",
+   "end": "2026-12-23",
+   "title": "Medieval Christmas Market (Adventsspektakel)",
+   "where": "Wittelsbacherplatz",
+   "hours": "11am–9pm daily",
+   "about": "Medieval-style market with old crafts, hearty food and mead.",
+   "src": "https://www.muenchen.de/en/node/23471"
   }
  ]
 };
