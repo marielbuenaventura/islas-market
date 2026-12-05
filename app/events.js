@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "events": [
   {
    "id": "ens",
@@ -1089,6 +1089,103 @@ window.ISLAS_EVENTS = {
    "hours": "11am–9pm daily",
    "about": "Medieval-style market with old crafts, hearty food and mead.",
    "src": "https://www.muenchen.de/en/node/23471"
+  },
+  {
+   "id": "wintercity",
+   "city": "dubai",
+   "type": "festival",
+   "title": "Winter City at Expo City Dubai",
+   "where": "Al Wasl Plaza, Expo City Dubai",
+   "about": "Festive markets, seasonal treats and a bakery under the Al Wasl Dome. Ticketed.",
+   "src": "https://dubai.platinumlist.net/event-tickets/109164/winter-city-disney-present-once-upon-a-holiday",
+   "start": "2026-12-11",
+   "end": "2026-12-31",
+   "hours": "4pm to 10pm",
+   "entry": "From AED 60"
+  },
+  {
+   "id": "jonesmkt20",
+   "city": "dubai",
+   "type": "market",
+   "title": "Festive Community Market at Jones the Grocer",
+   "where": "Jones the Grocer, Al Manara, Sheikh Zayed Road",
+   "about": "Local and homegrown small brands, plus kids’ activities. A good Sunday morning browse.",
+   "src": "https://ma.to/event/festive-community-markets-20-dec-2026",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "hours": "9am to 2pm",
+   "entry": "Free"
+  },
+  {
+   "id": "marinafestive",
+   "city": "abudhabi",
+   "type": "market",
+   "title": "The Marina Festive Market",
+   "where": "Marina Garden, InterContinental Abu Dhabi",
+   "about": "A festive garden market over two weekends by the marina.",
+   "src": "https://yallaabudhabi.ae/abu-dhabi-news/best-things-to-do-december-abu-dhabi/",
+   "start": "2026-12-11",
+   "end": "2026-12-20",
+   "when": "Dec 11–13 and 18–20"
+  },
+  {
+   "id": "maryahwinter",
+   "city": "abudhabi",
+   "type": "market",
+   "title": "Winter Wonderland, Al Maryah Island",
+   "where": "Al Maryah Island",
+   "about": "Festive stalls with hot chocolate and roasted chestnuts.",
+   "src": "https://yallaabudhabi.ae/abu-dhabi-news/best-things-to-do-december-abu-dhabi/",
+   "start": "2026-12-18",
+   "end": "2026-12-31"
+  },
+  {
+   "id": "fatimapark",
+   "city": "abudhabi",
+   "type": "festival",
+   "title": "Winter Festival at Sheikha Fatima Park",
+   "where": "Sheikha Fatima Park",
+   "about": "Evening winter festival with a pop-up market and food stalls.",
+   "src": "https://yallaabudhabi.ae/abu-dhabi-news/best-things-to-do-december-abu-dhabi/",
+   "start": "2026-12-28",
+   "end": "2027-01-01",
+   "hours": "5:30pm to 9:30pm"
+  },
+  {
+   "id": "redsquarefair",
+   "city": "moscow",
+   "type": "market",
+   "title": "Red Square New Year Fair (GUM Fair)",
+   "where": "Red Square",
+   "about": "The classic winter fair beside GUM, with treats, souvenirs and a skating rink.",
+   "src": "https://msk1.ru/text/entertainment/2026/11/28/76797812/",
+   "start": "2026-11-28",
+   "end": "2027-02-28",
+   "hours": "Mon–Thu 11am to 10pm, weekends and holidays 10am to 11pm"
+  },
+  {
+   "id": "wintermoscow",
+   "city": "moscow",
+   "type": "festival",
+   "title": "Winter in Moscow",
+   "where": "500+ venues across Moscow",
+   "about": "Citywide winter season with fairs in the centre, parks and districts.",
+   "src": "https://rg.ru/post/novyj-god-v-moskve-programma-elki-i-prazdnichnye-ploshchadki.html",
+   "start": "2026-12-01",
+   "end": "2027-02-28"
+  },
+  {
+   "id": "lottetown",
+   "city": "seoul",
+   "type": "market",
+   "title": "Lotte Town Christmas Market",
+   "where": "World Park lawn, Lotte World Tower, Jamsil",
+   "about": "40-plus festive shops outdoors. Free entry, with paid fast passes.",
+   "src": "https://www.trvlogue.com/en/lotte-world-christmas-market-2026",
+   "start": "2026-11-19",
+   "end": "2027-01-03",
+   "hours": "11:30am to 10pm",
+   "entry": "Free (Fast Pass ₩15,000)"
   }
  ]
 };
