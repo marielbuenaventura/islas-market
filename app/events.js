@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "events": [
   {
    "id": "ens",
@@ -677,19 +677,6 @@ window.ISLAS_EVENTS = {
    "src": "https://dubai-fleamarket.com/events/"
   },
   {
-   "id": "flea-zabeel",
-   "city": "dubai",
-   "type": "market",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "title": "Dubai Flea Market at Zabeel Park",
-   "where": "Zabeel Park, Gate 1 or 2",
-   "hours": "4pm–10pm",
-   "entry": "Park entry AED 5",
-   "about": "Big outdoor community flea market.",
-   "src": "https://dubai-fleamarket.com/events/"
-  },
-  {
    "id": "dxbfarmers",
    "city": "dubai",
    "type": "market",
@@ -740,19 +727,6 @@ window.ISLAS_EVENTS = {
    "hours": "Daily 4:30pm–10pm",
    "about": "Community market with homemade food, crafts and small local brands.",
    "src": "https://www.khaleejtimes.com/uae/registration-now-open-souk-al-freej-community-market-2026"
-  },
-  {
-   "id": "torontomade",
-   "city": "toronto",
-   "type": "market",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "title": "Toronto Made Holiday Market",
-   "where": "Daniels Spectrum, 585 Dundas St E",
-   "hours": "11am–7pm",
-   "entry": "Free (Eventbrite ticket)",
-   "about": "75+ local makers and small businesses with handmade gifts.",
-   "src": "https://www.destinationtoronto.com/events/toronto-made-holiday-market-6af4e1009bbe5c76ab206db4"
   },
   {
    "id": "evergreen",
@@ -818,17 +792,17 @@ window.ISLAS_EVENTS = {
    "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto"
   },
   {
-   "id": "joykids",
-   "city": "kualalumpur",
+   "id": "kreate",
+   "city": "toronto",
    "type": "market",
-   "start": "2026-12-05",
-   "end": "2026-12-05",
-   "title": "JoyKids Christmas Charity Bazaar",
-   "where": "The Club by M (Olympia Hall), Petaling Jaya",
-   "hours": "9am–1pm",
-   "entry": "RM10 per person",
-   "about": "Charity bazaar with stalls of gifts and festive goodies.",
-   "src": "https://www.rallytakesthetrain.com/christmas-events/petaling-jaya-my"
+   "start": "2026-12-12",
+   "end": "2026-12-13",
+   "title": "Kreate Market Christmas Market",
+   "where": "STACKT Market, 28 Bathurst St",
+   "hours": "12pm–8pm",
+   "entry": "Free",
+   "about": "Two-day Christmas market of local makers and small brands at STACKT.",
+   "src": "https://www.destinationtoronto.com/events/kreate-market-christmas-market-at-stackt-6afde5ad202f6c04131ba2c6"
   },
   {
    "id": "centralmktkl",
@@ -1115,6 +1089,18 @@ window.ISLAS_EVENTS = {
    "end": "2026-12-20",
    "hours": "9am to 2pm",
    "entry": "Free"
+  },
+  {
+   "id": "arte",
+   "city": "dubai",
+   "type": "market",
+   "start": "2026-12-06",
+   "end": "2027-01-30",
+   "title": "ARTE Market",
+   "where": "Mercato Mall (Dec 6, 19–20) and Times Square Center, Al Quoz (Dec 12–13, Jan)",
+   "when": "Dec 6, 12–13, 19–20, 2026; Jan 9, 23, 30, 2027",
+   "about": "Weekend artisan market. Local makers, crafts and small food brands. Check hours with ARTE.",
+   "src": "https://arte.ae/market-dates/"
   },
   {
    "id": "marinafestive",
