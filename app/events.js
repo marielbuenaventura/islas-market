@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "events": [
   {
    "id": "ens",
@@ -311,17 +311,6 @@ window.ISLAS_EVENTS = {
    "src": "https://toronto.christmas/toronto-christmas-markets/"
   },
   {
-   "id": "oneofakind",
-   "city": "toronto",
-   "type": "market",
-   "start": "2026-11-27",
-   "end": "2026-12-06",
-   "title": "One of a Kind Winter Show",
-   "where": "Enercare Centre, Exhibition Place",
-   "about": "Big makers' show with 800+ vendors, including emerging makers.",
-   "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto"
-  },
-  {
    "id": "liwa",
    "city": "abudhabi",
    "type": "festival",
@@ -353,18 +342,6 @@ window.ISLAS_EVENTS = {
    "where": "New Taipei City Hall, Banqiao",
    "about": "Big winter festival. Christmas markets with food and souvenirs run daily at New Taipei City Plaza and Banqiao Station Plaza, and on weekends at Fuzhong Plaza.",
    "src": "https://focustaiwan.tw/culture/202611110010"
-  },
-  {
-   "id": "gxm-ntpc",
-   "city": "taipei",
-   "type": "market",
-   "start": "2026-12-04",
-   "end": "2026-12-06",
-   "title": "German Christmas Market (New Taipei)",
-   "where": "New Taipei City Plaza, Banqiao",
-   "hours": "Fri–Sat 11am–10pm, Sun 11am–9pm",
-   "about": "German-style Christmas market with food and gifts.",
-   "src": "https://taiwan.ahk.de/en/event-2026/2026-german-christmas-market-new-taipei-taipei-taoyuan"
   },
   {
    "id": "gxm-tpe",
@@ -877,19 +854,6 @@ window.ISLAS_EVENTS = {
    "src": "https://www.smartshanghai.com/event/2026-paulaner-christkindlmarkt-at-the-north-bund"
   },
   {
-   "id": "eurocampus",
-   "city": "shanghai",
-   "type": "market",
-   "start": "2026-12-06",
-   "end": "2026-12-06",
-   "title": "LFS Yangpu Eurocampus Christmas Market",
-   "where": "788 Jiangwancheng Lu, Yangpu",
-   "hours": "12pm–7pm",
-   "entry": "Free",
-   "about": "School Christmas market with handmade crafts, sweet treats and hot drinks.",
-   "src": "https://www.smartshanghai.com/event/yangpu-eurocampus-christmas-market-2026-12-06"
-  },
-  {
    "id": "lfsqingpu",
    "city": "shanghai",
    "type": "market",
@@ -913,19 +877,6 @@ window.ISLAS_EVENTS = {
    "hours": "1pm–10pm",
    "about": "Two-day festive market with local makers, food, music and a vintage car show.",
    "src": "https://www.visitdubai.com/en/festivals-and-events/dubai-events-calendar/coca-cola-arena-winter-market"
-  },
-  {
-   "id": "stackedstore",
-   "city": "singapore",
-   "type": "market",
-   "start": "2026-12-04",
-   "end": "2026-12-06",
-   "title": "Stacked Store Christmas Market",
-   "where": "IMBA Theatre, Gardens by the Bay",
-   "hours": "10am–8pm",
-   "entry": "Free",
-   "about": "21 independent vendors with food, drinks and handmade goods.",
-   "src": "https://www.herworld.com/life/christmas-markets-singapore-shopping-gift-decoration-festive-treat"
   },
   {
    "id": "gbtbwonder",
@@ -988,31 +939,6 @@ window.ISLAS_EVENTS = {
    "where": "Harbourside East Lawn, West Kowloon Cultural District",
    "about": "Waterfront market with local and international food and lifestyle brands.",
    "src": "https://www.thestandard.com.hk/leisure/article/350071/WestK-brings-waterfront-festive-magic-with-giant-tree-and-market-from-Friday"
-  },
-  {
-   "id": "nordicxmas",
-   "city": "hongkong",
-   "type": "market",
-   "start": "2026-12-04",
-   "end": "2026-12-06",
-   "title": "Nordic Christmas Market",
-   "where": "Lee Tung Avenue, Wan Chai",
-   "hours": "Noon–8pm",
-   "about": "20+ Nordic and local makers with food, gifts and gingerbread decorating.",
-   "src": "https://thebeat.asia/hong-kong/the-list/whats-on/christmas-markets-2026"
-  },
-  {
-   "id": "lilflea",
-   "city": "mumbai",
-   "type": "market",
-   "start": "2026-12-04",
-   "end": "2026-12-06",
-   "title": "The Lil Flea",
-   "where": "Jio World Garden, BKC",
-   "hours": "Gates open 3pm",
-   "entry": "From ₹599",
-   "about": "400+ homegrown brands and 60+ food and dessert stalls over three days.",
-   "src": "https://www.district.in/events/the-lil-flea-mumbai-2026-buy-tickets"
   },
   {
    "id": "btwflea",
