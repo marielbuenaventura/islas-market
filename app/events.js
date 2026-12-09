@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-07",
+ "updated": "2026-12-09",
  "events": [
   {
    "id": "ens",
@@ -952,18 +952,6 @@ window.ISLAS_EVENTS = {
    "entry": "From ₹199",
    "about": "Christmas flea with homegrown brands, food, drinks, workshops and music.",
    "src": "https://www.district.in/events/christmas-flea-by-btw-dec13-2026-buy-tickets"
-  },
-  {
-   "id": "ohbej",
-   "city": "milan",
-   "type": "market",
-   "start": "2026-12-05",
-   "end": "2026-12-08",
-   "title": "Oh Bej! Oh Bej!",
-   "where": "Castello Sforzesco",
-   "hours": "9am–6pm daily",
-   "about": "Milan's Sant'Ambrogio fair: crafts, gifts, decorations and food specialties.",
-   "src": "https://www.mentelocale.it/milano/149002-fiera-degli-oh-bej-oh-bej-2026-a-milano-il-tradizionale-mercatino-di-sant-ambrogio.htm"
   },
   {
    "id": "artigiano",
