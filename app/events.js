@@ -1086,6 +1086,19 @@ window.ISLAS_EVENTS = {
    "end": "2027-01-03",
    "hours": "11:30am to 10pm",
    "entry": "Free (Fast Pass ₩15,000)"
+  },
+  {
+   "id": "tpeflea",
+   "city": "taipei",
+   "type": "market",
+   "start": "2026-12-11",
+   "end": "2026-12-13",
+   "title": "Taipei Flea Market: Christmas Edition",
+   "where": "Warehouses 2–5, Songshan Cultural and Creative Park, Xinyi",
+   "hours": "11am–7pm",
+   "entry": "Free",
+   "about": "Big Christmas flea market with 300+ brands, vintage finds and festive desserts.",
+   "src": "https://www.bella.tw/articles/design&gadget/61546/2026-taipei-flea-market-songshan-christmas"
   }
  ]
 };
