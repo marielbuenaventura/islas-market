@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "events": [
   {
    "id": "ens",
@@ -1099,6 +1099,30 @@ window.ISLAS_EVENTS = {
    "entry": "Free",
    "about": "Big Christmas flea market with 300+ brands, vintage finds and festive desserts.",
    "src": "https://www.bella.tw/articles/design&gadget/61546/2026-taipei-flea-market-songshan-christmas"
+  },
+  {
+   "id": "gvfestive",
+   "city": "dubai",
+   "type": "market",
+   "start": "2026-12-09",
+   "end": "2026-12-30",
+   "title": "Global Village Festive Market",
+   "where": "Global Village",
+   "about": "New festive market with seasonal goods from local vendors, plus shopping and dining carts.",
+   "src": "https://www.khaleejtimes.com/uae/dubai-global-village-fireworks-drone-show-festive-market-december"
+  },
+  {
+   "id": "kreate20",
+   "city": "toronto",
+   "type": "market",
+   "start": "2026-12-19",
+   "end": "2026-12-20",
+   "title": "Kreate Market: Last-Minute Holiday Market",
+   "where": "STACKT Market, 28 Bathurst St",
+   "hours": "12pm–8pm",
+   "entry": "Free (reserve on Eventbrite)",
+   "about": "Last-minute holiday market of local makers and small brands at STACKT.",
+   "src": "https://www.todocanada.ca/city/toronto/event/kreate-market-last-minute-holiday-market-at-stackt/"
   }
  ]
 };
