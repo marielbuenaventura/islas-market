@@ -3,26 +3,8 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "events": [
-  {
-   "id": "ens",
-   "city": "dubai",
-   "type": "trade",
-   "meet": true,
-   "start": "2026-12-08",
-   "end": "2026-12-10",
-   "title": "Expand North Star",
-   "where": "Expo City Dubai",
-   "extra": [
-    [
-     "Islas Market",
-     "Canadian Pavilion, Hall 44, Stand H44-C15"
-    ]
-   ],
-   "about": "Startup and tech show. Come say hi at our stand and see the app.",
-   "src": "https://expandnorthstar.com"
-  },
   {
    "id": "madinat",
    "city": "dubai",
@@ -1123,6 +1105,43 @@ window.ISLAS_EVENTS = {
    "entry": "Free (reserve on Eventbrite)",
    "about": "Last-minute holiday market of local makers and small brands at STACKT.",
    "src": "https://www.todocanada.ca/city/toronto/event/kreate-market-last-minute-holiday-market-at-stackt/"
+  },
+  {
+   "id": "tasteofdubai",
+   "city": "dubai",
+   "type": "festival",
+   "start": "2027-03-12",
+   "end": "2027-03-14",
+   "title": "Taste of Dubai 2027",
+   "where": "Dubai Media City Amphitheatre",
+   "entry": "Early bird from Dh65",
+   "about": "Three-day food festival with top restaurants, chefs and tasting dishes.",
+   "src": "https://gulfnews.com/lifestyle/taste-of-dubai-2027-dates-tickets-things-you-can-expect-1.500766221"
+  },
+  {
+   "id": "othermktkl",
+   "city": "kualalumpur",
+   "type": "market",
+   "start": "2026-12-12",
+   "end": "2026-12-13",
+   "title": "The Other Market: Christmas Edition",
+   "where": "The Five KPD, Damansara Heights",
+   "hours": "10am–9pm",
+   "about": "Weekend Christmas market with local makers and festive gifts.",
+   "src": "https://www.buro247.my/lifestyle/news/weekend-events-kl-pj-12-13-december-2026.html"
+  },
+  {
+   "id": "ilhamxmas",
+   "city": "kualalumpur",
+   "type": "market",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "title": "ILHAM Gallery Christmas Market",
+   "where": "Level 5, ILHAM Tower, Kuala Lumpur",
+   "hours": "11am–7pm",
+   "entry": "Free",
+   "about": "One-day Christmas market at the gallery. Free to walk in.",
+   "src": "https://www.buro247.my/lifestyle/news/weekend-events-kl-pj-12-13-december-2026.html"
   }
  ]
 };
