@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "events": [
   {
    "id": "madinat",
@@ -812,17 +812,6 @@ window.ISLAS_EVENTS = {
    "src": "https://www.tour-switzerland.ch/guides/zurich-christmas-markets/"
   },
   {
-   "id": "annapoorna",
-   "city": "mumbai",
-   "type": "trade",
-   "start": "2026-12-09",
-   "end": "2026-12-11",
-   "title": "Annapoorna Inter Food 2026",
-   "where": "Bombay Exhibition Centre",
-   "about": "Food and drink trade fair for makers, importers, retailers and chefs.",
-   "src": "https://www.foodtechbiz.com/events-list/annapoorna-inter-food-9-to-11-december-2026-at-bombay-exhibition-center-mumbai"
-  },
-  {
    "id": "paulaner",
    "city": "shanghai",
    "type": "market",
@@ -1142,6 +1131,52 @@ window.ISLAS_EVENTS = {
    "entry": "Free",
    "about": "One-day Christmas market at the gallery. Free to walk in.",
    "src": "https://www.buro247.my/lifestyle/news/weekend-events-kl-pj-12-13-december-2026.html"
+  },
+  {
+   "id": "worldxmas-bkc",
+   "city": "mumbai",
+   "type": "festival",
+   "weekly": [
+    5,
+    6,
+    0
+   ],
+   "start": "2026-12-11",
+   "end": "2026-12-27",
+   "title": "World of Christmas",
+   "where": "Jio World Drive, BKC",
+   "when": "Fridays to Sundays",
+   "hours": "2pm–10pm",
+   "entry": "From ₹499",
+   "about": "Weekend Christmas festival at Jio World Drive, with festive food treats included.",
+   "src": "https://www.timeout.com/mumbai/news/the-best-christmas-events-and-markets-to-visit-in-mumbai-in-2026-120726"
+  },
+  {
+   "id": "pinwheel",
+   "city": "mumbai",
+   "type": "festival",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "title": "The Pinwheel Christmas Carnival",
+   "where": "Ballard Pier Downtown Experience Centre, Fort",
+   "hours": "10am–8pm",
+   "entry": "₹299 adults, kids free",
+   "about": "One-day Christmas carnival with over 25 food stalls.",
+   "src": "https://www.timeout.com/mumbai/news/the-best-christmas-events-and-markets-to-visit-in-mumbai-in-2026-120726"
+  },
+  {
+   "id": "hibiyaxmas",
+   "city": "tokyo",
+   "type": "market",
+   "start": "2026-12-19",
+   "end": "2026-12-25",
+   "title": "Hibiya Christmas Market (Creema)",
+   "where": "Hibiya Arcade, B1, Tokyo Midtown Hibiya",
+   "when": "Dec 19–21 and 23–25 (closed Dec 22)",
+   "hours": "12pm–7pm",
+   "entry": "Free",
+   "about": "A 66-creator handmade market, plus a plant-based Christmas donut shop.",
+   "src": "https://www.haveagood-holiday.com/en/articles/tokyo-midtown-hibiya-christmas-2026"
   }
  ]
 };
