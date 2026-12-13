@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "events": [
   {
    "id": "madinat",
@@ -537,18 +537,6 @@ window.ISLAS_EVENTS = {
    "src": "https://www.smartshanghai.com/event/christkindlmarkt-on-the-bund-2026-at-yifeng-galleria"
   },
   {
-   "id": "icdfestive",
-   "city": "dubai",
-   "type": "market",
-   "start": "2026-12-07",
-   "end": "2026-12-12",
-   "title": "ICD Brookfield Place Festive Market",
-   "where": "Level 1, ICD Brookfield Place, DIFC",
-   "entry": "Free, no booking",
-   "about": "Independent brands, handmade gifts, food and drink, with choirs and a Santa visit.",
-   "src": "https://whatson.ae/2026/11/5-of-the-best-christmas-markets-in-dubai-to-visit-in-2026/"
-  },
-  {
    "id": "dxbwinter",
    "city": "dubai",
    "type": "festival",
@@ -584,19 +572,6 @@ window.ISLAS_EVENTS = {
    "where": "Culinara, The Link",
    "entry": "Pay as you go",
    "about": "Month-long Christmas food market: raclette, mince pies, stollen, panettone and more.",
-   "src": "https://whatson.ae/2026/11/best-festive-events-dubai-christmas-2026/"
-  },
-  {
-   "id": "barkfest",
-   "city": "dubai",
-   "type": "festival",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "title": "Barkfest by Feastival (Festive Edition)",
-   "where": "The Els Club, Dubai Sports City",
-   "hours": "12pm–9pm",
-   "entry": "Dhs50; free for under-12s and dogs",
-   "about": "Dog-friendly festive day with a Christmas market, tree lighting and live music.",
    "src": "https://whatson.ae/2026/11/best-festive-events-dubai-christmas-2026/"
   },
   {
@@ -823,19 +798,6 @@ window.ISLAS_EVENTS = {
    "entry": "RMB 30, redeemable for food and drink",
    "about": "German-style market over three floors with crafts, festive food and Glühwein.",
    "src": "https://www.smartshanghai.com/event/2026-paulaner-christkindlmarkt-at-the-north-bund"
-  },
-  {
-   "id": "lfsqingpu",
-   "city": "shanghai",
-   "type": "market",
-   "start": "2026-12-12",
-   "end": "2026-12-12",
-   "title": "LFS Qingpu Christmas Market",
-   "where": "350 Gaoguang Lu, Qingpu",
-   "hours": "12pm–7pm",
-   "entry": "Free",
-   "about": "Family fair with raclette, crêpes, mulled wine and handmade craft stalls.",
-   "src": "https://www.smartshanghai.com/event/lfs-qingpu-christmas-market-2026-12-12"
   },
   {
    "id": "cocacolawinter",
@@ -1177,6 +1139,76 @@ window.ISLAS_EVENTS = {
    "entry": "Free",
    "about": "A 66-creator handmade market, plus a plant-based Christmas donut shop.",
    "src": "https://www.haveagood-holiday.com/en/articles/tokyo-midtown-hibiya-christmas-2026"
+  },
+  {
+   "id": "sundaymkt-peak",
+   "city": "toronto",
+   "type": "market",
+   "start": "2026-12-13",
+   "end": "2026-12-13",
+   "title": "Toronto Sunday Market: Christmas Peak Week",
+   "where": "The Parkdale Hall, 1605 Queen St W",
+   "hours": "11am–4pm",
+   "entry": "Free (RSVP on Eventbrite)",
+   "about": "Big holiday market with local makers, vintage dealers, artists and food vendors.",
+   "src": "https://www.todocanada.ca/city/toronto/event/christmas-market-peak-week-at-toronto-sunday-market/"
+  },
+  {
+   "id": "kerryxmas",
+   "city": "shanghai",
+   "type": "market",
+   "start": "2026-12-04",
+   "end": "2027-01-01",
+   "title": "Jing An Kerry Centre Christmas Market",
+   "where": "South Plaza, Jing An Kerry Centre, 1515 Nanjing Xi Lu",
+   "about": "Circus-themed market with stalls round a giant tree. Parades and shows on weekends.",
+   "src": "https://www.smartshanghai.com/event/jing-an-kerry-centre-christmas-market"
+  },
+  {
+   "id": "bfcxmas",
+   "city": "shanghai",
+   "type": "market",
+   "start": "2026-12-12",
+   "end": "2026-12-27",
+   "weekly": [
+    0,
+    6
+   ],
+   "when": "Weekends: Dec 12–13, 19–20, 26–27",
+   "title": "BFC Christmas Market",
+   "where": "Bund Finance Center (BFC), South Bund",
+   "about": "Weekend Christmas market on the South Bund. Decorations stay into January.",
+   "src": "https://www.smartshanghai.com/articles/activities/shanghai-christmas-markets-2026"
+  },
+  {
+   "id": "panlongxmas",
+   "city": "shanghai",
+   "type": "market",
+   "end": "2027-01-03",
+   "weekly": [
+    5,
+    6,
+    0
+   ],
+   "when": "Fri–Sun and public holidays, until Jan 3",
+   "title": "Panlong Tiandi Christmas Market",
+   "where": "Panlong Tiandi, 123 Panding Lu, Qingpu",
+   "hours": "11am–9pm",
+   "entry": "Free (some activities paid)",
+   "about": "Canal-side market with a floating tree, night boat parades and an ice rink nearby.",
+   "src": "https://www.smartshanghai.com/event/panlong-tiandi-christmas-market"
+  },
+  {
+   "id": "xintiandixmas",
+   "city": "shanghai",
+   "type": "market",
+   "start": "2026-12-23",
+   "end": "2026-12-27",
+   "title": "Xintiandi Christmas Market",
+   "where": "Xintiandi, Lane 181 Taicang Lu",
+   "entry": "Free",
+   "about": "British-themed market: indie brands, tableware, craft beer, hot drinks and puddings.",
+   "src": "https://www.smartshanghai.com/event/xintiandi-christmas-market"
   }
  ]
 };
