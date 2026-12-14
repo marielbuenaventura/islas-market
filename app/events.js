@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "events": [
   {
    "id": "madinat",
@@ -147,18 +147,6 @@ window.ISLAS_EVENTS = {
    "title": "La Défense Christmas Market",
    "where": "La Défense (Hauts-de-Seine)",
    "about": "One of the largest Christmas markets in the Paris region.",
-   "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/321079-these-xxl-christmas-markets-are-waiting-for-you-in-paris-and-ile-de-france-this-winter-2026-2027"
-  },
-  {
-   "id": "provins",
-   "city": "paris",
-   "type": "festival",
-   "start": "2026-12-12",
-   "end": "2026-12-13",
-   "title": "Provins Medieval Christmas Market",
-   "where": "Provins, Île-de-France",
-   "entry": "Free",
-   "about": "A medieval-themed Christmas market, a day trip from Paris.",
    "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/321079-these-xxl-christmas-markets-are-waiting-for-you-in-paris-and-ile-de-france-this-winter-2026-2027"
   },
   {
@@ -326,18 +314,6 @@ window.ISLAS_EVENTS = {
    "src": "https://focustaiwan.tw/culture/202611110010"
   },
   {
-   "id": "gxm-tpe",
-   "city": "taipei",
-   "type": "market",
-   "start": "2026-12-11",
-   "end": "2026-12-13",
-   "title": "German Christmas Market (Taipei)",
-   "where": "Corridor Plaza, Taipei Expo Park",
-   "hours": "Fri–Sat 11am–9pm, Sun 11am–8pm",
-   "about": "German-style Christmas market with food and gifts.",
-   "src": "https://taiwan.ahk.de/en/event-2026/2026-german-christmas-market-new-taipei-taipei-taoyuan"
-  },
-  {
    "id": "worldxmas",
    "city": "singapore",
    "type": "market",
@@ -442,23 +418,23 @@ window.ISLAS_EVENTS = {
    "end": "2027-01-06",
    "title": "Duomo Christmas Market",
    "where": "Piazza del Duomo and Corso Vittorio Emanuele II",
-   "when": "About Dec 1, 2026 – Jan 6, 2027 (expected)",
    "entry": "Free",
-   "about": "Christmas stalls around the cathedral. Dates are expected and not yet official, so check before you go.",
-   "src": "https://radicalstorage.com/travel/milan-christmas-market/"
+   "about": "Christmas stalls around the cathedral, right in the centre.",
+   "src": "https://tg24.sky.it/lifestyle/2026/11/06/mercatini-natale-milano-2026",
+   "hours": "9am to 9pm daily"
   },
   {
    "id": "villaggio",
    "city": "milan",
    "type": "festival",
-   "start": "2026-11-15",
-   "end": "2027-01-06",
+   "start": "2026-11-20",
+   "end": "2027-01-10",
    "title": "Villaggio delle Meraviglie",
    "where": "Giardini Indro Montanelli, Porta Venezia",
-   "when": "Mid-Nov 2026 – Jan 6, 2027 (expected)",
    "entry": "Free (ice rink paid)",
-   "about": "Christmas village in the park with stalls and an ice rink. Dates are expected and not yet official.",
-   "src": "https://radicalstorage.com/travel/milan-christmas-market/"
+   "about": "Christmas village in the park with stalls and an ice rink.",
+   "src": "https://tg24.sky.it/lifestyle/2026/11/06/mercatini-natale-milano-2026",
+   "hours": "10am to 9pm daily"
   },
   {
    "id": "tcm-toyosu",
@@ -573,18 +549,6 @@ window.ISLAS_EVENTS = {
    "entry": "Pay as you go",
    "about": "Month-long Christmas food market: raclette, mince pies, stollen, panettone and more.",
    "src": "https://whatson.ae/2026/11/best-festive-events-dubai-christmas-2026/"
-  },
-  {
-   "id": "jonesmkt",
-   "city": "dubai",
-   "type": "market",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "title": "Festive Community Market at Jones the Grocer",
-   "where": "Jones the Grocer, Al Manara, Sheikh Zayed Rd",
-   "hours": "10am–2pm",
-   "about": "Small local businesses with festive finds, plus breakfast or lunch at Jones.",
-   "src": "https://ma.to/event/festive-community-markets-13-dec-2026"
   },
   {
    "id": "motb",
@@ -726,19 +690,6 @@ window.ISLAS_EVENTS = {
    "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto"
   },
   {
-   "id": "kreate",
-   "city": "toronto",
-   "type": "market",
-   "start": "2026-12-12",
-   "end": "2026-12-13",
-   "title": "Kreate Market Christmas Market",
-   "where": "STACKT Market, 28 Bathurst St",
-   "hours": "12pm–8pm",
-   "entry": "Free",
-   "about": "Two-day Christmas market of local makers and small brands at STACKT.",
-   "src": "https://www.destinationtoronto.com/events/kreate-market-christmas-market-at-stackt-6afde5ad202f6c04131ba2c6"
-  },
-  {
    "id": "centralmktkl",
    "city": "kualalumpur",
    "type": "market",
@@ -874,32 +825,6 @@ window.ISLAS_EVENTS = {
    "src": "https://www.thestandard.com.hk/leisure/article/350071/WestK-brings-waterfront-festive-magic-with-giant-tree-and-market-from-Friday"
   },
   {
-   "id": "btwflea",
-   "city": "mumbai",
-   "type": "market",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "title": "Christmas Flea by BTW",
-   "where": "Khar Gymkhana Ground",
-   "hours": "Gates open 4pm",
-   "entry": "From ₹199",
-   "about": "Christmas flea with homegrown brands, food, drinks, workshops and music.",
-   "src": "https://www.district.in/events/christmas-flea-by-btw-dec13-2026-buy-tickets"
-  },
-  {
-   "id": "artigiano",
-   "city": "milan",
-   "type": "trade",
-   "start": "2026-12-05",
-   "end": "2026-12-13",
-   "title": "Artigiano in Fiera",
-   "where": "Fieramilano Rho",
-   "hours": "10am–10pm daily",
-   "entry": "Free (request a pass online)",
-   "about": "Huge artisan fair with makers and food from about 80 countries.",
-   "src": "https://www.mentelocale.it/milano/149190-artigiano-in-fiera-2026-sostenibilit-bellezza-e-bont-da-ottanta-paesi-del-mondo.htm"
-  },
-  {
    "id": "adventsspektakel",
    "city": "munich",
    "type": "market",
@@ -1021,19 +946,6 @@ window.ISLAS_EVENTS = {
    "entry": "Free (Fast Pass ₩15,000)"
   },
   {
-   "id": "tpeflea",
-   "city": "taipei",
-   "type": "market",
-   "start": "2026-12-11",
-   "end": "2026-12-13",
-   "title": "Taipei Flea Market: Christmas Edition",
-   "where": "Warehouses 2–5, Songshan Cultural and Creative Park, Xinyi",
-   "hours": "11am–7pm",
-   "entry": "Free",
-   "about": "Big Christmas flea market with 300+ brands, vintage finds and festive desserts.",
-   "src": "https://www.bella.tw/articles/design&gadget/61546/2026-taipei-flea-market-songshan-christmas"
-  },
-  {
    "id": "gvfestive",
    "city": "dubai",
    "type": "market",
@@ -1070,31 +982,6 @@ window.ISLAS_EVENTS = {
    "src": "https://gulfnews.com/lifestyle/taste-of-dubai-2027-dates-tickets-things-you-can-expect-1.500766221"
   },
   {
-   "id": "othermktkl",
-   "city": "kualalumpur",
-   "type": "market",
-   "start": "2026-12-12",
-   "end": "2026-12-13",
-   "title": "The Other Market: Christmas Edition",
-   "where": "The Five KPD, Damansara Heights",
-   "hours": "10am–9pm",
-   "about": "Weekend Christmas market with local makers and festive gifts.",
-   "src": "https://www.buro247.my/lifestyle/news/weekend-events-kl-pj-12-13-december-2026.html"
-  },
-  {
-   "id": "ilhamxmas",
-   "city": "kualalumpur",
-   "type": "market",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "title": "ILHAM Gallery Christmas Market",
-   "where": "Level 5, ILHAM Tower, Kuala Lumpur",
-   "hours": "11am–7pm",
-   "entry": "Free",
-   "about": "One-day Christmas market at the gallery. Free to walk in.",
-   "src": "https://www.buro247.my/lifestyle/news/weekend-events-kl-pj-12-13-december-2026.html"
-  },
-  {
    "id": "worldxmas-bkc",
    "city": "mumbai",
    "type": "festival",
@@ -1114,19 +1001,6 @@ window.ISLAS_EVENTS = {
    "src": "https://www.timeout.com/mumbai/news/the-best-christmas-events-and-markets-to-visit-in-mumbai-in-2026-120726"
   },
   {
-   "id": "pinwheel",
-   "city": "mumbai",
-   "type": "festival",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "title": "The Pinwheel Christmas Carnival",
-   "where": "Ballard Pier Downtown Experience Centre, Fort",
-   "hours": "10am–8pm",
-   "entry": "₹299 adults, kids free",
-   "about": "One-day Christmas carnival with over 25 food stalls.",
-   "src": "https://www.timeout.com/mumbai/news/the-best-christmas-events-and-markets-to-visit-in-mumbai-in-2026-120726"
-  },
-  {
    "id": "hibiyaxmas",
    "city": "tokyo",
    "type": "market",
@@ -1139,19 +1013,6 @@ window.ISLAS_EVENTS = {
    "entry": "Free",
    "about": "A 66-creator handmade market, plus a plant-based Christmas donut shop.",
    "src": "https://www.haveagood-holiday.com/en/articles/tokyo-midtown-hibiya-christmas-2026"
-  },
-  {
-   "id": "sundaymkt-peak",
-   "city": "toronto",
-   "type": "market",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "title": "Toronto Sunday Market: Christmas Peak Week",
-   "where": "The Parkdale Hall, 1605 Queen St W",
-   "hours": "11am–4pm",
-   "entry": "Free (RSVP on Eventbrite)",
-   "about": "Big holiday market with local makers, vintage dealers, artists and food vendors.",
-   "src": "https://www.todocanada.ca/city/toronto/event/christmas-market-peak-week-at-toronto-sunday-market/"
   },
   {
    "id": "kerryxmas",
@@ -1209,6 +1070,77 @@ window.ISLAS_EVENTS = {
    "entry": "Free",
    "about": "British-themed market: indie brands, tableware, craft beer, hot drinks and puddings.",
    "src": "https://www.smartshanghai.com/event/xintiandi-christmas-market"
+  },
+  {
+   "id": "flea-jlt",
+   "city": "dubai",
+   "type": "market",
+   "title": "Dubai Flea Market: JLT",
+   "where": "Cluster C, Jumeirah Lakes Towers",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "hours": "4pm to 9:30pm",
+   "about": "Pre-loved finds and small sellers by the lakes. An easy evening browse.",
+   "src": "https://dubai-fleamarket.com/events/"
+  },
+  {
+   "id": "flea-twar",
+   "city": "dubai",
+   "type": "market",
+   "title": "Dubai Flea Market: Al Twar",
+   "where": "Al Twar Park 1",
+   "start": "2026-12-20",
+   "end": "2026-12-20",
+   "hours": "4pm to 10pm",
+   "about": "Neighbourhood flea market in the park. Bring cash and a bag.",
+   "src": "https://dubai-fleamarket.com/events/"
+  },
+  {
+   "id": "tbgeco",
+   "city": "toronto",
+   "type": "market",
+   "title": "TBG Holiday EcoMarket",
+   "where": "Toronto Botanical Garden, 777 Lawrence Ave E",
+   "start": "2026-12-18",
+   "end": "2026-12-20",
+   "when": "Fri 2–6pm, Sat–Sun 10am–4pm",
+   "entry": "Free",
+   "about": "Over 100 local, eco-friendly vendors, plants and gifts, plus an indoor food court.",
+   "src": "https://www.destinationtoronto.com/events/tbg-holiday-ecomarket-6ae0bcd520878ba2c90bf6aa"
+  },
+  {
+   "id": "huashanxmas",
+   "city": "taipei",
+   "type": "market",
+   "title": "Huashan Handmade Christmas Market",
+   "where": "Huashan Theater, Huashan 1914 Creative Park",
+   "start": "2026-12-24",
+   "end": "2026-12-27",
+   "about": "Four days of original design, handmade crafts and lifestyle brands in the Christmas Village.",
+   "src": "https://www.huashan1914.com/news/2026華山聖誕村"
+  },
+  {
+   "id": "jiangren",
+   "city": "kualalumpur",
+   "type": "market",
+   "title": "Jiang Ren Bazaar at Ombak KLCC",
+   "where": "Ombak KLCC rooftop",
+   "start": "2026-12-24",
+   "end": "2027-01-03",
+   "hours": "4pm to midnight daily",
+   "about": "Over 100 stalls of handcrafted gifts. Christmas edition Dec 24–27, New Year series to Jan 3.",
+   "src": "https://www.businesstoday.com.my/2026/12/10/christmas-at-ombak-klcc-brings-a-rooftop-bazaar-a-new-year-countdown-and-school-holiday-adventures/"
+  },
+  {
+   "id": "garabombo",
+   "city": "milan",
+   "type": "market",
+   "title": "Banco di Garabombo",
+   "where": "Via Mario Pagano, by M1 Pagano",
+   "start": "2026-10-31",
+   "end": "2027-01-10",
+   "about": "Long-running holiday market stalls near Pagano metro. Check hours before you go.",
+   "src": "https://tg24.sky.it/lifestyle/2026/11/06/mercatini-natale-milano-2026"
   }
  ]
 };
