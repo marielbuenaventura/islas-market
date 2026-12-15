@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "events": [
   {
    "id": "madinat",
@@ -1141,6 +1141,32 @@ window.ISLAS_EVENTS = {
    "end": "2027-01-10",
    "about": "Long-running holiday market stalls near Pagano metro. Check hours before you go.",
    "src": "https://tg24.sky.it/lifestyle/2026/11/06/mercatini-natale-milano-2026"
+  },
+  {
+   "id": "bellxmas",
+   "city": "toronto",
+   "type": "market",
+   "start": "2026-12-19",
+   "end": "2026-12-20",
+   "title": "Christmas Market 2026",
+   "where": "Historic Bell Building Courtyard, 80 Birmingham St, Etobicoke",
+   "hours": "10am–7pm",
+   "entry": "Free entry",
+   "about": "Weekend Christmas market in an Etobicoke courtyard. Free entry and free parking.",
+   "src": "https://www.destinationtoronto.com/events/christmas-market-2026-6aeb9e7e69a907380d9ae322"
+  },
+  {
+   "id": "salttbazaar",
+   "city": "mumbai",
+   "type": "market",
+   "start": "2026-12-25",
+   "end": "2026-12-27",
+   "title": "Saltt’s Christmas Bazaar 2026",
+   "where": "Saltt Restaurant & Bar, Oleander Farms, Karjat",
+   "hours": "11am onwards",
+   "entry": "Tickets from ₹700",
+   "about": "Three-day Christmas bazaar at a farm restaurant in Karjat, a drive out of Mumbai.",
+   "src": "https://www.timeout.com/mumbai/news/the-best-christmas-events-and-markets-to-visit-in-mumbai-in-2026-120726"
   }
  ]
 };
