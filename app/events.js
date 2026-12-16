@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "events": [
   {
    "id": "madinat",
@@ -1167,6 +1167,39 @@ window.ISLAS_EVENTS = {
    "entry": "Tickets from ₹700",
    "about": "Three-day Christmas bazaar at a farm restaurant in Karjat, a drive out of Mumbai.",
    "src": "https://www.timeout.com/mumbai/news/the-best-christmas-events-and-markets-to-visit-in-mumbai-in-2026-120726"
+  },
+  {
+   "id": "notredamexmas",
+   "city": "paris",
+   "type": "market",
+   "start": "2026-11-26",
+   "end": "2026-12-27",
+   "title": "Notre-Dame Christmas Market",
+   "where": "Square René Viviani, 75005 Paris",
+   "about": "Small market by Notre-Dame. French crafts and regional food.",
+   "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/34166-the-most-beautiful-christmas-markets-to-discover-in-paris-and-the-ile-de-france-region"
+  },
+  {
+   "id": "stgermainxmas",
+   "city": "paris",
+   "type": "market",
+   "start": "2026-11-27",
+   "end": "2027-01-06",
+   "title": "Saint-Germain-des-Prés Christmas Market",
+   "where": "Boulevard Saint-Germain, 75006 Paris",
+   "about": "Decorated chalets on the boulevard. Gifts, crafts and seasonal treats.",
+   "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/34166-the-most-beautiful-christmas-markets-to-discover-in-paris-and-the-ile-de-france-region"
+  },
+  {
+   "id": "trocaderovillage",
+   "city": "paris",
+   "type": "market",
+   "start": "2026-12-05",
+   "end": "2027-01-10",
+   "title": "Trocadéro Winter Village",
+   "where": "Trocadéro Gardens, 75016 Paris",
+   "about": "Winter village facing the Eiffel Tower. Ice rink and food stalls.",
+   "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/34166-the-most-beautiful-christmas-markets-to-discover-in-paris-and-the-ile-de-france-region"
   }
  ]
 };
