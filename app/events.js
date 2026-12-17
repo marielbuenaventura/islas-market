@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "events": [
   {
    "id": "madinat",
@@ -1154,6 +1154,32 @@ window.ISLAS_EVENTS = {
    "entry": "Free entry",
    "about": "Weekend Christmas market in an Etobicoke courtyard. Free entry and free parking.",
    "src": "https://www.destinationtoronto.com/events/christmas-market-2026-6aeb9e7e69a907380d9ae322"
+  },
+  {
+   "id": "tsm-newyear",
+   "city": "toronto",
+   "type": "market",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "title": "Season Opener: New Year Makers Market",
+   "where": "The Parkdale Hall, 1605 Queen St W",
+   "hours": "11am–4pm",
+   "entry": "Free",
+   "about": "A New Year makers market in Parkdale. Local makers and small brands, one Sunday.",
+   "src": "https://www.todocanada.ca/city/toronto/event/season-opener-new-year-makers-market/"
+  },
+  {
+   "id": "handmadetales",
+   "city": "toronto",
+   "type": "market",
+   "start": "2027-01-31",
+   "end": "2027-01-31",
+   "title": "Handmade Tales: Winter Edition",
+   "where": "The Parkdale Hall, 1605 Queen St W",
+   "hours": "11am–4pm",
+   "entry": "Free",
+   "about": "A winter handmade market in Parkdale. Free entry, RSVP on Eventbrite.",
+   "src": "https://www.todocanada.ca/city/toronto/event/handmade-tales-winter-edition/"
   },
   {
    "id": "salttbazaar",
