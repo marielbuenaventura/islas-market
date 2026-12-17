@@ -24,11 +24,11 @@ window.ISLAS_PROFILES = [
     links: {}, events: ['demo'], role: 'Organizing'
   },
   {
-    id: 'lea', kind: 'vendor', sample: true, name: 'Lea\'s Ube Kitchen', city: 'Dubai',
+    id: 'lea', kind: 'vendor', sample: true, name: 'Lea\'s Ube Kitchen', city: 'Toronto',
     tagline: 'Home baker · Ube cakes and Filipino treats',
     about: 'Ube cakes and Filipino treats, baked to order. I sell at weekend markets and take party orders by DM.',
     links: {}, events: ['demo'], role: 'Selling',
-    menu: [['Ube cheese pandesal (6)', 'AED 35'], ['Ube crinkle cookies (box)', 'AED 28'], ['Ube leche flan cake', 'AED 120']]
+    menu: [['Ube cheese pandesal (6)', 'CA$14'], ['Ube crinkle cookies (box)', 'CA$12'], ['Ube leche flan cake', 'CA$48']]
   },
   {
     id: 'sample-supplier', kind: 'supplier', sample: true, name: 'Palm Leaf Packaging', city: 'Dubai', area: 'Dubai, Sharjah, Abu Dhabi',
