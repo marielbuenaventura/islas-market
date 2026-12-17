@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Islas Market</title>
-<meta name="description" content="Islas Market connects food and artisan creators with markets, organizers, sponsors and suppliers. Starting in Dubai.">
+<meta name="description" content="Islas Market connects food and artisan creators with markets, organizers, sponsors and suppliers. Starting in Toronto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
@@ -116,6 +116,10 @@ section.band{padding-block:72px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
 .chip{flex:none;border:1px solid #CFE0DC;background:#fff;color:#1F2A27;border-radius:999px;min-height:36px;padding:0 14px;font:500 .85rem var(--body);cursor:pointer}
 .chip[aria-pressed="true"]{background:#0F6E6A;border-color:#0F6E6A;color:#FBF6EE}
+.soon{background:#0F6E6A;color:#FBF6EE;border-radius:16px;padding:14px;display:grid;gap:4px}
+.soon b{font-family:var(--display);font-weight:600;font-size:1.05rem;line-height:1.2}
+.soon span{font-size:.85rem;color:#CFE0DC}
+.soon a{justify-self:start;margin-top:6px;background:#F2A31B;color:#0A2F2D;font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:999px;text-decoration:none}
 .month{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4A5753;margin-top:6px}
 .ev{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid #E4D9C6;border-radius:16px;padding:12px;text-align:start;cursor:pointer;font:inherit;color:inherit;width:100%}
 .ev:hover{border-color:#0F6E6A}
@@ -199,7 +203,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
 </style>
 
 <meta property="og:title" content="Islas Market">
-<meta property="og:description" content="Find your next market. Islas Market connects food and artisan creators with markets, organizers, sponsors and suppliers. Starting in Dubai.">
+<meta property="og:description" content="Find your next market. Islas Market connects food and artisan creators with markets, organizers, sponsors and suppliers. Starting in Toronto.">
 <meta property="og:url" content="https://www.islasmarket.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.islasmarket.com/og.png">
@@ -248,17 +252,13 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow" style="color:#8FD6CC" data-i18n="hero.eyebrow">Starting in Dubai</p>
+      <p class="eyebrow" style="color:#8FD6CC" data-i18n="hero.eyebrow">Starting in Toronto.</p>
       <h1 id="heroTitle" style="margin-top:14px">Find your next <em>market.</em></h1>
       <p class="lede" data-i18n="hero.lede">Islas Market connects food and artisan creators with markets, organizers, sponsors and suppliers. Know your numbers. Book the right stall. Grow city by city.</p>
       <p class="lede" style="font-size:1rem;opacity:.85;margin-top:-4px" data-i18n="hero.brand">Islas Market brings food creators to the right markets, sponsors and suppliers. Islas Tech powers it.</p>
       <div class="ctas">
         <a class="btn btn-mango" href="#join" data-i18n="cta.join">Join the waitlist</a>
         <a class="btn btn-ghost" href="#app" data-i18n="cta.app">Try the creator app</a>
-      </div>
-      <div class="event">
-        <span class="date">Dec 8–10, 2026</span>
-        <span><b data-i18n="hero.meet">Meet us at Expand North Star, Dubai</b><small data-i18n="hero.booth">Expo City Dubai · Canadian Pavilion, Hall 44, Stand H44-C15</small><small data-i18n="hero.next">Then Gulfood, Mar 15–19, 2027. Toronto next.</small></span>
       </div>
     </div>
     <div class="discs" aria-hidden="true">
@@ -305,7 +305,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
       <article class="role">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg></span>
         <h3 data-i18n="r.supplier">Suppliers</h3>
-        <p data-i18n="r.supplier.d">Packaging, ingredients and equipment. Reach food creators as we grow, starting in Dubai.</p>
+        <p data-i18n="r.supplier.d">Packaging, ingredients and equipment. Reach food creators as we grow, starting in Toronto.</p>
         <span class="get" data-i18n="r.supplier.g">Directory later in 2027</span>
       </article>
       <article class="role">
@@ -349,7 +349,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
       <h2 data-i18n="app.title">Your week of markets, in your pocket.</h2>
       <p style="color:var(--muted);font-size:1.08rem" data-i18n="app.sub">Tap around. This is an early prototype of what creators get first.</p>
       <ul>
-        <li data-i18n="app.l1">A market calendar for Dubai, with vendor deadlines.</li>
+        <li data-i18n="app.l1">A market calendar for Toronto, with vendor deadlines.</li>
         <li data-i18n="app.l2">A vendor profile that shows your menu and where you'll be next.</li>
         <li data-i18n="app.l3">The Islas Tech app (free), one tap away.</li>
       </ul>
@@ -363,7 +363,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
         <div class="screen" id="screen" dir="ltr">
           <!-- Markets screen -->
           <div id="s-markets" style="display:contents">
-            <div class="s-top"><h3>Markets</h3><span class="city"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Dubai</span></div>
+            <div class="s-top"><h3>Markets</h3><span class="city"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Toronto</span></div>
             <div class="s-body">
               <div class="chips" role="group" aria-label="Filter">
                 <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
@@ -438,11 +438,11 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
   <div class="wrap wl">
     <div>
       <p class="eyebrow" data-i18n="join.eyebrow">Waitlist</p>
-      <h2 style="margin-top:12px" data-i18n="join.title">Save your spot in Dubai.</h2>
-      <p style="color:var(--muted);font-size:1.08rem;margin-top:14px" data-i18n="join.sub">We open to creators and organizers in Dubai first. Join now and we'll reach out before launch.</p>
+      <h2 style="margin-top:12px" data-i18n="join.title">Save your spot.</h2>
+      <p style="color:var(--muted);font-size:1.08rem;margin-top:14px" data-i18n="join.sub">We open to creators and organizers in Toronto first. Join now and we'll reach out before launch.</p>
       <div class="perks">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="join.p1">Free to join for creators.</span></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="join.p2">Dubai market dates and vendor calls, as they open.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="join.p2">Toronto market dates and vendor calls, as they open.</span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="join.p3">No spam. Leave anytime.</span></div>
       </div>
     </div>
@@ -467,10 +467,10 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
         </fieldset>
         <div class="row2">
           <div class="field"><label class="l" for="f-biz" id="bizLabel">Business name (optional)</label><input type="text" id="f-biz" name="business" autocomplete="organization"></div>
-          <div class="field"><label class="l" for="f-city" data-i18n="f.city">City</label><input type="text" id="f-city" name="city" placeholder="e.g. Dubai" autocomplete="address-level2" required></div>
+          <div class="field"><label class="l" for="f-city" data-i18n="f.city">City</label><input type="text" id="f-city" name="city" placeholder="e.g. Toronto" autocomplete="address-level2" required></div>
         </div>
         <div class="row2">
-          <div class="field"><label class="l" for="f-wa" data-i18n="f.wa">WhatsApp (optional)</label><input type="text" id="f-wa" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="+971 …"></div>
+          <div class="field"><label class="l" for="f-wa" data-i18n="f.wa">WhatsApp (optional)</label><input type="text" id="f-wa" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="+1 …"></div>
           <div class="field">
             <label class="l" for="f-lang" data-i18n="f.lang">Preferred language</label>
             <select class="f" id="f-lang" name="language">
@@ -596,29 +596,18 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
 
   /* ---------- Prototype ---------- */
   var EVENTS = [
-    { id:'ens', type:'trade', day:'8', mon:'Dec', month:'December 2026', title:'Expand North Star', meta:'Dec 8–10 · Dubai', tags:['open'],
-      kv:[['When','Dec 8–10, 2026'],['Where','Dubai'],['Islas Market','Canadian Pavilion, Stand H44-C15']],
-      about:'Startup and tech show. Come say hi at our stand and see the app.', action:'Add to my calendar' },
-    { id:'ripe', type:'market', day:'12', mon:'Dec', month:'December 2026', title:'Ripe Market', meta:'Academy Park · Sat & Sun', tags:['sample'],
-      kv:[['When','Every Sat & Sun, Oct 10, 2026 – May 2, 2027'],['Where','Academy Park, Dubai'],['Stall fee','Ask the organizer'],['Vendor deadline','Ask the organizer']],
-      about:'Weekend outdoor market with food, produce and makers. One of the biggest dates in the Dubai season.', action:'Apply for a stall' },
     { id:'ws1', type:'workshop', day:'—', mon:'Jan', month:'January 2027', title:'Price your menu before market day', meta:'Online · Meetup · date TBC', tags:['ws','sample'],
       kv:[['When','January 2027, date to be set'],['Where','Online, on Meetup'],['Cost','Free']],
-      about:'A one-hour prep workshop. Cost three dishes live, set your stall price, and plan your first market day.', action:'Save my seat' },
-    { id:'night', type:'market', day:'—', mon:'Feb', month:'February 2027', title:'Community night market', meta:'Dubai · organizer to confirm', tags:['sample'],
-      kv:[['When','To be confirmed'],['Where','Dubai'],['Stall fee','To be confirmed']],
-      about:'Placeholder for an organizer who joins as a founding partner. Your market could be here.', action:'Apply for a stall' },
-    { id:'gulfood', type:'trade', day:'15', mon:'Mar', month:'March 2027', title:'Gulfood', meta:'Mar 15–19 · Dubai', tags:['open'],
-      kv:[['When','Mar 15–19, 2027'],['Where','Dubai']],
-      about:'The region\'s big food and drink trade show. Good for meeting suppliers and sponsors.', action:'Add to my calendar' }
+      about:'A one-hour prep workshop. Cost three dishes live, set your stall price, and plan your first market day.', action:'Save my seat' }
   ];
   var TAGTXT = { open:['open','Listed'], sample:['sample','Sample'], ws:['ws','Workshop'] };
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function tags(t){ return t.map(function(x){ var d=TAGTXT[x]; return '<span class="tag '+d[0]+'">'+d[1]+'</span>'; }).join(''); }
 
+  var SOON = '<div class="soon"><b>Toronto markets coming in spring 2027.</b><span>Join to hear first.</span><a href="#join">Join the waitlist</a></div>';
   var filter = 'all';
   function renderList(){
-    var html = '', last = '';
+    var html = (filter === 'all' || filter === 'market') ? SOON : '', last = '';
     EVENTS.filter(function(e){ return filter==='all' || e.type===filter; }).forEach(function(e){
       if (e.month !== last){ html += '<div class="month">'+esc(e.month)+'</div>'; last = e.month; }
       html += '<button type="button" class="ev" data-id="'+e.id+'"><span class="d"><b>'+esc(e.day)+'</b><span>'+esc(e.mon)+'</span></span>'+
@@ -674,9 +663,9 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
   /* ---------- Waitlist ---------- */
   var BIZ = { creator:'Business name (optional)', organizer:'Market or event name', sponsor:'Brand or company', supplier:'Company name', chef:'Where you cook now (optional)', attendee:'Favourite market or creator (optional)', investor:'Firm or fund (optional)' };
   var THANKS = {
-    creator:'We\'ll send you the Dubai market list and early access to the app.',
+    creator:'We\'ll send you the Toronto market list and early access to the app.',
     organizer:'Mariel will reach out to set up your free listing and vendor tools.',
-    sponsor:'We\'ll send you the sponsored demo pack for Dubai markets.',
+    sponsor:'We\'ll send you the sponsored demo pack for Toronto markets.',
     supplier:'We\'ll let you know when the supplier directory opens.',
     chef:'We\'ll contact you when demo gigs open in your city.',
     attendee:'We\'ll let you know when you can follow markets and creators in your city.',
@@ -698,7 +687,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
   function sendToForm(e){
     if (!FORM_ACTION) return;
     var vals = { interested:'Islas Market', role:ROLE_LABEL[e.role], name:e.name, email:e.email, whatsapp:e.whatsapp, business:e.business,
-                 city:e.city || 'Dubai', language:LANG_LABEL[e.language], heard:e.heard, consent:CONSENT_TEXT, feedback:e.feedback,
+                 city:e.city || 'Toronto', language:LANG_LABEL[e.language], heard:e.heard, consent:CONSENT_TEXT, feedback:e.feedback,
                  hook: (e.hook === 'a' ? 'A: Know your numbers' : 'B: Find your next market') + (SRC ? ' · src=' + SRC : '') };
     var fd = new FormData(), extra = [];
     Object.keys(ENTRY).forEach(function(k){
