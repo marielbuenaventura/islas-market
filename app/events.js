@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "events": [
   {
    "id": "madinat",
@@ -1226,6 +1226,43 @@ window.ISLAS_EVENTS = {
    "where": "Trocadéro Gardens, 75016 Paris",
    "about": "Winter village facing the Eiffel Tower. Ice rink and food stalls.",
    "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/34166-the-most-beautiful-christmas-markets-to-discover-in-paris-and-the-ile-de-france-region"
+  },
+  {
+   "id": "miramarxmas",
+   "city": "taipei",
+   "type": "market",
+   "start": "2026-12-19",
+   "end": "2026-12-20",
+   "title": "Miramar Christmas Fairytale Market",
+   "where": "Miramar, 1F Seaside Boulevard, 20 Jingye 3rd Rd., Zhongshan District",
+   "hours": "1pm–8pm",
+   "about": "Two-day Christmas market at Miramar. Festive stalls on the seaside boulevard.",
+   "src": "https://news.tvbs.com.tw/life/4065114"
+  },
+  {
+   "id": "gongguanxmas",
+   "city": "taipei",
+   "type": "market",
+   "start": "2026-12-25",
+   "end": "2026-12-25",
+   "title": "Gongguan Christmas Season Market",
+   "where": "Taipei Water Park, 1 Siyuan St., Zhongzheng District",
+   "hours": "Market 2pm–7pm",
+   "entry": "Free",
+   "about": "Christmas Day market with stage shows from 4pm. Free to walk in.",
+   "src": "https://news.tvbs.com.tw/life/4065114"
+  },
+  {
+   "id": "artmas",
+   "city": "kualalumpur",
+   "type": "market",
+   "start": "2026-12-14",
+   "end": "2026-12-27",
+   "title": "Artmas 2026",
+   "where": "Main Atrium side walkway, ground floor, LaLaport BBCC",
+   "entry": "Free (weekend workshops paid)",
+   "about": "Art and gift market by A4 Art Gallery. Local artists, prints and handmade gifts.",
+   "src": "https://www.thestar.com.my/lifestyle/culture/2026/12/11/five-christmas-gift-stops-for-the-artful-shopper-in-the-klang-valley"
   }
  ]
 };
