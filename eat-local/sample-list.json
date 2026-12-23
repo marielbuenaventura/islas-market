@@ -1,0 +1,275 @@
+{
+  "updated_at": "2026-12-23T09:00:00Z",
+  "businesses": [
+    {
+      "id": "sample-1",
+      "name": "Ube & Butter Bakeshop",
+      "type": "Filipino bakery",
+      "area": "Scarborough",
+      "neighbourhood": "Agincourt",
+      "address": "123 Sample Street, Scarborough, ON",
+      "timezone": "America/Toronto",
+      "hours": {
+        "mon": [],
+        "tue": [
+          [
+            "08:00",
+            "18:00"
+          ]
+        ],
+        "wed": [
+          [
+            "08:00",
+            "18:00"
+          ]
+        ],
+        "thu": [
+          [
+            "08:00",
+            "18:00"
+          ]
+        ],
+        "fri": [
+          [
+            "08:00",
+            "18:00"
+          ]
+        ],
+        "sat": [
+          [
+            "08:00",
+            "18:00"
+          ]
+        ],
+        "sun": [
+          [
+            "08:00",
+            "18:00"
+          ]
+        ]
+      },
+      "special_hours": {
+        "2026-12-25": []
+      },
+      "photo": "/eat-local/samples/rolls.svg",
+      "website": "https://example.com/sample-1"
+    },
+    {
+      "id": "sample-2",
+      "name": "Curry Leaf Corner",
+      "type": "Sri Lankan and South Indian",
+      "area": "Scarborough",
+      "neighbourhood": "Malvern",
+      "address": "123 Sample Street, Scarborough, ON",
+      "timezone": "America/Toronto",
+      "hours": {
+        "mon": [
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "21:30"
+          ]
+        ],
+        "tue": [
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "21:30"
+          ]
+        ],
+        "wed": [
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "21:30"
+          ]
+        ],
+        "thu": [
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "21:30"
+          ]
+        ],
+        "fri": [
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "21:30"
+          ]
+        ],
+        "sat": [
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "21:30"
+          ]
+        ],
+        "sun": [
+          [
+            "11:00",
+            "15:00"
+          ],
+          [
+            "17:00",
+            "21:30"
+          ]
+        ]
+      },
+      "special_hours": {},
+      "photo": "/eat-local/samples/dosa.svg",
+      "website": "https://example.com/sample-2"
+    },
+    {
+      "id": "sample-3",
+      "name": "Red Wok Noodle Counter",
+      "type": "Hakka Chinese",
+      "area": "Scarborough",
+      "neighbourhood": "Wexford",
+      "address": "123 Sample Street, Scarborough, ON",
+      "timezone": "America/Toronto",
+      "hours": {
+        "mon": [
+          [
+            "11:30",
+            "22:00"
+          ]
+        ],
+        "tue": [
+          [
+            "11:30",
+            "22:00"
+          ]
+        ],
+        "wed": [
+          [
+            "11:30",
+            "22:00"
+          ]
+        ],
+        "thu": [
+          [
+            "11:30",
+            "22:00"
+          ]
+        ],
+        "fri": [
+          [
+            "11:30",
+            "22:00"
+          ]
+        ],
+        "sat": [
+          [
+            "11:30",
+            "22:00"
+          ]
+        ],
+        "sun": [
+          [
+            "12:00",
+            "20:00"
+          ]
+        ]
+      },
+      "special_hours": {},
+      "photo": "/eat-local/samples/noodles.svg",
+      "website": "https://example.com/sample-3"
+    },
+    {
+      "id": "sample-4",
+      "name": "Island Patty Kitchen",
+      "type": "Caribbean",
+      "area": "Scarborough",
+      "neighbourhood": "Woburn",
+      "address": "123 Sample Street, Scarborough, ON",
+      "timezone": "America/Toronto",
+      "hours": {
+        "mon": [
+          [
+            "10:00",
+            "19:00"
+          ]
+        ],
+        "tue": [
+          [
+            "10:00",
+            "19:00"
+          ]
+        ],
+        "wed": [
+          [
+            "10:00",
+            "19:00"
+          ]
+        ],
+        "thu": [
+          [
+            "10:00",
+            "19:00"
+          ]
+        ],
+        "fri": [
+          [
+            "10:00",
+            "19:00"
+          ]
+        ],
+        "sat": [
+          [
+            "10:00",
+            "19:00"
+          ]
+        ],
+        "sun": []
+      },
+      "special_hours": {},
+      "photo": null,
+      "website": "https://example.com/sample-4"
+    },
+    {
+      "id": "sample-5",
+      "name": "Bluffs Morning Coffee",
+      "type": "Coffee and pastries",
+      "area": "Scarborough",
+      "neighbourhood": "Birch Cliff",
+      "address": "123 Sample Street, Scarborough, ON",
+      "timezone": "America/Toronto",
+      "hours": null,
+      "special_hours": {},
+      "photo": "/eat-local/samples/coffee.svg",
+      "website": "https://example.com/sample-5"
+    },
+    {
+      "id": "sample-6",
+      "name": "The Little Saturday Dumpling and Soup Company",
+      "type": "Dumplings and soups",
+      "area": "Scarborough",
+      "neighbourhood": "",
+      "address": "123 Sample Street, Scarborough, ON",
+      "timezone": "America/Toronto",
+      "hours": null,
+      "special_hours": {},
+      "photo": null,
+      "website": "https://example.com/sample-6"
+    }
+  ]
+}
