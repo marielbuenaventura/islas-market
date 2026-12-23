@@ -37,7 +37,7 @@ A full example with six businesses is in `eat-local/sample-list.json`.
 | --- | --- |
 | `name` | Business name, up to 80 characters. |
 | `website` | Full web address. "See menu" opens it. |
-| `area` | Must include the word "Scarborough" for this page. A neighbourhood alone, such as "Agincourt", won't be found. |
+| `area` | Must include the word "Scarborough" for this page, in any case. A neighbourhood alone, such as "Agincourt", won't be found. |
 
 A business missing any of these is left off the page.
 
@@ -61,4 +61,10 @@ If the photo or hours are missing, the card still looks complete.
 
 ## Switching from samples to the real list
 
-Put the list's address in `FEED_URL` at the top of `api/eat-local.js`. The samples stop showing at once. If the list can't be read, the page says so and never falls back to samples.
+The list is at https://www.islastech.tech/market.json (`FEED_URL` in `api/eat-local.js`). Until Mariel says the first real business is on it, `SHOW_SAMPLES` stays `true` and the page shows samples. Then set it to `false`. The samples stop showing. If the list can't be read, the page says so and never falls back to samples.
+
+What Islas Tech sends today (Dec 23, 2026):
+
+- `area` is the city the owner typed. An owner who types "Toronto" won't show on the Scarborough page.
+- `special_hours` only has full-day closures, not shorter hours.
+- Businesses marked "No storefront" come without an address or hours.

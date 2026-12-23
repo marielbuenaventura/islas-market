@@ -3,10 +3,12 @@
  * Reads the public Islas Tech list and serves the fields the "Eat local" page needs.
  * Vercel keeps each answer for one hour, so Islas Tech is asked about once an hour.
  *
- * To go from sample businesses to the real list, put the list's address in FEED_URL.
- * Once it is set, samples are never shown. The list format is in scripts/EAT_LOCAL_FEED.md.
+ * To go from sample businesses to the real list, set SHOW_SAMPLES to false. Do that only when
+ * Mariel says the first real business is on the list. After that, samples are never shown.
+ * The list format is in scripts/EAT_LOCAL_FEED.md.
  */
-const FEED_URL = '';
+const FEED_URL = 'https://www.islastech.tech/market.json';
+const SHOW_SAMPLES = true;
 
 const SAMPLE = require('../eat-local/sample-list.json');
 const AREAS = { scarborough: 'Scarborough' };
@@ -52,7 +54,7 @@ function normalize(feed, areaName, sample) {
   return list.filter(b => b && typeof b === 'object').map(b => ({
     name: text(b.name, 80),
     type: text(b.type, 60),
-    area: text(b.area, 60),
+    area: text(b.area, 60).toLowerCase().includes(areaName.toLowerCase()) ? areaName : '',
     neighbourhood: text(b.neighbourhood, 60),
     photo: sample ? text(b.photo, 200) : link(b.photo, ['https:']),
     website: link(b.website, ['https:', 'http:']),
@@ -60,7 +62,7 @@ function normalize(feed, areaName, sample) {
     hours: hoursOf(b.hours),
     special_hours: specialOf(b.special_hours),
     sample: sample
-  })).filter(b => b.name && b.website && b.area.toLowerCase().includes(areaName.toLowerCase()))
+  })).filter(b => b.name && b.website && b.area)
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -76,10 +78,10 @@ async function handler(req, res) {
   const areaName = Object.hasOwn(AREAS, req.query.area) ? AREAS[req.query.area] : null;
   if (!areaName) return res.status(404).json({ error: 'unknown_area' });
   try {
-    const feed = FEED_URL ? await load(FEED_URL) : SAMPLE;
-    const businesses = normalize(feed, areaName, !FEED_URL);
+    const feed = SHOW_SAMPLES ? SAMPLE : await load(FEED_URL);
+    const businesses = normalize(feed, areaName, SHOW_SAMPLES);
     res.setHeader('Vercel-CDN-Cache-Control', 'max-age=3600');
-    return res.status(200).json({ area: areaName, sample: !FEED_URL, businesses });
+    return res.status(200).json({ area: areaName, sample: SHOW_SAMPLES, businesses });
   } catch (e) {
     console.error('eat-local:', e.message);
     res.setHeader('Vercel-CDN-Cache-Control', 'no-store');
