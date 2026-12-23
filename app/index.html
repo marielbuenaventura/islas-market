@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Islas Market</title>
-<meta name="description" content="Find food and artisan markets. Starting in Dubai, then Toronto. Coming later: Abu Dhabi, London, Paris, Hong Kong, Taipei, Singapore, Kuala Lumpur, Mumbai, Moscow, Manila, Munich, Zurich, Barcelona, Milan, Tokyo, Seoul and Shanghai. Early preview of the Islas Market app, by Islas Tech.">
+<meta name="description" content="Find food and artisan markets. Starting in Toronto, with listings in Dubai, Abu Dhabi, London, Paris, Hong Kong, Taipei, Singapore, Kuala Lumpur, Mumbai, Moscow, Manila, Munich, Zurich, Barcelona, Milan, Tokyo, Seoul and Shanghai. Early preview of the Islas Market app, by Islas Tech.">
 <meta name="theme-color" content="#0E4F55">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -176,7 +176,6 @@ body.at-home nav.tabs{display:none}
 .dsec h3{margin:0;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .tip{background:var(--sand);border-radius:14px;padding:12px 14px;font-size:.9rem;line-height:1.45}
 .tip b{display:block;margin-bottom:2px}
-.tip.ens{background:#FDF0D5}
 .tip .chip{margin-top:8px;min-height:36px}
 .dlang{display:grid;gap:6px;font-size:.88rem;font-weight:600}
 .dlang select{font:500 1rem var(--body);min-height:46px;border:1px solid #CFC3AE;border-radius:12px;padding:0 12px;background:#fff;color:var(--ink)}
@@ -219,7 +218,7 @@ body.at-home nav.tabs{display:none}
   <section class="wrap" id="v-markets" hidden>
     <div class="sugg" id="sugg" hidden><span id="suggText"></span><button type="button" class="chip" id="suggBtn"></button><button type="button" class="ghost" id="suggX" aria-label="Dismiss" style="min-height:32px">×</button></div>
     <a class="costlink" id="costLink" href="https://www.islastech.tech/app" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg></span><span><b data-i="cost_t">Cost your menu free</b><span data-i="cost_s">Know what every dish costs. Then find your next market below.</span></span><i aria-hidden="true">→</i></a>
-    <div class="cityhead"><h2 class="title" id="cityName">Dubai</h2><span class="native" id="cityNative"></span></div>
+    <div class="cityhead"><h2 class="title" id="cityName">Toronto</h2><span class="native" id="cityNative"></span></div>
     <div class="chips" role="group" aria-label="Filter">
       <button class="chip" type="button" data-f="all" aria-pressed="true" data-i="all">All</button>
       <button class="chip" type="button" data-f="market" aria-pressed="false" data-i="market">Markets</button>
@@ -275,7 +274,6 @@ body.at-home nav.tabs{display:none}
   </nav>
   <div class="dsec">
     <h3 data-i="m_tips">Helpful tips</h3>
-    <div class="tip ens" id="ensTip" hidden><b data-i="tip_ens_t">At Expand North Star?</b><span data-i="tip_ens"></span></div>
     <div class="tip" id="installTip" hidden>
       <b data-i="inst_t">Add Islas Market to your home screen</b><span id="installText"></span>
       <div><button type="button" id="installBtn" class="chip" hidden data-i="inst_btn">Install</button></div>
@@ -298,7 +296,7 @@ body.at-home nav.tabs{display:none}
 </nav>
 
 <script src="/app/promos.js?v=1"></script>
-<script src="/app/profiles.js?v=2"></script>
+<script src="/app/profiles.js?v=3"></script>
 <script src="/app/events.js"></script>
 <script>
 (function(){
@@ -318,7 +316,7 @@ body.at-home nav.tabs{display:none}
       suggest:'Read the app in {L}?',sw:'Switch',empty:'Nothing here yet. Try another filter.',
       tools_t:'Free tools',tools_s:'Price it right before market day. These open the live Islas Tech tools.',calc_d:'Ingredients, waste, packaging and labour. See the real cost of every dish.',
       open:'Open ↗',
-      claim_t:'Claim your vendor profile',claim_d:"Profiles open to Dubai creators first. Join the waitlist and we'll invite you.",sample:"Here's what a profile looks like:",back:'Back'},
+      claim_t:'Claim your vendor profile',claim_d:"Profiles open to Toronto creators first. Join the waitlist and we'll invite you.",sample:"Here's what a profile looks like:",back:'Back'},
     ar:{city:'المدينة',lang:'اللغة',all:'الكل',market:'الأسواق',festival:'المهرجانات',trade:'المعارض التجارية',weekly:'كل أسبوع',now:'جارية الآن',pub:'فعالية عامة',meet:'قابل Islas',notpartner:'ليس شريكًا',
       beta:'ترجمة تجريبية. أسماء الفعاليات وتفاصيلها بالإنجليزية حاليًا.',
       note:'فعاليات عامة من مصادر منشورة. Islas Market ليس شريكًا في هذه الفعاليات. تحقق من المصدر قبل الذهاب.',
@@ -328,7 +326,7 @@ body.at-home nav.tabs{display:none}
       suggest:'هل تريد قراءة التطبيق بـ{L}؟',sw:'تبديل',empty:'لا شيء هنا بعد. جرّب فلترًا آخر.',
       tools_t:'أدوات مجانية',tools_s:'سعّر بشكل صحيح قبل يوم السوق. تفتح هذه الروابط أدوات Islas Tech.',calc_d:'المكونات والهدر والتغليف والعمل. اعرف التكلفة الحقيقية لكل طبق.',
       open:'افتح ↗',
-      claim_t:'احجز ملفك كبائع',claim_d:'تفتح الملفات لصنّاع دبي أولًا. انضم إلى قائمة الانتظار وسندعوك.',sample:'هكذا يبدو الملف:',back:'رجوع'},
+      claim_t:'احجز ملفك كبائع',claim_d:'تفتح الملفات لصنّاع تورونتو أولًا. انضم إلى قائمة الانتظار وسندعوك.',sample:'هكذا يبدو الملف:',back:'رجوع'},
     tl:{city:'Lungsod',lang:'Wika',all:'Lahat',market:'Mga market',festival:'Mga festival',trade:'Trade show',weekly:'Linggu-linggo',now:'Bukas ngayon',pub:'Pampublikong event',meet:'Kitain ang Islas',notpartner:'Hindi partner',
       beta:'Beta na salin. Nasa Ingles muna ang pangalan at detalye ng mga event.',
       note:'Mga pampublikong event mula sa mga nailathalang source. Hindi partner ang Islas Market ng mga event na ito. Tingnan ang source bago pumunta.',
@@ -338,7 +336,7 @@ body.at-home nav.tabs{display:none}
       suggest:'Basahin ang app sa {L}?',sw:'Palitan',empty:'Wala pa dito. Subukan ang ibang filter.',
       tools_t:'Libreng tools',tools_s:'Tamang presyo bago ang market day. Binubuksan nito ang Islas Tech tools.',calc_d:'Sangkap, sayang, packaging at labor. Alamin ang totoong gastos ng bawat ulam.',
       open:'Buksan ↗',
-      claim_t:'I-claim ang vendor profile mo',claim_d:'Unang bubuksan ang profiles sa mga creator sa Dubai. Sumali sa waitlist at iimbitahan ka namin.',sample:'Ganito ang itsura ng profile:',back:'Bumalik'},
+      claim_t:'I-claim ang vendor profile mo',claim_d:'Unang bubuksan ang profiles sa mga creator sa Toronto. Sumali sa waitlist at iimbitahan ka namin.',sample:'Ganito ang itsura ng profile:',back:'Bumalik'},
     hi:{city:'शहर',lang:'भाषा',all:'सभी',market:'बाज़ार',festival:'उत्सव',trade:'ट्रेड शो',weekly:'हर हफ़्ते',now:'अभी चल रहा है',pub:'सार्वजनिक कार्यक्रम',meet:'Islas से मिलें',notpartner:'साझेदार नहीं',
       beta:'बीटा अनुवाद। कार्यक्रमों के नाम और विवरण अभी अंग्रेज़ी में हैं।',
       note:'प्रकाशित स्रोतों से सार्वजनिक कार्यक्रम। Islas Market इन कार्यक्रमों का साझेदार नहीं है। जाने से पहले स्रोत देख लें।',
@@ -348,7 +346,7 @@ body.at-home nav.tabs{display:none}
       suggest:'ऐप {L} में पढ़ें?',sw:'बदलें',empty:'अभी यहाँ कुछ नहीं। कोई और फ़िल्टर आज़माएँ।',
       tools_t:'मुफ़्त टूल्स',tools_s:'बाज़ार के दिन से पहले सही दाम तय करें। ये Islas Tech के टूल खोलते हैं।',calc_d:'सामग्री, बर्बादी, पैकेजिंग और मेहनत। हर डिश की असली लागत देखें।',
       open:'खोलें ↗',
-      claim_t:'अपनी विक्रेता प्रोफ़ाइल लें',claim_d:'प्रोफ़ाइल पहले दुबई के क्रिएटर्स के लिए खुलेंगी। वेटलिस्ट से जुड़ें, हम आपको बुलाएँगे।',sample:'प्रोफ़ाइल ऐसी दिखती है:',back:'वापस'},
+      claim_t:'अपनी विक्रेता प्रोफ़ाइल लें',claim_d:'प्रोफ़ाइल पहले टोरंटो के क्रिएटर्स के लिए खुलेंगी। वेटलिस्ट से जुड़ें, हम आपको बुलाएँगे।',sample:'प्रोफ़ाइल ऐसी दिखती है:',back:'वापस'},
     ru:{city:'Город',lang:'Язык',all:'Все',market:'Рынки',festival:'Фестивали',trade:'Выставки',weekly:'Каждую неделю',now:'Идёт сейчас',pub:'Открытое событие',meet:'Встреча с Islas',notpartner:'Не партнёр',
       beta:'Бета-перевод. Названия и детали событий пока на английском.',
       note:'Открытые события из опубликованных источников. Islas Market не является партнёром этих событий. Проверьте источник перед поездкой.',
@@ -358,7 +356,7 @@ body.at-home nav.tabs{display:none}
       suggest:'Открыть приложение на языке: {L}?',sw:'Сменить',empty:'Пока пусто. Попробуйте другой фильтр.',
       tools_t:'Бесплатные инструменты',tools_s:'Назначьте правильную цену до дня ярмарки. Ссылки открывают инструменты Islas Tech.',calc_d:'Ингредиенты, потери, упаковка и труд. Реальная себестоимость каждого блюда.',
       open:'Открыть ↗',
-      claim_t:'Получите профиль продавца',claim_d:'Профили сначала откроются для авторов из Дубая. Встаньте в лист ожидания, и мы вас пригласим.',sample:'Так выглядит профиль:',back:'Назад'},
+      claim_t:'Получите профиль продавца',claim_d:'Профили сначала откроются для авторов из Торонто. Встаньте в лист ожидания, и мы вас пригласим.',sample:'Так выглядит профиль:',back:'Назад'},
     fr:{city:'Ville',lang:'Langue',all:'Tout',market:'Marchés',festival:'Festivals',trade:'Salons pros',weekly:'Chaque semaine',now:'En ce moment',pub:'Événement public',meet:'Rencontrez Islas',notpartner:'Pas un partenaire',
       beta:"Traduction bêta. Les noms et détails des événements restent en anglais pour l'instant.",
       note:"Événements publics issus de sources publiées. Islas Market n'est pas partenaire de ces événements. Vérifiez la source avant d'y aller.",
@@ -368,7 +366,7 @@ body.at-home nav.tabs{display:none}
       suggest:"Lire l'appli en {L} ?",sw:'Changer',empty:"Rien ici pour l'instant. Essayez un autre filtre.",
       tools_t:'Outils gratuits',tools_s:'Fixez le bon prix avant le jour du marché. Ces liens ouvrent les outils Islas Tech.',calc_d:"Ingrédients, pertes, emballage et main-d'œuvre. Le vrai coût de chaque plat.",
       open:'Ouvrir ↗',
-      claim_t:'Réclamez votre profil vendeur',claim_d:"Les profils ouvrent d'abord aux créateurs de Dubaï. Rejoignez la liste d'attente et nous vous inviterons.",sample:'Voici à quoi ressemble un profil :',back:'Retour'},
+      claim_t:'Réclamez votre profil vendeur',claim_d:"Les profils ouvrent d'abord aux créateurs de Toronto. Rejoignez la liste d'attente et nous vous inviterons.",sample:'Voici à quoi ressemble un profil :',back:'Retour'},
     zh:{city:'城市',lang:'语言',all:'全部',market:'市集',festival:'节庆',trade:'展会',weekly:'每周',now:'正在进行',pub:'公开活动',meet:'与 Islas 见面',notpartner:'非合作方',
       beta:'测试版翻译。活动名称和详情暂为英文。',
       note:'公开活动信息来自已发布的来源。Islas Market 不是这些活动的合作方。出发前请查看来源。',
@@ -378,7 +376,7 @@ body.at-home nav.tabs{display:none}
       suggest:'用{L}浏览应用？',sw:'切换',empty:'这里暂时没有内容。试试其他筛选。',
       tools_t:'免费工具',tools_s:'市集日前定好价格。这些链接打开 Islas Tech 工具。',calc_d:'食材、损耗、包装和人工。看清每道菜的真实成本。',
       open:'打开 ↗',
-      claim_t:'领取你的摊主主页',claim_d:'主页将首先向迪拜创作者开放。加入候补名单，我们会邀请你。',sample:'主页示例：',back:'返回'}
+      claim_t:'领取你的摊主主页',claim_d:'主页将首先向多伦多创作者开放。加入候补名单，我们会邀请你。',sample:'主页示例：',back:'返回'}
   };
 
   /* ---------- Event-feature strings (beta outside English) ---------- */
@@ -567,48 +565,49 @@ body.at-home nav.tabs{display:none}
 
   /* ---------- Home question + side menu strings (non-English = beta) ---------- */
   var TH = {
-    en:{h_q:'Where are you heading?',h_s:"Pick a city. We'll show you the markets and food events there.",h_ph:'Type a city, like Dubai',h_go:'Show events',h_near:'Use my location',h_none:"We're not in {X} yet. Try a city from the list.",h_n:'{N} events',h_sell:'Selling food?',
+    en:{h_q:'Where are you heading?',h_s:"Pick a city. We'll show you the markets and food events there.",h_ph:'Type a city, like Toronto',h_go:'Show events',h_near:'Use my location',h_none:"We're not in {X} yet. Try a city from the list.",h_n:'{N} events',h_sell:'Selling food?',
       m_menu:'Menu',m_close:'Close menu',m_find:'Choose a city',m_markets:'Events in {C}',m_tips:'Helpful tips',m_by:'Islas Market, by Islas Tech. Public listings, not partners.',
-      tip_ens_t:'At Expand North Star?',tip_ens:'Dec 8–10. Say hi at Hall 44, Stand H44-C15. We’ll show you the app.',tip_tap:'Tap any event for hours, entry and the source link.',tip_near:'The target button in the search box finds the city closest to you.'},
-    ar:{h_q:'إلى أين وجهتك؟',h_s:'اختر مدينة. سنريك الأسواق وفعاليات الطعام فيها.',h_ph:'اكتب مدينة، مثل دبي',h_go:'اعرض الفعاليات',h_near:'استخدم موقعي',h_none:'لسنا في {X} بعد. جرّب مدينة من القائمة.',h_n:'{N} فعاليات',h_sell:'تبيع الطعام؟',
+      tip_tap:'Tap any event for hours, entry and the source link.',tip_near:'The target button in the search box finds the city closest to you.'},
+    ar:{h_q:'إلى أين وجهتك؟',h_s:'اختر مدينة. سنريك الأسواق وفعاليات الطعام فيها.',h_ph:'اكتب مدينة، مثل Toronto',h_go:'اعرض الفعاليات',h_near:'استخدم موقعي',h_none:'لسنا في {X} بعد. جرّب مدينة من القائمة.',h_n:'{N} فعاليات',h_sell:'تبيع الطعام؟',
       m_menu:'القائمة',m_close:'أغلق القائمة',m_find:'اختر مدينة',m_markets:'فعاليات {C}',m_tips:'نصائح مفيدة',m_by:'Islas Market من Islas Tech. فعاليات عامة، ليست شراكات.',
-      tip_ens_t:'في Expand North Star؟',tip_ens:'8–10 ديسمبر. زورونا في القاعة 44، الجناح H44-C15. سنريك التطبيق.',tip_tap:'اضغط على أي فعالية لترى الساعات والدخول ورابط المصدر.',tip_near:'زر الموقع يجد أقرب مدينة إليك.'},
-    tl:{h_q:'Saan ka papunta?',h_s:'Pumili ng lungsod. Ipapakita namin ang mga market at food event doon.',h_ph:'Mag-type ng lungsod, gaya ng Dubai',h_go:'Ipakita ang mga event',h_near:'Gamitin ang lokasyon ko',h_none:'Wala pa kami sa {X}. Pumili ng lungsod sa listahan.',h_n:'{N} event',h_sell:'Nagbebenta ng pagkain?',
+      tip_tap:'اضغط على أي فعالية لترى الساعات والدخول ورابط المصدر.',tip_near:'زر الموقع يجد أقرب مدينة إليك.'},
+    tl:{h_q:'Saan ka papunta?',h_s:'Pumili ng lungsod. Ipapakita namin ang mga market at food event doon.',h_ph:'Mag-type ng lungsod, gaya ng Toronto',h_go:'Ipakita ang mga event',h_near:'Gamitin ang lokasyon ko',h_none:'Wala pa kami sa {X}. Pumili ng lungsod sa listahan.',h_n:'{N} event',h_sell:'Nagbebenta ng pagkain?',
       m_menu:'Menu',m_close:'Isara ang menu',m_find:'Pumili ng lungsod',m_markets:'Mga event sa {C}',m_tips:'Mga tip',m_by:'Islas Market, gawa ng Islas Tech. Pampublikong listahan, hindi partner.',
-      tip_ens_t:'Nasa Expand North Star ka?',tip_ens:'Dec 8–10. Dumaan sa Hall 44, Stand H44-C15. Ipapakita namin ang app.',tip_tap:'I-tap ang event para sa oras, bayad at source link.',tip_near:'Hinahanap ng pin button ang pinakamalapit na lungsod.'},
-    hi:{h_q:'आप किस शहर जा रहे हैं?',h_s:'शहर चुनें। हम वहाँ के बाज़ार और फ़ूड इवेंट दिखाएँगे।',h_ph:'शहर लिखें, जैसे Dubai',h_go:'इवेंट देखें',h_near:'मेरी लोकेशन लें',h_none:'हम अभी {X} में नहीं हैं। सूची से कोई शहर चुनें।',h_n:'{N} इवेंट',h_sell:'खाना बेचते हैं?',
+      tip_tap:'I-tap ang event para sa oras, bayad at source link.',tip_near:'Hinahanap ng pin button ang pinakamalapit na lungsod.'},
+    hi:{h_q:'आप किस शहर जा रहे हैं?',h_s:'शहर चुनें। हम वहाँ के बाज़ार और फ़ूड इवेंट दिखाएँगे।',h_ph:'शहर लिखें, जैसे Toronto',h_go:'इवेंट देखें',h_near:'मेरी लोकेशन लें',h_none:'हम अभी {X} में नहीं हैं। सूची से कोई शहर चुनें।',h_n:'{N} इवेंट',h_sell:'खाना बेचते हैं?',
       m_menu:'मेन्यू',m_close:'मेन्यू बंद करें',m_find:'शहर चुनें',m_markets:'{C} के इवेंट',m_tips:'काम की बातें',m_by:'Islas Market, Islas Tech की ओर से। सार्वजनिक सूची, साझेदार नहीं।',
-      tip_ens_t:'Expand North Star में हैं?',tip_ens:'8–10 दिसंबर। Hall 44, Stand H44-C15 पर मिलें। हम ऐप दिखाएँगे।',tip_tap:'समय, प्रवेश और स्रोत के लिए किसी भी इवेंट पर टैप करें।',tip_near:'पिन बटन आपके सबसे पास का शहर ढूँढता है।'},
-    ru:{h_q:'Куда вы едете?',h_s:'Выберите город. Мы покажем ярмарки и гастрособытия там.',h_ph:'Введите город, например Dubai',h_go:'Показать события',h_near:'Моё местоположение',h_none:'Нас пока нет в {X}. Выберите город из списка.',h_n:'событий: {N}',h_sell:'Продаёте еду?',
+      tip_tap:'समय, प्रवेश और स्रोत के लिए किसी भी इवेंट पर टैप करें।',tip_near:'पिन बटन आपके सबसे पास का शहर ढूँढता है।'},
+    ru:{h_q:'Куда вы едете?',h_s:'Выберите город. Мы покажем ярмарки и гастрособытия там.',h_ph:'Введите город, например Toronto',h_go:'Показать события',h_near:'Моё местоположение',h_none:'Нас пока нет в {X}. Выберите город из списка.',h_n:'событий: {N}',h_sell:'Продаёте еду?',
       m_menu:'Меню',m_close:'Закрыть меню',m_find:'Выбрать город',m_markets:'События: {C}',m_tips:'Полезные советы',m_by:'Islas Market от Islas Tech. Открытые события, не партнёры.',
-      tip_ens_t:'Вы на Expand North Star?',tip_ens:'8–10 декабря. Ждём вас в Hall 44, стенд H44-C15. Покажем приложение.',tip_tap:'Нажмите на событие, чтобы увидеть часы, вход и источник.',tip_near:'Кнопка с меткой найдёт ближайший город.'},
-    fr:{h_q:'Où allez-vous ?',h_s:'Choisissez une ville. On vous montre ses marchés et événements food.',h_ph:'Tapez une ville, comme Dubai',h_go:'Voir les événements',h_near:'Utiliser ma position',h_none:'Pas encore à {X}. Choisissez une ville de la liste.',h_n:'{N} événements',h_sell:'Vous vendez à manger ?',
+      tip_tap:'Нажмите на событие, чтобы увидеть часы, вход и источник.',tip_near:'Кнопка с меткой найдёт ближайший город.'},
+    fr:{h_q:'Où allez-vous ?',h_s:'Choisissez une ville. On vous montre ses marchés et événements food.',h_ph:'Tapez une ville, comme Toronto',h_go:'Voir les événements',h_near:'Utiliser ma position',h_none:'Pas encore à {X}. Choisissez une ville de la liste.',h_n:'{N} événements',h_sell:'Vous vendez à manger ?',
       m_menu:'Menu',m_close:'Fermer le menu',m_find:'Choisir une ville',m_markets:'Événements à {C}',m_tips:'Astuces',m_by:'Islas Market, par Islas Tech. Événements publics, pas des partenaires.',
-      tip_ens_t:'À Expand North Star ?',tip_ens:'8–10 déc. Passez au Hall 44, stand H44-C15. On vous montre l’appli.',tip_tap:'Touchez un événement pour les horaires, l’entrée et la source.',tip_near:'Le bouton cible trouve la ville la plus proche.'},
-    zh:{h_q:'你要去哪个城市？',h_s:'选一个城市，我们为你展示那里的市集和美食活动。',h_ph:'输入城市，如 Dubai',h_go:'查看活动',h_near:'使用我的位置',h_none:'我们暂未覆盖 {X}。请从列表中选择城市。',h_n:'{N} 个活动',h_sell:'你在卖美食？',
+      tip_tap:'Touchez un événement pour les horaires, l’entrée et la source.',tip_near:'Le bouton cible trouve la ville la plus proche.'},
+    zh:{h_q:'你要去哪个城市？',h_s:'选一个城市，我们为你展示那里的市集和美食活动。',h_ph:'输入城市，如 Toronto',h_go:'查看活动',h_near:'使用我的位置',h_none:'我们暂未覆盖 {X}。请从列表中选择城市。',h_n:'{N} 个活动',h_sell:'你在卖美食？',
       m_menu:'菜单',m_close:'关闭菜单',m_find:'选择城市',m_markets:'{C}的活动',m_tips:'小贴士',m_by:'Islas Market，由 Islas Tech 出品。公开活动，非合作方。',
-      tip_ens_t:'在 Expand North Star？',tip_ens:'12月8–10日。欢迎来 Hall 44，H44-C15 展位，看看这个应用。',tip_tap:'点开任一活动，查看时间、门票和来源。',tip_near:'定位按钮会找到离你最近的城市。'},
-    es:{h_q:'¿A dónde vas?',h_s:'Elige una ciudad. Te mostramos sus mercados y eventos de comida.',h_ph:'Escribe una ciudad, como Dubai',h_go:'Ver eventos',h_near:'Usar mi ubicación',h_none:'Aún no estamos en {X}. Elige una ciudad de la lista.',h_n:'{N} eventos',h_sell:'¿Vendes comida?',
+      tip_tap:'点开任一活动，查看时间、门票和来源。',tip_near:'定位按钮会找到离你最近的城市。'},
+    es:{h_q:'¿A dónde vas?',h_s:'Elige una ciudad. Te mostramos sus mercados y eventos de comida.',h_ph:'Escribe una ciudad, como Toronto',h_go:'Ver eventos',h_near:'Usar mi ubicación',h_none:'Aún no estamos en {X}. Elige una ciudad de la lista.',h_n:'{N} eventos',h_sell:'¿Vendes comida?',
       m_menu:'Menú',m_close:'Cerrar menú',m_find:'Elegir ciudad',m_markets:'Eventos en {C}',m_tips:'Consejos',m_by:'Islas Market, de Islas Tech. Eventos públicos, no socios.',
-      tip_ens_t:'¿En Expand North Star?',tip_ens:'8–10 dic. Pasa por el Hall 44, stand H44-C15. Te enseñamos la app.',tip_tap:'Toca un evento para ver horario, entrada y fuente.',tip_near:'El botón de ubicación encuentra la ciudad más cercana.'},
-    de:{h_q:'Wohin geht’s?',h_s:'Wähle eine Stadt. Wir zeigen dir Märkte und Food-Events dort.',h_ph:'Stadt eingeben, z. B. Dubai',h_go:'Events zeigen',h_near:'Meinen Standort nutzen',h_none:'In {X} sind wir noch nicht. Wähle eine Stadt aus der Liste.',h_n:'{N} Events',h_sell:'Du verkaufst Essen?',
+      tip_tap:'Toca un evento para ver horario, entrada y fuente.',tip_near:'El botón de ubicación encuentra la ciudad más cercana.'},
+    de:{h_q:'Wohin geht’s?',h_s:'Wähle eine Stadt. Wir zeigen dir Märkte und Food-Events dort.',h_ph:'Stadt eingeben, z. B. Toronto',h_go:'Events zeigen',h_near:'Meinen Standort nutzen',h_none:'In {X} sind wir noch nicht. Wähle eine Stadt aus der Liste.',h_n:'{N} Events',h_sell:'Du verkaufst Essen?',
       m_menu:'Menü',m_close:'Menü schließen',m_find:'Stadt wählen',m_markets:'Events in {C}',m_tips:'Tipps',m_by:'Islas Market, von Islas Tech. Öffentliche Events, keine Partner.',
-      tip_ens_t:'Auf der Expand North Star?',tip_ens:'8.–10. Dez. Komm zu Halle 44, Stand H44-C15. Wir zeigen dir die App.',tip_tap:'Tippe auf ein Event für Zeiten, Eintritt und Quelle.',tip_near:'Der Standort-Button findet die nächste Stadt.'},
-    it:{h_q:'Dove sei diretto?',h_s:'Scegli una città. Ti mostriamo mercati ed eventi food.',h_ph:'Scrivi una città, come Dubai',h_go:'Vedi eventi',h_near:'Usa la mia posizione',h_none:'Non siamo ancora a {X}. Scegli una città dalla lista.',h_n:'{N} eventi',h_sell:'Vendi cibo?',
+      tip_tap:'Tippe auf ein Event für Zeiten, Eintritt und Quelle.',tip_near:'Der Standort-Button findet die nächste Stadt.'},
+    it:{h_q:'Dove sei diretto?',h_s:'Scegli una città. Ti mostriamo mercati ed eventi food.',h_ph:'Scrivi una città, come Toronto',h_go:'Vedi eventi',h_near:'Usa la mia posizione',h_none:'Non siamo ancora a {X}. Scegli una città dalla lista.',h_n:'{N} eventi',h_sell:'Vendi cibo?',
       m_menu:'Menu',m_close:'Chiudi menu',m_find:'Scegli una città',m_markets:'Eventi a {C}',m_tips:'Consigli utili',m_by:'Islas Market, di Islas Tech. Eventi pubblici, non partner.',
-      tip_ens_t:'A Expand North Star?',tip_ens:'8–10 dic. Passa alla Hall 44, stand H44-C15. Ti mostriamo l’app.',tip_tap:'Tocca un evento per orari, ingresso e fonte.',tip_near:'Il pulsante posizione trova la città più vicina.'},
-    ja:{h_q:'どの都市へ行きますか？',h_s:'都市を選ぶと、その街のマーケットやフードイベントが見られます。',h_ph:'都市名を入力（例: Dubai）',h_go:'イベントを見る',h_near:'現在地を使う',h_none:'{X} はまだ対応していません。リストから選んでください。',h_n:'{N} 件',h_sell:'食べ物を販売していますか？',
+      tip_tap:'Tocca un evento per orari, ingresso e fonte.',tip_near:'Il pulsante posizione trova la città più vicina.'},
+    ja:{h_q:'どの都市へ行きますか？',h_s:'都市を選ぶと、その街のマーケットやフードイベントが見られます。',h_ph:'都市名を入力（例: Toronto）',h_go:'イベントを見る',h_near:'現在地を使う',h_none:'{X} はまだ対応していません。リストから選んでください。',h_n:'{N} 件',h_sell:'食べ物を販売していますか？',
       m_menu:'メニュー',m_close:'メニューを閉じる',m_find:'都市を選ぶ',m_markets:'{C}のイベント',m_tips:'便利なヒント',m_by:'Islas Market（Islas Tech）。公開情報で、提携ではありません。',
-      tip_ens_t:'Expand North Star にお越しですか？',tip_ens:'12月8〜10日。Hall 44、H44-C15 ブースでアプリをお見せします。',tip_tap:'イベントをタップすると時間・入場・情報元が見られます。',tip_near:'ピンのボタンで一番近い都市を探せます。'},
-    ko:{h_q:'어느 도시로 가세요?',h_s:'도시를 고르면 그곳의 마켓과 푸드 이벤트를 보여드려요.',h_ph:'도시 입력 (예: Dubai)',h_go:'이벤트 보기',h_near:'내 위치 사용',h_none:'아직 {X}에는 없어요. 목록에서 도시를 골라 주세요.',h_n:'이벤트 {N}개',h_sell:'음식을 판매하시나요?',
+      tip_tap:'イベントをタップすると時間・入場・情報元が見られます。',tip_near:'ピンのボタンで一番近い都市を探せます。'},
+    ko:{h_q:'어느 도시로 가세요?',h_s:'도시를 고르면 그곳의 마켓과 푸드 이벤트를 보여드려요.',h_ph:'도시 입력 (예: Toronto)',h_go:'이벤트 보기',h_near:'내 위치 사용',h_none:'아직 {X}에는 없어요. 목록에서 도시를 골라 주세요.',h_n:'이벤트 {N}개',h_sell:'음식을 판매하시나요?',
       m_menu:'메뉴',m_close:'메뉴 닫기',m_find:'도시 선택',m_markets:'{C} 이벤트',m_tips:'유용한 팁',m_by:'Islas Market, Islas Tech 제공. 공개 정보이며 제휴가 아닙니다.',
-      tip_ens_t:'Expand North Star에 오셨나요?',tip_ens:'12월 8–10일. Hall 44, H44-C15 부스에서 앱을 보여드려요.',tip_tap:'이벤트를 누르면 시간, 입장, 출처를 볼 수 있어요.',tip_near:'위치 버튼으로 가장 가까운 도시를 찾아요.'}
+      tip_tap:'이벤트를 누르면 시간, 입장, 출처를 볼 수 있어요.',tip_near:'위치 버튼으로 가장 가까운 도시를 찾아요.'}
   };
   Object.keys(TH).forEach(function(k){ if (T[k]) Object.keys(TH[k]).forEach(function(x){ T[k][x] = TH[k][x]; }); });
 
 
   /* ---------- Cities: big visitor cities, one per language ---------- */
   var CITIES = [
+    { id:'toronto', lat:43.65, lon:-79.38, name:'Toronto', native:'', lang:'en' },
     { id:'dubai', lat:25.20, lon:55.27, name:'Dubai', native:'دبي', lang:'ar' },
     { id:'abudhabi', lat:24.45, lon:54.38, name:'Abu Dhabi', native:'أبوظبي', lang:'ar' },
     { id:'london', lat:51.51, lon:-0.13, name:'London', native:'', lang:'en' },
@@ -617,7 +616,6 @@ body.at-home nav.tabs{display:none}
     { id:'mumbai', lat:19.08, lon:72.88, name:'Mumbai', native:'मुंबई', lang:'hi' },
     { id:'moscow', lat:55.76, lon:37.62, name:'Moscow', native:'Москва', lang:'ru' },
     { id:'manila', lat:14.60, lon:120.98, name:'Manila', native:'Maynila', lang:'tl' },
-    { id:'toronto', lat:43.65, lon:-79.38, name:'Toronto', native:'', lang:'en' },
     { id:'taipei', lat:25.03, lon:121.56, name:'Taipei', native:'台北', lang:'zh' },
     { id:'singapore', lat:1.29, lon:103.85, name:'Singapore', native:'新加坡', lang:'en' },
     { id:'kualalumpur', lat:3.14, lon:101.69, name:'Kuala Lumpur', native:'', lang:'en' },
@@ -638,8 +636,8 @@ body.at-home nav.tabs{display:none}
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
   var qs = new URLSearchParams(location.search);
-  var city = qs.get('city') || store('im_city') || 'dubai';
-  if (!CITIES.some(function(c){ return c.id===city; })) city = 'dubai';
+  var city = qs.get('city') || store('im_city') || 'toronto';
+  if (!CITIES.some(function(c){ return c.id===city; })) city = 'toronto';
   var lang = qs.get('lang') || store('im_lang') || 'en';
   if (!T[lang]) lang = 'en';
   var filter = 'all';
@@ -815,9 +813,8 @@ body.at-home nav.tabs{display:none}
   function paintHome(){
     var ids = [], last = store('im_city');
     if (last && CITIES.some(function(c){ return c.id === last; })) ids.push(last);
-    ['dubai', 'abudhabi', 'toronto', 'london', 'manila'].forEach(function(id){ if (ids.length < 3 && ids.indexOf(id) < 0 && CITIES.some(function(c){ return c.id === id; })) ids.push(id); });
+    ['toronto', 'dubai', 'london', 'abudhabi', 'manila'].forEach(function(id){ if (ids.length < 3 && ids.indexOf(id) < 0 && CITIES.some(function(c){ return c.id === id; })) ids.push(id); });
     $('quick').innerHTML = ids.map(function(id){ var c = CITIES.filter(function(x){ return x.id === id; })[0]; return '<button type="button" class="chip" data-c="'+id+'">'+esc(c.name)+'</button>'; }).join('');
-    $('ensTip').hidden = today > D('2026-12-10');
   }
   $('quick').addEventListener('click', function(e){ var b = e.target.closest('button[data-c]'); if (b) goCity(b.dataset.c); });
 
