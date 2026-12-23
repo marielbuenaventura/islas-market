@@ -10,12 +10,12 @@
  */
 window.ISLAS_PROFILES = [
   {
-    id: 'islas-market', kind: 'organizer', name: 'Islas Market', city: 'Dubai',
+    id: 'islas-market', kind: 'organizer', name: 'Islas Market', city: 'Toronto',
     logo: '/icons/icon-192.png',
     tagline: 'One place for food and artisan creators to find markets, organizers, sponsors and suppliers.',
-    about: 'We sponsor, co-organize and exhibit at events for food and artisan creators. Starting in Dubai, then Toronto.',
+    about: 'We sponsor, co-organize and exhibit at events for food and artisan creators. Starting in Toronto.',
     links: { instagram: 'islasmarket', website: 'https://www.islasmarket.com' },
-    events: ['ens'], role: 'Exhibiting'
+    events: [], role: 'Exhibiting'
   },
   {
     id: 'sample-organizer', kind: 'organizer', sample: true, name: 'Lagoon Night Market', city: 'Dubai',
