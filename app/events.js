@@ -76,10 +76,11 @@ window.ISLAS_EVENTS = {
    "end": "2026-12-31",
    "title": "Borough Market at Christmas",
    "where": "Borough Market, Southwark",
-   "when": "Open daily from Nov 30, 2026 (closed Dec 25–27 and Jan 1)",
-   "hours": "Mon–Fri 10am–5pm, Sat 9am–5pm, Sun 10am–4pm",
+   "when": "Open daily to Dec 31, 2026 (closed Dec 25–27 and Jan 1)",
+   "hours": "Mon–Fri 10am–5pm, Sat 9am–5pm, Sun 10am–4pm. Dec 23 10am–6pm, Dec 24 8am–3pm, Dec 31 10am–3pm",
    "about": "London's famous food market, with extra festive days.",
-   "src": "https://www.londontravelgeek.co.uk/articles/christmas-markets-london/"
+   "src": "https://boroughmarket.org.uk/events/christmas-at-borough-market",
+   "entry": "Free"
   },
   {
    "id": "southbank",
@@ -263,9 +264,10 @@ window.ISLAS_EVENTS = {
    "end": "2027-01-03",
    "title": "Distillery Winter Village",
    "where": "55 Mill St, Distillery District",
-   "entry": "Tickets Fri–Sun after 4pm",
+   "entry": "Free before 4pm and Jan 1–3. Tickets from 4pm daily to Dec 31, from $16 plus tax and fees",
    "about": "Winter village with 40+ food and gift cabins.",
-   "src": "https://www.destinationtoronto.com/leisure-blog/post/distillery-winter-village-guide/"
+   "src": "https://www.thedistillerywintervillage.com",
+   "hours": "From 11am (shops 10am). To 9pm Sun–Thu, 10pm Fri–Sat. Closed Dec 25"
   },
   {
    "id": "liwa",
@@ -310,7 +312,8 @@ window.ISLAS_EVENTS = {
    "where": "Fort Canning Park",
    "entry": "Free",
    "about": "Festive market with food stalls, gifts and lights in the park.",
-   "src": "https://eatbook.sg/world-christmas-market-2026/"
+   "src": "https://thehoneycombers.com/singapore/christmas-markets-bazaars-pop-ups-shopping-singapore/",
+   "hours": "Mon–Thu 5–11pm, Fri–Sun 4–11pm, Dec 24 and 31 4pm–1am"
   },
   {
    "id": "christkindl",
@@ -507,7 +510,7 @@ window.ISLAS_EVENTS = {
    "end": "2027-01-10",
    "title": "DXB Winter Festival",
    "where": "Waterfront by Dubai Festival City Mall",
-   "hours": "From 4pm daily, till midnight",
+   "hours": "Mon–Fri 4pm–midnight, Sat–Sun 2pm–midnight",
    "entry": "Ticketed (from Dhs25 per What's On)",
    "about": "Over 150 vendors, artisans and festive food stalls, plus a funfair and Santa's grotto.",
    "src": "https://whatson.ae/2026/11/best-festive-events-dubai-christmas-2026/"
@@ -575,7 +578,9 @@ window.ISLAS_EVENTS = {
    "where": "Quranic Park, Al Khawaneej",
    "when": "Every Sat & Sun, Nov 28, 2026 – Jan 31, 2027",
    "about": "Emirati farmers and local businesses selling home-grown produce, with family activities.",
-   "src": "https://www.khaleejtimes.com/uae/dubai-farmers-market-quranic-park-november-28"
+   "src": "https://www.emirates247.com/uae-guide/dubai-farmers-souq-2026-27-free-weekend-market-local-produce-and-family-activities/8841",
+   "hours": "4:30pm–10pm",
+   "entry": "Free"
   },
   {
    "id": "freej-barsha",
@@ -608,9 +613,11 @@ window.ISLAS_EVENTS = {
    "start": "2026-11-13",
    "end": "2027-01-03",
    "title": "STACKT Holiday Hills",
-   "where": "STACKT Market, King West",
+   "where": "STACKT Market, 28 Bathurst St",
    "about": "Holiday shopping from independent retailers, with lights, music and drinks.",
-   "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto"
+   "src": "https://stacktmarket.com/holiday-hills/",
+   "hours": "Tue–Fri 4–11pm, Sat–Sun noon–11pm. Dec 24 noon–4pm, Dec 31 noon–6pm. Closed Mondays, Dec 25 and Jan 1",
+   "entry": "Free"
   },
   {
    "id": "ritzmkt",
@@ -751,11 +758,11 @@ window.ISLAS_EVENTS = {
    "id": "arte",
    "city": "dubai",
    "type": "market",
-   "start": "2026-12-06",
+   "start": "2027-01-09",
    "end": "2027-01-30",
    "title": "ARTE Market",
-   "where": "Mercato Mall (Dec 6, 19–20) and Times Square Center, Al Quoz (Dec 12–13, Jan)",
-   "when": "Dec 6, 12–13, 19–20, 2026; Jan 9, 23, 30, 2027",
+   "where": "Times Square Center, Al Quoz",
+   "when": "Jan 9, 23 and 30, 2027",
    "about": "Weekend artisan market. Local makers, crafts and small food brands. Check hours with ARTE.",
    "src": "https://arte.ae/market-dates/"
   },
@@ -940,7 +947,9 @@ window.ISLAS_EVENTS = {
    "start": "2026-12-24",
    "end": "2026-12-27",
    "about": "Four days of original design, handmade crafts and lifestyle brands in the Christmas Village.",
-   "src": "https://www.huashan1914.com/news/2026華山聖誕村"
+   "src": "https://supertaste.tvbs.com.tw/travel/362970",
+   "hours": "11am–7pm",
+   "entry": "Free"
   },
   {
    "id": "jiangren",
@@ -1116,6 +1125,197 @@ window.ISLAS_EVENTS = {
    "entry": "Free",
    "about": "A Jamaican day at STACKT with a food demo, drumming, storytelling and dance.",
    "src": "https://www.eventbrite.ca/e/jamaica-in-january-2027-tickets-2004862956071"
+  },
+  {
+   "id": "hattafest",
+   "city": "dubai",
+   "type": "festival",
+   "start": "2026-12-11",
+   "end": "2027-01-03",
+   "title": "Hatta Festival",
+   "where": "Leem Lake, Hatta",
+   "about": "Lakeside winter festival with a market of 30 Dubai businesses and chef pop-ups.",
+   "src": "https://www.khaleejtimes.com/uae/hatta-winter-dubai-festivals-fourth-edition-2026-to-2027"
+  },
+  {
+   "id": "hattahoney",
+   "city": "dubai",
+   "type": "festival",
+   "start": "2026-12-26",
+   "end": "2027-01-02",
+   "title": "Hatta Honey and Agricultural Festivals",
+   "where": "Hatta Wedding Hall",
+   "about": "Two festivals in one place: honey and farming, with cafés and food trucks.",
+   "src": "https://www.khaleejtimes.com/uae/hatta-winter-dubai-festivals-fourth-edition-2026-to-2027"
+  },
+  {
+   "id": "zayedfest",
+   "city": "abudhabi",
+   "type": "festival",
+   "start": "2026-10-30",
+   "end": "2027-03-13",
+   "title": "Sheikh Zayed Festival",
+   "where": "Al Wathba",
+   "hours": "From 4pm. To midnight weekdays, 1am weekends and holidays",
+   "entry": "Dh10 (separate tickets for New Year’s Eve)",
+   "about": "Big heritage festival with a floating market, country pavilions and restaurants.",
+   "src": "https://www.emirates247.com/uae/sheikh-zayed-festival-2026-now-open-aed-10-tickets-timings-and-top-attractions/7446"
+  },
+  {
+   "id": "bookish",
+   "city": "toronto",
+   "type": "market",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "title": "Winter Bookish Market",
+   "where": "Ground Control, 1279 Queen St W",
+   "hours": "11am–5pm",
+   "entry": "Free",
+   "about": "35+ indie authors and publishers, plus zine makers and other artisans.",
+   "src": "https://www.todocanada.ca/city/toronto/event/winter-bookish-market/"
+  },
+  {
+   "id": "heartstrings",
+   "city": "toronto",
+   "type": "market",
+   "start": "2027-02-07",
+   "end": "2027-02-07",
+   "title": "Heart Strings: Valentine’s Market",
+   "where": "The Parkdale Hall, 1605 Queen St W",
+   "hours": "11am–4pm",
+   "entry": "Free (RSVP on Eventbrite)",
+   "about": "Handmade jewellery, chocolate, flowers and candles from local makers, plus food vendors.",
+   "src": "https://www.todocanada.ca/city/toronto/event/heart-strings-valentines-market/"
+  },
+  {
+   "id": "cocoacrafts",
+   "city": "toronto",
+   "type": "market",
+   "start": "2027-02-21",
+   "end": "2027-02-21",
+   "title": "Coffee, Cocoa and Crafts",
+   "where": "The Parkdale Hall, 1605 Queen St W",
+   "hours": "11am–4pm",
+   "entry": "Free (RSVP on Eventbrite)",
+   "about": "Local makers, vintage dealers and food vendors, with warm drinks while you browse.",
+   "src": "https://www.todocanada.ca/city/toronto/event/coffee-cocoa-and-crafts/"
+  },
+  {
+   "id": "rcshow",
+   "city": "toronto",
+   "type": "trade",
+   "start": "2027-03-07",
+   "end": "2027-03-09",
+   "title": "RC Show 2027",
+   "where": "The International Centre, Mississauga",
+   "about": "Canada’s big foodservice trade show. Good for meeting suppliers and buyers.",
+   "src": "https://www.cantechletter.com/newswires/rc-show-2027-calls-on-canadas-foodservice-industry-to-meet-the-moment/"
+  },
+  {
+   "id": "kempinskixmas",
+   "city": "singapore",
+   "type": "market",
+   "start": "2026-12-21",
+   "end": "2026-12-27",
+   "title": "Capitol Kempinski Christmas Market",
+   "where": "Capitol Singapore",
+   "hours": "12pm–9pm",
+   "about": "Christmas week market of local crafters, in the heart of the city.",
+   "src": "https://crafterssingapore.com/events/"
+  },
+  {
+   "id": "nyfestkl",
+   "city": "kualalumpur",
+   "type": "festival",
+   "start": "2026-12-30",
+   "end": "2027-01-03",
+   "title": "New Year Festival 2027",
+   "where": "Dataran Merdeka",
+   "hours": "10am–midnight, to 1am on Dec 31 and 10pm on Jan 3",
+   "entry": "Free",
+   "about": "Five days in the square, with a cultural and food bazaar.",
+   "src": "https://www.businesstoday.com.my/2026/12/17/celebrate-the-new-year-with-a-bang-at-dataran-merdeka/"
+  },
+  {
+   "id": "boroichi",
+   "city": "tokyo",
+   "type": "market",
+   "start": "2027-01-15",
+   "end": "2027-01-16",
+   "title": "Setagaya Boroichi (January)",
+   "where": "Boroichi-dori, Setagaya",
+   "about": "Historic street market with almost 700 vendors: food, crafts and old finds.",
+   "src": "https://en.japantravel.com/tokyo/setagaya-boroichi-january/32104"
+  },
+  {
+   "id": "wintersake",
+   "city": "tokyo",
+   "type": "festival",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "title": "Winter and Sake Festival",
+   "where": "Yoyogi Park Events Square",
+   "hours": "Fri–Sat 10am–7pm, Sun 10am–6pm",
+   "entry": "Free",
+   "about": "Sake tasting stalls, fresh seafood and hotpot in the park.",
+   "src": "https://tokyocheapo.com/events/winter-and-sake-festival/"
+  },
+  {
+   "id": "slowfoodzrh",
+   "city": "zurich",
+   "type": "festival",
+   "start": "2027-03-05",
+   "end": "2027-03-07",
+   "title": "Slow Food Market Zurich 2027",
+   "where": "StageOne, Zurich Oerlikon",
+   "about": "Three days of small food producers and good, sustainable food.",
+   "src": "https://swissdesi.ch/slow-food-markt-zurich-2027/"
+  },
+  {
+   "id": "ihm",
+   "city": "munich",
+   "type": "trade",
+   "start": "2027-03-10",
+   "end": "2027-03-14",
+   "title": "Internationale Handwerksmesse with Food & Life",
+   "where": "Messe München",
+   "hours": "9:30am–6pm",
+   "about": "Big crafts fair with a food area: start-ups, food trucks, drinks and live cooking.",
+   "src": "https://www.ihm.de/en/exhibitors/exhibition-areas/food-drink-culinary-delights"
+  },
+  {
+   "id": "auerdult",
+   "city": "munich",
+   "type": "market",
+   "start": "2027-04-24",
+   "end": "2027-05-02",
+   "title": "Auer Dult: Maidult",
+   "where": "Mariahilfplatz",
+   "about": "Traditional Munich fair on the square, held three times a year. This is the spring one.",
+   "src": "https://www.muenchen.de/veranstaltungen/top-events-highlights-2027-muenchen"
+  },
+  {
+   "id": "eustorgio",
+   "city": "milan",
+   "type": "market",
+   "start": "2027-01-02",
+   "end": "2027-01-23",
+   "title": "Sant’Eustorgio Art, Craft and Vintage Market",
+   "where": "Piazza Sant’Eustorgio",
+   "when": "Jan 2, 9, 16 and 23, 2027",
+   "about": "Saturday market for handmade art, crafts and vintage. Check hours before you go.",
+   "src": "https://www.cosedicasa.com/mercatini/provincia/milano/mese/gennaio-2027"
+  },
+  {
+   "id": "chocomumbai",
+   "city": "mumbai",
+   "type": "trade",
+   "start": "2027-02-20",
+   "end": "2027-02-21",
+   "title": "Salon du Chocolat Mumbai",
+   "where": "Jio World Convention Centre, BKC",
+   "about": "Chocolate show for professionals and the public. Two days in BKC.",
+   "src": "https://www.tradefairdates.com/Salon-du-Chocolat-M14570/Mumbai.html"
   }
  ]
 };
