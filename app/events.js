@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-18",
+ "updated": "2026-12-23",
  "events": [
   {
    "id": "madinat",
@@ -266,19 +266,6 @@ window.ISLAS_EVENTS = {
    "entry": "Tickets Fri–Sun after 4pm",
    "about": "Winter village with 40+ food and gift cabins.",
    "src": "https://www.destinationtoronto.com/leisure-blog/post/distillery-winter-village-guide/"
-  },
-  {
-   "id": "stlawrence",
-   "city": "toronto",
-   "type": "market",
-   "start": "2026-11-19",
-   "end": "2026-12-22",
-   "title": "St. Lawrence Winter Market",
-   "where": "Market Street, St. Lawrence",
-   "when": "Thu–Sun, Nov 19 – Dec 22, 2026",
-   "entry": "Free",
-   "about": "Outdoor winter market by St. Lawrence Market.",
-   "src": "https://toronto.christmas/toronto-christmas-markets/"
   },
   {
    "id": "liwa",
@@ -591,18 +578,6 @@ window.ISLAS_EVENTS = {
    "src": "https://www.khaleejtimes.com/uae/dubai-farmers-market-quranic-park-november-28"
   },
   {
-   "id": "freej-nadalsheba",
-   "city": "dubai",
-   "type": "market",
-   "start": "2026-12-11",
-   "end": "2026-12-20",
-   "title": "Souk Al Freej (Nad Al Sheba)",
-   "where": "Nad Al Sheba Rose Garden",
-   "hours": "Daily 4:30pm–10pm",
-   "about": "Community market with homemade food, crafts and small local brands.",
-   "src": "https://www.khaleejtimes.com/uae/registration-now-open-souk-al-freej-community-market-2026"
-  },
-  {
    "id": "freej-barsha",
    "city": "dubai",
    "type": "market",
@@ -627,35 +602,6 @@ window.ISLAS_EVENTS = {
    "src": "https://www.khaleejtimes.com/uae/registration-now-open-souk-al-freej-community-market-2026"
   },
   {
-   "id": "evergreen",
-   "city": "toronto",
-   "type": "market",
-   "weekly": [
-    0
-   ],
-   "start": "2026-11-29",
-   "end": "2026-12-20",
-   "title": "Evergreen Winter Market",
-   "where": "Evergreen Brick Works, 550 Bayview Ave",
-   "when": "Sundays, Nov 29 – Dec 20, 2026",
-   "hours": "11am–5pm",
-   "entry": "Pay what you can (suggested $5, $20 per family)",
-   "about": "Sunday market with artisan and vintage vendors, holiday food, workshops and music.",
-   "src": "https://ma.to/event/evergreens-winter-market-13-dec-2026"
-  },
-  {
-   "id": "harbourfrost",
-   "city": "toronto",
-   "type": "festival",
-   "start": "2026-11-20",
-   "end": "2026-12-20",
-   "title": "HarbourFrost",
-   "where": "Harbourfront Centre",
-   "when": "Fri–Sun, Nov 20 – Dec 20, 2026",
-   "about": "Waterfront winter festival with a vendor marketplace and a Maker's Market.",
-   "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto"
-  },
-  {
    "id": "stackt",
    "city": "toronto",
    "type": "market",
@@ -664,18 +610,6 @@ window.ISLAS_EVENTS = {
    "title": "STACKT Holiday Hills",
    "where": "STACKT Market, King West",
    "about": "Holiday shopping from independent retailers, with lights, music and drinks.",
-   "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto"
-  },
-  {
-   "id": "sankofa",
-   "city": "toronto",
-   "type": "market",
-   "start": "2026-12-10",
-   "end": "2026-12-20",
-   "title": "Holiday Fair in the Square",
-   "where": "Sankofa Square (Yonge & Dundas)",
-   "when": "Dec 10–20, 2026 (closed Dec 14)",
-   "about": "Indie holiday marketplace with live music, drinks and snacks.",
    "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto"
   },
   {
@@ -688,17 +622,6 @@ window.ISLAS_EVENTS = {
    "where": "The Ritz-Carlton, Entertainment District",
    "about": "European-style festive market with makers, seasonal sweets and firepits.",
    "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto"
-  },
-  {
-   "id": "centralmktkl",
-   "city": "kualalumpur",
-   "type": "market",
-   "start": "2026-12-18",
-   "end": "2026-12-21",
-   "title": "Christmas Wonderland at Central Market",
-   "where": "Central Market, Kuala Lumpur",
-   "about": "Festive pop-up with gifts and local crafts.",
-   "src": "https://www.expatgo.com/2026/10/30/christmas-bazaars-in-kuala-lumpur-2026/"
   },
   {
    "id": "christmaslah",
@@ -751,18 +674,6 @@ window.ISLAS_EVENTS = {
    "src": "https://www.smartshanghai.com/event/2026-paulaner-christkindlmarkt-at-the-north-bund"
   },
   {
-   "id": "cocacolawinter",
-   "city": "dubai",
-   "type": "market",
-   "start": "2026-12-19",
-   "end": "2026-12-20",
-   "title": "Coca-Cola Arena Winter Market",
-   "where": "Outdoor Plaza, Coca-Cola Arena",
-   "hours": "1pm–10pm",
-   "about": "Two-day festive market with local makers, food, music and a vintage car show.",
-   "src": "https://www.visitdubai.com/en/festivals-and-events/dubai-events-calendar/coca-cola-arena-winter-market"
-  },
-  {
    "id": "gbtbwonder",
    "city": "singapore",
    "type": "festival",
@@ -772,19 +683,6 @@ window.ISLAS_EVENTS = {
    "where": "Supertree Grove and The Meadow, Gardens by the Bay",
    "entry": "From S$9 adults, S$7 children",
    "about": "Festive fair with gift stalls and food vendors under the Supertrees.",
-   "src": "https://www.herworld.com/life/christmas-markets-singapore-shopping-gift-decoration-festive-treat"
-  },
-  {
-   "id": "publicgarden",
-   "city": "singapore",
-   "type": "market",
-   "start": "2026-12-19",
-   "end": "2026-12-20",
-   "title": "Public Garden Christmas",
-   "where": "Suntec Convention Hall 405–406, Level 4",
-   "hours": "1pm–7pm",
-   "entry": "Free",
-   "about": "Independent brands and young designers from Singapore and across Asia.",
    "src": "https://www.herworld.com/life/christmas-markets-singapore-shopping-gift-decoration-festive-treat"
   },
   {
@@ -850,19 +748,6 @@ window.ISLAS_EVENTS = {
    "entry": "From AED 60"
   },
   {
-   "id": "jonesmkt20",
-   "city": "dubai",
-   "type": "market",
-   "title": "Festive Community Market at Jones the Grocer",
-   "where": "Jones the Grocer, Al Manara, Sheikh Zayed Road",
-   "about": "Local and homegrown small brands, plus kids’ activities. A good Sunday morning browse.",
-   "src": "https://ma.to/event/festive-community-markets-20-dec-2026",
-   "start": "2026-12-20",
-   "end": "2026-12-20",
-   "hours": "9am to 2pm",
-   "entry": "Free"
-  },
-  {
    "id": "arte",
    "city": "dubai",
    "type": "market",
@@ -873,18 +758,6 @@ window.ISLAS_EVENTS = {
    "when": "Dec 6, 12–13, 19–20, 2026; Jan 9, 23, 30, 2027",
    "about": "Weekend artisan market. Local makers, crafts and small food brands. Check hours with ARTE.",
    "src": "https://arte.ae/market-dates/"
-  },
-  {
-   "id": "marinafestive",
-   "city": "abudhabi",
-   "type": "market",
-   "title": "The Marina Festive Market",
-   "where": "Marina Garden, InterContinental Abu Dhabi",
-   "about": "A festive garden market over two weekends by the marina.",
-   "src": "https://yallaabudhabi.ae/abu-dhabi-news/best-things-to-do-december-abu-dhabi/",
-   "start": "2026-12-11",
-   "end": "2026-12-20",
-   "when": "Dec 11–13 and 18–20"
   },
   {
    "id": "maryahwinter",
@@ -955,19 +828,6 @@ window.ISLAS_EVENTS = {
    "where": "Global Village",
    "about": "New festive market with seasonal goods from local vendors, plus shopping and dining carts.",
    "src": "https://www.khaleejtimes.com/uae/dubai-global-village-fireworks-drone-show-festive-market-december"
-  },
-  {
-   "id": "kreate20",
-   "city": "toronto",
-   "type": "market",
-   "start": "2026-12-19",
-   "end": "2026-12-20",
-   "title": "Kreate Market: Last-Minute Holiday Market",
-   "where": "STACKT Market, 28 Bathurst St",
-   "hours": "12pm–8pm",
-   "entry": "Free (reserve on Eventbrite)",
-   "about": "Last-minute holiday market of local makers and small brands at STACKT.",
-   "src": "https://www.todocanada.ca/city/toronto/event/kreate-market-last-minute-holiday-market-at-stackt/"
   },
   {
    "id": "tasteofdubai",
@@ -1072,43 +932,6 @@ window.ISLAS_EVENTS = {
    "src": "https://www.smartshanghai.com/event/xintiandi-christmas-market"
   },
   {
-   "id": "flea-jlt",
-   "city": "dubai",
-   "type": "market",
-   "title": "Dubai Flea Market: JLT",
-   "where": "Cluster C, Jumeirah Lakes Towers",
-   "start": "2026-12-19",
-   "end": "2026-12-19",
-   "hours": "4pm to 9:30pm",
-   "about": "Pre-loved finds and small sellers by the lakes. An easy evening browse.",
-   "src": "https://dubai-fleamarket.com/events/"
-  },
-  {
-   "id": "flea-twar",
-   "city": "dubai",
-   "type": "market",
-   "title": "Dubai Flea Market: Al Twar",
-   "where": "Al Twar Park 1",
-   "start": "2026-12-20",
-   "end": "2026-12-20",
-   "hours": "4pm to 10pm",
-   "about": "Neighbourhood flea market in the park. Bring cash and a bag.",
-   "src": "https://dubai-fleamarket.com/events/"
-  },
-  {
-   "id": "tbgeco",
-   "city": "toronto",
-   "type": "market",
-   "title": "TBG Holiday EcoMarket",
-   "where": "Toronto Botanical Garden, 777 Lawrence Ave E",
-   "start": "2026-12-18",
-   "end": "2026-12-20",
-   "when": "Fri 2–6pm, Sat–Sun 10am–4pm",
-   "entry": "Free",
-   "about": "Over 100 local, eco-friendly vendors, plants and gifts, plus an indoor food court.",
-   "src": "https://www.destinationtoronto.com/events/tbg-holiday-ecomarket-6ae0bcd520878ba2c90bf6aa"
-  },
-  {
    "id": "huashanxmas",
    "city": "taipei",
    "type": "market",
@@ -1141,19 +964,6 @@ window.ISLAS_EVENTS = {
    "end": "2027-01-10",
    "about": "Long-running holiday market stalls near Pagano metro. Check hours before you go.",
    "src": "https://tg24.sky.it/lifestyle/2026/11/06/mercatini-natale-milano-2026"
-  },
-  {
-   "id": "bellxmas",
-   "city": "toronto",
-   "type": "market",
-   "start": "2026-12-19",
-   "end": "2026-12-20",
-   "title": "Christmas Market 2026",
-   "where": "Historic Bell Building Courtyard, 80 Birmingham St, Etobicoke",
-   "hours": "10am–7pm",
-   "entry": "Free entry",
-   "about": "Weekend Christmas market in an Etobicoke courtyard. Free entry and free parking.",
-   "src": "https://www.destinationtoronto.com/events/christmas-market-2026-6aeb9e7e69a907380d9ae322"
   },
   {
    "id": "tsm-newyear",
@@ -1228,18 +1038,6 @@ window.ISLAS_EVENTS = {
    "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/34166-the-most-beautiful-christmas-markets-to-discover-in-paris-and-the-ile-de-france-region"
   },
   {
-   "id": "miramarxmas",
-   "city": "taipei",
-   "type": "market",
-   "start": "2026-12-19",
-   "end": "2026-12-20",
-   "title": "Miramar Christmas Fairytale Market",
-   "where": "Miramar, 1F Seaside Boulevard, 20 Jingye 3rd Rd., Zhongshan District",
-   "hours": "1pm–8pm",
-   "about": "Two-day Christmas market at Miramar. Festive stalls on the seaside boulevard.",
-   "src": "https://news.tvbs.com.tw/life/4065114"
-  },
-  {
    "id": "gongguanxmas",
    "city": "taipei",
    "type": "market",
@@ -1263,6 +1061,61 @@ window.ISLAS_EVENTS = {
    "entry": "Free (weekend workshops paid)",
    "about": "Art and gift market by A4 Art Gallery. Local artists, prints and handmade gifts.",
    "src": "https://www.thestar.com.my/lifestyle/culture/2026/12/11/five-christmas-gift-stops-for-the-artful-shopper-in-the-klang-valley"
+  },
+  {
+   "id": "flea-dip",
+   "city": "dubai",
+   "type": "market",
+   "start": "2026-12-27",
+   "end": "2026-12-27",
+   "title": "Dubai Flea Market: The Market Mall",
+   "where": "The Market Mall, DIP 1 (outdoor car park)",
+   "hours": "3pm–9:30pm",
+   "entry": "Free",
+   "about": "Community flea market in Dubai Investments Park. Second-hand finds and local sellers.",
+   "src": "https://dubai-fleamarket.com/"
+  },
+  {
+   "id": "flea-zabeel",
+   "city": "dubai",
+   "type": "market",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "title": "Dubai Flea Market: Zabeel Park",
+   "where": "Zabeel Park, Gate 1 or Gate 2",
+   "hours": "4pm–10pm",
+   "entry": "Park entry AED 5",
+   "about": "First flea market of 2027, in Zabeel Park. Second-hand finds and local sellers.",
+   "src": "https://dubai-fleamarket.com/"
+  },
+  {
+   "id": "evergreensat",
+   "city": "toronto",
+   "type": "market",
+   "weekly": [
+    6
+   ],
+   "start": "2026-12-26",
+   "end": "2027-04-24",
+   "title": "Evergreen Brick Works Saturday Farmers Market",
+   "where": "Building 16, TD Future Cities Centre, 550 Bayview Ave",
+   "when": "Every Saturday, indoors until the end of April",
+   "hours": "9am–1pm",
+   "about": "Year-round farmers market. Indoors for winter with local farmers and food makers.",
+   "src": "https://www.evergreen.ca/evergreen-brick-work/activities/saturday-farmers-market/"
+  },
+  {
+   "id": "jamaicajan",
+   "city": "toronto",
+   "type": "festival",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "title": "Jamaica in January",
+   "where": "STACKT market, 28 Bathurst St",
+   "hours": "11am–8pm",
+   "entry": "Free",
+   "about": "A Jamaican day at STACKT with a food demo, drumming, storytelling and dance.",
+   "src": "https://www.eventbrite.ca/e/jamaica-in-january-2027-tickets-2004862956071"
   }
  ]
 };
