@@ -547,9 +547,9 @@ window.ISLAS_EVENTS = {
    "start": "2027-01-08",
    "end": "2027-01-24",
    "title": "etisalat MOTB (Dubai Shopping Festival)",
-   "where": "Dubai Design District (d3)",
+   "where": "The Square, Nad Al Sheba",
    "about": "Outdoor market with food, shopping, pop-ups and entertainment.",
-   "src": "https://whatson.ae/2026/10/dubai-shopping-festival-announces-2026-2027-dates/"
+   "src": "https://gulfnews.com/uae/dubai/dubai-shopping-festival-kicks-off-today-45-days-of-deals-drone-shows-and-events-1.500770782"
   },
   {
    "id": "flea-alkhail",
@@ -1316,6 +1316,136 @@ window.ISLAS_EVENTS = {
    "where": "Jio World Convention Centre, BKC",
    "about": "Chocolate show for professionals and the public. Two days in BKC.",
    "src": "https://www.tradefairdates.com/Salon-du-Chocolat-M14570/Mumbai.html"
+  },
+  {
+   "id": "merchmakers",
+   "city": "dubai",
+   "type": "market",
+   "start": "2027-01-08",
+   "end": "2027-01-29",
+   "title": "Merchants & Makers Market",
+   "where": "The Courtyard, Al Quoz",
+   "when": "Fridays Jan 8, 15, 22 and 29, 2027",
+   "hours": "9am–5pm",
+   "about": "Handmade goods, plants, specialty foods and small UAE brands. More dates from March 19.",
+   "src": "https://ripeevents.com/the-collective/merchants-and-makers-market/"
+  },
+  {
+   "id": "worldcoffee",
+   "city": "dubai",
+   "type": "trade",
+   "start": "2027-01-26",
+   "end": "2027-01-28",
+   "title": "World of Coffee Dubai 2027",
+   "where": "Dubai World Trade Centre, Za’abeel Halls 4–6",
+   "about": "Specialty coffee trade show. Meet roasters, producers, café founders and buyers.",
+   "src": "https://dubai.worldofcoffee.org/about"
+  },
+  {
+   "id": "alhosn",
+   "city": "abudhabi",
+   "type": "festival",
+   "start": "2027-01-15",
+   "end": "2027-01-30",
+   "title": "Al Hosn Festival",
+   "where": "Al Hosn Cultural Site",
+   "about": "Emirati heritage festival with traditional crafts and local flavours.",
+   "src": "https://whatson.ae/2026/11/40-reasons-to-get-excited-about-abu-dhabis-epic-new-events-season/"
+  },
+  {
+   "id": "kreateboxing",
+   "city": "toronto",
+   "type": "market",
+   "start": "2026-12-26",
+   "end": "2026-12-26",
+   "title": "Kreate Boxing Day Market",
+   "where": "STACKT market, 28 Bathurst St",
+   "hours": "From noon",
+   "entry": "Free",
+   "about": "Indoor market with local artisans, small brands and handmade goods.",
+   "src": "https://stacktmarket.com/event/kreate-boxing-day-market/"
+  },
+  {
+   "id": "palomarket",
+   "city": "barcelona",
+   "type": "market",
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "title": "Palo Market Fest",
+   "where": "Palo Alto, Carrer Pellaires 30, Poblenou",
+   "hours": "Two sessions: 12pm–5pm and 5:30pm–10pm",
+   "about": "Monthly market with design, food and music. Next one is Feb 6–7.",
+   "src": "https://palomarketfest.com/en/barcelona/calendar"
+  },
+  {
+   "id": "dbcny",
+   "city": "hongkong",
+   "type": "market",
+   "start": "2027-01-30",
+   "end": "2027-01-31",
+   "title": "Discovery Bay Chinese New Year Market",
+   "where": "DB Plaza, Discovery Bay",
+   "hours": "11am–7pm",
+   "about": "Handmade Hong Kong market for the new year. Good for meeting local makers.",
+   "src": "https://www.handmadehongkong.com/events/"
+  },
+  {
+   "id": "lnyfair",
+   "city": "hongkong",
+   "type": "market",
+   "start": "2027-01-31",
+   "end": "2027-02-06",
+   "title": "Lunar New Year Fairs",
+   "where": "Victoria Park and 13 other sites",
+   "about": "Around 1,500 stalls across the city, from flowers to festive goods and snacks.",
+   "src": "https://www.thestandard.com.hk/news/article/344834/Victoria-Park-fast-food-stall-climbs-over-20pc-to-280000-at-Lunar-New-Year-fair-auction"
+  },
+  {
+   "id": "cnybazaarkl",
+   "city": "kualalumpur",
+   "type": "market",
+   "start": "2027-01-22",
+   "end": "2027-02-20",
+   "title": "Chinese New Year Bazaars",
+   "where": "37 sites across Kuala Lumpur",
+   "about": "City-licensed festive bazaars. Vendor applications closed December 14.",
+   "src": "https://newswav.com/article/permohonan-bazar-tahun-baru-cina-2027-kuala-lumpur-A2612_shM3A6"
+  },
+  {
+   "id": "sunnysideup",
+   "city": "kualalumpur",
+   "type": "market",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "title": "Sunny Side Up Market: Chinese New Year Edition",
+   "where": "GMBB, 2 Jalan Robertson, Bukit Bintang",
+   "about": "Three-day new year market at a creative mall. Check hours before you go.",
+   "src": "https://oazis.app/en/event/sunny-side-up-market-chinese-new-year-edition-2027"
+  },
+  {
+   "id": "gatherlah",
+   "city": "kualalumpur",
+   "type": "festival",
+   "start": "2027-01-30",
+   "end": "2027-01-31",
+   "title": "The Kuans Gatherlah Festival",
+   "where": "XOX Arena, The Arch Galeries, 428 Jalan Tun Razak",
+   "hours": "12pm–10pm",
+   "entry": "Free",
+   "about": "New year music festival with a food and lifestyle bazaar.",
+   "src": "https://www.everydayonsales.com/965405/30-31-january-2027-the-kuans-gatherlah-festival-2027-free-chinese-new-year-music-festival-with-83-local-artists-live-performances-festive-bazaar-at-xox-arena-the-arch-galeries-kl-12/"
+  },
+  {
+   "id": "mervigne",
+   "city": "paris",
+   "type": "festival",
+   "start": "2027-02-12",
+   "end": "2027-02-14",
+   "title": "Mer & Vigne Food and Wine Fair",
+   "where": "Hippodrome Paris-Vincennes, 75012 Paris",
+   "hours": "Fri 11am–9pm, Sat 10am–8pm, Sun 10am–7pm",
+   "about": "Food and wine fair with producers and places to eat on site.",
+   "src": "https://www.mer-et-vigne.fr/salons/printemps-paris-vincennes"
   }
  ]
 };
