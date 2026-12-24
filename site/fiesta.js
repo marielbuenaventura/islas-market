@@ -5,7 +5,7 @@
   var CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* id: [name, hello] */
   var CITY = {
-    toronto:['Toronto','Hello, Toronto!'], newyork:['New York','Hello, New York!'], dubai:['Dubai','Marhaba, Dubai!'], paris:['Paris','Bonjour, Paris!'],
+    toronto:['Toronto','Hello, Toronto!'], newyork:['New York','Hello, New York!'], paris:['Paris','Bonjour, Paris!'], dubai:['Dubai','Marhaba, Dubai!'],
     tokyo:['Tokyo','Konnichiwa, Tokyo!'], singapore:['Singapore','Hello, Singapore!'], london:['London','Hello, London!'], hongkong:['Hong Kong','Nei hou, Hong Kong!'],
     mumbai:['Mumbai','Namaste, Mumbai!'], moscow:['Moscow','Privet, Moscow!'], manila:['Manila','Mabuhay, Manila!'], taipei:['Taipei','Ni hao, Taipei!'],
     kualalumpur:['Kuala Lumpur','Selamat datang, Kuala Lumpur!'], munich:['Munich','Servus, Munich!'], zurich:['Zurich','Grüezi, Zurich!'], barcelona:['Barcelona','Hola, Barcelona!'],
