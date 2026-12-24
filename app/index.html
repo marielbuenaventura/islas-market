@@ -294,6 +294,16 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
 .stamp2 i{box-sizing:border-box;width:82px;height:82px;border-radius:50%;overflow:hidden;border:3px dashed #CDBFA6;background:#F3EADB;filter:grayscale(1);opacity:.5}
 .stamp2 svg{display:block;width:100%;height:100%}
 .stamp2.got{color:var(--ink)}.stamp2.got i{filter:none;opacity:1;border:4px double var(--coral);transform:rotate(var(--r))}
+.greet{margin:0 auto -4px;padding:6px 18px;border-radius:999px;background:#B8452B;color:#fff;font:700 1rem/1.3 var(--body)}.greet[hidden]{display:none}
+.gift{width:100%;max-width:560px;margin:0 auto}.gift .giftrow{margin:0;background:#FBE3DB;min-height:72px;box-shadow:0 4px 0 #E8B9A8}.gift .giftrow svg{width:50px;height:50px;overflow:visible}
+.giftrow small{display:block;font-weight:500;font-size:.88rem;color:var(--soft)}
+.giftrow .lid{transform-origin:24px 18px}.giftrow.opening svg{animation:wig .16s 3 linear}.giftrow.opening .lid{animation:lid .4s .48s cubic-bezier(.2,.8,.3,1) both}@keyframes lid{to{transform:translateY(-16px) rotate(-18deg)}}
+.giftcard{display:grid;gap:6px;padding:16px;border-radius:20px;background:#fff;border:3px solid #F4C543;animation:thump2 .4s cubic-bezier(.2,1.5,.4,1)}@keyframes thump2{from{transform:scale(.9);opacity:0}}
+.giftcard b{font-family:var(--display);font-size:1.25rem;line-height:1.2}.giftcard small{color:var(--soft)}.giftcard .fun{margin-top:8px}.giftcard .fun .big:only-child{grid-column:1/-1}
+.holnote{margin:0;padding:10px 14px;border-radius:14px;background:#FFF1CF;font-weight:600;font-size:.92rem}
+@media (prefers-reduced-motion:no-preference){.bulb{animation:bulb 2.4s infinite}.bulb.b1{animation-delay:-.8s}.bulb.b2{animation-delay:-1.6s}.flake{animation:flake 8s linear infinite}}
+@keyframes bulb{50%{opacity:.45}}@keyframes flake{from{transform:translate(0,-190px)}to{transform:translate(14px,200px)}}
+@media (prefers-reduced-motion:reduce){.giftcard{animation:none}}
 .stamp2.new i{animation:thump .5s cubic-bezier(.2,1.6,.4,1)}@keyframes thump{from{transform:scale(2.4) rotate(20deg);opacity:0}}
 .bingo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .bingo button{min-height:104px;padding:8px 4px;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font:600 .82rem/1.2 var(--body);display:grid;align-content:center;justify-items:center;gap:6px;cursor:pointer;overflow-wrap:anywhere}
@@ -351,12 +361,14 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   <section class="home" id="v-home">
     <div class="scene" id="homeScene" aria-hidden="true"></div>
     <div class="home-in">
+      <p class="greet" id="greet" hidden></p>
       <h2 data-i="h_q">Where are you heading?</h2>
       <p class="sub" data-i="h_s"></p>
       <div class="fun">
         <button type="button" class="big" id="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><g fill="#C74A2D"><circle cx="8" cy="8" r="1.8"/><circle cx="16" cy="8" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="8" cy="16" r="1.8"/><circle cx="16" cy="16" r="1.8"/></g></svg><span data-i="srp"></span></button>
         <button type="button" class="big teal" id="askNear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7.5-6.6-7.5-12.3a7.5 7.5 0 0 1 15 0C19.500 15.400 12 22 12 22z" fill="#FFD27A"/><circle cx="12" cy="9.600" r="2.900" fill="#C74A2D"/></svg><span data-i="nearme"></span></button>
       </div>
+      <div class="gift" id="gift" hidden></div>
       <button type="button" class="funrow" id="playGo"></button>
       <form class="ask" id="askForm" role="search" autocomplete="off">
         <div class="askbox">
@@ -458,10 +470,11 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
 
 <script src="/app/promos.js?v=1"></script>
 <script src="/app/profiles.js?v=3"></script>
-<script src="/app/art.js?v=4"></script>
+<script src="/app/art.js?v=5"></script>
 <script src="/app/events.js"></script>
 <script src="/app/account.js?v=1"></script>
-<script src="/app/play.js?v=1"></script>
+<script src="/app/play.js?v=2"></script>
+<script src="/app/holiday.js?v=1"></script>
 <script>
 (function(){
   /* ---------- Languages (non-English = beta, not yet native-speaker reviewed) ---------- */
@@ -1086,6 +1099,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   });
   document.addEventListener('click', function(e){ if (!e.target.closest('#askForm')) closeMatches(); });
   function paintHome(){
+    HOLIDAY.paint();
     var last = store('im_city');
     var list = CITIES.filter(function(c){ return c.id === last; }).concat(CITIES.filter(function(c){ return c.id !== last; }));
     $('homeScene').innerHTML = $('cityScene').innerHTML = ART.scene(city);
@@ -1138,7 +1152,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
       '<div class="acts"><button type="button" class="act" id="saveBtn" data-save="'+e.id+'">'+HEART+'<span></span></button>'+
       '<button type="button" class="act" id="calBtn">'+ic(CAL)+esc(t('cal2'))+'</button>'+
       '<button type="button" class="act" id="shareBtn">'+ic('<path d="M12 15V4M8 7.500 12 3.500l4 4M5 12v7h14v-7"/>')+'<span>'+esc(t('share2'))+'</span></button></div>'+
-      PLAY.wentBtn(e)+
+      HOLIDAY.note()+PLAY.wentBtn(e)+
       '<p style="margin:0" dir="auto">'+esc(e.about)+'</p>'+
       '<a class="cta line" href="'+esc(e.src)+'" target="_blank" rel="noopener">'+esc(t('source'))+' ↗</a>'+
       '<p class="fine" style="margin:0">'+esc(host(e.src))+'</p>' + eventProfilesHTML(e.id) + techCard();
@@ -1631,12 +1645,16 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     create:function(kind, name){ openCreate(kind, ''); if (name) $('v-create').querySelector('[name=business]').value = name; }
   });
 
+  /* ---------- Holiday greeting and gift (December 1 to January 7) ---------- */
+  var HOLIDAY = window.ISLAS_HOLIDAY({ T:T, t:t, esc:esc, art:ART, events:EVENTS, today:today, day:D, calm:calm, confetti:confetti, when:whenOf, detail:function(id){ openDetail(id); }, city:function(){ return city; } });
+
   applyLang(); renderAll();
   if (qs.get('create') && /^(vendor|organizer|supplier)$/.test(qs.get('create'))) openCreate(qs.get('create'), qs.get('invite') || '');
   else if (pendingStamp && pendingStamp.vendor && profileById(pendingStamp.vendor) && evState(activeId).signed) openProfile(pendingStamp.vendor);
   else if (pendingStamp){ show('pass'); toast(fill(t('pp_got'), { S:pendingStamp.name })); pendingStamp = null; }
   else if (qs.get('ev') && activeId) show('pass');
   else if (qs.get('e')) openDetail(qs.get('e'));
+  else if (qs.get('gift')){ show('home'); HOLIDAY.open(); }
   else if (qs.get('city') || qs.get('view') === 'markets') show('markets');
   else show('home');
   if (ACCOUNT.badLink) show('account');

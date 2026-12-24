@@ -94,15 +94,16 @@ window.ISLAS_PLAY = function(app){
   var PICS = [['Noodles','noodles'],['Pastry','croissant'],['Pizza','pizza'],['Tart','tart'],['Dumplings','dimsum'],['Ice cream','gelato'],['Coffee','coffee'],['Cheese','cheese'],['Crafts','candle']];
   function doors(){
     return '<h2 class="title">What do you do?</h2><div class="doors" dir="ltr">'+Object.keys(ROLE).map(function(k, i){
-      var R = ROLE[k], art = ART.poster(k, 'none', ['#D9573B','#0F6E6A','#7A4E9E'][i], 'noodles').replace(/width="1080" height="1350" viewBox="[^"]+"/, 'viewBox="'+['138 150 190 163','92 186 190 130','60 184 256 134'][i]+'" aria-hidden="true"');
+      var R = ROLE[k], art = ART.poster(k, 'none', ['#D9573B','#0F6E6A','#7A4E9E'][i], 'noodles', ART.fest).replace(/width="1080" height="1350" viewBox="[^"]+"/, 'viewBox="'+['138 150 190 163','92 186 190 130','60 184 256 134'][i]+'" aria-hidden="true"');
       return '<button type="button" class="door" data-maker="'+k+'" style="background:'+R.bg+'">'+art+'<span><b>'+R.door+'</b><small>'+R.sub+'</small></span><i aria-hidden="true">›</i></button>'; }).join('')+'</div>';
   }
   function maker(kind){
-    var R = ROLE[kind], v = $('v-maker'), st = { name:'', line:'', col:COLS[kind === 'organizer' ? 1 : kind === 'supplier' ? 3 : 0][1], pic:'noodles' }, run = 0;
+    var R = ROLE[kind], v = $('v-maker'), st = { name:'', line:'', col:COLS[kind === 'organizer' ? 1 : kind === 'supplier' ? 3 : 0][1], pic:'noodles', fest:ART.fest }, run = 0;
     v.innerHTML = '<div class="maker" dir="ltr" style="display:grid;gap:14px"><h2 class="title">'+R.head+'</h2><canvas id="mkC" width="1080" height="1350" role="img" aria-label="Your poster"></canvas>'+
       '<form class="form" id="mkF" novalidate><label>'+R.name+'<input type="text" name="name" maxlength="40" placeholder="'+R.ph+'"></label><label>'+R.line+'<input type="text" name="line" maxlength="60" placeholder="'+R.lph+'"></label>'+
       '<div role="group" aria-label="Colour" class="opts" id="mkCol">'+COLS.map(function(c){ return '<button type="button" data-v="'+c[1]+'" aria-label="'+c[0]+'" aria-pressed="'+(c[1] === st.col)+'" style="background:'+c[1]+'"></button>'; }).join('')+'</div>'+
       (kind === 'supplier' ? '' : '<div role="group" aria-label="Picture" class="opts" id="mkPic">'+PICS.map(function(c){ return '<button type="button" data-v="'+c[1]+'" aria-label="'+c[0]+'" aria-pressed="'+(c[1] === st.pic)+'">'+ART.food(c[1])+'</button>'; }).join('')+'</div>')+
+      (ART.fest ? '<button type="button" class="chip" id="mkFest" aria-pressed="true" style="justify-self:start">Holiday look</button>' : '')+
       '<p class="err" role="alert"></p><button class="big" type="submit">Get my poster</button></form><p class="fine" style="margin:0">Your poster is made on your phone. We don\'t keep a copy.</p>'+
       '<div class="card"><h3>What you can do here</h3><ul class="perks">'+R.perks.map(function(p){ return '<li><em class="'+(p[0] ? '' : 'soon')+'">'+(p[0] ? 'Now' : 'Soon')+'</em><span>'+p[1]+'</span></li>'; }).join('')+'</ul><button type="button" class="cta" id="mkGo">'+R.go+'</button></div></div>';
     app.show('maker');
@@ -111,6 +112,7 @@ window.ISLAS_PLAY = function(app){
     f.line.oninput = function(){ st.line = this.value.trim(); draw(); };
     pick('mkCol', 'col'); if (kind !== 'supplier') pick('mkPic', 'pic');
     function pick(id, key){ $(id).onclick = function(ev){ var b = ev.target.closest('button'); if (!b) return; st[key] = b.dataset.v; this.querySelectorAll('button').forEach(function(x){ pressed(x, x === b); }); draw(); }; }
+    if (ART.fest) $('mkFest').onclick = function(){ st.fest = !st.fest; pressed(this, st.fest); draw(); };
     $('mkGo').onclick = function(){ app.create(kind, st.name); };
     f.onsubmit = function(ev){
       ev.preventDefault();
@@ -137,7 +139,7 @@ window.ISLAS_PLAY = function(app){
         g.fillStyle = '#4A5753'; g.font = '500 30px "Noto Sans", sans-serif'; g.fillText('Made with Islas Market · islasmarket.com', 540, 1310);
         if (kind === 'supplier'){ g.fillStyle = st.col; words(g, st.name || 'Your name', 465, 655, 420, 130, 62, '650 $px Fraunces, Georgia, serif'); }
       };
-      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ART.poster(kind, app.city(), st.col, st.pic));
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ART.poster(kind, app.city(), st.col, st.pic, st.fest));
     }
   }
   /* Centre words on (x, y): biggest size that fits the box on one or two lines */
