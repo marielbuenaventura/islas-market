@@ -438,9 +438,9 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
 <section class="band band-alt" id="join">
   <div class="wrap wl">
     <div>
-      <p class="eyebrow" data-i18n="join.eyebrow">Waitlist</p>
-      <h2 style="margin-top:12px" data-i18n="join.title">Save your spot.</h2>
-      <p style="color:var(--muted);font-size:1.08rem;margin-top:14px" data-i18n="join.sub">We're starting in Toronto. Join now and we'll reach out before launch.</p>
+      <p class="eyebrow" data-i18n="join.eyebrow">Join</p>
+      <h2 style="margin-top:12px" data-i18n="join.title">Join Islas Market, free.</h2>
+      <p style="color:var(--muted);font-size:1.08rem;margin-top:14px" data-i18n="join.sub">The app is open now, and you don't need to sign up to browse. Join and we'll email you news that fits your role. We're starting in Toronto.</p>
       <div class="perks">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="join.p1">Free to join for food lovers and food creators.</span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="join.p2">Toronto market dates and vendor calls, as they open.</span></div>
@@ -494,16 +494,16 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
         <label class="consent teambox" id="teamRow" hidden><input type="checkbox" id="f-team" name="team" checked><span>Entered by Islas team after interview</span></label>
         <label class="consent"><input type="checkbox" id="f-consent" name="consent"><span data-i18n="f.consent">I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.</span></label>
         <p class="err" id="err" hidden></p>
-        <button class="btn btn-mango" type="submit" style="width:100%" data-i18n="cta.join">Join the waitlist</button>
+        <button class="btn btn-mango" type="submit" style="width:100%" data-i18n="cta.join">Join free</button>
       </div>
       <div class="done" id="done" hidden>
-        <h3 data-i18n="d.t">You're on the list.</h3>
-        <p id="doneText">We'll be in touch before launch.</p>
+        <h3 data-i18n="d.t">You're in.</h3>
+        <p id="doneText">We'll be in touch by email.</p>
         <p style="color:var(--muted)" data-i18n="d.share">Know a creator or organizer who should be here? Send them this page.</p>
         <button class="btn btn-ghost" type="button" id="again" style="color:var(--brand)" data-i18n="d.again">Add another person</button>
       </div>
       <p class="preview-flag">We only use your details to tell you about Islas Market and early access. We never sell them. Email <a href="mailto:info@islastech.tech">info@islastech.tech</a> to be removed. <a href="#privacy">Privacy</a></p>
-      <p class="preview-flag" style="border-top:0;padding-top:0">Prefer Google Forms? <a href="https://docs.google.com/forms/d/e/1FAIpQLScO6pzkaxvSYK7EfbfuvefyibZfAfKhQ3WWP3fFbywtKxubKw/viewform?usp=pp_url&amp;entry.549332869=Islas+Market" target="_blank" rel="noopener">Open the waitlist form</a>. Both go to the same list.</p>
+      <p class="preview-flag" style="border-top:0;padding-top:0">Prefer Google Forms? <a href="https://docs.google.com/forms/d/e/1FAIpQLScO6pzkaxvSYK7EfbfuvefyibZfAfKhQ3WWP3fFbywtKxubKw/viewform?usp=pp_url&amp;entry.549332869=Islas+Market" target="_blank" rel="noopener">Open the sign-up form</a>. Both go to the same list.</p>
     </form>
   </div>
 </section>
@@ -513,7 +513,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
     <div class="head" style="margin-bottom:0">
       <p class="eyebrow">Privacy</p>
       <h2>Your details, kept simple.</h2>
-      <p>The waitlist asks for your name, email, role and city. You can also add a business name, WhatsApp, language, how you heard about us and feedback. We also note which headline you saw, so we can improve this page.</p>
+      <p>The sign-up form asks for your name, email, role and city. You can also add a business name, WhatsApp, language, how you heard about us and feedback. We also note which headline you saw, so we can improve this page.</p>
       <p>We use it only to contact you about Islas Market and early access. We never sell it. Sign-ups are stored in an Islas Tech Google Form.</p>
       <p>To see or remove your details, email <a href="mailto:info@islastech.tech">info@islastech.tech</a>.</p>
     </div>
@@ -593,7 +593,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
   /* ---------- Waitlist ---------- */
   var BIZ = { creator:'Business name (optional)', organizer:'Market or event name', sponsor:'Brand or company', supplier:'Company name', chef:'Where you cook now (optional)', attendee:'Favourite market or creator (optional)', investor:'Firm or fund (optional)' };
   var THANKS = {
-    creator:'We\'ll send you the Toronto market list and early access to the app.',
+    creator:'We\'ll send you the Toronto market list.',
     organizer:'Mariel will reach out to set up your free listing and vendor tools.',
     sponsor:'We\'ll send you the sponsored demo pack for Toronto markets.',
     supplier:'We\'ll let you know when the supplier directory opens.',
