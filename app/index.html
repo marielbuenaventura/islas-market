@@ -658,6 +658,22 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
   };
   Object.keys(TH).forEach(function(k){ if (T[k]) Object.keys(TH[k]).forEach(function(x){ T[k][x] = TH[k][x]; }); });
 
+  /* ---------- Live wording: no waitlist. The events app is open to everyone, joining is a free email sign-up (non-English = beta) ---------- */
+  var TL = {
+    en:{j_sub:"The app is open to everyone. Join free and we'll email you news about markets and Islas Market.",j_done:"You're in. We'll email you Islas Market news. Know someone who should be here? Send them the app."},
+    ar:{j_sub:'التطبيق مفتوح للجميع. انضم مجانًا وسنرسل لك بالبريد أخبار الأسواق و Islas Market.',j_done:'تم انضمامك. سنرسل لك أخبار Islas Market بالبريد. تعرف شخصًا يجب أن يكون هنا؟ أرسل له التطبيق.'},
+    tl:{j_sub:'Bukas ang app sa lahat. Sumali nang libre at ie-email namin sa iyo ang balita tungkol sa mga market at Islas Market.',j_done:'Kasali ka na. Ie-email namin sa iyo ang balita ng Islas Market. May kilala kang dapat nandito? Ipadala sa kanila ang app.'},
+    hi:{j_sub:'ऐप सबके लिए खुला है। मुफ़्त में जुड़ें, हम आपको बाज़ारों और Islas Market की ख़बरें ईमेल करेंगे।',j_done:'आप जुड़ गए हैं। हम आपको Islas Market की ख़बरें ईमेल करेंगे। किसी को जानते हैं जिसे यहाँ होना चाहिए? उन्हें ऐप भेजें।'},
+    ru:{j_sub:'Приложение открыто для всех. Присоединяйтесь бесплатно, и мы будем присылать новости о ярмарках и Islas Market.',j_done:'Готово, вы с нами. Мы будем присылать новости Islas Market. Знаете, кому это пригодится? Отправьте им приложение.'},
+    fr:{j_sub:"L'appli est ouverte à tous. Inscrivez-vous gratuitement et recevez par e-mail les nouvelles des marchés et d'Islas Market.",j_done:"C'est fait. Nous vous enverrons les nouvelles d'Islas Market par e-mail. Vous connaissez quelqu'un que ça intéresse ? Envoyez-lui l'appli."},
+    zh:{j_sub:'应用向所有人开放。免费加入，我们会通过邮件发送市集和 Islas Market 的消息。',j_done:'你已加入。我们会通过邮件发送 Islas Market 的消息。认识应该来这里的人？把应用发给他们。'},
+    es:{j_sub:'La app está abierta a todos. Únete gratis y te enviaremos por email noticias de mercados y de Islas Market.',j_done:'Ya estás dentro. Te enviaremos noticias de Islas Market por email. ¿Conoces a alguien a quien le interese? Envíale la app.'},
+    de:{j_sub:'Die App ist für alle offen. Melde dich kostenlos an und wir schicken dir Neues zu Märkten und Islas Market per E-Mail.',j_done:'Du bist dabei. Wir schicken dir Neues von Islas Market per E-Mail. Kennst du jemanden, für den das passt? Schick ihm die App.'},
+    it:{j_sub:"L'app è aperta a tutti. Iscriviti gratis e ti invieremo via email le novità sui mercati e su Islas Market.",j_done:"Ci sei. Ti invieremo le novità di Islas Market via email. Conosci qualcuno a cui interessa? Mandagli l'app."},
+    ja:{j_sub:'アプリは誰でも使えます。無料で登録すると、マーケットやIslas Marketのお知らせをメールでお届けします。',j_done:'登録が完了しました。Islas Marketのお知らせをメールでお届けします。興味がありそうな人がいたら、アプリを送ってください。'},
+    ko:{j_sub:'앱은 누구나 이용할 수 있어요. 무료로 가입하시면 마켓과 Islas Market 소식을 이메일로 보내 드려요.',j_done:'가입되었습니다. Islas Market 소식을 이메일로 보내 드릴게요. 관심 있을 만한 분이 있다면 앱을 보내 주세요.'}
+  };
+  Object.keys(TL).forEach(function(k){ T[k].join = T[k].f_go; T[k].j_sub = TL[k].j_sub; T[k].j_done = TL[k].j_done; });
 
   /* ---------- Cities: big visitor cities, one per language ---------- */
   var CITIES = [
@@ -1280,9 +1296,9 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
     var qb = $('quoteBtn'); if (qb) qb.onclick = function(){
       var L = p.links || {};
       if (L.whatsapp) window.open('https://wa.me/' + String(L.whatsapp).replace(/\D/g, '') + '?text=' + encodeURIComponent('Hi ' + p.name + ', I found you on Islas Market and would like a quote.'), '_blank', 'noopener');
-      else openSheet(t('soon'), 'Quote requests open in the app soon. Join the waitlist and we\'ll tell you when ' + p.name + ' takes requests here.');
+      else openSheet(t('soon'), 'Quote requests open in the app soon. Join free and we\'ll tell you when ' + p.name + ' takes requests here.');
     };
-    var ab = $('applyBtn'); if (ab) ab.onclick = function(){ openSheet(t('soon'), 'Stall applications open in the app soon. Join the waitlist as a vendor and we\'ll tell you when ' + p.name + ' opens applications.'); };
+    var ab = $('applyBtn'); if (ab) ab.onclick = function(){ openSheet(t('soon'), 'Stall applications open in the app soon. Join free as a vendor and we\'ll tell you when ' + p.name + ' opens applications.'); };
     v.querySelectorAll('[data-ev]').forEach(function(d){ d.onclick = function(){ openDetail(d.dataset.ev); }; });
   }
 
