@@ -1629,6 +1629,584 @@ window.ISLAS_EVENTS = {
    "hours": "Show floor: Sun–Mon 10am–5pm, Tue 10am–4pm",
    "about": "Coffee and tea trade show. For the trade only, not the public.",
    "src": "https://www.coffeefest.com/new-york/attend"
+  },
+  {
+   "id": "rileypark",
+   "city": "vancouver",
+   "type": "market",
+   "start": "2027-01-09",
+   "end": "2027-03-27",
+   "weekly": [
+    6
+   ],
+   "title": "Riley Park Winter Farmers Market",
+   "where": "Riley Park, 4601 Ontario St",
+   "when": "Saturdays, Jan 9 to Mar 27, 2027",
+   "hours": "10am–2pm",
+   "about": "Winter market with BC farms, bakers and food makers.",
+   "src": "https://marketspread.com/market/24934/riley-park-farmers-market-winter-edition/"
+  },
+  {
+   "id": "dineout-yvr",
+   "city": "vancouver",
+   "type": "festival",
+   "start": "2027-01-19",
+   "end": "2027-02-12",
+   "title": "Dine Out Vancouver Festival",
+   "where": "Restaurants and venues across Vancouver",
+   "about": "City-wide food festival with special menus and food events. Bookings open Jan 12.",
+   "src": "https://www.destinationvancouver.com/events/listings/Dine-Out-Vancouver-Festival-2701182300"
+  },
+  {
+   "id": "mtlxmas",
+   "city": "montreal",
+   "type": "market",
+   "start": "2026-11-13",
+   "end": "2027-01-03",
+   "title": "Montréal Great Christmas Market",
+   "where": "Place des Festivals, Quartier des Spectacles",
+   "about": "Wooden huts with gifts, treats and warm drinks downtown.",
+   "src": "https://www.mtl.org/en/experience/montreal-winter-festivals-shine-bright"
+  },
+  {
+   "id": "jeantalon",
+   "city": "montreal",
+   "type": "market",
+   "weekly": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "title": "Jean-Talon Market",
+   "where": "7070 Henri-Julien Ave, Little Italy",
+   "when": "Open every day",
+   "hours": "Mon–Sat 8am–6pm, Sun 8am–5pm",
+   "about": "Montreal’s big public market. Farmers, cheese, bread and snacks. Indoors for winter.",
+   "src": "https://www.marchespublics-mtl.com/en/markets/jean-talon-market"
+  },
+  {
+   "id": "poutineweek",
+   "city": "montreal",
+   "type": "festival",
+   "start": "2027-02-01",
+   "end": "2027-02-07",
+   "title": "La Poutine Week",
+   "where": "Restaurants across Montréal",
+   "about": "A whole week of creative poutines from local kitchens.",
+   "src": "https://www.mtl.org/en/experience/montreal-winter-festivals-shine-bright"
+  },
+  {
+   "id": "lumiere",
+   "city": "montreal",
+   "type": "festival",
+   "start": "2027-02-18",
+   "end": "2027-02-28",
+   "title": "Montréal en Lumière",
+   "where": "Quartier des Spectacles",
+   "about": "Winter festival of food, lights and shows in the heart of the city.",
+   "src": "https://www.mtl.org/en/experience/montreal-winter-festivals-shine-bright"
+  },
+  {
+   "id": "cfmsouth",
+   "city": "calgary",
+   "type": "market",
+   "start": "2027-01-02",
+   "weekly": [
+    4,
+    5,
+    6,
+    0
+   ],
+   "title": "Calgary Farmers’ Market South",
+   "where": "510 77 Ave SE",
+   "when": "Thursday to Sunday, from Jan 2, 2027",
+   "hours": "9am–5pm",
+   "about": "Indoor market with Alberta farms, bakers and hot food. Back on Jan 2.",
+   "src": "https://calgaryfarmersmarket.ca/"
+  },
+  {
+   "id": "cfmwest",
+   "city": "calgary",
+   "type": "market",
+   "start": "2027-01-02",
+   "weekly": [
+    3,
+    4,
+    5,
+    6,
+    0
+   ],
+   "title": "Calgary Farmers’ Market West",
+   "where": "25 Greenbriar Dr NW",
+   "when": "Wednesday to Sunday, from Jan 2, 2027",
+   "hours": "Wed–Sat 9am–7pm, Sun 9am–5pm",
+   "about": "Indoor market with farms, makers and a food hall. Back on Jan 2.",
+   "src": "https://calgaryfarmersmarket.ca/"
+  },
+  {
+   "id": "crossroads",
+   "city": "calgary",
+   "type": "market",
+   "weekly": [
+    5,
+    6,
+    0
+   ],
+   "title": "Crossroads Market",
+   "where": "1235 26 Ave SE, Inglewood",
+   "when": "Friday to Sunday, year-round",
+   "hours": "9am–5pm",
+   "about": "Farmers market, food stalls and a big flea market under one roof.",
+   "src": "https://www.visitcalgary.com/things-to-do/stories-from-calgary/best-farmers-markets-in-and-around-calgary"
+  },
+  {
+   "id": "ottawafm",
+   "city": "ottawa",
+   "type": "market",
+   "end": "2027-04-25",
+   "weekly": [
+    0
+   ],
+   "title": "Ottawa Farmers’ Market, Indoor Season",
+   "where": "Horticulture Building, Lansdowne",
+   "when": "Sundays until Apr 25, 2027",
+   "hours": "10am–3pm",
+   "about": "Local farmers, bakers and makers, indoors all winter.",
+   "src": "https://ottawafarmersmarket.ca/calendar"
+  },
+  {
+   "id": "winterlude",
+   "city": "ottawa",
+   "type": "festival",
+   "start": "2027-01-29",
+   "end": "2027-02-15",
+   "title": "Winterlude",
+   "where": "Confederation Park, Ottawa, and Jacques-Cartier Park, Gatineau",
+   "about": "The capital’s big winter festival, with ice, snow and winter fun.",
+   "src": "https://www.canada.ca/winterlude"
+  },
+  {
+   "id": "smorgasburgla",
+   "city": "losangeles",
+   "type": "market",
+   "weekly": [
+    0
+   ],
+   "title": "Smorgasburg LA",
+   "where": "ROW DTLA, 777 S Alameda St",
+   "when": "Every Sunday",
+   "hours": "10am–4pm",
+   "entry": "Free",
+   "about": "LA’s big open-air food market, with dozens of local food stalls.",
+   "src": "https://www.timeout.com/los-angeles/things-to-do/smorgasburg-la"
+  },
+  {
+   "id": "hollywoodfm",
+   "city": "losangeles",
+   "type": "market",
+   "weekly": [
+    0
+   ],
+   "title": "Hollywood Farmers’ Market",
+   "where": "1600 Ivar Ave, at Selma Ave",
+   "when": "Every Sunday, rain or shine",
+   "hours": "8am–1pm",
+   "about": "Farm produce, prepared food and crafts on the streets of Hollywood.",
+   "src": "https://hollywoodpartnership.com/do/hollywood-farmers-market"
+  },
+  {
+   "id": "christkindl-wrigley",
+   "city": "chicago",
+   "type": "market",
+   "start": "2026-11-20",
+   "end": "2026-12-31",
+   "title": "Christkindlmarket Wrigleyville",
+   "where": "Gallagher Way, 3635 N Clark St",
+   "entry": "Free",
+   "about": "German-style holiday market with warm drinks, sweets and gifts.",
+   "src": "https://www.wbez.org/things-to-do/2026/11/20/christkindlmarket-daley-plaza-wrigleyville-aurora"
+  },
+  {
+   "id": "wickerindoor",
+   "city": "chicago",
+   "type": "market",
+   "start": "2027-01-10",
+   "end": "2027-01-10",
+   "title": "Wicker Park Indoor Farmers Market",
+   "where": "Royal Palms Shuffleboard Club, 1750 N Milwaukee Ave",
+   "hours": "10am–2pm",
+   "entry": "Free",
+   "about": "Local farms and food makers, indoors on select winter Sundays.",
+   "src": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2027-01-10/"
+  },
+  {
+   "id": "lunarchi",
+   "city": "chicago",
+   "type": "festival",
+   "start": "2027-02-14",
+   "end": "2027-02-14",
+   "title": "Chinatown Lunar New Year Parade",
+   "where": "Wentworth Ave, from 24th St to Cermak Rd",
+   "hours": "From 1pm",
+   "about": "Lions, dragons and drums in Chinatown, with dim sum and hot pot all around.",
+   "src": "https://www.inyourpocket.com/united-states/lunar-new-year-in-the-usa-where-to-celebrate_81754f"
+  },
+  {
+   "id": "ferryplaza",
+   "city": "sanfrancisco",
+   "type": "market",
+   "weekly": [
+    2,
+    4,
+    6
+   ],
+   "title": "Ferry Plaza Farmers Market",
+   "where": "Ferry Building, Embarcadero at Market St",
+   "when": "Tue, Thu and Sat, year-round",
+   "hours": "Tue & Thu 10am–2pm, Sat 8am–2pm",
+   "about": "Famous waterfront market with farms, bakers and hot food.",
+   "src": "https://foodwise.org/markets/ferry-plaza-farmers-market/visitor-info"
+  },
+  {
+   "id": "fancyfaire",
+   "city": "sanfrancisco",
+   "type": "trade",
+   "start": "2027-01-17",
+   "end": "2027-01-19",
+   "title": "Winter FancyFaire 2027",
+   "where": "Moscone Center, North and South",
+   "about": "Specialty food trade show for makers and buyers.",
+   "src": "https://moscone.com/events/specialty-food-association-winter-fancyfaire-2027"
+  },
+  {
+   "id": "flowerfair",
+   "city": "sanfrancisco",
+   "type": "festival",
+   "start": "2027-01-30",
+   "end": "2027-01-31",
+   "title": "Chinatown Flower Market Fair",
+   "where": "Grant Ave, Clay St to Broadway",
+   "entry": "Free",
+   "about": "Flowers, mandarins and treats to get ready for Lunar New Year.",
+   "src": "https://www.inyourpocket.com/san-francisco/chinatown-flower-market-fair_31664e"
+  },
+  {
+   "id": "summerlinfm",
+   "city": "lasvegas",
+   "type": "market",
+   "weekly": [
+    6
+   ],
+   "title": "Downtown Summerlin Farmers Market",
+   "where": "1980 Festival Plaza Dr",
+   "when": "Saturdays. Closed on some holidays",
+   "hours": "9am–2pm",
+   "about": "Saturday market with local growers and food makers.",
+   "src": "https://www.vegas4locals.com/free-things-to-do-in-las-vegas/farmers-markets/"
+  },
+  {
+   "id": "brucetrent",
+   "city": "lasvegas",
+   "type": "market",
+   "weekly": [
+    3
+   ],
+   "title": "Bruce Trent Park Farmers Market",
+   "where": "1600 N Rampart Blvd",
+   "when": "Wednesdays. Closed on some holidays",
+   "hours": "2–6:30pm",
+   "about": "Midweek market in the park, with produce, bakers and snacks.",
+   "src": "https://www.vegas4locals.com/free-things-to-do-in-las-vegas/farmers-markets/"
+  },
+  {
+   "id": "uncommons",
+   "city": "lasvegas",
+   "type": "market",
+   "start": "2027-01-03",
+   "weekly": [
+    0
+   ],
+   "title": "UnCommons Farmers Market",
+   "where": "6880 Helen Toland St",
+   "when": "Sundays, from Jan 3, 2027",
+   "hours": "10am–2pm",
+   "about": "Sunday market with local food and makers. Back on Jan 3.",
+   "src": "https://www.vegas4locals.com/free-things-to-do-in-las-vegas/farmers-markets/"
+  },
+  {
+   "id": "barexpo",
+   "city": "lasvegas",
+   "type": "trade",
+   "start": "2027-03-22",
+   "end": "2027-03-24",
+   "title": "Bar & Restaurant Expo 2027",
+   "where": "Las Vegas Convention Center, South Hall",
+   "hours": "Show floor: Tue 11am–5pm, Wed 11am–4pm",
+   "about": "Trade show for bars and restaurants. Show floor open Mar 23–24.",
+   "src": "https://www.barandrestaurantexpo.com/show-overview"
+  },
+  {
+   "id": "urbanharvest",
+   "city": "houston",
+   "type": "market",
+   "weekly": [
+    6
+   ],
+   "title": "Urban Harvest Farmers Market",
+   "where": "2752 Buffalo Speedway",
+   "when": "Every Saturday",
+   "hours": "8am–noon",
+   "about": "Saturday market with local farms, bakers and hot breakfast.",
+   "src": "https://www.houstoniamag.com/eat-and-drink/best-farmers-markets-houston"
+  },
+  {
+   "id": "eastend",
+   "city": "houston",
+   "type": "market",
+   "weekly": [
+    0
+   ],
+   "title": "East End Farmers Market",
+   "where": "2800 Navigation Blvd",
+   "when": "Sundays, year-round",
+   "hours": "10am–2pm",
+   "about": "Year-round Sunday market in the East End.",
+   "src": "https://www.houstoniamag.com/eat-and-drink/best-farmers-markets-houston"
+  },
+  {
+   "id": "bbqcontest",
+   "city": "houston",
+   "type": "festival",
+   "start": "2027-02-25",
+   "end": "2027-02-27",
+   "title": "World’s Championship Bar-B-Que Contest",
+   "where": "Houston Livestock Show and Rodeo grounds",
+   "hours": "Thu 5–11pm, Fri noon–11pm, Sat 9am–11pm",
+   "entry": "Adults $30, ages 3–12 $10, under 3 free",
+   "about": "Texas barbecue teams, music and a carnival. Your ticket includes a brisket plate.",
+   "src": "https://www.rodeohouston.com/worlds-championship-bar-b-que/"
+  },
+  {
+   "id": "lakeeola",
+   "city": "orlando",
+   "type": "market",
+   "weekly": [
+    0
+   ],
+   "title": "Orlando Farmers Market",
+   "where": "Lake Eola Park",
+   "when": "Sundays",
+   "hours": "10am–3pm",
+   "entry": "Free",
+   "about": "Sunday market by the lake, with local food, produce and crafts.",
+   "src": "https://www.orlando.gov/Events/Orlando-Farmers-Market"
+  },
+  {
+   "id": "epcotarts",
+   "city": "orlando",
+   "type": "festival",
+   "start": "2027-01-15",
+   "end": "2027-03-01",
+   "title": "EPCOT Festival of the Arts",
+   "where": "EPCOT, Walt Disney World",
+   "entry": "Park ticket needed",
+   "about": "Art and food studios around the park.",
+   "src": "https://mickeyvisit.com/disney-world-announces-2027-dates-epcot-festivals-september-10-2026/"
+  },
+  {
+   "id": "epcotflower",
+   "city": "orlando",
+   "type": "festival",
+   "start": "2027-03-10",
+   "end": "2027-05-31",
+   "title": "EPCOT Flower & Garden Festival",
+   "where": "EPCOT, Walt Disney World",
+   "entry": "Park ticket needed",
+   "about": "Spring gardens with outdoor kitchens and fresh bites.",
+   "src": "https://mickeyvisit.com/disney-world-announces-2027-dates-epcot-festivals-september-10-2026/"
+  },
+  {
+   "id": "szfestival",
+   "city": "abudhabi",
+   "type": "festival",
+   "start": "2026-10-30",
+   "end": "2027-03-13",
+   "title": "Sheikh Zayed Festival",
+   "where": "Al Wathba",
+   "hours": "Weekdays 4pm–midnight, weekends 4pm–1am",
+   "entry": "AED 10. Free for under 3s, seniors and People of Determination",
+   "about": "Pavilions, crafts, a floating market and street food from around the world.",
+   "src": "https://www.emirates247.com/uae/sheikh-zayed-festival-2026-now-open-aed-10-tickets-timings-and-top-attractions/7446"
+  },
+  {
+   "id": "liwa",
+   "city": "abudhabi",
+   "type": "festival",
+   "start": "2026-12-11",
+   "end": "2027-01-02",
+   "title": "Liwa International Festival",
+   "where": "Tal Moreeb, Liwa, Al Dhafra",
+   "about": "Desert festival by a giant dune, with farm-to-table dining and shows.",
+   "src": "https://whatson.ae/2026/11/40-reasons-to-get-excited-about-abu-dhabis-epic-new-events-season/"
+  },
+  {
+   "id": "alhosn",
+   "city": "abudhabi",
+   "type": "festival",
+   "start": "2027-01-15",
+   "end": "2027-01-30",
+   "title": "Al Hosn Festival",
+   "where": "Al Hosn Cultural Site",
+   "about": "Emirati crafts, local food and living traditions in the old fort.",
+   "src": "https://whatson.ae/2026/11/40-reasons-to-get-excited-about-abu-dhabis-epic-new-events-season/"
+  },
+  {
+   "id": "shjoutdoor",
+   "city": "sharjah",
+   "type": "market",
+   "start": "2026-12-17",
+   "end": "2026-12-31",
+   "title": "JRCC Outdoor Market",
+   "where": "Al Jawaher Reception and Convention Centre (JRCC)",
+   "hours": "Mon–Wed 5–11pm, Thu–Sun 5pm–midnight",
+   "about": "Outdoor winter market with food trucks.",
+   "src": "https://www.khaleejtimes.com/uae/sharjah-e88-outdoor-market-returns-december-17-2026?amp=1"
+  },
+  {
+   "id": "aljubail",
+   "city": "sharjah",
+   "type": "market",
+   "weekly": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "title": "Souq Al Jubail",
+   "where": "Off the Sharjah Corniche",
+   "when": "Open every day",
+   "hours": "Sat–Thu 8am–10pm, Fri 7am–10pm",
+   "about": "The city’s big fish, fruit and vegetable market.",
+   "src": "https://gulfnews.com/living-in-uae/ask-us/why-you-should-visit-souq-al-jubail--sharjahs-fruit-and-vegetable-market-1.1716386832107"
+  },
+  {
+   "id": "ramadannights",
+   "city": "sharjah",
+   "type": "festival",
+   "start": "2027-02-18",
+   "end": "2027-03-07",
+   "title": "Ramadan Nights 2027",
+   "where": "Expo Centre Sharjah",
+   "about": "Big Ramadan shopping fair with food products, gifts and homeware.",
+   "src": "https://gulfnews.com/gn-reach/expo-centre-sharjah-partners-with-liz-exhibitions-to-organise-ramadan-nights-and-eid-al-adha-exhibitions-1.500795039"
+  },
+  {
+   "id": "sugbomercado",
+   "city": "cebu",
+   "type": "market",
+   "weekly": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "title": "Sugbo Mercado",
+   "where": "Cebu IT Park",
+   "when": "Most nights. Check before a Monday visit",
+   "hours": "4pm–midnight",
+   "entry": "Free",
+   "about": "Cebu’s night food market. It moved inside IT Park in 2026, so check the spot first.",
+   "src": "https://suroy.ph/sugbo-mercado-relocation-cebu-it-park/"
+  },
+  {
+   "id": "sinulog",
+   "city": "cebu",
+   "type": "festival",
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "title": "Sinulog Grand Parade",
+   "where": "Cebu City Sports Center and city streets",
+   "about": "Cebu’s biggest fiesta. Street dancing, drums and food everywhere.",
+   "src": "https://www.theasianaffairs.com/sinulog-festival-2027-dates-events-cebu-guide/"
+  },
+  {
+   "id": "roxasnight",
+   "city": "davao",
+   "type": "market",
+   "weekly": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "title": "Roxas Night Market",
+   "where": "Roxas Avenue, near Ateneo de Davao",
+   "when": "Every night",
+   "hours": "About 5–11pm",
+   "about": "Grilled skewers, seafood and snacks on Davao’s night market street.",
+   "src": "https://villagepipol.com/?p=209804"
+  },
+  {
+   "id": "dgtweekend",
+   "city": "davao",
+   "type": "market",
+   "weekly": [
+    4,
+    5,
+    6,
+    0
+   ],
+   "title": "DGT Weekend Market",
+   "where": "Davao Global Township, MacArthur Highway, Matina",
+   "when": "Thursday to Sunday",
+   "hours": "4–10pm",
+   "about": "Open-air weekend market with food stalls.",
+   "src": "https://mindanao.live/places/davao-global-township-dgt/"
+  },
+  {
+   "id": "baguionight",
+   "city": "baguio",
+   "type": "market",
+   "weekly": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "title": "Baguio Night Market",
+   "where": "Harrison Road, by Burnham Park",
+   "when": "Every night. The city may change it on event days",
+   "hours": "About 9pm–2am",
+   "entry": "Free",
+   "about": "Street food and bargains in the cool mountain air.",
+   "src": "https://baguionightmarket.com/schedule-and-hours/"
+  },
+  {
+   "id": "xmaspines",
+   "city": "baguio",
+   "type": "festival",
+   "start": "2026-11-09",
+   "end": "2027-01-20",
+   "title": "Christmas in the Pines",
+   "where": "Tranquility Park, Scout Hill, Camp John Hay",
+   "about": "Holiday lights in the pines, with local food, crafts and gifts.",
+   "src": "https://jontotheworld.com/baguio-christmas-2026-complete-schedule-of-events-christmas-village-lantern-parade-and-best-attractions/"
   }
  ]
 };

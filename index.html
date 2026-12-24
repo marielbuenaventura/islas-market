@@ -79,6 +79,10 @@ header.top::after{content:"";position:absolute;inset-inline:0;top:100%;height:18
 .btn-ink{background:#1F2A27;color:#FBF6EE}.btn-ink:hover{background:#0A4F4C}
 .picker{display:flex;align-items:center;gap:8px;max-width:760px;margin:20px auto 0}
 .pickrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;padding:4px;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);padding-inline:18px}
+.find{display:flex;align-items:center;gap:10px;max-width:340px;margin:18px auto 0;padding:0 18px;min-height:50px;border-radius:999px;background:#fff;color:#1F2A27;box-shadow:0 4px 14px rgba(10,40,38,.14)}.find:focus-within{outline:3px solid #1F2A27;outline-offset:2px}.find input[type=text]{flex:1;width:auto;min-width:0;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;font:600 1rem var(--body);color:#1F2A27;min-height:48px;outline:none}.find input::placeholder{color:#4A5753;opacity:1}.find svg{flex:none}.findno{margin:8px auto 0;font-weight:600}.findno:empty{display:none}.find+.findno+.picker{margin-top:12px}
+.where{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:18px}.view2{display:flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.6)}.view2 button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:#1F2A27;font:700 1rem var(--body);cursor:pointer}.view2 [aria-pressed="true"]{background:#1F2A27;color:#FBF6EE}
+.nations{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;min-width:0;padding:4px;margin:-4px}.nations::-webkit-scrollbar{display:none}@media (max-width:760px){.where{display:grid;grid-template-columns:minmax(0,1fr)}.view2 button{flex:1}}
+.mapwrap{width:100%}@media (min-width:761px){.track .extra{display:none}}.travel .tcard[hidden],.pick[hidden]{display:none!important}.travel.onmap .trackbox,.travel.onmap .morewrap{display:none}.travel.onmap{height:auto!important}.travel.onmap .travel-pin{position:static;height:auto;padding-block:84px 64px}
 .pickrow::-webkit-scrollbar{display:none}
 .pick{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 9px;border:0;border-radius:999px;background:rgba(255,255,255,.72);color:#1F2A27;font:600 .95rem var(--body);cursor:pointer;transition:background-color .3s,color .3s,transform .45s var(--ease)}
 .pick:hover{background:#fff;transform:translateY(-2px)}
@@ -154,7 +158,7 @@ html.lenis{height:auto;scroll-behavior:auto}.lenis.lenis-stopped{overflow:clip}
 @media (max-width:760px){.travel{height:auto!important}.travel .travel-pin{position:static;height:auto;overflow:visible;padding-block:64px;gap:22px}
 .travel .trackbox{overflow:visible}.travel .track{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:auto;padding-inline:16px;transform:none!important}
 .travel .tcard{width:auto;min-width:0;border-radius:18px}.travel .tcard b{font-size:1.1rem;padding:10px 12px 2px;overflow-wrap:anywhere}.travel .tcard small{padding:0 12px 12px}
-.travel .track:not(.all) .tcard:nth-child(n+5){display:none}.morewrap{display:flex;justify-content:center;width:100%}}
+.travel .track:not(.all):not(.one) .tcard:nth-child(n+5){display:none}.morewrap{display:flex;justify-content:center;width:100%}}
 .travel.flat{height:auto!important}.travel.flat .travel-pin{position:static;height:auto;padding-block:72px}.travel.flat .trackbox{overflow-x:auto}
 
 /* Sections */
@@ -315,6 +319,8 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
     <p class="hello" id="hello">Hello, Toronto!</p>
     <h1 id="heroTitle" aria-live="polite"><span id="heroPre">Taste </span><span id="heroCity">Toronto.</span><span id="heroPost"></span></h1>
     <p class="lede" data-i18n="hero.lede">Pick a city. Find its food markets, festivals and makers. We're starting in Toronto.</p>
+    <form class="find" id="find" role="search" autocomplete="off"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg><input id="findIn" type="text" enterkeyhint="go" spellcheck="false" aria-controls="pickrow"></form>
+    <p class="findno" id="findNo" role="status"></p>
     <div class="picker">
       <button type="button" class="pickarrow" id="cityPrev" aria-label="Previous city"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="pickrow" id="pickrow" role="group" aria-label="Pick a city" dir="ltr" data-lenis-prevent-touch></div>
@@ -340,7 +346,9 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
 
 <section class="travel" id="travel">
   <div class="travel-pin">
-    <div class="wrap" style="width:100%"><h2 data-i18n="travel.title">Every city has its own flavour. Where to next?</h2></div>
+    <div class="wrap" style="width:100%"><h2 data-i18n="travel.title">Every city has its own flavour. Where to next?</h2>
+      <div class="where"><div class="view2" role="group"><button type="button" id="asPics" aria-pressed="true" data-i18n="x.pic">Pictures</button><button type="button" id="asMap" aria-pressed="false" aria-controls="cityMap" data-i18n="x.map">Map</button></div><div class="nations" id="nations" role="group"></div></div><p class="findno" id="mapNo" role="status" style="margin-inline:0"></p></div>
+    <div class="wrap mapwrap" id="mapWrap" hidden><div id="cityMap"></div></div>
     <div class="trackbox" dir="ltr"><div class="track" id="track"></div></div>
     <div class="wrap morewrap"><button type="button" class="btn btn-ink" id="moreCities" aria-expanded="false" aria-controls="track"></button></div>
   </div>
@@ -454,7 +462,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
       <h2 data-i18n="app.title">Your week of markets, in your pocket.</h2>
       <p style="color:var(--muted);font-size:1.08rem" data-i18n="app.sub">Tap around. This is the real app, in an early version.</p>
       <ul>
-        <li data-i18n="app.l1">Markets, festivals and trade shows in 19 cities, checked every day.</li>
+        <li data-i18n="app.l1">Markets, festivals and trade shows in 34 cities, checked every day.</li>
         <li data-i18n="app.l2">Hours, entry and a link to the source for every event.</li>
         <li data-i18n="app.l3">Profiles for creators, organizers and suppliers, opening in Toronto first.</li>
       </ul>
@@ -588,11 +596,12 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
 </footer>
 
 <script src="/site/signup.js?v=1"></script>
-<script src="/app/art.js?v=7"></script>
+<script src="/app/art.js?v=8"></script>
+<script src="/site/map.js?v=1"></script>
 <script src="/app/events.js"></script>
 <script src="/site/lenis.min.js"></script>
-<script src="/site/lang.js?v=1"></script>
-<script src="/site/fiesta.js?v=8"></script>
+<script src="/site/lang.js?v=2"></script>
+<script src="/site/fiesta.js?v=9"></script>
 <script>
 (function(){
   /* ---------- Languages: words live in /site/lang.js. English is the default everywhere. ---------- */

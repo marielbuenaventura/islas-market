@@ -3,20 +3,50 @@
   var ART = window.ISLAS_ART, L = window.ISLAS_L10N, $ = function(id){ return document.getElementById(id); };
   if (!ART) return;
   var CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* id: [name, hello] */
+  /* id: [name, hello, country code, latitude, longitude, other words people type]. Keep in step with CITIES in app/index.html (scripts/check-events.js checks). */
   var CITY = {
-    toronto:['Toronto','Hello, Toronto!'], newyork:['New York','Hello, New York!'], paris:['Paris','Bonjour, Paris!'], dubai:['Dubai','Marhaba, Dubai!'],
-    tokyo:['Tokyo','Konnichiwa, Tokyo!'], singapore:['Singapore','Hello, Singapore!'], london:['London','Hello, London!'], hongkong:['Hong Kong','Nei hou, Hong Kong!'],
-    mumbai:['Mumbai','Namaste, Mumbai!'], moscow:['Moscow','Privet, Moscow!'], manila:['Manila','Mabuhay, Manila!'], taipei:['Taipei','Ni hao, Taipei!'],
-    kualalumpur:['Kuala Lumpur','Selamat datang, Kuala Lumpur!'], munich:['Munich','Servus, Munich!'], zurich:['Zurich','Grüezi, Zurich!'], barcelona:['Barcelona','Hola, Barcelona!'],
-    milan:['Milan','Ciao, Milan!'], seoul:['Seoul','Annyeonghaseyo, Seoul!'], shanghai:['Shanghai','Ni hao, Shanghai!']
+    toronto:['Toronto','Hello, Toronto!','CA',43.65,-79.38],
+    newyork:['New York','Hello, New York!','US',40.75,-73.99],
+    paris:['Paris','Bonjour, Paris!','FR',48.86,2.35],
+    dubai:['Dubai','Marhaba, Dubai!','AE',25.20,55.27],
+    tokyo:['Tokyo','Konnichiwa, Tokyo!','JP',35.68,139.69],
+    singapore:['Singapore','Hello, Singapore!','',1.29,103.85],
+    london:['London','Hello, London!','GB',51.51,-0.13],
+    hongkong:['Hong Kong','Nei hou, Hong Kong!','',22.32,114.17],
+    mumbai:['Mumbai','Namaste, Mumbai!','IN',19.08,72.88],
+    moscow:['Moscow','Privet, Moscow!','RU',55.76,37.62],
+    manila:['Manila','Mabuhay, Manila!','PH',14.60,120.98],
+    taipei:['Taipei','Ni hao, Taipei!','',25.03,121.56],
+    kualalumpur:['Kuala Lumpur','Selamat datang, Kuala Lumpur!','MY',3.14,101.69],
+    munich:['Munich','Servus, Munich!','DE',48.14,11.58],
+    zurich:['Zurich','Grüezi, Zurich!','CH',47.37,8.54],
+    barcelona:['Barcelona','Hola, Barcelona!','ES',41.39,2.17],
+    milan:['Milan','Ciao, Milan!','IT',45.46,9.19],
+    seoul:['Seoul','Annyeonghaseyo, Seoul!','KR',37.57,126.98],
+    shanghai:['Shanghai','Ni hao, Shanghai!','CN',31.23,121.47],
+    vancouver:['Vancouver','Hello, Vancouver!','CA',49.28,-123.12,'British Columbia'],
+    montreal:['Montreal','Bonjour, Montreal!','CA',45.50,-73.57,'Quebec'],
+    calgary:['Calgary','Howdy, Calgary!','CA',51.05,-114.07,'Alberta'],
+    ottawa:['Ottawa','Hello, Ottawa!','CA',45.42,-75.70,'Ontario'],
+    losangeles:['Los Angeles','Hello, Los Angeles!','US',34.05,-118.24,'LA California'],
+    chicago:['Chicago','Hello, Chicago!','US',41.88,-87.63,'Illinois'],
+    sanfrancisco:['San Francisco','Hello, San Francisco!','US',37.77,-122.42,'SF California'],
+    lasvegas:['Las Vegas','Hello, Las Vegas!','US',36.17,-115.14,'Nevada'],
+    houston:['Houston','Howdy, Houston!','US',29.76,-95.37,'Texas'],
+    orlando:['Orlando','Hello, Orlando!','US',28.54,-81.38,'Florida'],
+    abudhabi:['Abu Dhabi','Marhaba, Abu Dhabi!','AE',24.45,54.38],
+    sharjah:['Sharjah','Marhaba, Sharjah!','AE',25.35,55.41],
+    cebu:['Cebu','Maayong adlaw, Cebu!','PH',10.32,123.89],
+    davao:['Davao','Madayaw, Davao!','PH',7.07,125.61],
+    baguio:['Baguio','Naimbag nga aldaw, Baguio!','PH',16.41,120.59]
   };
   /* Cities with their own language: [code, its name, its name in English] */
   var NATIVE = { paris:['fr','Français','French'], dubai:['ar','العربية','Arabic'], tokyo:['ja','日本語','Japanese'], hongkong:['zh','中文','Chinese'], mumbai:['hi','हिन्दी','Hindi'], moscow:['ru','Русский','Russian'], manila:['tl','Tagalog','Tagalog'],
-    taipei:['zh','中文','Chinese'], munich:['de','Deutsch','German'], zurich:['de','Deutsch','German'], barcelona:['es','Español','Spanish'], milan:['it','Italiano','Italian'], seoul:['ko','한국어','Korean'], shanghai:['zh','中文','Chinese'] };
-  var IDS = Object.keys(CITY), city = 'toronto', OLD = { abudhabi:'dubai' };
+    taipei:['zh','中文','Chinese'], munich:['de','Deutsch','German'], zurich:['de','Deutsch','German'], barcelona:['es','Español','Spanish'], milan:['it','Italiano','Italian'], seoul:['ko','한국어','Korean'], shanghai:['zh','中文','Chinese'],
+    montreal:['fr','Français','French'], abudhabi:['ar','العربية','Arabic'], sharjah:['ar','العربية','Arabic'], cebu:['tl','Tagalog','Tagalog'], davao:['tl','Tagalog','Tagalog'], baguio:['tl','Tagalog','Tagalog'] };
+  var IDS = Object.keys(CITY), city = 'toronto';
   try { var last = localStorage.getItem('im_city'); if (CITY[last]) city = last; } catch(e){}
-  var asked = new URLSearchParams(location.search).get('city'); asked = OLD[asked] || asked; if (CITY[asked]) city = asked;
+  var asked = new URLSearchParams(location.search).get('city'); if (CITY[asked]) city = asked;
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function day(iso){ var p = iso.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
@@ -79,8 +109,9 @@
   }
   $('localBtn').onclick = function(){ if (NATIVE[city]) window.ISLAS_SETLANG(NATIVE[city][0]); };
   function frame(){ var fr = $('appFrame'), u = '/app/?city=' + city + '&lang=' + L.lang; if (fr && fr.getAttribute('src') !== u) fr.src = u; }
-  function counts(){ [].forEach.call($('track').children, function(b){ var n = inCity(b.dataset.c).length; b.lastElementChild.textContent = n === 1 && L.lang === 'en' ? L.t('x.one') : L.t('x.n', { N:n }); }); }
-  window.ISLAS_REPAINT = function(){ words(); paintOn(); counts(); moreText(); frame(); size(); };
+  function howMany(id){ var n = inCity(id).length; return n === 1 && L.lang === 'en' ? L.t('x.one') : L.t('x.n', { N:n }); }
+  function counts(){ [].forEach.call($('track').children, function(b){ b.lastElementChild.textContent = howMany(b.dataset.c); }); }
+  window.ISLAS_REPAINT = function(){ words(); paintOn(); counts(); moreText(); paintNations(); find(); if (MAP) MAP.repaint(); frame(); size(); };
   function setCity(id, first){
     if (!CITY[id] || (id === city && !first)) return;
     city = id; window.ISLAS_CITY = id;
@@ -99,6 +130,17 @@
   $('pickrow').addEventListener('click', function(e){ var b = e.target.closest('[data-c]'); if (b) setCity(b.dataset.c); });
   function step(n){ setCity(IDS[(IDS.indexOf(city) + n + IDS.length) % IDS.length]); }
   $('cityPrev').onclick = function(){ step(-1); }; $('cityNext').onclick = function(){ step(1); };
+  /* Type a city or country: the row shows only what fits, Enter opens the first */
+  function norm(x){ return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\u0080-\uffff]+/g, ''); }
+  function country(k, l){ if (!k) return ''; try { return new Intl.DisplayNames([(l || L.lang) === 'tl' ? 'fil' : l || L.lang], { type:'region' }).of(k); } catch(e){ return ''; } }
+  function fits(q){ var n = norm(q), a = [], b = []; if (!n) return IDS;
+    IDS.forEach(function(id){ var c = CITY[id], keys = [c[0], country(c[2]), country(c[2], 'en'), { US:'USA America', GB:'UK', AE:'UAE Emirates' }[c[2]] || '', c[5] || ''], w = keys.concat(keys.join(' ').split(' ')).map(norm);
+      if (w.some(function(k){ return k.indexOf(n) === 0; })) a.push(id); else if (w.some(function(k){ return k.indexOf(n) > 0; })) b.push(id); });
+    return a.concat(b); }
+  function find(){ var q = $('findIn').value.trim(), hit = fits(q); [].forEach.call($('pickrow').children, function(b){ b.hidden = hit.indexOf(b.dataset.c) < 0; }); if (q) $('pickrow').scrollLeft = 0;
+    $('findNo').textContent = hit.length ? '' : L.t('x.nocity', { X:q }); return hit; }
+  $('findIn').addEventListener('input', find);
+  $('find').addEventListener('submit', function(e){ e.preventDefault(); if (!$('findIn').value.trim()) return; var hit = find(); if (hit.length){ $('findIn').value = ''; find(); $('findIn').blur(); setCity(hit[0]); } });
   $('lFar').innerHTML = ART.far();
   document.querySelectorAll('[data-food]').forEach(function(el){ el.innerHTML = el.dataset.food.split(',').map(function(f){ return '<span>'+ART.food(f)+'</span>'; }).join(''); });
 
@@ -117,6 +159,22 @@
   more.onclick = function(){ var open = $('track').classList.toggle('all'); moreText(); if (lenis) lenis.resize(); if (!open) go($('travel').offsetTop); };
   moreText(); counts();
   var travel = $('travel'), track = $('track'), dist = 0;
+  /* Country buttons filter the pictures and zoom the map. "Top cities" slides past one city per country, plus the rest behind the button on phones. */
+  var CCS = IDS.map(function(id){ return CITY[id][2]; }), NATIONS = CCS.filter(function(k, i){ return k && CCS.indexOf(k) === i && CCS.lastIndexOf(k) !== i; }), nation = '', MAP = null, mapOn = false;
+  function first(k){ return IDS[CCS.indexOf(k)]; }
+  function paintNations(){ $('findIn').placeholder = L.t('x.find'); $('findIn').setAttribute('aria-label', L.t('x.find'));
+    $('nations').innerHTML = '<button type="button" class="pick" data-n="" style="padding-inline:18px" aria-pressed="'+!nation+'">'+esc(L.t('x.top'))+'</button>'+NATIONS.map(function(k){ return '<button type="button" class="pick" data-n="'+k+'" aria-pressed="'+(nation === k)+'">'+ART.food(ART.foodOf(first(k)))+esc(country(k))+'</button>'; }).join(''); }
+  function filter(){ track.classList.toggle('one', !!nation); more.hidden = !!nation;
+    [].forEach.call(track.children, function(b){ var c = CITY[b.dataset.c]; b.hidden = !!nation && c[2] !== nation; b.classList.toggle('extra', !nation && !!c[2] && first(c[2]) !== b.dataset.c); }); }
+  $('nations').addEventListener('click', function(e){ var b = e.target.closest('button'), x = this.scrollLeft; if (!b) return; nation = b.dataset.n; paintNations(); this.scrollLeft = x; this.querySelector('[data-n="'+nation+'"]').focus({ preventScroll:true }); filter(); if (MAP) MAP.focus(nation); size(); if (lenis) lenis.resize(); if (!mapOn && travel.getBoundingClientRect().top < -80) go(top()); });
+  function top(){ return travel.offsetTop - (mapOn || innerWidth <= 760 ? 34 : 0); }
+  function setMap(on){ mapOn = on; $('asMap').setAttribute('aria-pressed', on); $('asPics').setAttribute('aria-pressed', !on); travel.classList.toggle('onmap', on); $('mapWrap').hidden = !on; size(); if (lenis) lenis.resize();
+    if (travel.getBoundingClientRect().top < -80) go(top());
+    if (!on) return; if (MAP){ MAP.focus(nation, true); MAP.shown(); return; }
+    MAP = window.ISLAS_MAP($('cityMap'), { cities:IDS.map(function(id){ var c = CITY[id]; return { id:id, name:c[0], cc:c[2], lat:c[3], lon:c[4] }; }), country:country, count:howMany, button:function(c){ return L.t('x.go', { C:c.name }); }, pick:function(id){ go(0); setTimeout(function(){ setCity(id); }, CALM ? 0 : 900); } });
+    MAP.focus(nation, true); MAP.ready.catch(function(){ MAP = null; setMap(false); $('mapNo').textContent = L.t('x.maperr'); }); }
+  $('asMap').onclick = function(){ $('mapNo').textContent = ''; setMap(true); }; $('asPics').onclick = function(){ setMap(false); };
+  paintNations(); filter();
   function size(){ if (CALM){ travel.classList.add('flat'); return; } dist = Math.max(0, track.scrollWidth - innerWidth); travel.style.height = 'calc(100vh + ' + Math.round(dist * .8) + 'px)'; paint(); }
   $('track').addEventListener('focusin', function(e){ /* keyboard: bring the focused city into view */
     var b = e.target.closest('.tcard'); if (!b || CALM || !b.matches(':focus-visible')) return; track.parentNode.scrollLeft = 0; travel.firstElementChild.scrollLeft = 0;
