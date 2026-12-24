@@ -3,7 +3,7 @@
    The database rules decide who sees what. Pages and calls stay hidden until Islas Market approves them. */
 window.ISLAS_BUSINESS = function(app, account){
   var esc = app.esc, $ = function(id){ return document.getElementById(id); }, screen = 'stalls', sb = null, me = null, run = 0, reviewer = false;
-  if (!account.on) return { card:function(){ return ''; }, wire:function(){}, render:function(){} };
+  if (!account.on) return { card:function(){ return ''; }, wire:function(){}, render:function(){}, shortcut:function(){ return { html:'', wire:function(){} }; } };
 
   var SCREENS = { stalls:['Find a stall','See who is looking for vendors. Apply in a few taps.','croissant'], organizer:['Call for vendors','Post your market, then pick who joins.','noodles'], quotes:['Get a quote','Ask suppliers, or answer requests.','boba'], review:['Review','Approve new pages and calls.','coffee'] };
   var STATUS = { pending:['In review','sample'], live:['Live','pub'], declined:['Not approved','ws'], waiting:['Waiting','sample'], yes:['You\'re in!','pub'], no:['Not this time','ws'] };
@@ -11,6 +11,9 @@ window.ISLAS_BUSINESS = function(app, account){
   function card(){ return '<div class="month" dir="ltr">Market desk · Test version</div><div class="desk" dir="ltr">'+Object.keys(SCREENS).filter(function(k){ return k !== 'review' || reviewer; }).map(function(k){ var S = SCREENS[k];
     return '<button type="button" class="funrow" data-desk="'+k+'">'+app.art.food(S[2])+'<span>'+S[0]+'<small>'+S[1]+'</small></span></button>'; }).join('')+'</div>'; }
   function wire(v){ v.querySelectorAll('[data-desk]').forEach(function(b){ b.onclick = function(){ screen = b.dataset.desk; app.show('desk'); }; }); }
+
+  /* A button from the poster maker straight to the right desk screen */
+  function shortcut(kind){ var k = { vendor:'stalls', organizer:'organizer', supplier:'quotes' }[kind]; return { html:'<button type="button" class="cta line" data-desk="'+k+'">'+(kind === 'supplier' ? 'See quote requests' : SCREENS[k][0])+' (test version)</button>', wire:wire }; }
 
   function check(r){ if (r.error) throw r.error; return r.data; }
   function tag(s){ var x = STATUS[s]; return '<span class="tag '+x[1]+'">'+x[0]+'</span>'; }
@@ -142,5 +145,5 @@ window.ISLAS_BUSINESS = function(app, account){
     reviewer = false;
     if (user) sb2.rpc('am_i_reviewer').then(function(r){ if (r.data){ reviewer = true; app.refresh(); } });
   });
-  return { card:card, wire:wire, render:render };
+  return { card:card, wire:wire, render:render, shortcut:shortcut };
 };

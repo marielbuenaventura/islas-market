@@ -4,7 +4,7 @@
  *   kind: 'vendor' | 'organizer' | 'supplier'
  *   suppliers also take: category (Packaging, Ingredients, Equipment, Tents & displays, Printing & signage, Other), area (service area), offers (list)
  *   events: ids from the app's event list or promos.js (e.g. 'ens'); the profile shows on those events.
- *   links: instagram/tiktok are handles without @; whatsapp is digits with country code; website is a full URL.
+ *   links: instagram/tiktok are handles without @; whatsapp is digits with country code; facebook, linkedin and website are full https links.
  *   gallery: image URLs (put files in /app/img/ and use '/app/img/name.jpg').
  *   sample: true shows a "Sample profile" label. Keep only one sample of each kind.
  */

@@ -476,13 +476,13 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
 </nav>
 
 <script src="/app/promos.js?v=1"></script>
-<script src="/app/profiles.js?v=3"></script>
+<script src="/app/profiles.js?v=4"></script>
 <script src="/app/art.js?v=6"></script>
 <script src="/app/events.js"></script>
 <script src="/app/account.js?v=2"></script>
-<script src="/app/play.js?v=3"></script>
+<script src="/app/play.js?v=4"></script>
 <script src="/app/holiday.js?v=1"></script>
-<script src="/app/business.js?v=1"></script>
+<script src="/app/business.js?v=2"></script>
 <script>
 (function(){
   /* ---------- Languages (non-English = beta, not yet native-speaker reviewed) ---------- */
@@ -1511,6 +1511,8 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     var out = [];
     if (L.instagram) out.push(['Instagram', 'https://instagram.com/' + encodeURIComponent(L.instagram)]);
     if (L.tiktok) out.push(['TikTok', 'https://www.tiktok.com/@' + encodeURIComponent(L.tiktok)]);
+    if (/^https:\/\/([a-z-]+\.)?facebook\.com\//i.test(L.facebook || '')) out.push(['Facebook', L.facebook]);
+    if (/^https:\/\/([a-z-]+\.)?linkedin\.com\//i.test(L.linkedin || '')) out.push(['LinkedIn', L.linkedin]);
     if (L.whatsapp) out.push(['WhatsApp', 'https://wa.me/' + String(L.whatsapp).replace(/\D/g, '')]);
     if (L.website && /^https:\/\//.test(L.website)) out.push(['Website', L.website]);
     return out.map(function(x){ return '<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="'+esc(x[1])+'" target="_blank" rel="noopener">'+x[0]+' ↗</a>'; }).join('');
@@ -1567,6 +1569,8 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
       '<label>City<input type="text" name="city" value="'+esc(cityName)+'"></label>'+
       '<label>Instagram (optional)<input type="text" name="ig" placeholder="@yourhandle"></label>'+
       '<label>TikTok (optional)<input type="text" name="tt" placeholder="@yourhandle"></label>'+
+      '<label>Facebook (optional)<input type="text" name="fb" inputmode="url" autocapitalize="off" placeholder="facebook.com/yourpage"></label>'+
+      '<label>LinkedIn (optional)<input type="text" name="li" inputmode="url" autocapitalize="off" placeholder="linkedin.com/company/yourpage"></label>'+
       '<label>Website (optional)<input type="text" name="web" inputmode="url" placeholder="https://"></label>'+
       '<label class="check"><input type="checkbox" name="consent"><span>'+esc(CONSENT_TEXT)+'</span></label>'+
       '<div class="err" aria-live="polite"></div><button class="cta" type="submit">Send for review</button></form>'+
@@ -1584,6 +1588,8 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
       if (f.sells.value.trim()) parts.push((isV ? 'Sells: ' : 'Runs: ') + f.sells.value.trim());
       if (f.ig.value.trim()) parts.push('IG: ' + f.ig.value.trim());
       if (f.tt.value.trim()) parts.push('TikTok: ' + f.tt.value.trim());
+      if (f.fb.value.trim()) parts.push('Facebook: ' + f.fb.value.trim());
+      if (f.li.value.trim()) parts.push('LinkedIn: ' + f.li.value.trim());
       if (f.web.value.trim()) parts.push('Web: ' + f.web.value.trim());
       if (!(P && P.demo)) postForm({ interested:'Islas Market', role: isV ? f.role.value : 'Organizer', name:d.name, email:d.email, whatsapp:f.whatsapp.value.trim(),
         business:d.business, city:f.city.value.trim(), language:LANG_LABEL[lang], heard: P ? (P.heard || P.name) : '', consent:CONSENT_TEXT, hook: parts.join(' · ') });
@@ -1612,6 +1618,8 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
       '<label>Email<input type="email" name="email" autocomplete="email" inputmode="email" required></label>'+
       '<label>WhatsApp (optional)<input type="text" name="whatsapp" inputmode="tel" placeholder="+1…"></label>'+
       '<label>Instagram (optional)<input type="text" name="ig" placeholder="@yourhandle"></label>'+
+      '<label>Facebook (optional)<input type="text" name="fb" inputmode="url" autocapitalize="off" placeholder="facebook.com/yourpage"></label>'+
+      '<label>LinkedIn (optional)<input type="text" name="li" inputmode="url" autocapitalize="off" placeholder="linkedin.com/company/yourpage"></label>'+
       '<label>Website or catalog link (optional)<input type="text" name="web" inputmode="url" placeholder="https://"></label>'+
       '<label class="check"><input type="checkbox" name="consent"><span>'+esc(CONSENT_TEXT)+'</span></label>'+
       '<div class="err" aria-live="polite"></div><button class="cta" type="submit">Send for review</button></form>'+
@@ -1629,6 +1637,8 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
       if (f.offer.value.trim()) parts.push('Offers: ' + f.offer.value.trim());
       if (f.area.value.trim()) parts.push('Area: ' + f.area.value.trim());
       if (f.ig.value.trim()) parts.push('IG: ' + f.ig.value.trim());
+      if (f.fb.value.trim()) parts.push('Facebook: ' + f.fb.value.trim());
+      if (f.li.value.trim()) parts.push('LinkedIn: ' + f.li.value.trim());
       if (f.web.value.trim()) parts.push('Web: ' + f.web.value.trim());
       if (!(P && P.demo)) postForm({ interested:'Islas Market', role:'Supplier', name:d.name, email:d.email, whatsapp:f.whatsapp.value.trim(),
         business:d.business, city:f.area.value.trim(), language:LANG_LABEL[lang], heard: P ? (P.heard || P.name) : '', consent:CONSENT_TEXT, hook: parts.join(' · ') });
@@ -1671,7 +1681,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   /* ---------- Stamps, bingo, posters ---------- */
   var PLAY = window.ISLAS_PLAY({
     T:T, t:t, esc:esc, get:getJSON, set:setJSON, toast:toast, show:show, confetti:confetti, art:ART, cities:CITIES, calm:calm,
-    city:function(){ return city; }, today:today, day:D,
+    city:function(){ return city; }, today:today, day:D, desk:function(kind){ return BUSINESS.shortcut(kind); },
     create:function(kind, name){ openCreate(kind, ''); if (name) $('v-create').querySelector('[name=business]').value = name; }
   });
 
