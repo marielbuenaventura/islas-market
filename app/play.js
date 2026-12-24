@@ -83,36 +83,40 @@ window.ISLAS_PLAY = function(app){
   /* ---- Sell: three doors and a poster maker (English only, like the profile forms) ---- */
   var APP_LINK = '<a href="https://www.islastech.tech/app" target="_blank" rel="noopener">the Islas Tech app (free)</a>';
   var ROLE = {
-    vendor:{ door:'I make things', sub:'Food, treats or crafts', bg:'#FBE3DB', head:'Set up your stall!', name:'What\'s your stall called?', ph:'e.g. Sunny Side Buns', line:'Where can people find you?', lph:'e.g. Saturdays, 9 to 2',
+    vendor:{ door:'I make things', sub:'Food, treats or crafts', bg:'#FBE3DB', head:'Make your stall poster', name:'What\'s your stall called?', ph:'e.g. Sunny Side Buns', line:'When?', lph:'e.g. Saturdays, 9 to 2', place:'e.g. City Park, 100 Main Street',
       go:'Get my free profile', perks:[[1,'Find markets and festivals in '+app.cities.length+' cities.'],[1,'Make a poster to share before market day.'],[1,'Cost your menu free in '+APP_LINK+'.'],[1,'Ask for a free profile, so people can follow you.'],[0,'Apply for a stall right here.']] },
-    organizer:{ door:'I run a market', sub:'Markets, fairs and festivals', bg:'#CDE8E3', head:'Put on a market!', name:'What\'s your market called?', ph:'e.g. Lakeside Night Market', line:'When and where?', lph:'e.g. June 5, City Park',
+    organizer:{ door:'I run a market', sub:'Markets, fairs and festivals', bg:'#CDE8E3', head:'Make your market poster', name:'What\'s your market called?', ph:'e.g. Lakeside Night Market', line:'When?', lph:'e.g. June 5, 11 to 8', place:'e.g. City Park, 100 Main Street',
       go:'Get my free page', perks:[[1,'Make a poster to share with visitors and sellers.'],[1,'Ask for a free page with your events and socials.'],[0,'Send in your own events.'],[0,'Call for vendors and pick who joins.']] },
-    supplier:{ door:'I supply markets', sub:'Boxes, tents, ingredients, printing', bg:'#EDE4F5', head:'Load up the van!', name:'What\'s your business called?', ph:'e.g. Green Box Co.', line:'What do you bring?', lph:'e.g. Boxes, cups and bags',
+    supplier:{ door:'I supply markets', sub:'Boxes, tents, ingredients, printing', bg:'#EDE4F5', head:'Make your van poster', name:'What\'s your business called?', ph:'e.g. Green Box Co.', line:'What do you bring?', lph:'e.g. Boxes, cups and bags',
       go:'Get my free profile', perks:[[1,'Make a poster to share with market sellers.'],[1,'Ask for a free profile that shows what you offer.'],[0,'Get quote requests in the app.']] }
   };
   var COLS = [['Red','#D9573B'],['Teal','#0F6E6A'],['Gold','#D88A0E'],['Purple','#7A4E9E'],['Green','#5F9145'],['Pink','#C23A5B']];
-  var PICS = [['Noodles','noodles'],['Pastry','croissant'],['Pizza','pizza'],['Tart','tart'],['Dumplings','dimsum'],['Ice cream','gelato'],['Coffee','coffee'],['Cheese','cheese'],['Crafts','candle']];
+  var PICS = [['BBQ','satay'],['Noodles','noodles'],['Pastry','croissant'],['Pizza','pizza'],['Tart','tart'],['Dumplings','dimsum'],['Ice cream','gelato'],['Coffee','coffee'],['Cheese','cheese'],['Crafts','candle']];
   function doors(){
     return '<h2 class="title">What do you do?</h2><div class="doors" dir="ltr">'+Object.keys(ROLE).map(function(k, i){
       var R = ROLE[k], art = ART.poster(k, 'none', ['#D9573B','#0F6E6A','#7A4E9E'][i], 'noodles', ART.fest).replace(/width="1080" height="1350" viewBox="[^"]+"/, 'viewBox="'+['138 150 190 163','92 186 190 130','60 184 256 134'][i]+'" aria-hidden="true"');
       return '<button type="button" class="door" data-maker="'+k+'" style="background:'+R.bg+'">'+art+'<span><b>'+R.door+'</b><small>'+R.sub+'</small></span><i aria-hidden="true">›</i></button>'; }).join('')+'</div>';
   }
   function maker(kind){
-    var R = ROLE[kind], v = $('v-maker'), st = { name:'', line:'', col:COLS[kind === 'organizer' ? 1 : kind === 'supplier' ? 3 : 0][1], pic:'noodles', fest:ART.fest }, run = 0;
+    var R = ROLE[kind], v = $('v-maker'), st = { name:'', line:'', place:'', col:COLS[kind === 'organizer' ? 1 : kind === 'supplier' ? 3 : 0][1], pic:'noodles', fest:ART.fest }, run = 0, tapped = false;
     v.innerHTML = '<div class="maker" dir="ltr" style="display:grid;gap:14px"><h2 class="title">'+R.head+'</h2><canvas id="mkC" width="1080" height="1350" role="img" aria-label="Your poster"></canvas>'+
-      '<form class="form" id="mkF" novalidate><label>'+R.name+'<input type="text" name="name" maxlength="40" placeholder="'+R.ph+'"></label><label>'+R.line+'<input type="text" name="line" maxlength="60" placeholder="'+R.lph+'"></label>'+
+      '<form class="form" id="mkF" novalidate><label>'+R.name+'<input type="text" name="name" maxlength="40" placeholder="'+R.ph+'"></label><label>'+R.line+'<input type="text" name="line" maxlength="60" placeholder="'+R.lph+'"></label>'+(R.place ? '<label>Where?<input type="text" name="place" maxlength="60" placeholder="'+R.place+'"></label>' : '')+
       '<div role="group" aria-label="Colour" class="opts" id="mkCol">'+COLS.map(function(c){ return '<button type="button" data-v="'+c[1]+'" aria-label="'+c[0]+'" aria-pressed="'+(c[1] === st.col)+'" style="background:'+c[1]+'"></button>'; }).join('')+'</div>'+
       (kind === 'supplier' ? '' : '<div role="group" aria-label="Picture" class="opts" id="mkPic">'+PICS.map(function(c){ return '<button type="button" data-v="'+c[1]+'" aria-label="'+c[0]+'" aria-pressed="'+(c[1] === st.pic)+'">'+ART.food(c[1])+'</button>'; }).join('')+'</div>')+
       '<button type="button" class="chip" id="mkFest" aria-pressed="'+st.fest+'" style="justify-self:start">'+(ART.fest ? 'Holiday' : 'Season')+' look</button>'+
-      '<p class="err" role="alert"></p><button class="big" type="submit">Get my poster</button></form><p class="fine" style="margin:0">Your poster is made on your phone. We don\'t keep a copy.</p>'+
+      '<p class="err" role="alert"></p><button class="big" type="submit">Get my poster</button></form><p class="fine" style="margin:0">Your poster is made on your phone. We don\'t keep a copy, and it doesn\'t show in the app. Share it on your socials, or print it.</p>'+
       '<div class="card"><h3>What you can do here</h3><ul class="perks">'+R.perks.map(function(p){ return '<li><em class="'+(p[0] ? '' : 'soon')+'">'+(p[0] ? 'Now' : 'Soon')+'</em><span>'+p[1]+'</span></li>'; }).join('')+'</ul><button type="button" class="cta" id="mkGo">'+R.go+'</button>'+app.desk(kind).html+'</div></div>';
     app.show('maker');
     var f = $('mkF'), cv = $('mkC');
     f.name.oninput = function(){ st.name = this.value.trim(); draw(); };
-    f.line.oninput = function(){ st.line = this.value.trim(); draw(); };
+    f.line.oninput = function(){ st.line = this.value.trim();
+      // No Christmas trees on a June poster, unless they ask for them
+      if (ART.fest && !tapped){ st.fest = !/\b(feb|mar|apr|may|jun|jul|aug|sep|oct|nov)[a-z]*\.?\s*\d|\d\s*(feb|mar|apr|may|jun|jul|aug|sep|oct|nov)/i.test(st.line); pressed($('mkFest'), st.fest); }
+      draw(); };
+    if (R.place) f.elements.place.oninput = function(){ st.place = this.value.trim(); draw(); };
     pick('mkCol', 'col'); if (kind !== 'supplier') pick('mkPic', 'pic');
     function pick(id, key){ $(id).onclick = function(ev){ var b = ev.target.closest('button'); if (!b) return; st[key] = b.dataset.v; this.querySelectorAll('button').forEach(function(x){ pressed(x, x === b); }); draw(); }; }
-    $('mkFest').onclick = function(){ st.fest = !st.fest; pressed(this, st.fest); draw(); };
+    $('mkFest').onclick = function(){ tapped = true; st.fest = !st.fest; pressed(this, st.fest); draw(); };
     app.desk(kind).wire(v);
     $('mkGo').onclick = function(){ app.create(kind, st.name); };
     f.onsubmit = function(ev){
@@ -135,8 +139,9 @@ window.ISLAS_PLAY = function(app){
       img.onload = function(){
         if (my !== run) return; // a newer picture is on its way
         var g = cv.getContext('2d'); g.drawImage(img, 0, 0, 1080, 1350); g.textAlign = 'center'; g.fillStyle = '#1F2A27';
-        words(g, st.name || R.ph.replace('e.g. ', ''), 540, st.line ? 1070 : 1105, 960, 170, 100, '650 $px Fraunces, Georgia, serif');
-        if (st.line) words(g, st.line, 540, 1215, 960, 60, 48, '600 $px "Noto Sans", sans-serif');
+        words(g, st.name || R.ph.replace('e.g. ', ''), 540, st.line && st.place ? 1050 : st.line || st.place ? 1070 : 1105, 960, st.line && st.place ? 140 : 170, 100, '650 $px Fraunces, Georgia, serif');
+        if (st.line && st.place) words(g, st.place, 540, 1240, 960, 52, 44, '500 $px "Noto Sans", sans-serif');
+        if (st.line || st.place) words(g, st.line || st.place, 540, st.line && st.place ? 1170 : 1215, 960, 60, 48, '600 $px "Noto Sans", sans-serif');
         g.fillStyle = '#4A5753'; g.font = '500 30px "Noto Sans", sans-serif'; g.fillText('Made with Islas Market · islasmarket.com', 540, 1310);
         if (kind === 'supplier'){ g.fillStyle = st.col; words(g, st.name || 'Your name', 465, 655, 420, 130, 62, '650 $px Fraunces, Georgia, serif'); }
       };

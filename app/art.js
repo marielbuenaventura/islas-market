@@ -230,7 +230,7 @@
   function van(col){ return p('M10 20h132q8 0 8 8v82H2V28q0-8 8-8z',S)+r(2,84,148,26,col)+p('M150 44h34q8 0 12 8l16 26q3 4 3 9v23h-65z',col)+p('M160 54h22q4 0 6 4l11 18h-39z','#CFE9F3')+r(2,102,213,10,INK,2)+r(207,86,9,8,'#FFE3A8',2)+
     each([42,176],function(x){ return c(x,112,19,INK)+c(x,112,8,'#D9D3C6'); }); }
   function poster(kind, id, col, f, dressed){ wear(id, dressed ? '' : 'plain'); var a = pal(id), out, front = '', at = function(x, y, k, s){ return '<g transform="translate('+x+' '+y+') scale('+k+')">'+s+'</g>'; };
-    var pair = [f, ['croissant','cheese','gelato','pretzel'].filter(function(x){ return x !== f; })[0], f];
+    var pair = [f, f, f]; // only what they sell
     if (kind === 'supplier') front = at(68,170,1.12,van(col));
     else if (kind === 'organizer') front = [TEAL,CORAL,MANGO,UBE,LEAF].filter(function(x){ return x !== col; }).slice(0,2).map(function(x, i){ return at(i ? 244 : -2,186,1.18,stall(0,x,i ? ['bao','noodles','boba'] : ['tart','satay','coffee'])); }).join('')+at(107,153,1.5,stall(0,col,pair));
     else front = at(136,104,1.95,stall(0,col,pair));
