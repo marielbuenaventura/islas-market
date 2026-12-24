@@ -81,7 +81,7 @@ window.ISLAS_PLAY = function(app){
   }
 
   /* ---- Sell: three doors and a poster maker (English only, like the profile forms) ---- */
-  var APP_LINK = '<a href="https://www.islastech.tech/app" target="_blank" rel="noopener">the Islas Tech app (free)</a>';
+  var APP_LINK = '<a href="https://www.islastech.tech/app/?src=islasmarket-app" target="_blank" rel="noopener">the Islas Tech app (free)</a>';
   var ROLE = {
     vendor:{ door:'I make things', sub:'Food, treats or crafts', bg:'#FBE3DB', head:'Make your stall poster', name:'What\'s your stall called?', ph:'e.g. Sunny Side Buns', line:'When?', lph:'e.g. Saturdays, 9 to 2', place:'e.g. City Park, 100 Main Street',
       go:'Get my free profile', perks:[[1,'Find markets and festivals in '+app.cities.length+' cities.'],[1,'Make a poster to share before market day.'],[1,'Cost your menu free in '+APP_LINK+'.'],[1,'Ask for a free profile, so people can follow you.'],[0,'Apply for a stall right here.']] },
