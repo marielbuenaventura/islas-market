@@ -509,7 +509,6 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
         <button class="btn btn-ghost" type="button" id="again" style="color:var(--brand)" data-i18n="d.again">Add another person</button>
       </div>
       <p class="preview-flag">We only use your details to tell you about Islas Market and early access. We never sell them. Email <a href="mailto:info@islastech.tech">info@islastech.tech</a> to be removed. <a href="#privacy">Privacy</a></p>
-      <p class="preview-flag" style="border-top:0;padding-top:0">Prefer Google Forms? <a href="https://docs.google.com/forms/d/e/1FAIpQLScO6pzkaxvSYK7EfbfuvefyibZfAfKhQ3WWP3fFbywtKxubKw/viewform?usp=pp_url&amp;entry.549332869=Islas+Market" target="_blank" rel="noopener">Open the sign-up form</a>. Both go to the same list.</p>
     </form>
   </div>
 </section>
@@ -520,7 +519,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
       <p class="eyebrow">Privacy</p>
       <h2>Your details, kept simple.</h2>
       <p>The sign-up form asks for your name, email, role and city. You can also add a business name, WhatsApp, language, how you heard about us and feedback. We also note which headline you saw, so we can improve this page.</p>
-      <p>We use it only to contact you about Islas Market and early access. We never sell it. Sign-ups are stored in an Islas Tech Google Form.</p>
+      <p>We use it only to contact you about Islas Market and early access. We never sell it. Your sign-up is emailed to Islas Tech, and you get an email back. We send both with an email service called Resend. If our email is down, your sign-up is saved in an Islas Tech Google Form instead.</p>
       <p>To see or remove your details, email <a href="mailto:info@islastech.tech">info@islastech.tech</a>.</p>
     </div>
   </div>
@@ -552,6 +551,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
   </div>
 </footer>
 
+<script src="/site/signup.js?v=1"></script>
 <script src="/app/art.js?v=7"></script>
 <script src="/app/events.js"></script>
 <script src="/site/lenis.min.js"></script>
@@ -625,6 +625,10 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
     var vals = { interested:'Islas Market', role:ROLE_LABEL[e.role], name:e.name, email:e.email, whatsapp:e.whatsapp, business:e.business,
                  city:e.city || 'Toronto', language:LANG_LABEL[e.language], heard:e.heard, consent:CONSENT_TEXT, feedback:e.feedback,
                  hook: 'C: Taste the city (' + e.hook + ')' + (SRC ? ' · src=' + SRC : '') };
+    var full = Object.assign({}, vals, { hook: vals.hook + (e.team ? ' | Team interview' : '') });
+    window.ISLAS_SIGNUP(full, function(){ oldForm(vals, e); });
+  }
+  function oldForm(vals, e){
     var fd = new FormData(), extra = [];
     Object.keys(ENTRY).forEach(function(k){
       var v = vals[k]; if (!v || k === 'hook') return;
