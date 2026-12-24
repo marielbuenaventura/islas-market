@@ -7,6 +7,10 @@ const src = fs.readFileSync(path.join(root, 'app/events.js'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'app/index.html'), 'utf8');
 const cities = [...html.matchAll(/\{ id:'([a-z]+)', lat:/g)].map(m => m[1]);
 const errs = [];
+/* The website and the app must know the same cities, and each needs a drawing */
+const site = fs.readFileSync(path.join(root, 'site/fiesta.js'), 'utf8'), art = fs.readFileSync(path.join(root, 'app/art.js'), 'utf8');
+cities.forEach(c => { if (!new RegExp('\\b' + c + ":\\['[^']*','[^']*','\\w*',-?\\d").test(site)) errs.push(c + ': missing in CITY in site/fiesta.js'); if (!art.includes(c + ':function(m,d,w)')) errs.push(c + ': no drawing in app/art.js'); });
+if (!fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('in ' + cities.length + ' cities')) errs.push('index.html and site/lang.js (app.l1) must say ' + cities.length + ' cities');
 const i = src.lastIndexOf('window.ISLAS_EVENTS = ');
 let data;
 try { data = JSON.parse(src.slice(i + 22).trim().replace(/;$/, '')); } catch (e) { console.error('events.js is not valid JSON: ' + e.message); process.exit(1); }
