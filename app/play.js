@@ -105,7 +105,7 @@ window.ISLAS_PLAY = function(app){
       (kind === 'supplier' ? '' : '<div role="group" aria-label="Picture" class="opts" id="mkPic">'+PICS.map(function(c){ return '<button type="button" data-v="'+c[1]+'" aria-label="'+c[0]+'" aria-pressed="'+(c[1] === st.pic)+'">'+ART.food(c[1])+'</button>'; }).join('')+'</div>')+
       '<button type="button" class="chip" id="mkFest" aria-pressed="'+st.fest+'" style="justify-self:start">'+(ART.fest ? 'Holiday' : 'Season')+' look</button>'+
       '<p class="err" role="alert"></p><button class="big" type="submit">Get my poster</button></form><p class="fine" style="margin:0">Your poster is made on your phone. We don\'t keep a copy.</p>'+
-      '<div class="card"><h3>What you can do here</h3><ul class="perks">'+R.perks.map(function(p){ return '<li><em class="'+(p[0] ? '' : 'soon')+'">'+(p[0] ? 'Now' : 'Soon')+'</em><span>'+p[1]+'</span></li>'; }).join('')+'</ul><button type="button" class="cta" id="mkGo">'+R.go+'</button></div></div>';
+      '<div class="card"><h3>What you can do here</h3><ul class="perks">'+R.perks.map(function(p){ return '<li><em class="'+(p[0] ? '' : 'soon')+'">'+(p[0] ? 'Now' : 'Soon')+'</em><span>'+p[1]+'</span></li>'; }).join('')+'</ul><button type="button" class="cta" id="mkGo">'+R.go+'</button>'+app.desk(kind).html+'</div></div>';
     app.show('maker');
     var f = $('mkF'), cv = $('mkC');
     f.name.oninput = function(){ st.name = this.value.trim(); draw(); };
@@ -113,6 +113,7 @@ window.ISLAS_PLAY = function(app){
     pick('mkCol', 'col'); if (kind !== 'supplier') pick('mkPic', 'pic');
     function pick(id, key){ $(id).onclick = function(ev){ var b = ev.target.closest('button'); if (!b) return; st[key] = b.dataset.v; this.querySelectorAll('button').forEach(function(x){ pressed(x, x === b); }); draw(); }; }
     $('mkFest').onclick = function(){ st.fest = !st.fest; pressed(this, st.fest); draw(); };
+    app.desk(kind).wire(v);
     $('mkGo').onclick = function(){ app.create(kind, st.name); };
     f.onsubmit = function(ev){
       ev.preventDefault();
