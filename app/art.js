@@ -98,6 +98,7 @@
   var PLATE = e(32,52,29,7,'#1F2A27')+e(32,49,29,7.5,S)+e(32,48,22,4.8,'#EADFCB');
   function bowl(f, band){ return p('M5 32h54q-2 24-18 26H23Q7 56 5 32z',f)+l('M10 42q22 8 44 0',band,3)+r(23,57,18,4,band,2); }
   var FOOD = {
+    candle:e(32,55,22,5,'#D9CDB8')+r(16,30,32,26,'#8FD6CC',5)+r(20,38,24,11,S,2)+l('M24 43h16',TEAL,2)+r(30.8,22,2.4,9,BROWN)+p('M32 8q8 9 0 16q-8-7 0-16z',MANGO)+p('M32 14q3 5 0 9q-3-4 0-9z','#FFF1D2'),
     tart:PLATE+p('M8 32h48l-7 18H15z',CRUST)+l('M17 35l3 13M27 35l1 14M37 35l-1 14M47 35l-3 13',BROWN,2)+e(32,31,25,9,CRUST)+e(32,30.5,19.5,6,'#A85A1C')+e(27,29,7,2,'#E9A44A')+each([[24,31],[36,29],[42,32],[32,33]],function(q){ return e(q[0],q[1],2.6,1.6,'#5B2A14'); }),
     pizza:p('M7 17 32 62 57 17q-25-9-50 0z','#FFD766')+p('M5 18q27-14 54 0l-3 6q-24-11-48 0z',CRUST)+each([[24,30,5],[41,29,5],[32,43,5]],function(q){ return c(q[0],q[1],q[2],CORAL)+c(q[0]-1.500,q[1]-1.500,1.200,'#F28B6D'); })+l('M33 25l3 3M27 38l-2 3M39 37l2 2',LEAF,2.200),
     dates:PLATE+each([[17,41,-20],[46,41,20],[32,43,0],[24,31,14],[40,31,-14]],function(q){ return '<g transform="translate('+q[0]+' '+q[1]+') rotate('+q[2]+')">'+e(0,0,10.5,6.5,'#7A3418')+e(-2,-2.2,5,1.5,'#B5623A')+r(-1,-6,6,3,'#F6E3B4',1.5)+'</g>'; })+l('M32 22q0-10 8-14',LEAF,3)+p('M40 8q10-2 13 5q-9 3-13-5z',LEAF),
@@ -149,7 +150,18 @@
   /* Market street in front of the city skyline, as one picture (app) */
   function scene(id){ return svg('-320 0 1280 200', r(-640,0,1920,200,pal(id)[0])+'<g class="sun">'+c(404,40,20,'#fff" fill-opacity=".55')+'</g>'+far()+'<g transform="translate(230 9) scale(1.5)">'+land(id)+'</g>'+bunting()+stalls(id)); }
 
-  window.ISLAS_ART = { card:card, scene:scene, food:food, foodOf:function(id){ return pal(id)[4]; }, sky:function(id){ return pal(id)[0]; }, ids:Object.keys(CITY),
+  /* Poster picture (Sell tab): a stall, a market or a delivery van in the city. The words are added on the canvas. */
+  function van(col){ return p('M10 20h132q8 0 8 8v82H2V28q0-8 8-8z',S)+r(2,84,148,26,col)+p('M150 44h34q8 0 12 8l16 26q3 4 3 9v23h-65z',col)+p('M160 54h22q4 0 6 4l11 18h-39z','#CFE9F3')+r(2,102,213,10,INK,2)+r(207,86,9,8,'#FFE3A8',2)+
+    each([42,176],function(x){ return c(x,112,19,INK)+c(x,112,8,'#D9D3C6'); }); }
+  function poster(kind, id, col, f){ var a = pal(id), front = '', at = function(x, y, k, s){ return '<g transform="translate('+x+' '+y+') scale('+k+')">'+s+'</g>'; };
+    var pair = [f, ['croissant','cheese','gelato','pretzel'].filter(function(x){ return x !== f; })[0], f];
+    if (kind === 'supplier') front = at(68,170,1.12,van(col));
+    else if (kind === 'organizer') front = [TEAL,CORAL,MANGO,UBE,LEAF].filter(function(x){ return x !== col; }).slice(0,2).map(function(x, i){ return at(i ? 244 : -2,186,1.18,stall(0,x,i ? ['bao','noodles','boba'] : ['tart','satay','coffee'])); }).join('')+at(107,153,1.5,stall(0,col,pair));
+    else front = at(136,104,1.95,stall(0,col,pair));
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 360 450">'+r(0,0,360,450,a[0])+c(300,82,24,'#fff" fill-opacity=".55')+at(-80,112,1.05,far())+at(kind === 'vendor' ? -34 : 60,kind === 'vendor' ? 92 : 78,kind === 'vendor' ? 2.24 : 2,land(id))+
+      at(0,0,1.15,bunting())+r(0,300,360,20,'#1F2A27" fill-opacity=".16')+front+r(0,316,360,134,S)+r(0,316,360,5,col)+'</svg>'; }
+
+  window.ISLAS_ART = { card:card, poster:poster, scene:scene, food:food, foodOf:function(id){ return pal(id)[4]; }, sky:function(id){ return pal(id)[0]; }, ids:Object.keys(CITY),
     /* separate layers, so the website can move them on their own */
     far:function(){ return svg('-320 60 1280 140', far()); }, bunting:function(){ return svg('-320 0 1280 60', bunting(), 'xMidYMin slice'); },
     stalls:function(id){ return svg('-320 116 1280 84', stalls(id)); }, landmark:function(id){ return svg('0 0 120 100', land(id), 'xMidYMax meet'); } };
