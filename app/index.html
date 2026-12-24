@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Islas Market</title>
-<meta name="description" content="Find food and artisan markets. Starting in Toronto.">
+<meta name="description" content="Find food markets, festivals and makers in your city. Starting in Toronto.">
 <meta name="theme-color" content="#0E4F55">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -192,6 +192,7 @@ main>.wrap{padding-top:34px}
 @keyframes rise{from{transform:translateY(46px)}}
 .cities{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cities.few>:nth-child(n+10){display:none}@media (max-width:759px){.cities.few>:nth-child(n+8){display:none}}#allCities{width:100%;margin-top:12px}
 @media (min-width:760px){#allCities{max-width:320px;margin-inline:auto}}
+.jrole{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.jrole legend{font-weight:600;margin-bottom:8px}.jrole label{display:block;position:relative}.jrole input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.jrole span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #CFE0DC;border-radius:999px;background:#fff;font-weight:600}.jrole input:checked+span{background:var(--lagoon);border-color:var(--lagoon);color:#fff}.jrole input:focus-visible+span{outline:3px solid var(--mango);outline-offset:2px}
 .keep{display:flex;align-items:center;gap:10px;margin:12px auto 0;width:100%;max-width:560px;padding:8px 6px 8px 14px;border-radius:20px;background:#CDE8E3;text-align:start}.keep[hidden]{display:none}.keep img{border-radius:12px;flex:none}.keep span{flex:1;min-width:0;line-height:1.3}.keep b{font-size:.95rem}.keep small{display:block;font-size:.85rem;color:var(--soft)}.keep .ghost{min-width:44px;min-height:44px}
 .citycard{border:0;padding:0;background:#fff;border-radius:18px;overflow:hidden;text-align:start;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 2px 10px rgba(10,40,38,.10);display:grid;transition:transform .16s}
 .citycard:active{transform:scale(.97)}
@@ -573,7 +574,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   /* ---------- Event-feature strings (beta outside English) ---------- */
   var T2 = {
     en:{weekend:'This weekend',saved:'Saved',nearme:'Near me',locating:'Finding your city…',nogeo:"Couldn't get your location. Pick a city above.",saveOn:'Saved ✓',cal:'Add to calendar',
-      p_hi:'Welcome to Islas Market at {E}',p_sub:'Sign up free, then spin the wheel. Every spin wins something.',f_name:'Your name',f_email:'Email',f_city:'City',f_go:'Sign up free',
+      p_hi:'Welcome to Islas Market at {E}',p_sub:'Join free, then spin the wheel. Every spin wins something.',f_name:'Your name',f_email:'Email',f_city:'City',f_go:'Join free',
       e_name:'Add your name so we know who to look for.',e_email:'Check your email. It should look like name@example.com.',e_consent:'Tick the box so we can email you.',
       w_title:'Spin to win',w_spin:'Spin',w_spinning:'Good luck…',w_won:'You won',w_show:'Show this screen at {H} to collect.',w_hold:'Staff: press and hold to mark collected',w_claimed:'Collected ✓',
       w_more:'Share Islas Market with a friend for one more spin',w_rules:'Instant giveaway. No purchase needed. One spin per person, plus one for sharing. While stocks last.',w_left:'Spins left: {N}',
@@ -814,6 +815,9 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
 
   var TM = {"en": ["See all {N} cities", "Show fewer"], "ar": ["عرض كل المدن ({N})", "عرض أقل"], "tl": ["Tingnan ang lahat ng {N} lungsod", "Mas kaunti"], "hi": ["सभी {N} शहर देखें", "कम दिखाएँ"], "ru": ["Все города ({N})", "Свернуть"], "fr": ["Voir les {N} villes", "Voir moins"], "zh": ["查看全部 {N} 座城市", "收起"], "es": ["Ver las {N} ciudades", "Ver menos"], "de": ["Alle {N} Städte ansehen", "Weniger zeigen"], "it": ["Vedi tutte le {N} città", "Mostra meno"], "ja": ["{N}都市をすべて見る", "閉じる"], "ko": ["{N}개 도시 모두 보기", "접기"]};
   Object.keys(TM).forEach(function(k){ T[k].c_all = TM[k][0]; T[k].c_few = TM[k][1]; });
+  /* Join: who you are, so the welcome email fits. Same words as the website. */
+  var TW = {"en": ["I am a…", "Food lover", "Food creator", "Organizer", "Supplier"], "ar": ["أنا…", "محب للطعام", "صانع طعام", "منظم", "مورد"], "tl": ["Ako ay…", "Mahilig sa pagkain", "Food creator", "Organizer", "Supplier"], "hi": ["मैं हूँ…", "खाने का शौकीन", "फ़ूड क्रिएटर", "आयोजक", "सप्लायर"], "ru": ["Я…", "Любитель еды", "Кулинар", "Организатор", "Поставщик"], "fr": ["Je suis…", "Gourmand", "Créateur culinaire", "Organisateur", "Fournisseur"], "zh": ["我是…", "美食爱好者", "美食创作者", "主办方", "供应商"], "es": ["Soy…", "Amante de la comida", "Creador de comida", "Organizador", "Proveedor"], "de": ["Ich bin…", "Food-Fan", "Food-Macher", "Veranstalter", "Lieferant"], "it": ["Sono…", "Amante del cibo", "Creatore di cibo", "Organizzatore", "Fornitore"], "ja": ["私は…", "食べることが好き", "食の作り手", "主催者", "仕入れ先"], "ko": ["나는…", "음식 애호가", "푸드 크리에이터", "주최자", "공급업체"]};
+  Object.keys(TW).forEach(function(k){ T[k].j_role = TW[k][0]; T[k].j_as = TW[k].slice(1); });
   /* ---------- Easy mode strings (non-English = beta) ---------- */
   var TE = {
     en:{"home_t": "Home", "sell_t": "Sell", "srp": "Surprise me!", "dir": "Take me there", "cal2": "Calendar", "share2": "Share", "save2": "Save", "free": "Free", "sv_none": "Tap a heart to keep the fun things here.", "h_s": "Tap a city to see the food and fun there."},
@@ -1363,6 +1367,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
       '<div class="err" aria-live="polite"></div><button class="cta" type="submit">'+esc(goLabel)+'</button></form>'+
       '<p class="fine" style="margin:0" dir="ltr">We only use your details to tell you about Islas Market and early access. We never sell them. Email <a href="mailto:info@islastech.tech">info@islastech.tech</a> to be removed. <a href="/#privacy">Privacy</a></p>';
   }
+  function rolePick(){ return '<fieldset class="jrole"><legend>'+esc(t('j_role'))+'</legend>' + ['Attendee','Creator','Organizer','Supplier'].map(function(r, i){ return '<label><input type="radio" name="role" value="'+r+'"'+(i ? '' : ' checked')+'><span>'+esc(t('j_as')[i])+'</span></label>'; }).join('') + '</fieldset>'; }
   function readSignup(f){
     var v = { name:f.name.value.trim(), email:f.email.value.trim(), city:f.city.value.trim(), consent:f.consent.checked }, err = f.querySelector('.err');
     if (!v.name){ err.textContent = t('e_name'); f.name.focus(); return null; }
@@ -1379,9 +1384,10 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
       html += store('im_joined') ? '<div class="card"><p style="margin:0">'+esc(t('j_done'))+'</p><button type="button" class="cta alt" id="shareApp">'+esc(t('share'))+'</button></div>' : signupForm('joinForm', cityName, t('join'));
       v.innerHTML = html;
       var jf = $('joinForm');
+      if (jf) jf.insertAdjacentHTML('afterbegin', rolePick());
       if (jf) jf.onsubmit = function(ev){
         ev.preventDefault(); var d = readSignup(jf); if (!d) return;
-        postForm({ interested:'Islas Market', role:'Attendee', name:d.name, email:d.email, city:d.city, language:LANG_LABEL[lang], consent:CONSENT_TEXT, hook:'App sign-up' });
+        postForm({ interested:'Islas Market', role:jf.role.value || 'Attendee', name:d.name, email:d.email, city:d.city, language:LANG_LABEL[lang], consent:CONSENT_TEXT, hook:'App sign-up' });
         store('im_joined', '1'); paintPassTab(); renderPass();
       };
       var sa = $('shareApp'); if (sa) sa.onclick = function(){ shareLink(location.origin + '/app/', 'Islas Market', function(){}); };
@@ -1486,7 +1492,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     return p.logo ? '<img src="'+esc(p.logo)+'" alt="" width="'+size+'" height="'+size+'" style="border-radius:50%;object-fit:cover;flex:none;background:#fff">' :
       '<div class="avatar" style="width:'+size+'px;height:'+size+'px;font-size:'+(size/2.6)+'px">'+esc(p.name.charAt(0))+'</div>';
   }
-  var KIND = { vendor:'Vendor', organizer:'Organizer', supplier:'Supplier' };
+  var KIND = { vendor:'Creator', organizer:'Organizer', supplier:'Supplier' };
   var SUP_CATS = ['Packaging','Ingredients','Equipment','Tents & displays','Printing & signage','Other'];
   function kindTag(p){ return '<span class="tag ws">'+KIND[p.kind]+(p.category ? ' · '+esc(p.category) : '')+'</span>' + (p.sample ? '<span class="tag sample">Sample profile</span>' : ''); }
   var profKind = 'all', supCat = '';
@@ -1508,7 +1514,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     html += '<div class="techbig">'+ART.food('noodles')+'<h2>'+esc(t('cost_t'))+'</h2><p>'+esc(t('calc_d'))+'</p><a class="cta" href="https://www.islastech.tech/app/?src=islasmarket-app" target="_blank" rel="noopener">'+esc(t('app_open'))+'</a><p class="own" dir="ltr">Own a food business? <a href="https://www.islastech.tech/app/?preview=1&amp;src=islasmarket-app" target="_blank" rel="noopener">See a free preview of your own website</a>, made from a photo of your menu.</p></div>';
     if (mine.length) html += '<div class="month">'+esc(t('following'))+'</div>' + mine.map(profRow).join('');
     html += '<div class="month">On Islas Market · ' + esc(c.name) + '</div>';
-    html += '<div class="chips" role="group" aria-label="Profile type">' + [['all','All'],['vendor','Vendors'],['organizer','Organizers'],['supplier','Suppliers']].map(function(k){
+    html += '<div class="chips" role="group" aria-label="Profile type">' + [['all','All'],['vendor','Creators'],['organizer','Organizers'],['supplier','Suppliers']].map(function(k){
       return '<button type="button" class="chip" data-kind="'+k[0]+'" aria-pressed="'+(profKind===k[0])+'">'+k[1]+'</button>'; }).join('') + '</div>';
     if (profKind === 'supplier') html += '<div class="chips" role="group" aria-label="Supplier category">' + [''].concat(SUP_CATS).map(function(k){
       return '<button type="button" class="chip" data-cat="'+esc(k)+'" aria-pressed="'+(supCat===k)+'">'+esc(k || 'All categories')+'</button>'; }).join('') + '</div>';
@@ -1571,7 +1577,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     var P = PROMOS[invite], v = $('v-create'), isV = kind === 'vendor', isS = kind === 'supplier';
     if (isS) return openCreateSupplier(P, v);
     var cityName = P ? P.city : ((CITIES.filter(function(x){ return x.id===city; })[0] || {}).name || '');
-    v.innerHTML = '<div class="hero"><h2>'+(isV ? 'Create your vendor profile' : 'Create your organizer page')+'</h2><p>'+
+    v.innerHTML = '<div class="hero"><h2>'+(isV ? 'Create your creator profile' : 'Create your organizer page')+'</h2><p>'+
       (P ? 'For ' + esc(P.name) + '. ' : '') + (isV ? 'Attendees can follow you and tap through to your socials.' : 'Vendors and attendees can follow you and see your events.') + ' Free while we\'re early.</p></div>'+
       '<form class="form" id="cForm" novalidate>'+
       '<label>'+(isV ? 'Business name' : 'Organization or market name')+'<input type="text" name="business" required></label>'+
@@ -1608,7 +1614,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
       if (!(P && P.demo)) postForm({ interested:'Islas Market', role: isV ? f.role.value : 'Organizer', name:d.name, email:d.email, whatsapp:f.whatsapp.value.trim(),
         business:d.business, city:f.city.value.trim(), language:LANG_LABEL[lang], heard: P ? (P.heard || P.name) : '', consent:CONSENT_TEXT, hook: parts.join(' · ') });
       var subj = encodeURIComponent('Profile photos: ' + d.business);
-      v.innerHTML = '<div class="hero"><h2>Thanks, ' + esc(d.name.split(' ')[0]) + '!</h2><p>Your ' + (isV ? 'vendor profile' : 'organizer page') + ' is pending review. We\'ll email you when it\'s live.</p></div>'+
+      v.innerHTML = '<div class="hero"><h2>Thanks, ' + esc(d.name.split(' ')[0]) + '!</h2><p>Your ' + (isV ? 'creator profile' : 'organizer page') + ' is pending review. We\'ll email you when it\'s live.</p></div>'+
         '<div class="card"><h3>Next: send your photos</h3><p style="margin:0;font-size:.92rem">Email your logo and 3 to 6 photos of your ' + (isV ? 'products or stall' : 'past events') + ' to info@islastech.tech. We\'ll add them to your page.</p>'+
         '<a class="cta alt" href="mailto:info@islastech.tech?subject=' + subj + '">Email my photos</a></div>' + (P && P.demo ? '<p class="fine">'+esc(t('demo'))+'</p>' : '');
     };

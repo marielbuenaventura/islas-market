@@ -61,7 +61,9 @@ header.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:9;backgroun
 .lang option{color:#1F2A27}
 .top .btn{min-height:40px;padding:0 16px;font-size:.92rem}
 @media (max-width:760px){.top nav a.link{display:none}}
-@media (max-width:640px){.top .wrap{flex-wrap:nowrap;gap:10px}.top nav{flex-wrap:nowrap;gap:8px}.wordmark{font-size:1.15rem;white-space:nowrap}.logo svg{width:30px;height:30px}.lang{max-width:92px;padding:0 8px}}
+@media (max-width:640px){.top .wrap{flex-wrap:nowrap;gap:10px}.top nav{flex-wrap:nowrap;gap:8px}.wordmark{font-size:1.15rem;white-space:nowrap}.logo svg{width:30px;height:30px}.lang{max-width:88px;padding:0 6px;font-size:.84rem}.top nav .btn{padding:0 14px;font-size:.92rem}}
+@media (max-width:420px){html:not([lang=en]) .top .logo svg{display:none}}
+@media (max-width:350px){.top .wordmark{font-size:1rem}.top .lang{max-width:74px}.top .logo{gap:8px}.top nav .btn{padding:0 10px}}
 
 /* Hero: the market street. Picking a city changes the sky, the landmark and the food. */
 :root{--awn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 18'%3E%3Cpath d='M0 0h24v6a12 12 0 0 1-24 0z' fill='%23D9573B'/%3E%3Cpath d='M24 0h24v6a12 12 0 0 1-24 0z' fill='%23FBF6EE'/%3E%3C/svg%3E");
@@ -135,6 +137,8 @@ html.lenis{height:auto;scroll-behavior:auto}.lenis.lenis-stopped{overflow:clip}
 #stampPic{display:flex;justify-content:center;gap:8px}#stampPic i{width:86px;height:86px;border-radius:50%;overflow:hidden;border:4px dashed #7A4E9E;background:#fff;flex:none}#stampPic i:nth-child(odd){transform:rotate(-9deg)}#stampPic i:nth-child(2){transform:translateY(-10px) rotate(7deg)}#stampPic svg{width:100%;height:100%;display:block;object-fit:cover}
 .bing{grid-template-columns:repeat(3,46px);justify-content:center;align-content:center;gap:5px}.bing i{font-style:normal;font-size:1.4rem;width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:#fff}.bing .on{background:#F2A31B}
 
+#heroTitle #heroPre,#heroTitle #heroPost{display:inline;white-space:pre-wrap}#heroTitle #heroCity{margin:0}.local{margin-top:12px}.local button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #1F2A27;background:rgba(255,255,255,.85);color:#1F2A27;font:600 .95rem var(--body);cursor:pointer}
+
 /* Travel: the page stands still while the cities go by */
 .travel{background:var(--sky,#FFD27A);transition:background-color .9s ease;color:#1F2A27}
 .travel-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,40px);padding-top:70px}
@@ -180,7 +184,7 @@ section.band{padding-block:72px}
 .loop{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:step}
 .loop li{list-style:none;display:grid;gap:8px;padding-top:18px;border-top:3px solid var(--brand)}
 .loop li:nth-child(3){border-color:var(--mango)}
-.loop li::before{counter-increment:step;content:"Step " counter(step);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.loop li::before{counter-increment:step;content:counter(step);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .loop p{color:var(--muted)}
 .loop ol{margin:0;padding:0}
 @media (max-width:760px){.loop{grid-template-columns:1fr}}
@@ -309,14 +313,15 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
   </div>
   <div class="wrap">
     <p class="hello" id="hello">Hello, Toronto!</p>
-    <h1 id="heroTitle" aria-live="polite">Taste <span id="heroCity">Toronto.</span></h1>
+    <h1 id="heroTitle" aria-live="polite"><span id="heroPre">Taste </span><span id="heroCity">Toronto.</span><span id="heroPost"></span></h1>
     <p class="lede" data-i18n="hero.lede">Pick a city. Find its food markets, festivals and makers. We're starting in Toronto.</p>
     <div class="picker">
       <button type="button" class="pickarrow" id="cityPrev" aria-label="Previous city"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="pickrow" id="pickrow" role="group" aria-label="Pick a city" dir="ltr" data-lenis-prevent-touch></div>
       <button type="button" class="pickarrow" id="cityNext" aria-label="Next city"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <div class="ctas"><a class="btn btn-ink" id="heroGo" href="/app/?city=toronto">See what's on in Toronto</a><a class="btn btn-gift" id="heroGift" href="/app/?gift=1&amp;city=toronto" hidden>Unwrap a market</a></div>
+    <div class="ctas"><a class="btn btn-ink" id="heroGo" href="/app/?city=toronto">See what's on in Toronto</a><a class="btn btn-gift" id="heroGift" href="/app/?gift=1&amp;city=toronto" hidden data-i18n="x.unwrap">Unwrap a market</a></div>
+    <p class="local" id="local" hidden><button type="button" id="localBtn"></button></p>
   </div>
 </section>
 
@@ -451,7 +456,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
       <ul>
         <li data-i18n="app.l1">Markets, festivals and trade shows in 19 cities, checked every day.</li>
         <li data-i18n="app.l2">Hours, entry and a link to the source for every event.</li>
-        <li data-i18n="app.l3">Profiles for vendors, organizers and suppliers, opening in Toronto first.</li>
+        <li data-i18n="app.l3">Profiles for creators, organizers and suppliers, opening in Toronto first.</li>
       </ul>
       <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-mango" href="/app/" data-i18n="cta.open">Open Islas Market</a></div>
       <p class="note"><span data-i18n="app.install">You can save it on your phone like any other app.</span> <a href="#keepit" data-i18n="app.how">See how</a></p>
@@ -505,7 +510,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
         </fieldset>
         <div class="row2">
           <div class="field"><label class="l" for="f-biz" id="bizLabel">Business name (optional)</label><input type="text" id="f-biz" name="business" autocomplete="organization"></div>
-          <div class="field"><label class="l" for="f-city" data-i18n="f.city">City</label><input type="text" id="f-city" name="city" placeholder="e.g. Toronto" autocomplete="address-level2" required></div>
+          <div class="field"><label class="l" for="f-city" data-i18n="f.city">City</label><input type="text" id="f-city" name="city" placeholder="Toronto" autocomplete="address-level2" required></div>
         </div>
         <div class="row2">
           <div class="field"><label class="l" for="f-wa" data-i18n="f.wa">WhatsApp (optional)</label><input type="text" id="f-wa" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="+1 …"></div>
@@ -519,8 +524,8 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
         <div class="field">
           <label class="l" for="f-heard" data-i18n="f.heard">How did you hear about us?</label>
           <select class="f" id="f-heard" name="heard">
-            <option value="">Choose one</option>
-            <option>A restaurant or shop</option><option>A Toronto event</option><option>A friend</option><option>Market visit</option><option>A Market Organizer</option><option>Instagram</option><option>LinkedIn</option><option>Flyer / QR Code</option>
+            <option value="" data-h="h.pick">Choose one</option>
+            <option value="A restaurant or shop" data-h="h.shop">A restaurant or shop</option><option value="A Toronto event" data-h="h.event">A Toronto event</option><option value="A friend" data-h="h.friend">A friend</option><option value="Market visit" data-h="h.visit">Market visit</option><option value="A Market Organizer" data-h="h.org">A Market Organizer</option><option>Instagram</option><option>LinkedIn</option><option value="Flyer / QR Code" data-h="h.flyer">Flyer / QR Code</option>
           </select>
         </div>
         <div class="field">
@@ -529,7 +534,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
           <textarea class="f" id="f-feedback" name="feedback" rows="4" maxlength="2000" aria-describedby="f-feedback-hint"></textarea>
         </div>
         <label class="consent teambox" id="teamRow" hidden><input type="checkbox" id="f-team" name="team" checked><span>Entered by Islas team after interview</span></label>
-        <label class="consent"><input type="checkbox" id="f-consent" name="consent"><span data-i18n="f.consent">I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.</span></label>
+        <label class="consent"><input type="checkbox" id="f-consent" name="consent"><span lang="en" dir="ltr">I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.</span></label>
         <p class="err" id="err" hidden></p>
         <button class="btn btn-mango" type="submit" style="width:100%" data-i18n="cta.join">Join free</button>
       </div>
@@ -539,12 +544,12 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
         <p style="color:var(--muted)" data-i18n="d.share">Know a creator or organizer who should be here? Send them this page.</p>
         <button class="btn btn-ghost" type="button" id="again" style="color:var(--brand)" data-i18n="d.again">Add another person</button>
       </div>
-      <p class="preview-flag">We only use your details to tell you about Islas Market and early access. We never sell them. Email <a href="mailto:info@islastech.tech">info@islastech.tech</a> to be removed. <a href="#privacy">Privacy</a></p>
+      <p class="preview-flag" lang="en" dir="ltr">We only use your details to tell you about Islas Market and early access. We never sell them. Email <a href="mailto:info@islastech.tech">info@islastech.tech</a> to be removed. <a href="#privacy">Privacy</a></p>
     </form>
   </div>
 </section>
 
-<section class="band privacy" id="privacy">
+<section class="band privacy" id="privacy" lang="en" dir="ltr">
   <div class="wrap">
     <div class="head" style="margin-bottom:0">
       <p class="eyebrow">Privacy</p>
@@ -563,7 +568,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
       <div class="fgroup">
         <h4>Islas Tech</h4>
         <span>Islas Market <small>(this site)</small></span>
-        <a href="https://www.islastech.tech/app/?src=islasmarket" target="_blank" rel="noopener">The Islas Tech app (free)</a>
+        <a href="https://www.islastech.tech/app/?src=islasmarket" target="_blank" rel="noopener" data-i18n="ft.tools">The Islas Tech app (free)</a>
         <a href="https://islastech.tech" target="_blank" rel="noopener">Islas Tech</a>
       </div>
       <div class="fgroup">
@@ -574,11 +579,11 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
     <nav class="flinks" aria-label="Contact">
       <a href="https://www.instagram.com/islasmarket/" target="_blank" rel="noopener">Instagram @islasmarket</a>
       <a href="https://www.linkedin.com/company/145312602/" target="_blank" rel="noopener">Islas Tech on LinkedIn</a>
-      <a href="https://calendly.com/mariel-islastech" target="_blank" rel="noopener" title="We're open to conversations with partners and investors. Book a chat.">For investors</a>
-      <a href="#privacy">Privacy</a>
+      <a href="https://calendly.com/mariel-islastech" target="_blank" rel="noopener" title="We're open to conversations with partners and investors. Book a chat." data-i18n="ft.inv">For investors</a>
+      <a href="#privacy" data-i18n="ft.priv">Privacy</a>
       <a href="mailto:info@islastech.tech">info@islastech.tech</a>
     </nav>
-    <p class="fine flegal">© 2026 Islas Tech, a business name of 1001561700 Ontario Inc., Toronto, Canada. Islas Market is a product of Islas Tech.</p>
+    <p class="fine flegal" lang="en" dir="ltr">© 2026 Islas Tech, a business name of 1001561700 Ontario Inc., Toronto, Canada. Islas Market is a product of Islas Tech.</p>
   </div>
 </footer>
 
@@ -586,58 +591,35 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
 <script src="/app/art.js?v=7"></script>
 <script src="/app/events.js"></script>
 <script src="/site/lenis.min.js"></script>
-<script src="/site/fiesta.js?v=7"></script>
+<script src="/site/lang.js?v=1"></script>
+<script src="/site/fiesta.js?v=8"></script>
 <script>
 (function(){
-  /* ---------- Languages: English live, others wired and waiting for reviewed copy ---------- */
-  var LANGS = {
-    en: { dir: 'ltr', ready: true },
-    ar: { dir: 'rtl', ready: false, note: 'Arabic is on the way. Layout is right-to-left ready; text shows in English until translations are reviewed.' },
-    tl: { dir: 'ltr', ready: false, note: 'Tagalog is on the way. Text shows in English until translations are reviewed.' },
-    hi: { dir: 'ltr', ready: false, note: 'Hindi is on the way. Text shows in English until translations are reviewed.' },
-    ru: { dir: 'ltr', ready: false, note: 'Russian is on the way. Text shows in English until translations are reviewed.' },
-    fr: { dir: 'ltr', ready: false, note: 'Le français arrive bientôt. French is on the way. Text shows in English until translations are reviewed.' },
-    zh: { dir: 'ltr', ready: false, note: '中文即将推出。Chinese is on the way. Text shows in English until translations are reviewed. The app is available in Chinese (beta).' },
-    es: { dir: 'ltr', ready: false, note: 'El español llega pronto. Spanish is on the way. Text shows in English until translations are reviewed. The app is available in Spanish (beta).' },
-    de: { dir: 'ltr', ready: false, note: 'Deutsch kommt bald. German is on the way. Text shows in English until translations are reviewed. The app is available in German (beta).' },
-    it: { dir: 'ltr', ready: false, note: "L'italiano arriva presto. Italian is on the way. Text shows in English until translations are reviewed. The app is available in Italian (beta)." },
-    ja: { dir: 'ltr', ready: false, note: '日本語は準備中です。Japanese is on the way. Text shows in English until translations are reviewed. The app is available in Japanese (beta).' },
-    ko: { dir: 'ltr', ready: false, note: '한국어 준비 중입니다. Korean is on the way. Text shows in English until translations are reviewed. The app is available in Korean (beta).' }
-  };
-  /* Translations go here, keyed like data-i18n. Missing keys fall back to English. */
-  var STRINGS = { en: {}, ar: {}, tl: {}, hi: {}, ru: {}, fr: {}, zh: {}, es: {}, de: {}, it: {}, ja: {}, ko: {} };
-  var EN = {};
+  /* ---------- Languages: words live in /site/lang.js. English is the default everywhere. ---------- */
+  var L10N = window.ISLAS_L10N, EN = {};
   document.querySelectorAll('[data-i18n]').forEach(function(el){ EN[el.dataset.i18n] = el.textContent; });
-
-  var langSel = document.getElementById('lang');
-  function setLang(code){
-    var L = LANGS[code] || LANGS.en;
-    document.documentElement.lang = code;
-    document.documentElement.dir = L.dir;
-    var dict = STRINGS[code] || {};
-    document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var k = el.dataset.i18n; el.textContent = dict[k] || EN[k];
-    });
-    var b = document.getElementById('langBanner');
-    b.hidden = L.ready; document.getElementById('langBannerText').textContent = L.note || '';
-    var fl = document.getElementById('f-lang'); if (fl) fl.value = code;
-    try { localStorage.setItem('im_lang', code); } catch(e){}
+  var langSel = document.getElementById('lang'), heardSel = document.getElementById('f-heard');
+  /* The form always sends the English answer, whatever language is on screen. */
+  [].forEach.call(heardSel.options, function(o){ o.setAttribute('value', o.value); o.dataset.en = o.textContent; });
+  function setLang(code, save){
+    L10N.lang = code; code = L10N.lang; langSel.value = code;
+    document.documentElement.lang = code === 'tl' ? 'fil' : code;
+    document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){ var k = el.dataset.i18n; el.textContent = L10N.word(k) || EN[k]; });
+    [].forEach.call(heardSel.options, function(o){ o.textContent = (o.dataset.h && L10N.word(o.dataset.h)) || o.dataset.en; });
+    document.getElementById('langBanner').hidden = code === 'en'; document.getElementById('langBannerText').textContent = L10N.t('x.beta');
+    document.getElementById('f-lang').value = code;
+    if (save) try { localStorage.setItem('im_lang', code); localStorage.setItem('im_lang_set', '1'); } catch(e){}
+    updBiz(); if (sentRole) document.getElementById('doneText').textContent = L10N.t('t.' + sentRole);
+    document.getElementById('err').hidden = true;
+    if (window.ISLAS_REPAINT) window.ISLAS_REPAINT();
   }
-  langSel.addEventListener('change', function(){ setLang(langSel.value); });
-  document.getElementById('langEn').addEventListener('click', function(){ langSel.value = 'en'; setLang('en'); });
-  try { var saved = localStorage.getItem('im_lang'); if (saved && LANGS[saved]) { langSel.value = saved; setLang(saved); } } catch(e){}
+  window.ISLAS_SETLANG = function(code){ setLang(code, true); };
+  langSel.addEventListener('change', function(){ setLang(langSel.value, true); });
+  document.getElementById('langEn').addEventListener('click', function(){ setLang('en', true); });
 
   /* ---------- Waitlist ---------- */
-  var BIZ = { creator:'Business name (optional)', organizer:'Market or event name', sponsor:'Brand or company', supplier:'Company name', chef:'Where you cook now (optional)', attendee:'Favourite market or creator (optional)', investor:'Firm or fund (optional)' };
-  var THANKS = {
-    creator:'We\'ll send you the Toronto market list.',
-    organizer:'Mariel will reach out to set up your free listing and vendor tools.',
-    sponsor:'We\'ll send you the sponsored demo pack for Toronto markets.',
-    supplier:'We\'ll let you know when the supplier directory opens.',
-    chef:'We\'ll contact you when demo gigs open in your city.',
-    attendee:'We\'ll let you know when you can follow markets and creators in your city.',
-    investor:'Mariel will reach out to set up a chat.'
-  };
+  var sentRole = '';
   /* Google Form wiring (shared Islas waitlist form). Entry ids read from the live form on Nov 27, 2026.
      Multiple-choice answers in the Google Form must match these labels exactly. */
   var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScO6pzkaxvSYK7EfbfuvefyibZfAfKhQ3WWP3fFbywtKxubKw/formResponse';
@@ -676,7 +658,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
   }
   var form = document.getElementById('wlForm');
   function role(){ var r = form.querySelector('input[name=role]:checked'); return r ? r.value : 'attendee'; }
-  function updBiz(){ document.getElementById('bizLabel').textContent = BIZ[role()]; }
+  function updBiz(){ document.getElementById('bizLabel').textContent = L10N.t('b.' + role()); }
   form.querySelectorAll('input[name=role]').forEach(function(r){ r.addEventListener('change', updBiz); });
   updBiz();
   form.addEventListener('submit', function(ev){
@@ -685,11 +667,11 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
     var name = document.getElementById('f-name').value.trim();
     var email = document.getElementById('f-email').value.trim();
     var orgName = document.getElementById('f-biz').value.trim();
-    if (!name){ err.textContent = 'Add your name so we know who to look for.'; err.hidden = false; document.getElementById('f-name').focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = 'Check your email. It should look like name@example.com.'; err.hidden = false; document.getElementById('f-email').focus(); return; }
-    if (role()==='organizer' && !orgName){ err.textContent = 'Add your market or event name.'; err.hidden = false; document.getElementById('f-biz').focus(); return; }
-    if (!document.getElementById('f-city').value.trim()){ err.textContent = 'Add your city.'; err.hidden = false; document.getElementById('f-city').focus(); return; }
-    if (!document.getElementById('f-consent').checked){ err.textContent = 'Tick the box so we can email you.'; err.hidden = false; return; }
+    if (!name){ err.textContent = L10N.t('e.name'); err.hidden = false; document.getElementById('f-name').focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ err.textContent = L10N.t('e.email'); err.hidden = false; document.getElementById('f-email').focus(); return; }
+    if (role()==='organizer' && !orgName){ err.textContent = L10N.t('e.biz'); err.hidden = false; document.getElementById('f-biz').focus(); return; }
+    if (!document.getElementById('f-city').value.trim()){ err.textContent = L10N.t('e.city'); err.hidden = false; document.getElementById('f-city').focus(); return; }
+    if (!document.getElementById('f-consent').checked){ err.textContent = L10N.t('e.consent'); err.hidden = false; return; }
     err.hidden = true;
     /* Record shape for the real backend: */
     var entry = { role: role(), name: name, email: email, business: orgName, city: document.getElementById('f-city').value.trim(),
@@ -697,15 +679,16 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
                   heard: document.getElementById('f-heard').value, hook: window.ISLAS_CITY || 'toronto', feedback: document.getElementById('f-feedback').value.trim(),
                   team: TEAM && document.getElementById('f-team').checked, source: 'landing', at: new Date().toISOString() };
     sendToForm(entry);
-    document.getElementById('doneText').textContent = THANKS[entry.role];
+    sentRole = entry.role; document.getElementById('doneText').textContent = L10N.t('t.' + sentRole);
     document.getElementById('formFields').hidden = true;
     document.getElementById('done').hidden = false;
   });
   document.getElementById('again').addEventListener('click', function(){
-    form.reset(); updBiz();
+    form.reset(); sentRole = ''; document.getElementById('f-lang').value = L10N.lang; updBiz();
     document.getElementById('formFields').hidden = false;
     document.getElementById('done').hidden = true;
   });
+  setLang(L10N.lang, false);
 })();
 </script>
 
