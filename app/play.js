@@ -164,5 +164,5 @@ window.ISLAS_PLAY = function(app){
     g.textBaseline = 'alphabetic';
   }
 
-  return { render:render, paintHome:paintHome, wentBtn:wentBtn, wireWent:wireWent, doors:doors, maker:maker };
+  return { open:function(x){ tab = x; }, render:render, paintHome:paintHome, wentBtn:wentBtn, wireWent:wireWent, doors:doors, maker:maker };
 };

@@ -95,6 +95,7 @@
   /* ---------- Travel: cities slide past while the page is held ---------- */
   $('track').innerHTML = IDS.map(function(id){ var n = inCity(id).length; return '<button type="button" class="tcard" data-c="'+id+'">'+ART.card(id)+'<b>'+esc(CITY[id][0])+'</b><small>'+(n === 1 ? '1 event' : n + ' events')+'</small></button>'; }).join('');
   $('track').addEventListener('click', function(e){ var b = e.target.closest('[data-c]'); if (!b) return; go(0); setTimeout(function(){ setCity(b.dataset.c); }, CALM ? 0 : 900); });
+  $('stampPic').innerHTML = ['toronto','newyork','paris'].map(function(id){ return '<i>'+ART.card(id)+'</i>'; }).join('');
   /* Phones: a few cities first, the rest behind one button */
   var more = $('moreCities');
   function moreText(){ more.textContent = $('track').classList.contains('all') ? 'Show fewer cities' : 'See all ' + IDS.length + ' cities'; more.setAttribute('aria-expanded', $('track').classList.contains('all')); }

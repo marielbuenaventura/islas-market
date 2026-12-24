@@ -190,7 +190,9 @@ main>.wrap{padding-top:34px}
 @media (min-width:640px){#cityScene{border-radius:0 0 22px 22px;margin-inline:0;height:230px}}
 @media (prefers-reduced-motion:no-preference){.scene .sun{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}}
 @keyframes rise{from{transform:translateY(46px)}}
-.cities{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cities{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cities.few>:nth-child(n+10){display:none}@media (max-width:759px){.cities.few>:nth-child(n+8){display:none}}#allCities{width:100%;margin-top:12px}
+@media (min-width:760px){#allCities{max-width:320px;margin-inline:auto}}
+.keep{display:flex;align-items:center;gap:10px;margin:12px auto 0;width:100%;max-width:560px;padding:8px 6px 8px 14px;border-radius:20px;background:#CDE8E3;text-align:start}.keep[hidden]{display:none}.keep img{border-radius:12px;flex:none}.keep span{flex:1;min-width:0;line-height:1.3}.keep b{font-size:.95rem}.keep small{display:block;font-size:.85rem;color:var(--soft)}.keep .ghost{min-width:44px;min-height:44px}
 .citycard{border:0;padding:0;background:#fff;border-radius:18px;overflow:hidden;text-align:start;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 2px 10px rgba(10,40,38,.10);display:grid;transition:transform .16s}
 .citycard:active{transform:scale(.97)}
 .citycard svg{display:block;width:100%;aspect-ratio:160/104}
@@ -377,6 +379,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
       </div>
       <div class="gift" id="gift" hidden></div>
       <button type="button" class="funrow" id="playGo"></button>
+      <div class="keep" id="keep" hidden><img src="/icons/icon-192.png" width="44" height="44" alt=""><span><b data-i="inst_t"></b><small id="keepText"></small></span><button type="button" class="chip" id="keepBtn" data-i="inst_btn" hidden></button><button type="button" class="ghost" id="keepX">×</button></div>
       <form class="ask" id="askForm" role="search" autocomplete="off">
         <div class="askbox">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
@@ -386,6 +389,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
         <div class="matches" id="askList" role="listbox" hidden></div>
       </form>
       <div class="cities" id="cities" role="group" aria-label="City"></div>
+      <button type="button" class="cta line" id="allCities" aria-controls="cities"></button>
     </div>
     <p class="fine" data-i="note"></p>
   </section>
@@ -482,7 +486,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
 <script src="/app/art.js?v=7"></script>
 <script src="/app/events.js"></script>
 <script src="/app/account.js?v=2"></script>
-<script src="/app/play.js?v=6"></script>
+<script src="/app/play.js?v=7"></script>
 <script src="/app/holiday.js?v=1"></script>
 <script src="/app/business.js?v=2"></script>
 <script>
@@ -808,6 +812,8 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   };
   Object.keys(TL).forEach(function(k){ T[k].join = T[k].f_go; T[k].j_sub = TL[k].j_sub; T[k].j_done = TL[k].j_done; });
 
+  var TM = {"en": ["See all {N} cities", "Show fewer"], "ar": ["عرض كل المدن ({N})", "عرض أقل"], "tl": ["Tingnan ang lahat ng {N} lungsod", "Mas kaunti"], "hi": ["सभी {N} शहर देखें", "कम दिखाएँ"], "ru": ["Все города ({N})", "Свернуть"], "fr": ["Voir les {N} villes", "Voir moins"], "zh": ["查看全部 {N} 座城市", "收起"], "es": ["Ver las {N} ciudades", "Ver menos"], "de": ["Alle {N} Städte ansehen", "Weniger zeigen"], "it": ["Vedi tutte le {N} città", "Mostra meno"], "ja": ["{N}都市をすべて見る", "閉じる"], "ko": ["{N}개 도시 모두 보기", "접기"]};
+  Object.keys(TM).forEach(function(k){ T[k].c_all = TM[k][0]; T[k].c_few = TM[k][1]; });
   /* ---------- Easy mode strings (non-English = beta) ---------- */
   var TE = {
     en:{"home_t": "Home", "sell_t": "Sell", "srp": "Surprise me!", "dir": "Take me there", "cal2": "Calendar", "share2": "Share", "save2": "Save", "free": "Free", "sv_none": "Tap a heart to keep the fun things here.", "h_s": "Tap a city to see the food and fun there."},
@@ -911,7 +917,8 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     $('askGo').setAttribute('aria-label', t('h_go'));
     $('menuBtn').setAttribute('aria-label', t('m_menu')); $('drawerX').setAttribute('aria-label', t('m_close'));
     $('drawer').setAttribute('aria-label', t('m_menu'));
-    $('installText').textContent = deferred ? t('inst_and') : t('inst_ios');
+    $('installText').textContent = $('keepText').textContent = deferred ? t('inst_and') : t('inst_ios');
+    $('keepX').setAttribute('aria-label', t('m_close')); cityMore();
   }
 
   function suggest(){
@@ -1135,6 +1142,10 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     $('cities').innerHTML = list.map(function(c, i){ var n = countIn(c.id);
       return (i === 4 ? techCard() : '') + '<button type="button" class="citycard pop" style="--n:'+Math.min(i, 8)+'" data-c="'+c.id+'">'+ART.card(c.id)+(country(c) ? '<i>'+esc(country(c))+'</i>' : '')+'<b>'+esc(c.name)+'</b><small>'+(n ? esc(fill(t('h_n'), { N:n })) : '')+'</small></button>'; }).join('');
   }
+  /* A few cities first, the rest behind one button */
+  var allOpen = false;
+  function cityMore(){ $('cities').classList.toggle('few', !allOpen); $('allCities').textContent = allOpen ? t('c_few') : t('c_all').replace('{N}', CITIES.length); $('allCities').setAttribute('aria-expanded', allOpen); }
+  $('allCities').onclick = function(){ allOpen = !allOpen; cityMore(); if (!allOpen) $('cities').scrollIntoView({ block:'start' }); };
   $('cities').addEventListener('click', function(e){ var b = e.target.closest('button[data-c]'); if (b) goCity(b.dataset.c); });
 
   /* Surprise me: flick through cities, then land on one */
@@ -1654,17 +1665,22 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
 
   /* ---------- Install tip ---------- */
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  var dismissed = false; // tip lives in the side menu now, so no dismiss
+  var dismissed = false; // the side menu always keeps the tip
+  /* Home shows it too, until it's closed once. Never inside the phone picture on the website. */
+  function keepTip(on){ $('keep').hidden = !on || standalone || window.top !== window || !!store('im_keep_x'); $('keepBtn').hidden = !deferred; }
   var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   var deferred = null;
-  if (!standalone && !dismissed && isIOS){ $('installTip').hidden = false; }
+  if (!standalone && !dismissed && isIOS){ $('installTip').hidden = false; keepTip(true); }
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault(); deferred = e;
     if (standalone || dismissed) return;
-    $('installText').textContent = t('inst_and');
+    $('installText').textContent = $('keepText').textContent = t('inst_and'); keepTip(true);
     $('installBtn').hidden = false; $('installTip').hidden = false;
   });
-  $('installBtn').onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; $('installTip').hidden = true; }); };
+  $('installBtn').onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; $('installTip').hidden = true; keepTip(false); }); };
+  $('keepBtn').onclick = function(){ $('installBtn').onclick(); };
+  $('keepX').onclick = function(){ store('im_keep_x', '1'); keepTip(false); };
+  window.addEventListener('appinstalled', function(){ $('installTip').hidden = true; keepTip(false); });
 
   /* Inside the phone on the website: links to the site open in the full page, not inside the phone */
   if (window.top !== window) document.addEventListener('click', function(e){ var a = e.target.closest('a[href^="/#"]'); if (a) a.target = '_top'; }, true);
@@ -1698,6 +1714,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   else if (qs.get('ev') && activeId) show('pass');
   else if (qs.get('e')) openDetail(qs.get('e'));
   else if (qs.get('gift')){ show('home'); HOLIDAY.open(); }
+  else if (qs.get('view') === 'stamps' || qs.get('view') === 'bingo'){ PLAY.open(qs.get('view')); show('play'); }
   else if (qs.get('city') || qs.get('view') === 'markets') show('markets');
   else show('home');
   if (ACCOUNT.badLink) show('account');
