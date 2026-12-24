@@ -127,20 +127,21 @@
     for (i = 0; i < 6; i++) o += l('M'+(x+13+i*14.5)+' 85v20','rgba(255,255,255,.22)',1.5);
     for (i = 0; i < 7; i++){ var f = i % 2 ? S : col, a = x + i*14, t = x + 7 + i*12; o += p('M'+t+' 26h12L'+(a+14)+' 44v2a7 7 0 0 1-14 0v-2z', f); }
     return o; }
-  /* Market street in front of the city skyline. Wide on purpose: the edges are cropped on phones, and the row repeats on big screens. */
-  function scene(id){ var a = pal(id), side = '#fff" fill-opacity=".38', o, i;
-    o = r(-640,0,1920,200,a[0])+'<g class="sun">'+c(404,40,20,'#fff" fill-opacity=".55')+'</g>';
-    each([[0,70,34],[38,92,26],[68,60,30],[104,84,30],[140,64,24],[170,96,34],[420,88,28],[452,62,30],[486,96,26],[516,70,34],[554,90,30],[588,58,24],[614,84,26]],function(q){ o += each([-640,0,640],function(s){ return r(q[0]+s,q[1]+20,q[2],180-q[1],side); }); });
-    o += '<g transform="translate(230 9) scale(1.5)">'+land(id)+'</g>';
-    /* bunting */
-    o += l('M-640 10Q-480 44-320 10Q-160 44 0 10Q160 44 320 10Q480 44 640 10Q800 44 960 10Q1120 44 1280 10','#fff" stroke-opacity=".9',1.6);
-    var cols = [CORAL, S, TEAL, MANGO];
-    for (i = -26; i < 52; i++){ var x = (i + .5)*24.615, h = ((x + 640) % 320)/320, y = 10 + 68*h*(1-h); o += p('M'+(x-6).toFixed(1)+' '+y.toFixed(1)+'h12l-6 12z', cols[(i + 28) % 4]); }
-    var g = pal(id)[4];
+  /* The scene in layers. Wide on purpose: the edges are cropped on phones, and the row repeats on big screens. */
+  function far(){ var side = '#fff" fill-opacity=".38';
+    return each([[0,70,34],[38,92,26],[68,60,30],[104,84,30],[140,64,24],[170,96,34],[420,88,28],[452,62,30],[486,96,26],[516,70,34],[554,90,30],[588,58,24],[614,84,26]],function(q){ return each([-640,0,640],function(s){ return r(q[0]+s,q[1]+20,q[2],180-q[1],side); }); }); }
+  function bunting(){ var o = l('M-640 10Q-480 44-320 10Q-160 44 0 10Q160 44 320 10Q480 44 640 10Q800 44 960 10Q1120 44 1280 10','#fff" stroke-opacity=".9',1.6), cols = [CORAL, S, TEAL, MANGO];
+    for (var i = -26; i < 52; i++){ var x = (i + .5)*24.615, h = ((x + 640) % 320)/320, y = 10 + 68*h*(1-h); o += p('M'+(x-6).toFixed(1)+' '+y.toFixed(1)+'h12l-6 12z', cols[(i + 28) % 4]); }
+    return o; }
+  function stalls(id){ var g = pal(id)[4];
     var row = stall(16,LEAF,['cheese','tart','croissant'])+stall(124,CORAL,['dimsum','noodles','boba'])+stall(236,TEAL,['samosa',g,'gelato'])+stall(344,'#D88A0E',['halohalo','paella','pretzel'])+stall(452,UBE,['bao','satay','coffee'])+stall(558,CORAL,['pie','bibimbap','onigiri']);
-    o += each([-650,0,650],function(s){ return '<g transform="translate('+s+' 92)">'+row+'</g>'; });
-    o += r(-640,197,1920,4,'#1F2A27" fill-opacity=".25');
-    return '<svg viewBox="-320 0 1280 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">'+o+'</svg>'; }
+    return each([-650,0,650],function(s){ return '<g transform="translate('+s+' 92)">'+row+'</g>'; })+r(-640,197,1920,4,'#1F2A27" fill-opacity=".25'); }
+  function svg(box, body, fit){ return '<svg viewBox="'+box+'" preserveAspectRatio="'+(fit || 'xMidYMax slice')+'" aria-hidden="true" focusable="false">'+body+'</svg>'; }
+  /* Market street in front of the city skyline, as one picture (app) */
+  function scene(id){ return svg('-320 0 1280 200', r(-640,0,1920,200,pal(id)[0])+'<g class="sun">'+c(404,40,20,'#fff" fill-opacity=".55')+'</g>'+far()+'<g transform="translate(230 9) scale(1.5)">'+land(id)+'</g>'+bunting()+stalls(id)); }
 
-  window.ISLAS_ART = { card:card, scene:scene, food:food, foodOf:function(id){ return pal(id)[4]; }, sky:function(id){ return pal(id)[0]; }, ids:Object.keys(CITY) };
+  window.ISLAS_ART = { card:card, scene:scene, food:food, foodOf:function(id){ return pal(id)[4]; }, sky:function(id){ return pal(id)[0]; }, ids:Object.keys(CITY),
+    /* separate layers, so the website can move them on their own */
+    far:function(){ return svg('-320 60 1280 140', far()); }, bunting:function(){ return svg('-320 0 1280 60', bunting(), 'xMidYMin slice'); },
+    stalls:function(id){ return svg('-320 116 1280 84', stalls(id)); }, landmark:function(id){ return svg('0 0 120 100', land(id), 'xMidYMax meet'); } };
 })();

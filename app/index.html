@@ -221,6 +221,12 @@ nav.tabs [aria-current="page"] svg{background:#FFE3A8;border-radius:999px;width:
 .dnav>:nth-child(2) svg{background:#C74A2D}.dnav>:nth-child(3) svg{background:var(--ube)}.dnav>:nth-child(4) svg{background:#4C7A35}.dnav>:nth-child(5) svg{background:#22637A}
 .dnav .hl svg{background:var(--mango);color:var(--ink)}
 .dsec .tip:nth-of-type(odd){background:#FFF0CC}.dsec .tip:nth-of-type(even){background:#E3F1EE}
+/* Always one tap back to English */
+.en-btn{position:fixed;inset-inline-end:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 74px);z-index:15;display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 20px 0 15px;border:2px solid #fff;border-radius:999px;background:var(--ink);color:#fff;font:700 1rem var(--body);cursor:pointer;box-shadow:0 8px 24px rgba(10,40,38,.34)}
+.en-btn svg{width:22px;height:22px}
+body.at-home .en-btn{bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
+body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
+.bar{flex-wrap:nowrap}.bar h1{white-space:nowrap}.picks,.pick{min-width:0}.pick select{min-width:0;max-width:100%;text-overflow:ellipsis}
 /* Installed on iPhone, 100% stops short of the bottom edge and leaves a bare strip. 100vh reaches it. */
 @media (display-mode:standalone){html,body{height:100vh}.drawer,.scrim{bottom:auto;height:100vh}}
 </style>
@@ -333,6 +339,8 @@ nav.tabs [aria-current="page"] svg{background:#FFE3A8;border-radius:999px;width:
   <p class="fine" data-i="m_by">Islas Market, by Islas Tech.</p>
 </aside>
 
+<button type="button" class="en-btn" id="enBtn" lang="en" dir="ltr" aria-label="Switch to English" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z"/></svg>English</button>
+
 <nav class="tabs" aria-label="App">
   <button type="button" data-tab="markets" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i="t_markets">Markets</span></button>
   <button type="button" data-tab="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg><span data-i="t_tools">Tools</span></button>
@@ -342,7 +350,7 @@ nav.tabs [aria-current="page"] svg{background:#FFE3A8;border-radius:999px;width:
 
 <script src="/app/promos.js?v=1"></script>
 <script src="/app/profiles.js?v=3"></script>
-<script src="/app/art.js?v=1"></script>
+<script src="/app/art.js?v=2"></script>
 <script src="/app/events.js"></script>
 <script>
 (function(){
@@ -703,6 +711,7 @@ nav.tabs [aria-current="page"] svg{background:#FFE3A8;border-radius:999px;width:
   $('langSel').innerHTML = Object.keys(LANGS).map(function(k){ return '<option value="'+k+'">'+esc(LANGS[k].name)+(k==='en'?'':' (beta)')+'</option>'; }).join('');
   $('citySel').onchange = function(){ city = this.value; store('im_city', city); store('im_sugg_x', ''); renderAll(); show('markets'); };
   $('langSel').onchange = function(){ setLang(this.value, true); };
+  $('enBtn').onclick = function(){ setLang('en', true); };
   function setLang(l, manual){ lang = l; store('im_lang', l); if (manual) store('im_lang_set', '1'); applyLang(); renderAll(); }
 
   function applyLang(){
@@ -713,6 +722,7 @@ nav.tabs [aria-current="page"] svg{background:#FFE3A8;border-radius:999px;width:
     $('citySel').setAttribute('aria-label', t('city')); $('langSel').setAttribute('aria-label', t('lang'));
     $('backBtn').setAttribute('aria-label', t('back'));
     $('langSel').value = lang;
+    $('enBtn').hidden = lang === 'en'; document.body.classList.toggle('not-en', lang !== 'en');
     $('betaTip').hidden = lang === 'en';
     $('askIn').placeholder = t('h_ph'); $('askIn').setAttribute('aria-label', t('h_q'));
     $('askNear').setAttribute('aria-label', t('h_near')); $('askNear').title = t('h_near');
@@ -1378,6 +1388,9 @@ nav.tabs [aria-current="page"] svg{background:#FFE3A8;border-radius:999px;width:
     $('installBtn').hidden = false; $('installTip').hidden = false;
   });
   $('installBtn').onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; $('installTip').hidden = true; }); };
+
+  /* Inside the phone on the website: links to the site open in the full page, not inside the phone */
+  if (window.top !== window) document.addEventListener('click', function(e){ var a = e.target.closest('a[href^="/#"]'); if (a) a.target = '_top'; }, true);
 
   applyLang(); renderAll();
   if (qs.get('create') && /^(vendor|organizer|supplier)$/.test(qs.get('create'))) openCreate(qs.get('create'), qs.get('invite') || '');
