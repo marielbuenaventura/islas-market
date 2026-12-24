@@ -30,7 +30,7 @@ body{background:var(--sand);color:var(--ink);font-family:var(--body);font-size:1
 .bar .city{margin-inline-start:auto;font-size:.82rem;font-weight:600;border:1px solid rgba(251,246,238,.4);border-radius:999px;padding:5px 12px}
 .back{border:0;background:rgba(251,246,238,.12);color:var(--sand);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
 main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.wrap{max-width:640px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px;align-content:start}
+.wrap{max-width:640px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
 .banner{background:#FDF0D5;border:1px solid #F2D9A4;border-radius:14px;padding:12px 14px;font-size:.88rem;display:flex;gap:10px;align-items:flex-start}
 .banner b{display:block}
 .banner button{margin-inline-start:auto;border:0;background:transparent;font-size:1.2rem;line-height:1;cursor:pointer;color:var(--soft);min-width:32px;min-height:32px}
@@ -68,7 +68,7 @@ main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .sheet{position:fixed;inset:auto 0 0 0;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(10,40,38,.25);padding:20px max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px;z-index:20;max-width:640px;margin:0 auto}
 .sheet h3{margin:0;font-family:var(--display);font-size:1.3rem}
 .ghost{background:transparent;border:0;color:var(--soft);font:600 .95rem var(--body);min-height:44px;cursor:pointer}
-nav.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#fff;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:#fff;padding-bottom:env(safe-area-inset-bottom,0px)}
 nav.tabs button,nav.tabs a{border:0;background:transparent;display:grid;justify-items:center;gap:2px;padding:10px 0 8px;font:600 .72rem var(--body);color:var(--soft);cursor:pointer;min-height:58px;text-decoration:none}
 nav.tabs svg{width:24px;height:24px}
 nav.tabs [aria-current="page"]{color:var(--lagoon)}
@@ -127,7 +127,6 @@ nav.tabs [aria-current="page"]{color:var(--lagoon)}
 .bar .joinpill{display:none}
 body.at-home .bar .picks{display:none}
 body.at-home .bar .joinpill{display:block}
-body.at-home nav.tabs{display:none}
 .home{min-height:100%;display:flex;flex-direction:column;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(16px,env(safe-area-inset-left,0px))}
 .home-in{flex:1;display:flex;flex-direction:column;gap:14px;width:100%;max-width:560px;margin:0 auto;padding:20px 0 14px}
 @media (min-width:760px){.home-in{max-width:920px}.home-in .ask{width:100%;max-width:560px;margin:0 auto}}
@@ -191,15 +190,14 @@ main>.wrap{padding-top:34px}
 @media (min-width:640px){#cityScene{border-radius:0 0 22px 22px;margin-inline:0;height:230px}}
 @media (prefers-reduced-motion:no-preference){.scene .sun{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}}
 @keyframes rise{from{transform:translateY(46px)}}
-.cities{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:148px;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -16px;padding:2px 16px 10px;scroll-padding-inline:16px}
-.cities::-webkit-scrollbar{display:none}
-.citycard{scroll-snap-align:start;border:0;padding:0;background:#fff;border-radius:18px;overflow:hidden;text-align:start;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 2px 10px rgba(10,40,38,.10);display:grid;transition:transform .16s}
+.cities{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.citycard{border:0;padding:0;background:#fff;border-radius:18px;overflow:hidden;text-align:start;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 2px 10px rgba(10,40,38,.10);display:grid;transition:transform .16s}
 .citycard:active{transform:scale(.97)}
 .citycard svg{display:block;width:100%;aspect-ratio:160/104}
 .citycard b{display:block;padding:8px 12px 0;font-family:var(--display);font-weight:650;font-size:1.06rem;line-height:1.2}
 .citycard small{display:block;padding:0 12px 10px;color:var(--soft);font-size:.82rem;min-height:1.5em}
 .citycard:focus-visible{border-radius:18px}
-@media (min-width:760px){.cities{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));overflow:visible}}
+@media (min-width:760px){.cities{grid-template-columns:repeat(4,1fr)}}
 .costlink .food,.costlink .food svg{width:46px;height:46px;display:block}
 /* Each event is a little stall: the awning colour is the event type */
 .ev .d{position:relative;overflow:hidden;padding:20px 0 7px;background:#E3F1EE}
@@ -224,9 +222,84 @@ nav.tabs [aria-current="page"] svg{background:#FFE3A8;border-radius:999px;width:
 /* Always one tap back to English */
 .en-btn{position:fixed;inset-inline-end:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 74px);z-index:15;display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 20px 0 15px;border:2px solid #fff;border-radius:999px;background:var(--ink);color:#fff;font:700 1rem var(--body);cursor:pointer;box-shadow:0 8px 24px rgba(10,40,38,.34)}
 .en-btn svg{width:22px;height:22px}
-body.at-home .en-btn{bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
 body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
 .bar{flex-wrap:nowrap}.bar h1{white-space:nowrap}.picks,.pick{min-width:0}.pick select{min-width:0;max-width:100%;text-overflow:ellipsis}
+/* ---------- Easy mode: big pictures, few words, one clear thing to tap ---------- */
+.fun{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:560px;margin:0 auto}
+.big{display:flex;align-items:center;justify-content:center;gap:9px;min-height:60px;padding:8px 12px;border:0;border-radius:20px;font:700 1.02rem/1.2 var(--body);color:var(--ink);background:var(--mango);cursor:pointer;box-shadow:0 4px 0 #C77F0C;transition:transform .1s,box-shadow .1s}
+.big svg{width:28px;height:28px;flex:none}
+.big.teal{background:var(--lagoon);color:#fff;box-shadow:0 4px 0 var(--deep)}
+.big:active{transform:translateY(4px);box-shadow:none}
+.big:disabled{opacity:.75;cursor:default}
+.citycard b{font-size:1.18rem}
+.tech{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--mango);color:var(--ink);border-radius:20px;padding:12px 14px;text-decoration:none}
+.tech svg{width:58px;height:58px;display:block}
+.tech small{display:block;font-size:.88rem;font-weight:600}
+.tech b{display:block;font-family:var(--display);font-size:1.16rem;font-weight:650;line-height:1.2}
+.tech em{font-style:normal;font-weight:700;font-size:.82rem;background:var(--deep);color:var(--sand);border-radius:999px;padding:7px 11px;white-space:nowrap}
+.techbig{background:var(--mango);border-radius:22px;padding:18px;display:grid;gap:10px;text-align:center;justify-items:center}
+.techbig>svg{width:96px;height:96px}
+.techbig h2{font-family:var(--display);font-weight:650;font-size:1.5rem;line-height:1.2;margin:0}
+.techbig p{margin:0;font-size:.95rem}
+.techbig .cta{background:var(--deep);padding:0 16px;text-align:center}
+.pics{display:flex;justify-content:space-between;gap:6px}
+.pics .chip{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;min-height:0;padding:6px 0 2px;border:0;border-radius:16px;background:transparent;font:600 .78rem/1.2 var(--body);text-align:center;color:var(--ink);overflow-wrap:anywhere}
+.pics .chip::before{display:none!important}
+.pics .chip svg{box-sizing:border-box;width:min(56px,100%);height:auto;aspect-ratio:1;padding:10px;border-radius:50%;background:#FFE3A8;transition:transform .16s,box-shadow .16s}
+.pics .chip[data-f=weekend] svg{background:#FBD3C6}.pics .chip[data-f=market] svg{background:#CDE8E3}.pics .chip[data-f=festival] svg{background:#FBD9E3}.pics .chip[data-f=trade] svg{background:#E3D5F0}
+.pics .chip[aria-pressed="true"]{background:transparent;color:var(--deep);font-weight:700}
+.pics .chip[aria-pressed="true"] svg{box-shadow:0 0 0 3px var(--sand),0 0 0 6px var(--lagoon)}
+@media (max-width:350px){.pics .chip{font-size:.68rem}}
+[dir=rtl] .back svg{transform:scaleX(-1)}
+[dir=rtl] .info .m,[dir=rtl] .info .t{text-align:start}
+.evw{position:relative}
+.ev.tile{grid-template-columns:96px 1fr;gap:14px;padding:0;padding-inline-end:54px;min-height:118px;overflow:hidden;align-items:stretch;border-radius:20px;transition:transform .12s}
+.ev.tile:active{transform:scale(.98)}
+.pic{position:relative;display:grid;place-items:center;padding-top:16px;background:#CDE8E3}
+.pic::before{content:"";position:absolute;inset:0 0 auto;height:18px;background:var(--awn-teal) 50% 0/32px 18px repeat-x}
+.pic svg{width:66px;height:66px}
+[data-type=festival] .pic{background:#FBD3C6}[data-type=festival] .pic::before{background-image:var(--awn-coral)}
+[data-type=market][data-tint='1'] .pic{background:#FFE3A8}[data-type=market][data-tint='2'] .pic{background:#DCEBC9}
+[data-type=trade] .pic{background:#E3D5F0}[data-type=trade] .pic::before{background-image:var(--awn-ube)}
+.info{display:grid;gap:4px;align-content:center;padding:12px 0;min-width:0}
+.info .t{font-size:1.04rem;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.info .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-block;font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px;background:#FFE3A8;color:#5E3B00;margin-inline-end:4px}
+.pill::first-letter{text-transform:uppercase}
+.pill.live{background:#CFE8C0;color:#2C4D16}
+.heart{position:absolute;top:50%;inset-inline-end:4px;transform:translateY(-50%);width:48px;height:48px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.heart svg,.act svg.h{fill:none;stroke:var(--coral);stroke-width:2}
+.heart svg{width:28px;height:28px}
+[aria-pressed="true"]>svg.h,.act[aria-pressed="true"] svg.h{fill:var(--coral)}
+.facts{display:grid;gap:12px;margin:0}
+.facts>div{display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:center}
+.facts .i{grid-row:1/3;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--lagoon);color:#fff}
+.facts>div:nth-child(2) .i{background:#C74A2D}.facts>div:nth-child(3) .i{background:var(--ube)}.facts>div:nth-child(4) .i{background:#4C7A35}.facts>div:nth-child(n+5) .i{background:#22637A}
+.facts .i svg{width:24px;height:24px}
+.facts dt{font-size:.8rem;color:var(--soft);align-self:end;line-height:1.3}.facts dd{margin:0;font-weight:600;line-height:1.35;align-self:start}
+.acts{display:flex;justify-content:space-around;gap:6px}
+.act{flex:1 1 0;min-width:0;border:0;background:transparent;display:grid;justify-items:center;align-content:start;gap:6px;font:600 .84rem/1.2 var(--body);color:var(--ink);cursor:pointer;text-align:center;overflow-wrap:anywhere}
+.act svg{box-sizing:border-box;width:60px;height:60px;padding:16px;border-radius:50%;background:#FBD3C6;color:var(--ink)}
+.act:nth-child(2) svg{background:#CDE8E3}.act:nth-child(3) svg{background:#FFE3A8}
+.act:active svg{transform:scale(.92)}
+.none{display:grid;justify-items:center;gap:14px;text-align:center;padding:28px 8px}
+.none>svg{width:120px;height:120px}
+.none p{margin:0;font-size:1.1rem;font-weight:600;max-width:20em}
+nav.tabs button{position:relative;font-size:.76rem;min-width:0;overflow-wrap:anywhere;line-height:1.2}
+nav.tabs svg{width:26px;height:26px}
+nav.tabs [data-tab=home]{--c:#C74A2D}nav.tabs [data-tab=markets]{--c:var(--lagoon)}nav.tabs [data-tab=saved]{--c:#C23A5B}nav.tabs [data-tab=profile]{--c:#9A5B00}nav.tabs [data-tab=pass]{--c:var(--ube)}
+nav.tabs button svg{color:var(--c)}nav.tabs [aria-current="page"]{color:var(--ink)}
+nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
+.badge{position:absolute;top:5px;inset-inline-start:calc(50% + 9px);min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#C23A5B;color:#fff;font-size:.7rem;line-height:19px}
+.bit{position:fixed;z-index:50;width:10px;height:14px;border-radius:3px;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+.pop{animation:pop .42s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--n,0)*45ms)}
+.beat svg{animation:beat .45s cubic-bezier(.2,1.7,.4,1)}
+.wig svg{animation:wig .5s ease-in-out infinite}
+.pic svg{transform-origin:50% 90%}.ev.tile:hover .pic svg{animation:wig .5s ease-in-out}}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.94)}}
+@keyframes beat{40%{transform:scale(1.4)}}
+@keyframes wig{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
 /* Installed on iPhone, 100% stops short of the bottom edge and leaves a bare strip. 100vh reaches it. */
 @media (display-mode:standalone){html,body{height:100vh}.drawer,.scrim{bottom:auto;height:100vh}}
 </style>
@@ -249,17 +322,19 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
     <div class="home-in">
       <h2 data-i="h_q">Where are you heading?</h2>
       <p class="sub" data-i="h_s"></p>
+      <div class="fun">
+        <button type="button" class="big" id="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><g fill="#C74A2D"><circle cx="8" cy="8" r="1.8"/><circle cx="16" cy="8" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="8" cy="16" r="1.8"/><circle cx="16" cy="16" r="1.8"/></g></svg><span data-i="srp"></span></button>
+        <button type="button" class="big teal" id="askNear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7.5-6.6-7.5-12.3a7.5 7.5 0 0 1 15 0C19.500 15.400 12 22 12 22z" fill="#FFD27A"/><circle cx="12" cy="9.600" r="2.900" fill="#C74A2D"/></svg><span data-i="nearme"></span></button>
+      </div>
       <form class="ask" id="askForm" role="search" autocomplete="off">
         <div class="askbox">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
           <input id="askIn" type="text" enterkeyhint="go" autocapitalize="words" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="askList">
-          <button type="button" class="iconbtn" id="askNear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
           <button type="submit" class="gobtn" id="askGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
         <div class="matches" id="askList" role="listbox" hidden></div>
       </form>
       <div class="cities" id="cities" role="group" aria-label="City"></div>
-      <a class="costlink" id="sellLink" href="https://www.islastech.tech/app" target="_blank" rel="noopener"><span class="food" id="sellFood" aria-hidden="true"></span><span><span data-i="h_sell">Selling food?</span><b data-i="cost_t">Cost your menu free</b></span><i aria-hidden="true">→</i></a>
     </div>
     <p class="fine" data-i="note"></p>
   </section>
@@ -269,18 +344,15 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
     <div class="scene" id="cityScene" aria-hidden="true"></div>
     <div class="cityhead"><h2 class="title" id="cityName">Toronto</h2><span class="native" id="cityNative"></span></div>
     <div class="sugg" id="sugg" hidden><span id="suggText"></span><button type="button" class="chip" id="suggBtn"></button><button type="button" class="ghost" id="suggX" aria-label="Dismiss" style="min-height:32px">×</button></div>
-    <a class="costlink" id="costLink" href="https://www.islastech.tech/app" target="_blank" rel="noopener"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg></span><span><b data-i="cost_t">Cost your menu free</b><span data-i="cost_s">Know what every dish costs. Then find your next market below.</span></span><i aria-hidden="true">→</i></a>
-    <div class="chips" role="group" aria-label="Filter">
-      <button class="chip" type="button" data-f="all" aria-pressed="true" data-i="all">All</button>
-      <button class="chip" type="button" data-f="market" aria-pressed="false" data-i="market">Markets</button>
-      <button class="chip" type="button" data-f="festival" aria-pressed="false" data-i="festival">Festivals</button>
-      <button class="chip" type="button" data-f="trade" aria-pressed="false" data-i="trade">Trade shows</button>
-      <button class="chip" type="button" data-f="weekend" aria-pressed="false" data-i="weekend">This weekend</button>
-      <button class="chip" type="button" data-f="saved" aria-pressed="false" data-i="saved">Saved</button>
+    <div class="pics" role="group" aria-label="Filter">
+      <button class="chip" type="button" data-f="all" aria-pressed="true"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 17h28q-1 13-10 14h-8Q5 30 4 17z" fill="#D9573B"/><path d="M6 17q12-9 24 0z" fill="#F2A31B"/><path d="M20 15 30 3M24 16 33 6" stroke="#0A4F4C" stroke-width="2.400" stroke-linecap="round"/></svg><span data-i="all"></span></button>
+      <button class="chip" type="button" data-f="weekend" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="7" width="28" height="25" rx="5" fill="#fff"/><path d="M4 15v-3a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v3z" fill="#D9573B"/><path d="M11 3v7M25 3v7" stroke="#0A4F4C" stroke-width="3" stroke-linecap="round"/><path d="m18 17 2 4.200 4.600.500-3.400 3.100 1 4.500-4.200-2.300-4.200 2.300 1-4.500-3.400-3.100 4.600-.500z" fill="#F2A31B"/></svg><span data-i="weekend"></span></button>
+      <button class="chip" type="button" data-f="market" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 14h24v17H6z" fill="#fff"/><path d="M6 23h24v8H6z" fill="#F2A31B"/><path d="M5 5h26l3 9H2z" fill="#0F6E6A"/><path d="M12 5h6l0 9h-8zM24 5h4l3 9h-6z" fill="#fff"/><path d="M2 14a4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0z" fill="#0A4F4C"/></svg><span data-i="market"></span></button>
+      <button class="chip" type="button" data-f="festival" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 32 12 11l13 13z" fill="#F2A31B"/><path d="m9 19 8 8M6 26l4 4" stroke="#D9573B" stroke-width="2.600"/><g fill="none" stroke-width="2.600" stroke-linecap="round"><path d="M17 12q4-4 1-9" stroke="#7A4E9E"/><path d="M22 17q4-6 10-4" stroke="#0F6E6A"/><path d="M24 23q4-2 8 1" stroke="#D9573B"/></g><circle cx="26" cy="6" r="2.300" fill="#D9573B"/><circle cx="10" cy="5" r="2" fill="#0F6E6A"/></svg><span data-i="festival"></span></button>
+      <button class="chip" type="button" data-f="trade" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M13 11V8a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v3" fill="none" stroke="#0A4F4C" stroke-width="2.600"/><rect x="4" y="11" width="28" height="20" rx="4" fill="#7A4E9E"/><path d="M4 20h28" stroke="#fff" stroke-width="2"/><rect x="15" y="17" width="6" height="6" rx="1.500" fill="#F2A31B"/></svg><span data-i="trade"></span></button>
     </div>
-    <div class="tools-row"><button type="button" class="chip" id="nearBtn">📍 <span data-i="nearme">Near me</span></button></div>
     <div class="hero" id="evBanner" hidden></div>
-    <div id="evlist" style="display:grid;gap:10px"></div>
+    <div id="evlist" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"></div>
     <p class="fine" data-i="note"></p>
     <p class="fine" data-i="more"></p>
     <p class="fine" id="evUpdated"></p>
@@ -289,12 +361,8 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
   <!-- Detail -->
   <section class="wrap" id="v-detail" hidden></section>
 
-  <!-- Tools -->
-  <section class="wrap" id="v-tools" hidden>
-    <h2 class="title" data-i="tools_t">Free tools</h2>
-    <p style="margin:0" data-i="tools_s"></p>
-    <a class="tool" href="https://www.islastech.tech/app" target="_blank" rel="noopener"><b data-i="app_t"></b><span data-i="calc_d"></span><i data-i="app_open"></i></a>
-  </section>
+  <!-- Saved: every hearted event, all cities -->
+  <section class="wrap" id="v-saved" hidden></section>
 
   <!-- Pass: event check-in, wheel, passport, or general sign-up -->
   <section class="wrap" id="v-pass" hidden></section>
@@ -320,8 +388,8 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
     <button type="button" data-go="markets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="dMarkets"></span></button>
     <button type="button" data-go="pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/><path d="M12 9l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 11.3l2-.3z"/></svg><span id="dPass"></span></button>
     <button type="button" data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i="t_profile">Profiles</span></button>
-    <button type="button" data-go="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg><span data-i="tools_t">Free tools</span></button>
-    <a class="hl" href="https://www.islastech.tech/app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.4 4.5 3.2-2 3-4.5 3-4.5-1.3-4.5-3"/></svg><span data-i="cost_t">Cost your menu free</span></a>
+    <button type="button" data-go="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8c0 6.2-8.5 11.3-8.5 11.3z"/></svg><span data-i="saved"></span></button>
+    <a class="hl" href="https://www.islastech.tech/app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.4 4.5 3.2-2 3-4.5 3-4.5-1.3-4.5-3"/></svg><span data-i="tools_t"></span></a>
   </nav>
   <div class="dsec">
     <h3 data-i="m_tips">Helpful tips</h3>
@@ -330,8 +398,7 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
       <div><button type="button" id="installBtn" class="chip" hidden data-i="inst_btn">Install</button></div>
     </div>
     <div class="tip" data-i="tip_tap"></div>
-    <div class="tip" data-i="tip_near"></div>
-    <div class="tip" id="betaTip" hidden><b>β</b><span data-i="beta"></span></div>
+        <div class="tip" id="betaTip" hidden><b>β</b><span data-i="beta"></span></div>
   </div>
   <div class="dsec">
     <label class="dlang"><span data-i="lang">Language</span><select id="langSel" aria-label="Language"></select></label>
@@ -342,10 +409,11 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
 <button type="button" class="en-btn" id="enBtn" lang="en" dir="ltr" aria-label="Switch to English" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z"/></svg>English</button>
 
 <nav class="tabs" aria-label="App">
-  <button type="button" data-tab="markets" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i="t_markets">Markets</span></button>
-  <button type="button" data-tab="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg><span data-i="t_tools">Tools</span></button>
-  <button type="button" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i="t_profile">Profile</span></button>
-  <button type="button" data-tab="pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/><path d="M12 9l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 11.3l2-.3z"/></svg><span id="passTab" data-i="t_join">Join</span></button>
+  <button type="button" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 11 12 4l8.500 7M6 9.500V20h12V9.500M10 20v-5h4v5"/></svg><span data-i="home_t"></span></button>
+  <button type="button" data-tab="markets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16l1.500 5h-19zM4.500 12.500V20h15v-7.500M2.500 9a3.200 3.200 0 0 0 6.300 0 3.200 3.200 0 0 0 6.400 0 3.200 3.200 0 0 0 6.300 0"/></svg><span data-i="t_markets"></span></button>
+  <button type="button" data-tab="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8c0 6.2-8.5 11.3-8.5 11.3z"/></svg><span data-i="saved"></span><span class="badge" id="savedN" hidden></span></button>
+  <button type="button" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h16a8 8 0 0 1-5 7H9a8 8 0 0 1-5-7zM8 9q-1.500-2 0-4M12 9q-1.500-2 0-4M16 9q-1.500-2 0-4"/></svg><span data-i="sell_t"></span></button>
+  <button type="button" data-tab="pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/><path d="M12 9l1 2 2 .3-1.500 1.400.4 2.100-1.900-1-1.900 1 .4-2.100L9 11.300l2-.3z"/></svg><span id="passTab"></span></button>
 </nav>
 
 <script src="/app/promos.js?v=1"></script>
@@ -675,6 +743,23 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
   };
   Object.keys(TL).forEach(function(k){ T[k].join = T[k].f_go; T[k].j_sub = TL[k].j_sub; T[k].j_done = TL[k].j_done; });
 
+  /* ---------- Easy mode strings (non-English = beta) ---------- */
+  var TE = {
+    en:{"home_t": "Home", "sell_t": "Sell", "srp": "Surprise me!", "dir": "Take me there", "cal2": "Calendar", "share2": "Share", "save2": "Save", "free": "Free", "sv_none": "Tap a heart to keep the fun things here.", "h_s": "Tap a city to see the food and fun there."},
+    ar:{"home_t": "الرئيسية", "sell_t": "بيع", "srp": "فاجئني!", "dir": "خذني إلى هناك", "cal2": "التقويم", "share2": "مشاركة", "save2": "حفظ", "free": "مجاني", "sv_none": "اضغط على القلب لحفظ ما يعجبك هنا.", "h_s": "اضغط على مدينة لترى الطعام والمرح فيها."},
+    tl:{"home_t": "Home", "sell_t": "Magbenta", "srp": "Sorpresahin ako!", "dir": "Dalhin ako roon", "cal2": "Kalendaryo", "share2": "I-share", "save2": "I-save", "free": "Libre", "sv_none": "I-tap ang puso para itago rito ang mga gusto mo.", "h_s": "I-tap ang lungsod para makita ang pagkain at saya roon."},
+    hi:{"home_t": "होम", "sell_t": "बेचें", "srp": "मुझे चौंकाओ!", "dir": "वहाँ ले चलो", "cal2": "कैलेंडर", "share2": "शेयर", "save2": "सेव", "free": "मुफ़्त", "sv_none": "पसंद की चीज़ें यहाँ रखने के लिए दिल पर टैप करें।", "h_s": "किसी शहर पर टैप करें और वहाँ का खाना और मस्ती देखें।"},
+    ru:{"home_t": "Главная", "sell_t": "Продавать", "srp": "Удиви меня!", "dir": "Как добраться", "cal2": "Календарь", "share2": "Поделиться", "save2": "Сохранить", "free": "Бесплатно", "sv_none": "Нажмите на сердечко, чтобы сохранить событие здесь.", "h_s": "Нажмите на город и посмотрите, что там вкусного и весёлого."},
+    fr:{"home_t": "Accueil", "sell_t": "Vendre", "srp": "Surprends-moi !", "dir": "On y va", "cal2": "Calendrier", "share2": "Partager", "save2": "Garder", "free": "Gratuit", "sv_none": "Touchez un cœur pour garder vos idées ici.", "h_s": "Touchez une ville pour voir ses bons plats et ses fêtes."},
+    zh:{"home_t": "首页", "sell_t": "摆摊", "srp": "给我惊喜！", "dir": "带我去", "cal2": "日历", "share2": "分享", "save2": "收藏", "free": "免费", "sv_none": "点一下爱心，喜欢的活动就会存在这里。", "h_s": "点一个城市，看看那里的美食和乐趣。"},
+    es:{"home_t": "Inicio", "sell_t": "Vender", "srp": "¡Sorpréndeme!", "dir": "Llévame allí", "cal2": "Calendario", "share2": "Compartir", "save2": "Guardar", "free": "Gratis", "sv_none": "Toca un corazón para guardar aquí lo que te gusta.", "h_s": "Toca una ciudad para ver su comida y su diversión."},
+    de:{"home_t": "Start", "sell_t": "Verkaufen", "srp": "Überrasch mich!", "dir": "Bring mich hin", "cal2": "Kalender", "share2": "Teilen", "save2": "Merken", "free": "Gratis", "sv_none": "Tippe auf ein Herz, um Schönes hier zu sammeln.", "h_s": "Tippe auf eine Stadt und entdecke Essen und Spaß."},
+    it:{"home_t": "Home", "sell_t": "Vendi", "srp": "Sorprendimi!", "dir": "Portami lì", "cal2": "Calendario", "share2": "Condividi", "save2": "Salva", "free": "Gratis", "sv_none": "Tocca un cuore per tenere qui ciò che ti piace.", "h_s": "Tocca una città per scoprire cibo e divertimento."},
+    ja:{"home_t": "ホーム", "sell_t": "出店", "srp": "おまかせ！", "dir": "行き方", "cal2": "カレンダー", "share2": "共有", "save2": "保存", "free": "無料", "sv_none": "ハートをタップすると、ここに保存されます。", "h_s": "都市をタップして、おいしい楽しいを見つけよう。"},
+    ko:{"home_t": "홈", "sell_t": "판매", "srp": "깜짝 추천!", "dir": "길 찾기", "cal2": "캘린더", "share2": "공유", "save2": "저장", "free": "무료", "sv_none": "하트를 누르면 여기에 모아 둘 수 있어요.", "h_s": "도시를 눌러 맛있고 즐거운 곳을 찾아보세요."}
+  };
+  Object.keys(TE).forEach(function(k){ Object.keys(TE[k]).forEach(function(x){ T[k][x] = TE[k][x]; }); });
+
   /* ---------- Cities: big visitor cities, one per language ---------- */
   var CITIES = [
     { id:'toronto', lat:43.65, lon:-79.38, name:'Toronto', native:'', lang:'en' },
@@ -741,7 +826,6 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
     $('enBtn').hidden = lang === 'en'; document.body.classList.toggle('not-en', lang !== 'en');
     $('betaTip').hidden = lang === 'en';
     $('askIn').placeholder = t('h_ph'); $('askIn').setAttribute('aria-label', t('h_q'));
-    $('askNear').setAttribute('aria-label', t('h_near')); $('askNear').title = t('h_near');
     $('askGo').setAttribute('aria-label', t('h_go'));
     $('menuBtn').setAttribute('aria-label', t('m_menu')); $('drawerX').setAttribute('aria-label', t('m_close'));
     $('drawer').setAttribute('aria-label', t('m_menu'));
@@ -762,13 +846,12 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
   $('suggX').onclick = function(){ $('sugg').hidden = true; store('im_sugg_x', city); };
 
   /* ---------- List ---------- */
-  function visible(){
+  function visible(f){ f = f || filter;
     return EVENTS.filter(function(e){
       if (e.city !== city) return false;
       if (e.end && D(e.end) < today) return false;
-      if (filter === 'saved') return savedIds().indexOf(e.id) >= 0;
-      if (filter === 'weekend') return onWeekend(e);
-      if (filter !== 'all' && e.type !== filter) return false;
+      if (f === 'weekend') return onWeekend(e);
+      if (f !== 'all' && e.type !== f) return false;
       return true;
     }).sort(function(a, b){
       if (!!a.weekly !== !!b.weekly) return a.weekly ? -1 : 1;
@@ -780,27 +863,76 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
     if (D(e.start) <= today) return t('now');
     return fmt({ month:'long', year:'numeric' }).format(D(e.start));
   }
-  function box(e){
-    if (e.weekly){
-      var wd = fmt({ weekday:'short' });
-      var names = e.weekly.map(function(d){ return wd.format(new Date(2026, 10, 1 + d)); }); // Nov 1, 2026 is a Sunday
-      return '<b style="font-size:1rem">'+esc(names[0])+'</b><span>'+esc(names[1] || '')+'</span>';
-    }
-    var d = D(e.start);
-    return '<b>'+esc(fmt({ day:'numeric' }).format(d))+'</b><span>'+esc(fmt({ month:'short' }).format(d))+'</span>';
-  }
   function tagsOf(e){ return e.meet ? '<span class="tag meet">'+esc(t('meet'))+'</span>' : e.sample ? '<span class="tag sample">Sample</span>' : '<span class="tag pub">'+esc(t('pub'))+'</span>'; }
   function whenOf(e){ return e.weekly || (e.when && lang === 'en') ? (e.when || range(e)) : range(e); }
+  /* "On now", "Today", "In 3 days": the browser says it in every language */
+  function soonOf(e){
+    var d = e.start ? D(e.start) : today; if (d < today) d = new Date(today);
+    if (e.weekly) for (var i = 0; i < 7 && e.weekly.indexOf(d.getDay()) < 0; i++) d = addDays(d, 1);
+    else if (D(e.start) <= today) return { x:t('now'), live:true };
+    var n = Math.round((d - today) / 864e5);
+    if (n > 30) return null;
+    try { return { x:new Intl.RelativeTimeFormat(LANGS[lang].loc, { numeric:'auto' }).format(n, 'day'), live:n === 0 }; } catch(x){ return null; }
+  }
+  var FOODS = ['noodles','tart','coffee','pie','croissant','dimsum','samosa','halohalo','boba','satay','pretzel','cheese','paella','gelato','onigiri','bibimbap','bao','dates'];
+  function spot(e){ return EVENTS.filter(function(x){ return x.city === e.city; }).indexOf(e); }
+  function foodFor(e){
+    if (/coffee|cocoa/i.test(e.title + ' ' + e.about)) return 'coffee';
+    return FOODS[spot(e) * 5 % FOODS.length];
+  }
+  var HEART = '<svg class="h" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8c0 6.2-8.5 11.3-8.5 11.3z"/></svg>';
+  function tile(e, n){
+    var so = soonOf(e), on = savedIds().indexOf(e.id) >= 0;
+    return '<div class="evw pop" style="--n:'+Math.min(n, 8)+'"><button type="button" class="ev tile" data-type="'+esc(e.type)+'" data-tint="'+n % 3+'" data-id="'+e.id+'"><span class="pic">'+ART.food(foodFor(e))+'</span>'+
+      '<span class="info"><span>'+(so ? '<span class="pill'+(so.live ? ' live' : '')+'">'+esc(so.x)+'</span>' : '')+(/^free( entry)?$/i.test(e.entry || '') ? '<span class="pill">'+esc(t('free'))+'</span>' : '')+(e.meet || e.sample ? tagsOf(e) : '')+'</span>'+
+      '<span class="t" dir="auto">'+esc(e.title)+'</span><span class="m" dir="auto">'+esc(whenOf(e))+'</span><span class="m" dir="auto">'+esc(e.where)+'</span></span></button>'+
+      '<button type="button" class="heart" data-save="'+e.id+'" aria-pressed="'+on+'" aria-label="'+esc(t('save2')+': '+e.title)+'">'+HEART+'</button></div>';
+  }
+  function techCard(){ return '<a class="tech" href="https://www.islastech.tech/app" target="_blank" rel="noopener">'+ART.food('noodles')+'<span><small>'+esc(t('h_sell'))+'</small><b>'+esc(t('cost_t'))+'</b></span><em>Islas Tech ↗</em></a>'; }
   function renderList(){
-    var html = '', last = '';
-    visible().forEach(function(e){
+    var html = '', last = '', list = visible();
+    list.forEach(function(e, i){
+      if (i === 3) html += techCard();
       var g = groupOf(e);
       if (g !== last){ html += '<div class="month">'+esc(g)+'</div>'; last = g; }
-      html += '<button type="button" class="ev" data-type="'+esc(e.type)+'" data-id="'+e.id+'"><span class="d">'+box(e)+'</span>'+
-              '<span><span class="t" dir="auto">'+esc(e.title)+'</span><br><span class="m"><bdi>'+esc(whenOf(e))+'</bdi> · <bdi>'+esc(e.where)+'</bdi></span><br>'+tagsOf(e)+'</span></button>';
+      html += tile(e, i);
     });
-    $('evlist').innerHTML = html || '<p class="fine">'+esc(t('empty'))+'</p>';
+    if (!list.length) html = '<p class="fine">'+esc(t('empty'))+'</p>';
+    if (list.length < 4) html += techCard();
+    $('evlist').innerHTML = html;
+    /* No dead ends: a picture button only shows when it leads somewhere */
+    document.querySelectorAll('.chip[data-f]').forEach(function(c){ c.hidden = c.dataset.f !== 'all' && c.dataset.f !== filter && !visible(c.dataset.f).length; });
     $('evUpdated').textContent = EVDATA.updated ? t('updated').replace('{D}', fmt({ day:'numeric', month:'short', year:'numeric' }).format(D(EVDATA.updated))) : '';
+  }
+  function savedEvents(){ var s = savedIds(); return EVENTS.filter(function(e){ return s.indexOf(e.id) >= 0 && !(e.end && D(e.end) < today); }); }
+  function paintBadge(){ var n = savedEvents().length; $('savedN').textContent = n; $('savedN').hidden = !n; }
+  function renderSaved(){
+    var list = savedEvents().sort(function(a, b){ return a.city.localeCompare(b.city) || (a.start || '').localeCompare(b.start || ''); }), last = '', html = '<h2 class="title">'+esc(t('saved'))+'</h2>';
+    list.forEach(function(e, i){
+      if (e.city !== last){ html += '<div class="month">'+esc(CITIES.filter(function(c){ return c.id === e.city; })[0].name)+'</div>'; last = e.city; }
+      html += tile(e, i);
+    });
+    if (!list.length) html += '<div class="none">'+ART.food('gelato')+'<p>'+esc(t('sv_none'))+'</p><button type="button" class="big" id="svGo">'+esc(t('m_find'))+'</button></div>';
+    $('v-saved').innerHTML = html;
+    if (!list.length) $('svGo').onclick = function(){ show('home'); };
+  }
+  /* A little party. Skipped when the phone asks for less motion. */
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function confetti(x, y, n){
+    if (calm.matches || !document.body.animate) return;
+    var cols = ['#F2A31B','#D9573B','#0F6E6A','#7A4E9E','#8FD6CC','#C23A5B'];
+    for (var i = 0; i < n; i++) (function(i){
+      var b = document.createElement('i'), a = Math.random() * 6.28, r = 50 + Math.random() * (n > 30 ? 200 : 60);
+      b.className = 'bit'; b.style.cssText = 'left:'+x+'px;top:'+y+'px;background:'+cols[i % 6]; document.body.appendChild(b);
+      b.animate([{ transform:'none', opacity:1 }, { transform:'translate('+Math.cos(a)*r+'px,'+(Math.sin(a)*r - 50)+'px) rotate('+r*3+'deg)', opacity:1, offset:.6 }, { transform:'translate('+Math.cos(a)*r*1.1+'px,'+(Math.sin(a)*r + 110)+'px) rotate('+r*5+'deg)', opacity:0 }], { duration:900 + Math.random()*500, easing:'cubic-bezier(.15,.7,.4,1)' }).onfinish = function(){ b.remove(); };
+    })(i);
+  }
+  function heartTap(b){
+    var on = toggleSaved(b.dataset.save), r = b.getBoundingClientRect();
+    b.setAttribute('aria-pressed', on);
+    b.classList.remove('beat'); void b.offsetWidth; b.classList.add('beat');
+    if (on) confetti(r.left + r.width/2, r.top + r.height/2, 14);
+    return on;
   }
   function renderAll(){
     var c = CITIES.filter(function(x){ return x.id===city; })[0];
@@ -810,6 +942,8 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
     $('dMarkets').textContent = fill(t('m_markets'), { C:c.name });
     if (curView === 'pass') renderPass();
     if (curView === 'profile') renderProfileTab();
+    if (curView === 'saved') renderSaved();
+    paintBadge();
     var open = !$('v-detail').hidden && $('v-detail').dataset.id;
     if (open) openDetail(open, true);
   }
@@ -822,7 +956,7 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
   });
 
   /* ---------- Views ---------- */
-  var VIEWS = ['home','markets','detail','tools','profile','pass','vprof','create'];
+  var VIEWS = ['home','markets','detail','saved','profile','pass','vprof','create'];
   var curView = 'markets', prevView = 'markets', SUB = { detail:1, vprof:1, create:1 };
   function show(name){
     if (SUB[name] && !SUB[curView]) prevView = curView;
@@ -834,6 +968,8 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
     if (name === 'profile') renderProfileTab();
     if (name !== 'detail') $('v-detail').dataset.id = '';
     if (name === 'pass') renderPass();
+    if (name === 'saved') renderSaved();
+    if (name === 'markets') renderList(); // hearts may have changed
     $('main').scrollTop = 0;
     document.body.classList.toggle('at-home', name === 'home');
     if (name !== 'home') closeMatches();
@@ -887,12 +1023,25 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
     var last = store('im_city');
     var list = CITIES.filter(function(c){ return c.id === last; }).concat(CITIES.filter(function(c){ return c.id !== last; }));
     $('homeScene').innerHTML = $('cityScene').innerHTML = ART.scene(city);
-    $('sellFood').innerHTML = ART.food('noodles');
     $('cities').setAttribute('aria-label', t('m_find'));
-    $('cities').innerHTML = list.map(function(c){ var n = countIn(c.id);
-      return '<button type="button" class="citycard" data-c="'+c.id+'">'+ART.card(c.id)+'<b>'+esc(c.name)+'</b><small>'+(n ? esc(fill(t('h_n'), { N:n })) : '')+'</small></button>'; }).join('');
+    $('cities').innerHTML = list.map(function(c, i){ var n = countIn(c.id);
+      return (i === 4 ? techCard() : '') + '<button type="button" class="citycard pop" style="--n:'+Math.min(i, 8)+'" data-c="'+c.id+'">'+ART.card(c.id)+'<b>'+esc(c.name)+'</b><small>'+(n ? esc(fill(t('h_n'), { N:n })) : '')+'</small></button>'; }).join('');
   }
   $('cities').addEventListener('click', function(e){ var b = e.target.closest('button[data-c]'); if (b) goCity(b.dataset.c); });
+
+  /* Surprise me: flick through cities, then land on one */
+  $('surprise').onclick = function(){
+    var b = this, pool = CITIES.filter(function(c){ return c.id !== city && countIn(c.id); }), pick = pool[Math.floor(Math.random() * pool.length)], k = 0;
+    function land(){ goCity(pick.id); toast(pick.name + '!'); confetti(innerWidth/2, innerHeight/3, 60); }
+    if (calm.matches){ land(); return; }
+    b.disabled = true; b.classList.add('wig'); $('main').scrollTop = 0;
+    var tm = setInterval(function(){
+      if (curView !== 'home'){ stop(); return; }
+      if (++k > 7){ stop(); land(); return; }
+      $('homeScene').innerHTML = ART.scene(k === 7 ? pick.id : pool[Math.floor(Math.random() * pool.length)].id);
+    }, 190);
+    function stop(){ clearInterval(tm); b.disabled = false; b.classList.remove('wig'); }
+  };
 
   /* ---------- Side menu ---------- */
   var lastFocus = null;
@@ -902,44 +1051,51 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
   $('drawerX').onclick = closeDrawer;
   $('scrim').onclick = closeDrawer;
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeDrawer(); });
-  document.querySelectorAll('.dnav [data-go]').forEach(function(b){ b.addEventListener('click', function(){ lastFocus = null; show(b.dataset.go); if (b.dataset.go === 'home') setTimeout(function(){ $('askIn').focus(); }, 50); }); });
+  document.querySelectorAll('.dnav [data-go]').forEach(function(b){ b.addEventListener('click', function(){ lastFocus = null; show(b.dataset.go); }); });
   $('homeBtn').onclick = function(){ show('home'); };
   $('joinPill').onclick = function(){ show('pass'); };
   function host(u){ try { return new URL(u).hostname.replace(/^www\./, ''); } catch(e){ return u; } }
   function openDetail(id, keep){
     var e = EVENTS.filter(function(x){ return x.id===id; })[0]; if (!e) return;
-    var kv = [[t('when'), whenOf(e)], [t('where'), e.where]];
-    if (e.hours) kv.push([t('hours'), e.hours]);
-    if (e.entry) kv.push([t('entry'), e.entry]);
-    (e.extra || []).forEach(function(p){ kv.push(p); });
-    var v = $('v-detail');
+    function ic(p){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
+    var CAL = '<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/>', PIN = '<path d="M12 21s-6.500-6-6.500-11.200a6.500 6.500 0 0 1 13 0C18.500 15 12 21 12 21z"/><circle cx="12" cy="9.800" r="2.300"/>';
+    var kv = [[t('when'), whenOf(e), CAL], [t('where'), e.where, PIN]];
+    if (e.hours) kv.push([t('hours'), e.hours, '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>']);
+    if (e.entry) kv.push([t('entry'), e.entry, '<path d="M3.500 8a2 2 0 0 0 2-2h13a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2h-13a2 2 0 0 0-2-2zM14 6.500v11"/>']);
+    (e.extra || []).forEach(function(p){ kv.push([p[0], p[1], '<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8v.01"/>']); });
+    var v = $('v-detail'), so = soonOf(e), cn = CITIES.filter(function(c){ return c.id === e.city; })[0].name;
+    var map = /^(across\b|\d+\+? )/i.test(e.where) && /across|venues|sites/i.test(e.where) ? '' : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(e.where + ', ' + cn);
     v.dataset.id = id;
-    v.innerHTML = '<div class="scene" aria-hidden="true">'+ART.scene(e.city)+'</div><h2 class="title" dir="auto">'+esc(e.title)+'</h2><div>'+tagsOf(e)+(e.meet ? '' : '<span class="tag sample">'+esc(t('notpartner'))+'</span>')+'</div>'+
-      '<div class="card"><dl class="kv">'+kv.map(function(p){ return '<dt>'+esc(p[0])+'</dt><dd dir="auto">'+esc(p[1])+'</dd>'; }).join('')+'</dl></div>'+
+    v.innerHTML = '<div class="scene" aria-hidden="true">'+ART.scene(e.city)+'</div><h2 class="title" dir="auto">'+esc(e.title)+'</h2><div>'+(so ? '<span class="pill'+(so.live ? ' live' : '')+'">'+esc(so.x)+'</span>' : '')+tagsOf(e)+(e.meet ? '' : '<span class="tag sample">'+esc(t('notpartner'))+'</span>')+'</div>'+
+      '<div class="card"><dl class="facts">'+kv.map(function(p){ return '<div><span class="i">'+ic(p[2])+'</span><dt>'+esc(p[0])+'</dt><dd dir="auto">'+esc(p[1])+'</dd></div>'; }).join('')+'</dl></div>'+
+      (map ? '<a class="big teal" style="text-decoration:none" href="'+esc(map)+'" target="_blank" rel="noopener">'+ic(PIN)+esc(t('dir'))+' ↗</a>' : '')+
+      '<div class="acts"><button type="button" class="act" id="saveBtn" data-save="'+e.id+'">'+HEART+'<span></span></button>'+
+      '<button type="button" class="act" id="calBtn">'+ic(CAL)+esc(t('cal2'))+'</button>'+
+      '<button type="button" class="act" id="shareBtn">'+ic('<path d="M12 15V4M8 7.500 12 3.500l4 4M5 12v7h14v-7"/>')+'<span>'+esc(t('share2'))+'</span></button></div>'+
       '<p style="margin:0" dir="auto">'+esc(e.about)+'</p>'+
-      '<div class="btns"><button type="button" class="cta" id="saveBtn">'+esc(t('save'))+'</button>'+
-      '<button type="button" class="cta line" id="calBtn">'+esc(t('cal'))+'</button>'+
-      '<button type="button" class="cta alt" id="shareBtn">'+esc(t('share'))+'</button>'+
-      '<a class="cta line" href="'+esc(e.src)+'" target="_blank" rel="noopener">'+esc(t('source'))+' ↗</a></div>'+
-      '<p class="fine" style="margin:0">'+esc(host(e.src))+'</p>' + eventProfilesHTML(e.id);
+      '<a class="cta line" href="'+esc(e.src)+'" target="_blank" rel="noopener">'+esc(t('source'))+' ↗</a>'+
+      '<p class="fine" style="margin:0">'+esc(host(e.src))+'</p>' + eventProfilesHTML(e.id) + techCard();
     if (!keep) show('detail');
     v.querySelectorAll('[data-prof]').forEach(function(b){ b.onclick = function(){ openProfile(b.dataset.prof); }; });
     var sb = $('saveBtn');
-    function paintSave(){ sb.textContent = savedIds().indexOf(e.id) >= 0 ? t('saveOn') : t('save'); }
+    function paintSave(){ var on = savedIds().indexOf(e.id) >= 0; sb.setAttribute('aria-pressed', on); sb.querySelector('span').textContent = on ? t('saveOn') : t('save2'); }
     paintSave();
-    sb.onclick = function(){ toggleSaved(e.id); paintSave(); };
+    sb.onclick = function(){ heartTap(sb); paintSave(); };
     $('calBtn').onclick = function(){ downloadICS(e); };
     $('shareBtn').onclick = function(){
       var url = location.origin + '/app/?city=' + e.city + '&e=' + e.id + (lang !== 'en' ? '&lang=' + lang : '');
       var btn = this;
       if (navigator.share){ navigator.share({ title: e.title + ' · Islas Market', text: e.title + ', ' + e.where, url: url }).catch(function(){}); return; }
-      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ btn.textContent = t('copied'); }, function(){ prompt('', url); });
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ btn.querySelector('span').textContent = t('copied'); }, function(){ prompt('', url); });
     };
   }
   function openSheet(ti, txt){ $('sheetTitle').textContent = ti; $('sheetText').textContent = txt; $('sheet').hidden = false; }
   function closeSheet(){ $('sheet').hidden = true; }
   $('sheetClose').onclick = closeSheet;
-  $('evlist').addEventListener('click', function(ev){ var b = ev.target.closest('.ev'); if (b) openDetail(b.dataset.id); });
+  ['evlist','v-saved'].forEach(function(x){ $(x).addEventListener('click', function(ev){
+    var h = ev.target.closest('.heart'); if (h){ heartTap(h); return; }
+    var b = ev.target.closest('.ev.tile'); if (b) openDetail(b.dataset.id);
+  }); });
   document.querySelectorAll('nav.tabs button').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.tab); }); });
   $('backBtn').onclick = function(){ show(prevView); };
 
@@ -983,8 +1139,8 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
   function toggleSaved(id){
     var s = savedIds(), i = s.indexOf(id);
     if (i >= 0) s.splice(i, 1); else s.push(id);
-    setJSON('im_saved', s); toast(i >= 0 ? t('save') : t('saveOn'));
-    if (filter === 'saved') renderList();
+    setJSON('im_saved', s); if (i < 0) toast(t('saveOn'));
+    paintBadge(); return i < 0;
   }
   function ymd(d){ return d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0'); }
   function addDays(d, n){ var x = new Date(d); x.setDate(x.getDate() + n); return x; }
@@ -1033,22 +1189,6 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
     }, function(){ toast(t('nogeo')); }, { timeout:10000, maximumAge:600000 });
   }
   $('askNear').onclick = function(){ locate(function(best){ goCity(best.id); toast(best.name); }); };
-  $('nearBtn').onclick = function(){
-    if (!navigator.geolocation){ toast(t('nogeo')); return; }
-    toast(t('locating'));
-    navigator.geolocation.getCurrentPosition(function(pos){
-      var la = pos.coords.latitude, lo = pos.coords.longitude, best = null, bd = 1e9;
-      CITIES.forEach(function(c){
-        var dx = (c.lon - lo) * Math.cos((c.lat + la) * Math.PI / 360), dy = c.lat - la, dd = dx*dx + dy*dy;
-        if (dd < bd){ bd = dd; best = c; }
-      });
-      city = best.id; store('im_city', city);
-      filter = 'weekend';
-      document.querySelectorAll('.chip[data-f]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.f === 'weekend' ? 'true' : 'false'); });
-      renderAll(); toast(best.name);
-    }, function(){ toast(t('nogeo')); }, { timeout:10000, maximumAge:600000 });
-  };
-
   /* ---- Follow (saved on this phone until accounts open) ---- */
   function follows(){ return getJSON('im_follow', []); }
   function toggleFollow(id){
@@ -1242,6 +1382,7 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
       if (profKind === 'supplier' && supCat && p.category !== supCat) return false;
       return true;
     });
+    html += '<div class="techbig">'+ART.food('noodles')+'<h2>'+esc(t('cost_t'))+'</h2><p>'+esc(t('calc_d'))+'</p><a class="cta" href="https://www.islastech.tech/app" target="_blank" rel="noopener">'+esc(t('app_open'))+'</a></div>';
     if (mine.length) html += '<div class="month">'+esc(t('following'))+'</div>' + mine.map(profRow).join('');
     html += '<div class="month">On Islas Market · ' + esc(c.name) + '</div>';
     html += '<div class="chips" role="group" aria-label="Profile type">' + [['all','All'],['vendor','Vendors'],['organizer','Organizers'],['supplier','Suppliers']].map(function(k){
