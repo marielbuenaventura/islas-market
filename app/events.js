@@ -16,7 +16,8 @@ window.ISLAS_EVENTS = {
    "hours": "3pm till late Mon–Thu, noon till late Fri–Sun",
    "entry": "Free",
    "about": "Festive market on Fort Island with a giant tree, gifts, treats, rides and live music.",
-   "src": "https://whatson.ae/2026/11/5-of-the-best-christmas-markets-in-dubai-to-visit-in-2026/"
+   "src": "https://whatson.ae/2026/11/5-of-the-best-christmas-markets-in-dubai-to-visit-in-2026/",
+   "at": [25.13443, 55.18656]
   },
   {
    "id": "canteen",
@@ -80,7 +81,8 @@ window.ISLAS_EVENTS = {
    "hours": "Mon–Fri 10am–5pm, Sat 9am–5pm, Sun 10am–4pm. Dec 23 10am–6pm, Dec 24 8am–3pm, Dec 31 10am–3pm",
    "about": "London's famous food market, with extra festive days.",
    "src": "https://boroughmarket.org.uk/events/christmas-at-borough-market",
-   "entry": "Free"
+   "entry": "Free",
+   "at": [51.50558, -0.0902]
   },
   {
    "id": "southbank",
@@ -92,7 +94,8 @@ window.ISLAS_EVENTS = {
    "where": "Queen's Walk, South Bank",
    "when": "Nov 2, 2026 – early Jan 2027",
    "about": "Riverside chalets with street food, drinks and gifts.",
-   "src": "https://www.nye.london/en/london-christmas-markets.html"
+   "src": "https://www.nye.london/en/london-christmas-markets.html",
+   "at": [51.50578, -0.11679]
   },
   {
    "id": "kingscross",
@@ -103,7 +106,8 @@ window.ISLAS_EVENTS = {
    "title": "King's Cross Winter Market",
    "where": "Granary Square, King's Cross",
    "about": "Winter market with independent makers and food.",
-   "src": "https://www.londontravelgeek.co.uk/articles/christmas-markets-london/"
+   "src": "https://www.londontravelgeek.co.uk/articles/christmas-markets-london/",
+   "at": [51.53524, -0.1254]
   },
   {
    "id": "winterriver",
@@ -114,7 +118,8 @@ window.ISLAS_EVENTS = {
    "title": "Winter by the River",
    "where": "London Bridge City",
    "about": "Free winter festival by the Thames, with food and drink stalls.",
-   "src": "https://www.nye.london/en/london-christmas-markets.html"
+   "src": "https://www.nye.london/en/london-christmas-markets.html",
+   "at": [51.5059, -0.08379]
   },
   {
    "id": "tuileries",
@@ -126,7 +131,8 @@ window.ISLAS_EVENTS = {
    "where": "Jardin des Tuileries, 75001 Paris",
    "entry": "Free (rides, food and shopping paid)",
    "about": "Big gourmet Christmas fair in the Tuileries garden.",
-   "src": "https://www.sortiraparis.com/en/what-to-visit-in-paris/walks/articles/46357-tuileries-christmas-market-2026-dates-for-the-gourmet-fair"
+   "src": "https://www.sortiraparis.com/en/what-to-visit-in-paris/walks/articles/46357-tuileries-christmas-market-2026-dates-for-the-gourmet-fair",
+   "at": [48.86357, 2.32696]
   },
   {
    "id": "champs",
@@ -161,7 +167,8 @@ window.ISLAS_EVENTS = {
    "hours": "Mon–Fri 4pm–11:30pm, Sat–Sun 11am–11:30pm (later on holidays)",
    "entry": "Free",
    "about": "Christmas town and light show in the heart of Central.",
-   "src": "https://www.discoverhongkong.com/eng/events/hong-kong-winterfest/winter-wonderland-in-central.html"
+   "src": "https://www.discoverhongkong.com/eng/events/hong-kong-winterfest/winter-wonderland-in-central.html",
+   "at": [22.28178, 114.16012]
   },
   {
    "id": "centralmkt",
@@ -173,7 +180,8 @@ window.ISLAS_EVENTS = {
    "where": "Statue Square Gardens, Central",
    "hours": "Thu 4–8pm, Fri 4–9pm, Sat, Sun & holidays 12–10pm",
    "about": "Festive market inside Winter Wonderland in Central.",
-   "src": "https://www.discoverhongkong.com/eng/events/hong-kong-winterfest/winter-wonderland-in-central.html"
+   "src": "https://www.discoverhongkong.com/eng/events/hong-kong-winterfest/winter-wonderland-in-central.html",
+   "at": [22.28178, 114.16012]
   },
   {
    "id": "kalaghoda",
@@ -184,7 +192,8 @@ window.ISLAS_EVENTS = {
    "title": "Kala Ghoda Arts Festival 2027",
    "where": "Kala Ghoda, South Mumbai",
    "about": "Nine-day arts festival across Cross Maidan, Jehangir Art Gallery, CSMVS and Horniman Circle. Theme: MultipliCity.",
-   "src": "https://www.timeout.com/mumbai/news/kala-ghoda-arts-festivals-2027-dates-and-theme-are-out-what-to-know-072126"
+   "src": "https://www.timeout.com/mumbai/news/kala-ghoda-arts-festivals-2027-dates-and-theme-are-out-what-to-know-072126",
+   "at": [18.92846, 72.8326]
   },
   {
    "id": "journey",
@@ -211,7 +220,8 @@ window.ISLAS_EVENTS = {
    "when": "Every Saturday",
    "hours": "7am–2pm",
    "about": "Much-loved weekend food market with Filipino and global dishes.",
-   "src": "https://whatsonmnl.com/blog/weekend-markets-in-manila"
+   "src": "https://whatsonmnl.com/blog/weekend-markets-in-manila",
+   "at": [14.56008, 121.0231]
   },
   {
    "id": "legazpi",
@@ -240,7 +250,8 @@ window.ISLAS_EVENTS = {
    "when": "Sat & Sun, plus Fridays until Dec 27, 2026",
    "hours": "4pm–midnight",
    "about": "Night food market with dozens of stalls.",
-   "src": "https://whatsonmnl.com/blog/weekend-markets-in-manila"
+   "src": "https://whatsonmnl.com/blog/weekend-markets-in-manila",
+   "at": [14.5791, 121.05362]
   },
   {
    "id": "goodfood",
@@ -254,7 +265,8 @@ window.ISLAS_EVENTS = {
    "when": "Every Sunday",
    "hours": "10am–5pm",
    "about": "Sunday food market in the park.",
-   "src": "https://whatsonmnl.com/blog/weekend-markets-in-manila"
+   "src": "https://whatsonmnl.com/blog/weekend-markets-in-manila",
+   "at": [14.58791, 121.042]
   },
   {
    "id": "distillery",
@@ -267,7 +279,8 @@ window.ISLAS_EVENTS = {
    "entry": "Free before 4pm and Jan 1–3. Tickets from 4pm daily to Dec 31, from $16 plus tax and fees",
    "about": "Winter village with 40+ food and gift cabins.",
    "src": "https://www.thedistillerywintervillage.com",
-   "hours": "From 11am (shops 10am). To 9pm Sun–Thu, 10pm Fri–Sat. Closed Dec 25"
+   "hours": "From 11am (shops 10am). To 9pm Sun–Thu, 10pm Fri–Sat. Closed Dec 25",
+   "at": [43.65064, -79.35966]
   },
   {
    "id": "christmasland",
@@ -278,7 +291,8 @@ window.ISLAS_EVENTS = {
    "title": "Christmasland in New Taipei City",
    "where": "New Taipei City Hall, Banqiao",
    "about": "Big winter festival. Christmas markets with food and souvenirs run daily at New Taipei City Plaza and Banqiao Station Plaza, and on weekends at Fuzhong Plaza.",
-   "src": "https://focustaiwan.tw/culture/202611110010"
+   "src": "https://focustaiwan.tw/culture/202611110010",
+   "at": [25.0125, 121.46545]
   },
   {
    "id": "worldxmas",
@@ -291,7 +305,8 @@ window.ISLAS_EVENTS = {
    "entry": "Free",
    "about": "Festive market with food stalls, gifts and lights in the park.",
    "src": "https://thehoneycombers.com/singapore/christmas-markets-bazaars-pop-ups-shopping-singapore/",
-   "hours": "Mon–Thu 5–11pm, Fri–Sun 4–11pm, Dec 24 and 31 4pm–1am"
+   "hours": "Mon–Thu 5–11pm, Fri–Sun 4–11pm, Dec 24 and 31 4pm–1am",
+   "at": [1.29402, 103.84601]
   },
   {
    "id": "christkindl",
@@ -303,7 +318,8 @@ window.ISLAS_EVENTS = {
    "where": "Marienplatz and Rindermarkt",
    "hours": "Mon–Sat 10am–9pm, Sun 10am–8pm, Dec 24 10am–2pm (closed Nov 22)",
    "about": "Munich's main Christmas market in the old town, with a nativity market by St. Peter's.",
-   "src": "https://www.muenchen.de/en/events/munich-christkindlmarkt-info-about-christmas-market"
+   "src": "https://www.muenchen.de/en/events/munich-christkindlmarkt-info-about-christmas-market",
+   "at": [48.13714, 11.5754]
   },
   {
    "id": "polarzauber",
@@ -316,7 +332,8 @@ window.ISLAS_EVENTS = {
    "hours": "Market Sun–Wed 11am–9pm, Thu–Sat 11am–10pm (food until later)",
    "entry": "Free",
    "about": "Indoor Christmas market in the main hall of Zurich HB.",
-   "src": "https://www.myswitzerland.com/en/experiences/events/polarzauber/"
+   "src": "https://www.myswitzerland.com/en/experiences/events/polarzauber/",
+   "at": [47.3781, 8.53936]
   },
   {
    "id": "portvell",
@@ -328,7 +345,8 @@ window.ISLAS_EVENTS = {
    "where": "Moll de la Fusta, Port Vell",
    "hours": "Daily 11am–11pm",
    "about": "Waterfront Christmas market with food stalls and evening light shows.",
-   "src": "https://barcelonahacks.com/barcelona-christmas-markets/"
+   "src": "https://barcelonahacks.com/barcelona-christmas-markets/",
+   "at": [41.37812, 2.1808]
   },
   {
    "id": "reis",
@@ -353,7 +371,8 @@ window.ISLAS_EVENTS = {
    "entry": "Free",
    "about": "Christmas stalls around the cathedral, right in the centre.",
    "src": "https://tg24.sky.it/lifestyle/2026/11/06/mercatini-natale-milano-2026",
-   "hours": "9am to 9pm daily"
+   "hours": "9am to 9pm daily",
+   "at": [45.46391, 9.19064]
   },
   {
    "id": "villaggio",
@@ -366,7 +385,8 @@ window.ISLAS_EVENTS = {
    "entry": "Free (ice rink paid)",
    "about": "Christmas village in the park with stalls and an ice rink.",
    "src": "https://tg24.sky.it/lifestyle/2026/11/06/mercatini-natale-milano-2026",
-   "hours": "10am to 9pm daily"
+   "hours": "10am to 9pm daily",
+   "at": [45.47457, 9.20035]
   },
   {
    "id": "tcm-toyosu",
@@ -379,7 +399,8 @@ window.ISLAS_EVENTS = {
    "hours": "11:00–21:30 (last entry 20:30)",
    "entry": "¥1,000 weekdays, ¥1,500 weekends, ¥2,000 Dec 24–25",
    "about": "German-style Christmas market with food, mulled wine and gifts.",
-   "src": "https://tokyocheapo.com/events/tokyo-christmas-market/"
+   "src": "https://tokyocheapo.com/events/tokyo-christmas-market/",
+   "at": [35.64875, 139.79019]
   },
   {
    "id": "tcm-shiba",
@@ -392,7 +413,8 @@ window.ISLAS_EVENTS = {
    "hours": "11:00–22:00 (last entry 21:00)",
    "entry": "¥1,000 weekdays, ¥1,500 weekends, ¥2,000 Dec 24–25",
    "about": "Second site of the Tokyo Christmas Market, near Tokyo Tower.",
-   "src": "https://tokyocheapo.com/events/tokyo-christmas-market/"
+   "src": "https://tokyocheapo.com/events/tokyo-christmas-market/",
+   "at": [35.65395, 139.74753]
   },
   {
    "id": "roppongi",
@@ -404,7 +426,8 @@ window.ISLAS_EVENTS = {
    "where": "Oyane Plaza, Roppongi Hills",
    "hours": "11am–9pm",
    "about": "Christmas market with German food and gifts, under the Keyakizaka lights.",
-   "src": "https://www.haveagood-holiday.com/en/articles/roppongi-hills-christmas-2026"
+   "src": "https://www.haveagood-holiday.com/en/articles/roppongi-hills-christmas-2026",
+   "at": [35.6602, 139.72983]
   },
   {
    "id": "gwanghwamun",
@@ -417,7 +440,8 @@ window.ISLAS_EVENTS = {
    "hours": "Sun–Thu 5:30–10pm, Fri–Sat 5:30–10:30pm",
    "entry": "Free",
    "about": "Christmas market in the heart of Seoul, part of the Seoul Winter Festa.",
-   "src": "https://magister1318.blog/en/gwanghwamun-christmas-market-2026-seoul-winter-festival/"
+   "src": "https://magister1318.blog/en/gwanghwamun-christmas-market-2026-seoul-winter-festival/",
+   "at": [37.57278, 126.97686]
   },
   {
    "id": "lantern",
@@ -429,7 +453,8 @@ window.ISLAS_EVENTS = {
    "where": "Cheonggyecheon Stream",
    "hours": "Nightly 6–11pm",
    "about": "Lantern displays along the stream.",
-   "src": "https://magister1318.blog/en/gwanghwamun-christmas-market-2026-seoul-winter-festival/"
+   "src": "https://magister1318.blog/en/gwanghwamun-christmas-market-2026-seoul-winter-festival/",
+   "at": [37.56921, 126.97798]
   },
   {
    "id": "bundxmas",
@@ -442,7 +467,8 @@ window.ISLAS_EVENTS = {
    "hours": "Wed–Fri 3–10pm, Sat–Sun 12–10pm",
    "entry": "RMB 30 pre-sale, RMB 40 at the door",
    "about": "German-style Christmas market by the Bund.",
-   "src": "https://www.smartshanghai.com/event/christkindlmarkt-on-the-bund-2026-at-yifeng-galleria"
+   "src": "https://www.smartshanghai.com/event/christkindlmarkt-on-the-bund-2026-at-yifeng-galleria",
+   "at": [31.2421, 121.48367]
   },
   {
    "id": "dxbwinter",
@@ -455,7 +481,8 @@ window.ISLAS_EVENTS = {
    "hours": "Daily 2pm–midnight (licensed area to 1am Fri–Sat)",
    "entry": "Day admission from AED 35",
    "about": "Over 150 vendors, artisans and festive food stalls, plus a funfair and Santa's grotto.",
-   "src": "https://www.dxbwinterfestival.ae/"
+   "src": "https://www.dxbwinterfestival.ae/",
+   "at": [25.22187, 55.35259]
   },
   {
    "id": "winterdistrict",
@@ -468,7 +495,8 @@ window.ISLAS_EVENTS = {
    "hours": "12pm–12am",
    "entry": "Free",
    "about": "Outdoor Christmas market with festive stalls, seasonal food and kids' activities.",
-   "src": "https://whatson.ae/2026/11/best-festive-events-dubai-christmas-2026/"
+   "src": "https://whatson.ae/2026/11/best-festive-events-dubai-christmas-2026/",
+   "at": [25.21753, 55.2829]
   },
   {
    "id": "culinara",
@@ -504,7 +532,8 @@ window.ISLAS_EVENTS = {
    "hours": "4pm–10pm",
    "entry": "Free",
    "about": "Winter-themed community flea market. Second-hand finds and local sellers.",
-   "src": "https://dubai-fleamarket.com/events/"
+   "src": "https://dubai-fleamarket.com/events/",
+   "at": [25.14, 55.25139]
   },
   {
    "id": "dxbfarmers",
@@ -522,7 +551,8 @@ window.ISLAS_EVENTS = {
    "about": "Emirati farmers and local businesses selling home-grown produce, with family activities.",
    "src": "https://www.emirates247.com/uae-guide/dubai-farmers-souq-2026-27-free-weekend-market-local-produce-and-family-activities/8841",
    "hours": "4:30pm–10pm",
-   "entry": "Free"
+   "entry": "Free",
+   "at": [25.23959, 55.47292]
   },
   {
    "id": "freej-barsha",
@@ -534,7 +564,8 @@ window.ISLAS_EVENTS = {
    "where": "Al Barsha Pond Park",
    "hours": "Daily 4:30pm–10pm",
    "about": "Community market with homemade food, crafts and small local brands.",
-   "src": "https://www.khaleejtimes.com/uae/registration-now-open-souk-al-freej-community-market-2026"
+   "src": "https://www.khaleejtimes.com/uae/registration-now-open-souk-al-freej-community-market-2026",
+   "at": [25.10125, 55.20282]
   },
   {
    "id": "freej-warqa",
@@ -559,7 +590,8 @@ window.ISLAS_EVENTS = {
    "about": "Holiday shopping from independent retailers, with lights, music and drinks.",
    "src": "https://stacktmarket.com/holiday-hills/",
    "hours": "Tue–Fri 4–11pm, Sat–Sun noon–11pm. Dec 24 noon–4pm, Dec 31 noon–6pm. Closed Mondays, Dec 25 and Jan 1",
-   "entry": "Free"
+   "entry": "Free",
+   "at": [43.64094, -79.40197]
   },
   {
    "id": "ritzmkt",
@@ -570,7 +602,8 @@ window.ISLAS_EVENTS = {
    "title": "Ritz-Carlton Holiday Market",
    "where": "The Ritz-Carlton, Entertainment District",
    "about": "European-style festive market with makers, seasonal sweets and firepits.",
-   "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto"
+   "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto",
+   "at": [43.64534, -79.38708]
   },
   {
    "id": "christmaslah",
@@ -582,7 +615,8 @@ window.ISLAS_EVENTS = {
    "where": "SINI, Level 2, Sungei Wang Plaza, Bukit Bintang",
    "hours": "10am–8pm",
    "about": "Christmas market with local crafts, food, drinks and live shows.",
-   "src": "https://www.rallytakesthetrain.com/christmas-events/kuala-lumpur-my"
+   "src": "https://www.rallytakesthetrain.com/christmas-events/kuala-lumpur-my",
+   "at": [3.14464, 101.71097]
   },
   {
    "id": "paulaner",
@@ -607,7 +641,8 @@ window.ISLAS_EVENTS = {
    "where": "Supertree Grove and The Meadow, Gardens by the Bay",
    "entry": "From S$9 adults, S$7 children",
    "about": "Festive fair with gift stalls and food vendors under the Supertrees.",
-   "src": "https://www.herworld.com/life/christmas-markets-singapore-shopping-gift-decoration-festive-treat"
+   "src": "https://www.herworld.com/life/christmas-markets-singapore-shopping-gift-decoration-festive-treat",
+   "at": [1.282, 103.86394]
   },
   {
    "id": "harbourxmas",
@@ -620,7 +655,8 @@ window.ISLAS_EVENTS = {
    "hours": "Noon–9pm daily",
    "entry": "Free",
    "about": "300+ rotating vendors: vintage, vinyl, antiques and makers by the harbour.",
-   "src": "https://thebeat.asia/hong-kong/the-list/events/harbour-christmas-market"
+   "src": "https://thebeat.asia/hong-kong/the-list/events/harbour-christmas-market",
+   "at": [22.2855, 114.1621]
   },
   {
    "id": "stanleyxmas",
@@ -633,7 +669,8 @@ window.ISLAS_EVENTS = {
    "where": "Stanley Plaza and Murray House",
    "entry": "Free",
    "about": "100+ stalls with food, craft beer, wine, ornaments and live music by the sea.",
-   "src": "https://thebeat.asia/hong-kong/the-list/events/stanley-christmas-market-2026"
+   "src": "https://thebeat.asia/hong-kong/the-list/events/stanley-christmas-market-2026",
+   "at": [22.21793, 114.20974]
   },
   {
    "id": "westkxmas",
@@ -657,7 +694,8 @@ window.ISLAS_EVENTS = {
    "start": "2026-12-11",
    "end": "2026-12-31",
    "hours": "4pm to 10pm",
-   "entry": "From AED 60"
+   "entry": "From AED 60",
+   "at": [24.96086, 55.15073]
   },
   {
    "id": "arte",
@@ -669,7 +707,8 @@ window.ISLAS_EVENTS = {
    "where": "Times Square Center, Al Quoz",
    "when": "Jan 9, 23 and 30, 2027",
    "about": "Weekend artisan market. Local makers, crafts and small food brands. Check hours with ARTE.",
-   "src": "https://arte.ae/market-dates/"
+   "src": "https://arte.ae/market-dates/",
+   "at": [25.13954, 55.22004]
   },
   {
    "id": "redsquarefair",
@@ -681,7 +720,8 @@ window.ISLAS_EVENTS = {
    "src": "https://msk1.ru/text/entertainment/2026/11/28/76797812/",
    "start": "2026-11-28",
    "end": "2027-02-28",
-   "hours": "Mon–Thu 11am to 10pm, weekends and holidays 10am to 11pm"
+   "hours": "Mon–Thu 11am to 10pm, weekends and holidays 10am to 11pm",
+   "at": [55.75359, 37.6215]
   },
   {
    "id": "wintermoscow",
@@ -705,7 +745,8 @@ window.ISLAS_EVENTS = {
    "start": "2026-11-19",
    "end": "2027-01-03",
    "hours": "11:30am to 10pm",
-   "entry": "Free (Fast Pass ₩15,000)"
+   "entry": "Free (Fast Pass ₩15,000)",
+   "at": [37.51255, 127.10268]
   },
   {
    "id": "gvfestive",
@@ -716,7 +757,8 @@ window.ISLAS_EVENTS = {
    "title": "Global Village Festive Market",
    "where": "Global Village",
    "about": "New festive market with seasonal goods from local vendors, plus shopping and dining carts.",
-   "src": "https://www.khaleejtimes.com/uae/dubai-global-village-fireworks-drone-show-festive-market-december"
+   "src": "https://www.khaleejtimes.com/uae/dubai-global-village-fireworks-drone-show-festive-market-december",
+   "at": [25.06815, 55.30731]
   },
   {
    "id": "tasteofdubai",
@@ -747,7 +789,8 @@ window.ISLAS_EVENTS = {
    "hours": "2pm–10pm",
    "entry": "From ₹499",
    "about": "Weekend Christmas festival at Jio World Drive, with festive food treats included.",
-   "src": "https://www.timeout.com/mumbai/news/the-best-christmas-events-and-markets-to-visit-in-mumbai-in-2026-120726"
+   "src": "https://www.timeout.com/mumbai/news/the-best-christmas-events-and-markets-to-visit-in-mumbai-in-2026-120726",
+   "at": [19.05354, 72.85084]
   },
   {
    "id": "hibiyaxmas",
@@ -761,7 +804,8 @@ window.ISLAS_EVENTS = {
    "hours": "12pm–7pm",
    "entry": "Free",
    "about": "A 66-creator handmade market, plus a plant-based Christmas donut shop.",
-   "src": "https://www.haveagood-holiday.com/en/articles/tokyo-midtown-hibiya-christmas-2026"
+   "src": "https://www.haveagood-holiday.com/en/articles/tokyo-midtown-hibiya-christmas-2026",
+   "at": [35.67347, 139.75925]
   },
   {
    "id": "kerryxmas",
@@ -772,7 +816,8 @@ window.ISLAS_EVENTS = {
    "title": "Jing An Kerry Centre Christmas Market",
    "where": "South Plaza, Jing An Kerry Centre, 1515 Nanjing Xi Lu",
    "about": "Circus-themed market with stalls round a giant tree. Parades and shows on weekends.",
-   "src": "https://www.smartshanghai.com/event/jing-an-kerry-centre-christmas-market"
+   "src": "https://www.smartshanghai.com/event/jing-an-kerry-centre-christmas-market",
+   "at": [31.22587, 121.44459]
   },
   {
    "id": "bfcxmas",
@@ -788,7 +833,8 @@ window.ISLAS_EVENTS = {
    "title": "BFC Christmas Market",
    "where": "Bund Finance Center (BFC), South Bund",
    "about": "Weekend Christmas market on the South Bund. Decorations stay into January.",
-   "src": "https://www.smartshanghai.com/articles/activities/shanghai-christmas-markets-2026"
+   "src": "https://www.smartshanghai.com/articles/activities/shanghai-christmas-markets-2026",
+   "at": [31.22861, 121.49341]
   },
   {
    "id": "panlongxmas",
@@ -806,7 +852,8 @@ window.ISLAS_EVENTS = {
    "hours": "11am–9pm",
    "entry": "Free (some activities paid)",
    "about": "Canal-side market with a floating tree, night boat parades and an ice rink nearby.",
-   "src": "https://www.smartshanghai.com/event/panlong-tiandi-christmas-market"
+   "src": "https://www.smartshanghai.com/event/panlong-tiandi-christmas-market",
+   "at": [31.191, 121.27156]
   },
   {
    "id": "xintiandixmas",
@@ -818,7 +865,8 @@ window.ISLAS_EVENTS = {
    "where": "Xintiandi, Lane 181 Taicang Lu",
    "entry": "Free",
    "about": "British-themed market: indie brands, tableware, craft beer, hot drinks and puddings.",
-   "src": "https://www.smartshanghai.com/event/xintiandi-christmas-market"
+   "src": "https://www.smartshanghai.com/event/xintiandi-christmas-market",
+   "at": [31.22193, 121.47044]
   },
   {
    "id": "huashanxmas",
@@ -831,7 +879,8 @@ window.ISLAS_EVENTS = {
    "about": "Four days of original design, handmade crafts and lifestyle brands in the Christmas Village.",
    "src": "https://supertaste.tvbs.com.tw/travel/362970",
    "hours": "11am–7pm",
-   "entry": "Free"
+   "entry": "Free",
+   "at": [25.04461, 121.52918]
   },
   {
    "id": "jiangren",
@@ -843,7 +892,8 @@ window.ISLAS_EVENTS = {
    "end": "2027-01-03",
    "hours": "4pm to midnight daily",
    "about": "Over 100 stalls of handcrafted gifts. Christmas edition Dec 24–27, New Year series to Jan 3.",
-   "src": "https://www.businesstoday.com.my/2026/12/10/christmas-at-ombak-klcc-brings-a-rooftop-bazaar-a-new-year-countdown-and-school-holiday-adventures/"
+   "src": "https://www.businesstoday.com.my/2026/12/10/christmas-at-ombak-klcc-brings-a-rooftop-bazaar-a-new-year-countdown-and-school-holiday-adventures/",
+   "at": [3.15635, 101.71779]
   },
   {
    "id": "garabombo",
@@ -854,7 +904,8 @@ window.ISLAS_EVENTS = {
    "start": "2026-10-31",
    "end": "2027-01-10",
    "about": "Long-running holiday market stalls near Pagano metro. Check hours before you go.",
-   "src": "https://tg24.sky.it/lifestyle/2026/11/06/mercatini-natale-milano-2026"
+   "src": "https://tg24.sky.it/lifestyle/2026/11/06/mercatini-natale-milano-2026",
+   "at": [45.46894, 9.16209]
   },
   {
    "id": "tsm-newyear",
@@ -867,7 +918,8 @@ window.ISLAS_EVENTS = {
    "hours": "11am–4pm",
    "entry": "Free",
    "about": "A New Year makers market in Parkdale. Local makers and small brands, one Sunday.",
-   "src": "https://www.todocanada.ca/city/toronto/event/season-opener-new-year-makers-market/"
+   "src": "https://www.todocanada.ca/city/toronto/event/season-opener-new-year-makers-market/",
+   "at": [43.63899, -79.444]
   },
   {
    "id": "handmadetales",
@@ -880,7 +932,8 @@ window.ISLAS_EVENTS = {
    "hours": "11am–4pm",
    "entry": "Free",
    "about": "A winter handmade market in Parkdale. Free entry, RSVP on Eventbrite.",
-   "src": "https://www.todocanada.ca/city/toronto/event/handmade-tales-winter-edition/"
+   "src": "https://www.todocanada.ca/city/toronto/event/handmade-tales-winter-edition/",
+   "at": [43.63899, -79.444]
   },
   {
    "id": "salttbazaar",
@@ -904,7 +957,8 @@ window.ISLAS_EVENTS = {
    "title": "Notre-Dame Christmas Market",
    "where": "Square René Viviani, 75005 Paris",
    "about": "Small market by Notre-Dame. French crafts and regional food.",
-   "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/34166-the-most-beautiful-christmas-markets-to-discover-in-paris-and-the-ile-de-france-region"
+   "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/34166-the-most-beautiful-christmas-markets-to-discover-in-paris-and-the-ile-de-france-region",
+   "at": [48.85212, 2.34754]
   },
   {
    "id": "stgermainxmas",
@@ -915,7 +969,8 @@ window.ISLAS_EVENTS = {
    "title": "Saint-Germain-des-Prés Christmas Market",
    "where": "Boulevard Saint-Germain, 75006 Paris",
    "about": "Decorated chalets on the boulevard. Gifts, crafts and seasonal treats.",
-   "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/34166-the-most-beautiful-christmas-markets-to-discover-in-paris-and-the-ile-de-france-region"
+   "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/34166-the-most-beautiful-christmas-markets-to-discover-in-paris-and-the-ile-de-france-region",
+   "at": [48.85414, 2.33349]
   },
   {
    "id": "trocaderovillage",
@@ -926,7 +981,8 @@ window.ISLAS_EVENTS = {
    "title": "Trocadéro Winter Village",
    "where": "Trocadéro Gardens, 75016 Paris",
    "about": "Winter village facing the Eiffel Tower. Ice rink and food stalls.",
-   "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/34166-the-most-beautiful-christmas-markets-to-discover-in-paris-and-the-ile-de-france-region"
+   "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/34166-the-most-beautiful-christmas-markets-to-discover-in-paris-and-the-ile-de-france-region",
+   "at": [48.86135, 2.28936]
   },
   {
    "id": "gongguanxmas",
@@ -939,7 +995,8 @@ window.ISLAS_EVENTS = {
    "hours": "Market 2pm–7pm",
    "entry": "Free",
    "about": "Christmas Day market with stage shows from 4pm. Free to walk in.",
-   "src": "https://news.tvbs.com.tw/life/4065114"
+   "src": "https://news.tvbs.com.tw/life/4065114",
+   "at": [25.01338, 121.53036]
   },
   {
    "id": "artmas",
@@ -951,7 +1008,8 @@ window.ISLAS_EVENTS = {
    "where": "Main Atrium side walkway, ground floor, LaLaport BBCC",
    "entry": "Free (weekend workshops paid)",
    "about": "Art and gift market by A4 Art Gallery. Local artists, prints and handmade gifts.",
-   "src": "https://www.thestar.com.my/lifestyle/culture/2026/12/11/five-christmas-gift-stops-for-the-artful-shopper-in-the-klang-valley"
+   "src": "https://www.thestar.com.my/lifestyle/culture/2026/12/11/five-christmas-gift-stops-for-the-artful-shopper-in-the-klang-valley",
+   "at": [3.14062, 101.70818]
   },
   {
    "id": "flea-dip",
@@ -977,7 +1035,8 @@ window.ISLAS_EVENTS = {
    "hours": "4pm–10pm",
    "entry": "Park entry AED 5",
    "about": "First flea market of 2027, in Zabeel Park. Second-hand finds and local sellers.",
-   "src": "https://dubai-fleamarket.com/"
+   "src": "https://dubai-fleamarket.com/",
+   "at": [25.2353, 55.29793]
   },
   {
    "id": "evergreensat",
@@ -993,7 +1052,8 @@ window.ISLAS_EVENTS = {
    "when": "Every Saturday, indoors until the end of April",
    "hours": "9am–1pm",
    "about": "Year-round farmers market. Indoors for winter with local farmers and food makers.",
-   "src": "https://www.evergreen.ca/evergreen-brick-work/activities/saturday-farmers-market/"
+   "src": "https://www.evergreen.ca/evergreen-brick-work/activities/saturday-farmers-market/",
+   "at": [43.68378, -79.36563]
   },
   {
    "id": "jamaicajan",
@@ -1006,7 +1066,8 @@ window.ISLAS_EVENTS = {
    "hours": "11am–8pm",
    "entry": "Free",
    "about": "A Jamaican day at STACKT with a food demo, drumming, storytelling and dance.",
-   "src": "https://www.eventbrite.ca/e/jamaica-in-january-2027-tickets-2004862956071"
+   "src": "https://www.eventbrite.ca/e/jamaica-in-january-2027-tickets-2004862956071",
+   "at": [43.64094, -79.40197]
   },
   {
    "id": "hattafest",
@@ -1041,7 +1102,8 @@ window.ISLAS_EVENTS = {
    "hours": "11am–5pm",
    "entry": "Free",
    "about": "35+ indie authors and publishers, plus zine makers and other artisans.",
-   "src": "https://www.todocanada.ca/city/toronto/event/winter-bookish-market/"
+   "src": "https://www.todocanada.ca/city/toronto/event/winter-bookish-market/",
+   "at": [43.64145, -79.43188]
   },
   {
    "id": "heartstrings",
@@ -1054,7 +1116,8 @@ window.ISLAS_EVENTS = {
    "hours": "11am–4pm",
    "entry": "Free (RSVP on Eventbrite)",
    "about": "Handmade jewellery, chocolate, flowers and candles from local makers, plus food vendors.",
-   "src": "https://www.todocanada.ca/city/toronto/event/heart-strings-valentines-market/"
+   "src": "https://www.todocanada.ca/city/toronto/event/heart-strings-valentines-market/",
+   "at": [43.63899, -79.444]
   },
   {
    "id": "cocoacrafts",
@@ -1067,7 +1130,8 @@ window.ISLAS_EVENTS = {
    "hours": "11am–4pm",
    "entry": "Free (RSVP on Eventbrite)",
    "about": "Local makers, vintage dealers and food vendors, with warm drinks while you browse.",
-   "src": "https://www.todocanada.ca/city/toronto/event/coffee-cocoa-and-crafts/"
+   "src": "https://www.todocanada.ca/city/toronto/event/coffee-cocoa-and-crafts/",
+   "at": [43.63899, -79.444]
   },
   {
    "id": "rcshow",
@@ -1090,7 +1154,8 @@ window.ISLAS_EVENTS = {
    "where": "Capitol Singapore",
    "hours": "12pm–9pm",
    "about": "Christmas week market of local crafters, in the heart of the city.",
-   "src": "https://crafterssingapore.com/events/"
+   "src": "https://crafterssingapore.com/events/",
+   "at": [1.29302, 103.85098]
   },
   {
    "id": "nyfestkl",
@@ -1103,7 +1168,8 @@ window.ISLAS_EVENTS = {
    "hours": "10am–midnight, to 1am on Dec 31 and 10pm on Jan 3",
    "entry": "Free",
    "about": "Five days in the square, with a cultural and food bazaar.",
-   "src": "https://www.businesstoday.com.my/2026/12/17/celebrate-the-new-year-with-a-bang-at-dataran-merdeka/"
+   "src": "https://www.businesstoday.com.my/2026/12/17/celebrate-the-new-year-with-a-bang-at-dataran-merdeka/",
+   "at": [3.14877, 101.69364]
   },
   {
    "id": "boroichi",
@@ -1127,7 +1193,8 @@ window.ISLAS_EVENTS = {
    "hours": "Fri–Sat 10am–7pm, Sun 10am–6pm",
    "entry": "Free",
    "about": "Sake tasting stalls, fresh seafood and hotpot in the park.",
-   "src": "https://tokyocheapo.com/events/winter-and-sake-festival/"
+   "src": "https://tokyocheapo.com/events/winter-and-sake-festival/",
+   "at": [35.67141, 139.69517]
   },
   {
    "id": "slowfoodzrh",
@@ -1138,7 +1205,8 @@ window.ISLAS_EVENTS = {
    "title": "Slow Food Market Zurich 2027",
    "where": "StageOne, Zurich Oerlikon",
    "about": "Three days of small food producers and good, sustainable food.",
-   "src": "https://swissdesi.ch/slow-food-markt-zurich-2027/"
+   "src": "https://swissdesi.ch/slow-food-markt-zurich-2027/",
+   "at": [47.41134, 8.53925]
   },
   {
    "id": "ihm",
@@ -1150,7 +1218,8 @@ window.ISLAS_EVENTS = {
    "where": "Messe München",
    "hours": "9:30am–6pm",
    "about": "Big crafts fair with a food area: start-ups, food trucks, drinks and live cooking.",
-   "src": "https://www.ihm.de/en/exhibitors/exhibition-areas/food-drink-culinary-delights"
+   "src": "https://www.ihm.de/en/exhibitors/exhibition-areas/food-drink-culinary-delights",
+   "at": [48.13642, 11.69762]
   },
   {
    "id": "auerdult",
@@ -1161,7 +1230,8 @@ window.ISLAS_EVENTS = {
    "title": "Auer Dult: Maidult",
    "where": "Mariahilfplatz",
    "about": "Traditional Munich fair on the square, held three times a year. This is the spring one.",
-   "src": "https://www.muenchen.de/veranstaltungen/top-events-highlights-2027-muenchen"
+   "src": "https://www.muenchen.de/veranstaltungen/top-events-highlights-2027-muenchen",
+   "at": [48.12635, 11.58412]
   },
   {
    "id": "eustorgio",
@@ -1173,7 +1243,8 @@ window.ISLAS_EVENTS = {
    "where": "Piazza Sant’Eustorgio",
    "when": "Jan 2, 9, 16 and 23, 2027",
    "about": "Saturday market for handmade art, crafts and vintage. Check hours before you go.",
-   "src": "https://www.cosedicasa.com/mercatini/provincia/milano/mese/gennaio-2027"
+   "src": "https://www.cosedicasa.com/mercatini/provincia/milano/mese/gennaio-2027",
+   "at": [45.4534, 9.18077]
   },
   {
    "id": "chocomumbai",
@@ -1184,7 +1255,8 @@ window.ISLAS_EVENTS = {
    "title": "Salon du Chocolat Mumbai",
    "where": "Jio World Convention Centre, BKC",
    "about": "Chocolate show for professionals and the public. Two days in BKC.",
-   "src": "https://www.tradefairdates.com/Salon-du-Chocolat-M14570/Mumbai.html"
+   "src": "https://www.tradefairdates.com/Salon-du-Chocolat-M14570/Mumbai.html",
+   "at": [19.06361, 72.86749]
   },
   {
    "id": "merchmakers",
@@ -1197,7 +1269,8 @@ window.ISLAS_EVENTS = {
    "when": "Fridays Jan 8, 15, 22 and 29, 2027",
    "hours": "9am–5pm",
    "about": "Handmade goods, plants, specialty foods and small UAE brands. More dates from March 19.",
-   "src": "https://ripeevents.com/the-collective/merchants-and-makers-market/"
+   "src": "https://ripeevents.com/the-collective/merchants-and-makers-market/",
+   "at": [25.14331, 55.22336]
   },
   {
    "id": "worldcoffee",
@@ -1208,7 +1281,8 @@ window.ISLAS_EVENTS = {
    "title": "World of Coffee Dubai 2027",
    "where": "Dubai World Trade Centre, Za’abeel Halls 4–6",
    "about": "Specialty coffee trade show. Meet roasters, producers, café founders and buyers.",
-   "src": "https://dubai.worldofcoffee.org/about"
+   "src": "https://dubai.worldofcoffee.org/about",
+   "at": [25.2238, 55.28772]
   },
   {
    "id": "kreateboxing",
@@ -1221,7 +1295,8 @@ window.ISLAS_EVENTS = {
    "hours": "From noon",
    "entry": "Free",
    "about": "Indoor market with local artisans, small brands and handmade goods.",
-   "src": "https://stacktmarket.com/event/kreate-boxing-day-market/"
+   "src": "https://stacktmarket.com/event/kreate-boxing-day-market/",
+   "at": [43.64094, -79.40197]
   },
   {
    "id": "palomarket",
@@ -1233,7 +1308,8 @@ window.ISLAS_EVENTS = {
    "where": "Palo Alto, Carrer Pellaires 30, Poblenou",
    "hours": "Two sessions: 12pm–5pm and 5:30pm–10pm",
    "about": "Monthly market with design, food and music. Next one is Feb 6–7.",
-   "src": "https://palomarketfest.com/en/barcelona/calendar"
+   "src": "https://palomarketfest.com/en/barcelona/calendar",
+   "at": [41.40455, 2.21079]
   },
   {
    "id": "dbcny",
@@ -1245,7 +1321,8 @@ window.ISLAS_EVENTS = {
    "where": "DB Plaza, Discovery Bay",
    "hours": "11am–7pm",
    "about": "Handmade Hong Kong market for the new year. Good for meeting local makers.",
-   "src": "https://www.handmadehongkong.com/events/"
+   "src": "https://www.handmadehongkong.com/events/",
+   "at": [22.2958, 114.0168]
   },
   {
    "id": "lnyfair",
@@ -1278,7 +1355,8 @@ window.ISLAS_EVENTS = {
    "title": "Sunny Side Up Market: Chinese New Year Edition",
    "where": "GMBB, 2 Jalan Robertson, Bukit Bintang",
    "about": "Three-day new year market at a creative mall. Check hours before you go.",
-   "src": "https://oazis.app/en/event/sunny-side-up-market-chinese-new-year-edition-2027"
+   "src": "https://oazis.app/en/event/sunny-side-up-market-chinese-new-year-edition-2027",
+   "at": [3.1442, 101.70448]
   },
   {
    "id": "gatherlah",
@@ -1291,7 +1369,8 @@ window.ISLAS_EVENTS = {
    "hours": "12pm–10pm",
    "entry": "Free",
    "about": "New year music festival with a food and lifestyle bazaar.",
-   "src": "https://www.everydayonsales.com/965405/30-31-january-2027-the-kuans-gatherlah-festival-2027-free-chinese-new-year-music-festival-with-83-local-artists-live-performances-festive-bazaar-at-xox-arena-the-arch-galeries-kl-12/"
+   "src": "https://www.everydayonsales.com/965405/30-31-january-2027-the-kuans-gatherlah-festival-2027-free-chinese-new-year-music-festival-with-83-local-artists-live-performances-festive-bazaar-at-xox-arena-the-arch-galeries-kl-12/",
+   "at": [3.14266, 101.72204]
   },
   {
    "id": "mervigne",
@@ -1303,7 +1382,8 @@ window.ISLAS_EVENTS = {
    "where": "Hippodrome Paris-Vincennes, 75012 Paris",
    "hours": "Fri 11am–9pm, Sat 10am–8pm, Sun 10am–7pm",
    "about": "Food and wine fair with producers and places to eat on site.",
-   "src": "https://www.mer-et-vigne.fr/salons/printemps-paris-vincennes"
+   "src": "https://www.mer-et-vigne.fr/salons/printemps-paris-vincennes",
+   "at": [48.82048, 2.44673]
   },
   {
    "id": "alserkalfarmers",
@@ -1321,7 +1401,8 @@ window.ISLAS_EVENTS = {
    "hours": "9am–4pm",
    "entry": "Free",
    "about": "Weekend farmers’ market with local growers and small food vendors.",
-   "src": "https://dubaiedited.ae/the-farmers-market-dubai-returns-to-alserkal-avenue-on-7-november-with-37-vendors/"
+   "src": "https://dubaiedited.ae/the-farmers-market-dubai-returns-to-alserkal-avenue-on-7-november-with-37-vendors/",
+   "at": [25.14187, 55.22558]
   },
   {
    "id": "burgerchamp",
@@ -1347,7 +1428,8 @@ window.ISLAS_EVENTS = {
    "hours": "11am–8:30pm",
    "entry": "Free",
    "about": "Indoor community flea market. Second-hand finds and local sellers.",
-   "src": "https://dubai-fleamarket.com/events/"
+   "src": "https://dubai-fleamarket.com/events/",
+   "at": [25.02936, 55.1073]
   },
   {
    "id": "bloodyvalentine",
@@ -1360,7 +1442,8 @@ window.ISLAS_EVENTS = {
    "hours": "11am–5pm",
    "entry": "Free",
    "about": "Art, crafts, toys and oddities for people with darker, quirky tastes.",
-   "src": "https://www.todocanada.ca/city/toronto/event/my-bloody-valentine-market/"
+   "src": "https://www.todocanada.ca/city/toronto/event/my-bloody-valentine-market/",
+   "at": [43.64145, -79.43188]
   },
   {
    "id": "heartstringsday",
@@ -1373,7 +1456,8 @@ window.ISLAS_EVENTS = {
    "hours": "11am–4pm",
    "entry": "Free (RSVP on Eventbrite)",
    "about": "Handmade jewellery, chocolate, flowers and vintage finds, on Valentine’s Day itself.",
-   "src": "https://www.todocanada.ca/city/toronto/event/heart-strings-valentines-day-market/"
+   "src": "https://www.todocanada.ca/city/toronto/event/heart-strings-valentines-day-market/",
+   "at": [43.63899, -79.444]
   },
   {
    "id": "lnylondon",
@@ -1386,7 +1470,8 @@ window.ISLAS_EVENTS = {
    "hours": "Sessions at 12pm and 3pm",
    "entry": "£2.85 online, £4.85 at the door. Under-12s free",
    "about": "100+ stalls of East Asian street food, teas and handmade goods, plus workshops.",
-   "src": "https://www.woolwich.works/events/lunar-new-year-fair-2027"
+   "src": "https://www.woolwich.works/events/lunar-new-year-fair-2027",
+   "at": [51.49436, 0.06999]
   },
   {
    "id": "twtcnewyear",
@@ -1399,7 +1484,8 @@ window.ISLAS_EVENTS = {
    "hours": "10am–6pm",
    "entry": "Free with online registration",
    "about": "Lunar New Year food, treats and gifts under one roof.",
-   "src": "https://cpok.tw/74874"
+   "src": "https://cpok.tw/74874",
+   "at": [25.03464, 121.56208]
   },
   {
    "id": "fefcny",
@@ -1411,7 +1497,8 @@ window.ISLAS_EVENTS = {
    "where": "Far East Flora Centre, 435 Clementi Road",
    "entry": "Free",
    "about": "Indoor Chinese New Year market at a flower centre.",
-   "src": "https://fareastfloramarket.com/pages/events-cny-market"
+   "src": "https://fareastfloramarket.com/pages/events-cny-market",
+   "at": [1.32784, 103.77592]
   },
   {
    "id": "publicgardensg",
@@ -1424,7 +1511,8 @@ window.ISLAS_EVENTS = {
    "hours": "1pm–7pm",
    "entry": "Free",
    "about": "Weekend market of indie artists and small brands.",
-   "src": "https://www.misujuju.com/events"
+   "src": "https://www.misujuju.com/events",
+   "at": [1.28233, 103.85853]
   },
   {
    "id": "seoulfood",
@@ -1435,7 +1523,8 @@ window.ISLAS_EVENTS = {
    "title": "SEOUL FOOD 2027",
    "where": "KINTEX, Goyang (near Seoul)",
    "about": "Korea’s big food trade show. Good for meeting suppliers and buyers.",
-   "src": "https://seoulfood.kotra.or.kr/fairContents.do?FAIRMENU_IDX=14120&hl=KOR"
+   "src": "https://seoulfood.kotra.or.kr/fairContents.do?FAIRMENU_IDX=14120&hl=KOR",
+   "at": [37.66916, 126.7456]
   },
   {
    "id": "prodexpo",
@@ -1446,7 +1535,8 @@ window.ISLAS_EVENTS = {
    "title": "Prodexpo 2027",
    "where": "Crocus Expo, Krasnogorsk",
    "about": "Large food and drink trade show for producers, suppliers and buyers.",
-   "src": "https://expomap.ru/en/expo/prodexpo/"
+   "src": "https://expomap.ru/en/expo/prodexpo/",
+   "at": [55.82713, 37.38878]
   },
   {
    "id": "wofexbakes",
@@ -1458,7 +1548,8 @@ window.ISLAS_EVENTS = {
    "where": "SMX Convention Center Manila, Pasay",
    "entry": "PHP 250 without registration. Ages 16 and up",
    "about": "Trade show for drinks, coffee and baking. Good for meeting suppliers.",
-   "src": "https://wofex.com/"
+   "src": "https://wofex.com/",
+   "at": [14.53203, 120.98158]
   },
   {
    "id": "nachtprinthouse",
@@ -1471,7 +1562,8 @@ window.ISLAS_EVENTS = {
    "hours": "3pm–midnight",
    "entry": "Ticketed",
    "about": "Night flea market in three heated halls, with a long street food strip and live music.",
-   "src": "https://www.in-muenchen.de/events/midnightbazar-riesen-nachtflohmarkt-printhouse-2027.html"
+   "src": "https://www.in-muenchen.de/events/midnightbazar-riesen-nachtflohmarkt-printhouse-2027.html",
+   "at": [48.18046, 11.53143]
   },
   {
    "id": "nachtpaketpost",
@@ -1485,7 +1577,8 @@ window.ISLAS_EVENTS = {
    "hours": "5pm–11pm",
    "entry": "Ticketed, about €1–3. Under-13s free",
    "about": "Night flea market with street food and live music.",
-   "src": "https://midnightbazar.de/markte/nachtflohmarkt-live-musik-streetfood"
+   "src": "https://midnightbazar.de/markte/nachtflohmarkt-live-musik-streetfood",
+   "at": [48.14695, 11.52335]
   },
   {
    "id": "japanfoodfest",
@@ -1497,7 +1590,8 @@ window.ISLAS_EVENTS = {
    "where": "Halle 550, Zurich Oerlikon",
    "hours": "Sat–Sun 11am–9pm, Mon 11am–6pm",
    "about": "Japanese food festival over the Easter weekend.",
-   "src": "https://www.japanfoodfest.ch/"
+   "src": "https://www.japanfoodfest.ch/",
+   "at": [47.41166, 8.53885]
   },
   {
    "id": "sinanflowers",
@@ -1508,7 +1602,8 @@ window.ISLAS_EVENTS = {
    "title": "New Year Flower Market",
    "where": "Fuxing Park and Sinan Mansions",
    "about": "Lunar New Year flowers and plants, with festive goods and heritage crafts.",
-   "src": "https://www.thepaper.cn/newsDetail_forward_34773771"
+   "src": "https://www.thepaper.cn/newsDetail_forward_34773771",
+   "at": [31.21866, 121.46465]
   },
   {
    "id": "nianhuosh",
@@ -1532,7 +1627,8 @@ window.ISLAS_EVENTS = {
    "where": "Bryant Park, Midtown Manhattan",
    "hours": "Mon–Fri 11am–8pm, Sat–Sun 10am–8pm; Dec 25 noon–5pm",
    "about": "Artisan kiosks and a food market around the skating rink.",
-   "src": "https://www.fox5ny.com/news/bank-america-winter-village-bryant-park-2026-hours-free-admission-skating-holiday-shops"
+   "src": "https://www.fox5ny.com/news/bank-america-winter-village-bryant-park-2026-hours-free-admission-skating-holiday-shops",
+   "at": [40.75375, -73.98354]
   },
   {
    "id": "nyccolumbus",
@@ -1544,7 +1640,8 @@ window.ISLAS_EVENTS = {
    "where": "Columbus Circle, Central Park entrance",
    "hours": "Mon–Thu 11am–7pm, Fri–Sun 10am–8pm",
    "about": "Outdoor holiday market with gifts and food by Central Park.",
-   "src": "https://urbanspacemarkets.com/pages/market-hours-info"
+   "src": "https://urbanspacemarkets.com/pages/market-hours-info",
+   "at": [40.76807, -73.98189]
   },
   {
    "id": "nycherald",
@@ -1555,7 +1652,8 @@ window.ISLAS_EVENTS = {
    "title": "Herald Square Holiday Market",
    "where": "Broadway, 32nd to 36th St, Herald Square",
    "about": "Outdoor holiday market by Macy’s. Check the source for daily hours.",
-   "src": "https://urbanspacemarkets.com/pages/market-hours-info"
+   "src": "https://urbanspacemarkets.com/pages/market-hours-info",
+   "at": [40.75026, -73.98791]
   },
   {
    "id": "nycunionsq",
@@ -1573,7 +1671,8 @@ window.ISLAS_EVENTS = {
    "when": "Every Mon, Wed, Fri & Sat",
    "hours": "8am–6pm",
    "about": "Year-round farmers’ market with regional farms, bakers and makers.",
-   "src": "https://www.grownyc.org/node/1274"
+   "src": "https://www.grownyc.org/node/1274",
+   "at": [40.73604, -73.99032]
   },
   {
    "id": "nycgrandarmy",
@@ -1587,7 +1686,8 @@ window.ISLAS_EVENTS = {
    "when": "Every Saturday",
    "hours": "8am–4pm",
    "about": "Year-round farmers’ market at the entrance to Prospect Park.",
-   "src": "https://grownyc.org/locations/grand-army-plaza-greenmarket"
+   "src": "https://grownyc.org/locations/grand-army-plaza-greenmarket",
+   "at": [40.6762, -73.97167]
   },
   {
    "id": "nyctompkins",
@@ -1601,7 +1701,8 @@ window.ISLAS_EVENTS = {
    "when": "Every Sunday",
    "hours": "9am–4pm",
    "about": "Year-round Sunday farmers’ market in the East Village.",
-   "src": "https://www.grownyc.org/greenmarket/manhattan/tompkins-square"
+   "src": "https://www.grownyc.org/greenmarket/manhattan/tompkins-square",
+   "at": [40.72649, -73.98168]
   },
   {
    "id": "nycbazaar",
@@ -1616,7 +1717,8 @@ window.ISLAS_EVENTS = {
    "hours": "10am–5pm",
    "entry": "Free",
    "about": "Year-round Sunday market with food makers, artists and vintage.",
-   "src": "https://www.timeout.com/newyork/things-to-do/grand-bazaar-nyc"
+   "src": "https://www.timeout.com/newyork/things-to-do/grand-bazaar-nyc",
+   "at": [40.78042, -73.97704]
   },
   {
    "id": "nyccoffeefest",
@@ -1628,7 +1730,8 @@ window.ISLAS_EVENTS = {
    "where": "Javits Center, 429 11th Ave",
    "hours": "Show floor: Sun–Mon 10am–5pm, Tue 10am–4pm",
    "about": "Coffee and tea trade show. For the trade only, not the public.",
-   "src": "https://www.coffeefest.com/new-york/attend"
+   "src": "https://www.coffeefest.com/new-york/attend",
+   "at": [40.75836, -74.00221]
   },
   {
    "id": "rileypark",
@@ -1644,7 +1747,8 @@ window.ISLAS_EVENTS = {
    "when": "Saturdays, Jan 9 to Mar 27, 2027",
    "hours": "10am–2pm",
    "about": "Winter market with BC farms, bakers and food makers.",
-   "src": "https://marketspread.com/market/24934/riley-park-farmers-market-winter-edition/"
+   "src": "https://marketspread.com/market/24934/riley-park-farmers-market-winter-edition/",
+   "at": [49.24274, -123.1067]
   },
   {
    "id": "dineout-yvr",
@@ -1666,7 +1770,8 @@ window.ISLAS_EVENTS = {
    "title": "Montréal Great Christmas Market",
    "where": "Place des Festivals, Quartier des Spectacles",
    "about": "Wooden huts with gifts, treats and warm drinks downtown.",
-   "src": "https://www.mtl.org/en/experience/montreal-winter-festivals-shine-bright"
+   "src": "https://www.mtl.org/en/experience/montreal-winter-festivals-shine-bright",
+   "at": [45.50744, -73.56737]
   },
   {
    "id": "jeantalon",
@@ -1686,7 +1791,8 @@ window.ISLAS_EVENTS = {
    "when": "Open every day",
    "hours": "Mon–Sat 8am–6pm, Sun 8am–5pm",
    "about": "Montreal’s big public market. Farmers, cheese, bread and snacks. Indoors for winter.",
-   "src": "https://www.marchespublics-mtl.com/en/markets/jean-talon-market"
+   "src": "https://www.marchespublics-mtl.com/en/markets/jean-talon-market",
+   "at": [45.53591, -73.61506]
   },
   {
    "id": "poutineweek",
@@ -1708,7 +1814,8 @@ window.ISLAS_EVENTS = {
    "title": "Montréal en Lumière",
    "where": "Quartier des Spectacles",
    "about": "Winter festival of food, lights and shows in the heart of the city.",
-   "src": "https://www.mtl.org/en/experience/montreal-winter-festivals-shine-bright"
+   "src": "https://www.mtl.org/en/experience/montreal-winter-festivals-shine-bright",
+   "at": [45.50744, -73.56737]
   },
   {
    "id": "cfmsouth",
@@ -1726,7 +1833,8 @@ window.ISLAS_EVENTS = {
    "when": "Thursday to Sunday, from Jan 2, 2027",
    "hours": "9am–5pm",
    "about": "Indoor market with Alberta farms, bakers and hot food. Back on Jan 2.",
-   "src": "https://calgaryfarmersmarket.ca/"
+   "src": "https://calgaryfarmersmarket.ca/",
+   "at": [50.98543, -114.05128]
   },
   {
    "id": "cfmwest",
@@ -1745,7 +1853,8 @@ window.ISLAS_EVENTS = {
    "when": "Wednesday to Sunday, from Jan 2, 2027",
    "hours": "Wed–Sat 9am–7pm, Sun 9am–5pm",
    "about": "Indoor market with farms, makers and a food hall. Back on Jan 2.",
-   "src": "https://calgaryfarmersmarket.ca/"
+   "src": "https://calgaryfarmersmarket.ca/",
+   "at": [51.08838, -114.22212]
   },
   {
    "id": "crossroads",
@@ -1761,7 +1870,8 @@ window.ISLAS_EVENTS = {
    "when": "Friday to Sunday, year-round",
    "hours": "9am–5pm",
    "about": "Farmers market, food stalls and a big flea market under one roof.",
-   "src": "https://www.visitcalgary.com/things-to-do/stories-from-calgary/best-farmers-markets-in-and-around-calgary"
+   "src": "https://www.visitcalgary.com/things-to-do/stories-from-calgary/best-farmers-markets-in-and-around-calgary",
+   "at": [51.0299, -114.03516]
   },
   {
    "id": "ottawafm",
@@ -1776,7 +1886,8 @@ window.ISLAS_EVENTS = {
    "when": "Sundays until Apr 25, 2027",
    "hours": "10am–3pm",
    "about": "Local farmers, bakers and makers, indoors all winter.",
-   "src": "https://ottawafarmersmarket.ca/calendar"
+   "src": "https://ottawafarmersmarket.ca/calendar",
+   "at": [45.39096, -75.70651]
   },
   {
    "id": "winterlude",
@@ -1787,7 +1898,8 @@ window.ISLAS_EVENTS = {
    "title": "Winterlude",
    "where": "Confederation Park, Ottawa, and Jacques-Cartier Park, Gatineau",
    "about": "The capital’s big winter festival, with ice, snow and winter fun.",
-   "src": "https://www.canada.ca/winterlude"
+   "src": "https://www.canada.ca/winterlude",
+   "at": [45.42237, -75.6916]
   },
   {
    "id": "smorgasburgla",
@@ -1802,7 +1914,8 @@ window.ISLAS_EVENTS = {
    "hours": "10am–4pm",
    "entry": "Free",
    "about": "LA’s big open-air food market, with dozens of local food stalls.",
-   "src": "https://www.timeout.com/los-angeles/things-to-do/smorgasburg-la"
+   "src": "https://www.timeout.com/los-angeles/things-to-do/smorgasburg-la",
+   "at": [34.03363, -118.24139]
   },
   {
    "id": "hollywoodfm",
@@ -1816,7 +1929,8 @@ window.ISLAS_EVENTS = {
    "when": "Every Sunday, rain or shine",
    "hours": "8am–1pm",
    "about": "Farm produce, prepared food and crafts on the streets of Hollywood.",
-   "src": "https://hollywoodpartnership.com/do/hollywood-farmers-market"
+   "src": "https://hollywoodpartnership.com/do/hollywood-farmers-market",
+   "at": [34.09955, -118.32813]
   },
   {
    "id": "christkindl-wrigley",
@@ -1828,7 +1942,8 @@ window.ISLAS_EVENTS = {
    "where": "Gallagher Way, 3635 N Clark St",
    "entry": "Free",
    "about": "German-style holiday market with warm drinks, sweets and gifts.",
-   "src": "https://www.wbez.org/things-to-do/2026/11/20/christkindlmarket-daley-plaza-wrigleyville-aurora"
+   "src": "https://www.wbez.org/things-to-do/2026/11/20/christkindlmarket-daley-plaza-wrigleyville-aurora",
+   "at": [41.94806, -87.65708]
   },
   {
    "id": "wickerindoor",
@@ -1841,7 +1956,8 @@ window.ISLAS_EVENTS = {
    "hours": "10am–2pm",
    "entry": "Free",
    "about": "Local farms and food makers, indoors on select winter Sundays.",
-   "src": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2027-01-10/"
+   "src": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2027-01-10/",
+   "at": [41.91315, -87.68197]
   },
   {
    "id": "lunarchi",
@@ -1869,7 +1985,8 @@ window.ISLAS_EVENTS = {
    "when": "Tue, Thu and Sat, year-round",
    "hours": "Tue & Thu 10am–2pm, Sat 8am–2pm",
    "about": "Famous waterfront market with farms, bakers and hot food.",
-   "src": "https://foodwise.org/markets/ferry-plaza-farmers-market/visitor-info"
+   "src": "https://foodwise.org/markets/ferry-plaza-farmers-market/visitor-info",
+   "at": [37.79555, -122.39347]
   },
   {
    "id": "fancyfaire",
@@ -1880,7 +1997,8 @@ window.ISLAS_EVENTS = {
    "title": "Winter FancyFaire 2027",
    "where": "Moscone Center, North and South",
    "about": "Specialty food trade show for makers and buyers.",
-   "src": "https://moscone.com/events/specialty-food-association-winter-fancyfaire-2027"
+   "src": "https://moscone.com/events/specialty-food-association-winter-fancyfaire-2027",
+   "at": [37.78471, -122.40031]
   },
   {
    "id": "flowerfair",
@@ -1906,7 +2024,8 @@ window.ISLAS_EVENTS = {
    "when": "Saturdays. Closed on some holidays",
    "hours": "9am–2pm",
    "about": "Saturday market with local growers and food makers.",
-   "src": "https://www.vegas4locals.com/free-things-to-do-in-las-vegas/farmers-markets/"
+   "src": "https://www.vegas4locals.com/free-things-to-do-in-las-vegas/farmers-markets/",
+   "at": [36.15037, -115.33321]
   },
   {
    "id": "brucetrent",
@@ -1920,7 +2039,8 @@ window.ISLAS_EVENTS = {
    "when": "Wednesdays. Closed on some holidays",
    "hours": "2–6:30pm",
    "about": "Midweek market in the park, with produce, bakers and snacks.",
-   "src": "https://www.vegas4locals.com/free-things-to-do-in-las-vegas/farmers-markets/"
+   "src": "https://www.vegas4locals.com/free-things-to-do-in-las-vegas/farmers-markets/",
+   "at": [36.18874, -115.28749]
   },
   {
    "id": "uncommons",
@@ -1935,7 +2055,8 @@ window.ISLAS_EVENTS = {
    "when": "Sundays, from Jan 3, 2027",
    "hours": "10am–2pm",
    "about": "Sunday market with local food and makers. Back on Jan 3.",
-   "src": "https://www.vegas4locals.com/free-things-to-do-in-las-vegas/farmers-markets/"
+   "src": "https://www.vegas4locals.com/free-things-to-do-in-las-vegas/farmers-markets/",
+   "at": [36.06334, -115.27699]
   },
   {
    "id": "barexpo",
@@ -1947,7 +2068,8 @@ window.ISLAS_EVENTS = {
    "where": "Las Vegas Convention Center, South Hall",
    "hours": "Show floor: Tue 11am–5pm, Wed 11am–4pm",
    "about": "Trade show for bars and restaurants. Show floor open Mar 23–24.",
-   "src": "https://www.barandrestaurantexpo.com/show-overview"
+   "src": "https://www.barandrestaurantexpo.com/show-overview",
+   "at": [36.13102, -115.15018]
   },
   {
    "id": "urbanharvest",
@@ -1961,7 +2083,8 @@ window.ISLAS_EVENTS = {
    "when": "Every Saturday",
    "hours": "8am–noon",
    "about": "Saturday market with local farms, bakers and hot breakfast.",
-   "src": "https://www.houstoniamag.com/eat-and-drink/best-farmers-markets-houston"
+   "src": "https://www.houstoniamag.com/eat-and-drink/best-farmers-markets-houston",
+   "at": [29.74119, -95.43037]
   },
   {
    "id": "eastend",
@@ -1975,7 +2098,8 @@ window.ISLAS_EVENTS = {
    "when": "Sundays, year-round",
    "hours": "10am–2pm",
    "about": "Year-round Sunday market in the East End.",
-   "src": "https://www.houstoniamag.com/eat-and-drink/best-farmers-markets-houston"
+   "src": "https://www.houstoniamag.com/eat-and-drink/best-farmers-markets-houston",
+   "at": [29.75676, -95.34185]
   },
   {
    "id": "bbqcontest",
@@ -1988,7 +2112,8 @@ window.ISLAS_EVENTS = {
    "hours": "Thu 5–11pm, Fri noon–11pm, Sat 9am–11pm",
    "entry": "Adults $30, ages 3–12 $10, under 3 free",
    "about": "Texas barbecue teams, music and a carnival. Your ticket includes a brisket plate.",
-   "src": "https://www.rodeohouston.com/worlds-championship-bar-b-que/"
+   "src": "https://www.rodeohouston.com/worlds-championship-bar-b-que/",
+   "at": [29.68428, -95.40943]
   },
   {
    "id": "lakeeola",
@@ -2003,7 +2128,8 @@ window.ISLAS_EVENTS = {
    "hours": "10am–3pm",
    "entry": "Free",
    "about": "Sunday market by the lake, with local food, produce and crafts.",
-   "src": "https://www.orlando.gov/Events/Orlando-Farmers-Market"
+   "src": "https://www.orlando.gov/Events/Orlando-Farmers-Market",
+   "at": [28.54397, -81.37043]
   },
   {
    "id": "epcotarts",
@@ -2015,7 +2141,8 @@ window.ISLAS_EVENTS = {
    "where": "EPCOT, Walt Disney World",
    "entry": "Park ticket needed",
    "about": "Art and food studios around the park.",
-   "src": "https://mickeyvisit.com/disney-world-announces-2027-dates-epcot-festivals-september-10-2026/"
+   "src": "https://mickeyvisit.com/disney-world-announces-2027-dates-epcot-festivals-september-10-2026/",
+   "at": [28.37141, -81.54896]
   },
   {
    "id": "epcotflower",
@@ -2027,7 +2154,8 @@ window.ISLAS_EVENTS = {
    "where": "EPCOT, Walt Disney World",
    "entry": "Park ticket needed",
    "about": "Spring gardens with outdoor kitchens and fresh bites.",
-   "src": "https://mickeyvisit.com/disney-world-announces-2027-dates-epcot-festivals-september-10-2026/"
+   "src": "https://mickeyvisit.com/disney-world-announces-2027-dates-epcot-festivals-september-10-2026/",
+   "at": [28.37141, -81.54896]
   },
   {
    "id": "szfestival",
@@ -2040,7 +2168,8 @@ window.ISLAS_EVENTS = {
    "hours": "Weekdays 4pm–midnight, weekends 4pm–1am",
    "entry": "AED 10. Free for under 3s, seniors and People of Determination",
    "about": "Pavilions, crafts, a floating market and street food from around the world.",
-   "src": "https://www.emirates247.com/uae/sheikh-zayed-festival-2026-now-open-aed-10-tickets-timings-and-top-attractions/7446"
+   "src": "https://www.emirates247.com/uae/sheikh-zayed-festival-2026-now-open-aed-10-tickets-timings-and-top-attractions/7446",
+   "at": [24.22277, 54.6846]
   },
   {
    "id": "liwa",
@@ -2062,7 +2191,8 @@ window.ISLAS_EVENTS = {
    "title": "Al Hosn Festival",
    "where": "Al Hosn Cultural Site",
    "about": "Emirati crafts, local food and living traditions in the old fort.",
-   "src": "https://whatson.ae/2026/11/40-reasons-to-get-excited-about-abu-dhabis-epic-new-events-season/"
+   "src": "https://whatson.ae/2026/11/40-reasons-to-get-excited-about-abu-dhabis-epic-new-events-season/",
+   "at": [24.48234, 54.35528]
   },
   {
    "id": "shjoutdoor",
@@ -2094,7 +2224,8 @@ window.ISLAS_EVENTS = {
    "when": "Open every day",
    "hours": "Sat–Thu 8am–10pm, Fri 7am–10pm",
    "about": "The city’s big fish, fruit and vegetable market.",
-   "src": "https://gulfnews.com/living-in-uae/ask-us/why-you-should-visit-souq-al-jubail--sharjahs-fruit-and-vegetable-market-1.1716386832107"
+   "src": "https://gulfnews.com/living-in-uae/ask-us/why-you-should-visit-souq-al-jubail--sharjahs-fruit-and-vegetable-market-1.1716386832107",
+   "at": [25.3495, 55.37937]
   },
   {
    "id": "ramadannights",
@@ -2105,7 +2236,8 @@ window.ISLAS_EVENTS = {
    "title": "Ramadan Nights 2027",
    "where": "Expo Centre Sharjah",
    "about": "Big Ramadan shopping fair with food products, gifts and homeware.",
-   "src": "https://gulfnews.com/gn-reach/expo-centre-sharjah-partners-with-liz-exhibitions-to-organise-ramadan-nights-and-eid-al-adha-exhibitions-1.500795039"
+   "src": "https://gulfnews.com/gn-reach/expo-centre-sharjah-partners-with-liz-exhibitions-to-organise-ramadan-nights-and-eid-al-adha-exhibitions-1.500795039",
+   "at": [25.31153, 55.37077]
   },
   {
    "id": "sugbomercado",
@@ -2126,7 +2258,8 @@ window.ISLAS_EVENTS = {
    "hours": "4pm–midnight",
    "entry": "Free",
    "about": "Cebu’s night food market. It moved inside IT Park in 2026, so check the spot first.",
-   "src": "https://suroy.ph/sugbo-mercado-relocation-cebu-it-park/"
+   "src": "https://suroy.ph/sugbo-mercado-relocation-cebu-it-park/",
+   "at": [10.3308, 123.90683]
   },
   {
    "id": "sinulog",
@@ -2157,7 +2290,8 @@ window.ISLAS_EVENTS = {
    "when": "Every night",
    "hours": "About 5–11pm",
    "about": "Grilled skewers, seafood and snacks on Davao’s night market street.",
-   "src": "https://villagepipol.com/?p=209804"
+   "src": "https://villagepipol.com/?p=209804",
+   "at": [7.07042, 125.61337]
   },
   {
    "id": "dgtweekend",
@@ -2174,7 +2308,8 @@ window.ISLAS_EVENTS = {
    "when": "Thursday to Sunday",
    "hours": "4–10pm",
    "about": "Open-air weekend market with food stalls.",
-   "src": "https://mindanao.live/places/davao-global-township-dgt/"
+   "src": "https://mindanao.live/places/davao-global-township-dgt/",
+   "at": [7.05577, 125.58208]
   },
   {
    "id": "baguionight",
@@ -2195,7 +2330,8 @@ window.ISLAS_EVENTS = {
    "hours": "About 9pm–2am",
    "entry": "Free",
    "about": "Street food and bargains in the cool mountain air.",
-   "src": "https://baguionightmarket.com/schedule-and-hours/"
+   "src": "https://baguionightmarket.com/schedule-and-hours/",
+   "at": [16.4121, 120.59605]
   },
   {
    "id": "xmaspines",
@@ -2206,7 +2342,8 @@ window.ISLAS_EVENTS = {
    "title": "Christmas in the Pines",
    "where": "Tranquility Park, Scout Hill, Camp John Hay",
    "about": "Holiday lights in the pines, with local food, crafts and gifts.",
-   "src": "https://jontotheworld.com/baguio-christmas-2026-complete-schedule-of-events-christmas-village-lantern-parade-and-best-attractions/"
+   "src": "https://jontotheworld.com/baguio-christmas-2026-complete-schedule-of-events-christmas-village-lantern-parade-and-best-attractions/",
+   "at": [16.39747, 120.6161]
   }
  ]
 };

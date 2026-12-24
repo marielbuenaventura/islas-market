@@ -677,3 +677,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .imap .leaflet-bar{border:0;box-shadow:0 2px 8px rgba(10,40,38,.25);border-radius:14px;overflow:hidden}
 .imap .leaflet-bar a{width:44px;height:44px;line-height:44px;font-size:22px;color:#0F6E6A}
 @media (prefers-reduced-motion:reduce){.ipin span{transition:none}}
+/* Street map */
+.imap .leaflet-gl-layer{position:absolute}.imap .maplibregl-canvas{position:absolute;left:0;top:0}.imap .maplibregl-canvas-container{pointer-events:none}
+.imap.small .leaflet-control-attribution{font-size:10px}
+.imap .leaflet-control-attribution{background:rgba(255,255,255,.85);color:#4A5753;border-radius:8px 0 0 0;padding:1px 12px 1px 6px}.imap .leaflet-control-attribution a{color:#0A4F4C}
+.icard.mk>div{display:grid}.icard.mk>div+div{border-top:1px solid #E5DDCC}.icard.mk b{font-size:16px;padding-top:12px}.icard.mk small{padding-bottom:2px}.icard.mk button{margin-top:8px}

@@ -414,6 +414,8 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
       <button class="chip" type="button" data-f="festival" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 32 12 11l13 13z" fill="#F2A31B"/><path d="m9 19 8 8M6 26l4 4" stroke="#D9573B" stroke-width="2.600"/><g fill="none" stroke-width="2.600" stroke-linecap="round"><path d="M17 12q4-4 1-9" stroke="#7A4E9E"/><path d="M22 17q4-6 10-4" stroke="#0F6E6A"/><path d="M24 23q4-2 8 1" stroke="#D9573B"/></g><circle cx="26" cy="6" r="2.300" fill="#D9573B"/><circle cx="10" cy="5" r="2" fill="#0F6E6A"/></svg><span data-i="festival"></span></button>
       <button class="chip" type="button" data-f="trade" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M13 11V8a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v3" fill="none" stroke="#0A4F4C" stroke-width="2.600"/><rect x="4" y="11" width="28" height="20" rx="4" fill="#7A4E9E"/><path d="M4 20h28" stroke="#fff" stroke-width="2"/><rect x="15" y="17" width="6" height="6" rx="1.500" fill="#F2A31B"/></svg><span data-i="trade"></span></button>
     </div>
+    <div class="view2" role="group"><button type="button" id="asList" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M9 6.500h11M9 12h11M9 17.500h11M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01"/></svg><span data-i="v_list"></span></button><button type="button" id="asSt" aria-pressed="false" aria-controls="evMap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m3.500 6.500 5.500-2 6 2.500 5.500-2v13l-5.500 2-6-2.500-5.500 2zM9 4.500v13M15 7v13"/></svg><span data-i="v_map"></span></button></div>
+    <div id="evMapBox" hidden><div id="evMap"></div><p class="fine" id="evMapMore" style="margin:10px 0 0"></p></div>
     <div class="hero" id="evBanner" hidden></div>
     <div id="evlist" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"></div>
     <p class="fine" data-i="note"></p>
@@ -492,7 +494,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
 <script src="/app/profiles.js?v=4"></script>
 <script src="/site/signup.js?v=1"></script>
 <script src="/app/art.js?v=8"></script>
-<script src="/site/map.js?v=1"></script>
+<script src="/site/map.js?v=2"></script>
 <script src="/app/events.js"></script>
 <script src="/app/account.js?v=2"></script>
 <script src="/app/play.js?v=7"></script>
@@ -765,40 +767,40 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
 
   /* ---------- Home question + side menu strings (non-English = beta) ---------- */
   var TH = {
-    en:{h_q:'Where are you heading?',h_s:"Pick a city. We'll show you the markets and food events there.",h_ph:'Type a city or country',v_pic:'Pictures',v_map:'Map',v_err:'The map needs the internet. Try again in a moment.',h_go:'Show events',h_near:'Use my location',h_none:"We're not in {X} yet. Try a city from the list.",h_n:'{N} events',h_sell:'Selling food?',
+    en:{h_q:'Where are you heading?',h_s:"Pick a city. We'll show you the markets and food events there.",h_ph:'Type a city or country',v_list:'List',v_det:'See details',v_more:'{N} more in the list, without an exact spot.',v_pic:'Pictures',v_map:'Map',v_err:'The map needs the internet. Try again in a moment.',h_go:'Show events',h_near:'Use my location',h_none:"We're not in {X} yet. Try a city from the list.",h_n:'{N} events',h_sell:'Selling food?',
       m_menu:'Menu',m_close:'Close menu',m_find:'Choose a city',m_markets:'Events in {C}',m_tips:'Helpful tips',m_by:'Islas Market, by Islas Tech. Public listings, not partners.',
       tip_tap:'Tap any event for hours, entry and the source link.',tip_near:'The target button in the search box finds the city closest to you.'},
-    ar:{h_q:'إلى أين وجهتك؟',h_s:'اختر مدينة. سنريك الأسواق وفعاليات الطعام فيها.',h_ph:'اكتب مدينة أو بلدًا',v_pic:'الصور',v_map:'الخريطة',v_err:'تحتاج الخريطة إلى الإنترنت. حاول بعد قليل.',h_go:'اعرض الفعاليات',h_near:'استخدم موقعي',h_none:'لسنا في {X} بعد. جرّب مدينة من القائمة.',h_n:'{N} فعاليات',h_sell:'تبيع الطعام؟',
+    ar:{h_q:'إلى أين وجهتك؟',h_s:'اختر مدينة. سنريك الأسواق وفعاليات الطعام فيها.',h_ph:'اكتب مدينة أو بلدًا',v_list:'القائمة',v_det:'عرض التفاصيل',v_more:'{N} أخرى في القائمة، بلا موقع محدد.',v_pic:'الصور',v_map:'الخريطة',v_err:'تحتاج الخريطة إلى الإنترنت. حاول بعد قليل.',h_go:'اعرض الفعاليات',h_near:'استخدم موقعي',h_none:'لسنا في {X} بعد. جرّب مدينة من القائمة.',h_n:'{N} فعاليات',h_sell:'تبيع الطعام؟',
       m_menu:'القائمة',m_close:'أغلق القائمة',m_find:'اختر مدينة',m_markets:'فعاليات {C}',m_tips:'نصائح مفيدة',m_by:'Islas Market من Islas Tech. فعاليات عامة، ليست شراكات.',
       tip_tap:'اضغط على أي فعالية لترى الساعات والدخول ورابط المصدر.',tip_near:'زر الموقع يجد أقرب مدينة إليك.'},
-    tl:{h_q:'Saan ka papunta?',h_s:'Pumili ng lungsod. Ipapakita namin ang mga market at food event doon.',h_ph:'Mag-type ng lungsod o bansa',v_pic:'Mga larawan',v_map:'Mapa',v_err:'Kailangan ng internet ang mapa. Subukan ulit mamaya.',h_go:'Ipakita ang mga event',h_near:'Gamitin ang lokasyon ko',h_none:'Wala pa kami sa {X}. Pumili ng lungsod sa listahan.',h_n:'{N} event',h_sell:'Nagbebenta ng pagkain?',
+    tl:{h_q:'Saan ka papunta?',h_s:'Pumili ng lungsod. Ipapakita namin ang mga market at food event doon.',h_ph:'Mag-type ng lungsod o bansa',v_list:'Listahan',v_det:'Tingnan ang detalye',v_more:'{N} pa sa listahan, walang eksaktong lugar.',v_pic:'Mga larawan',v_map:'Mapa',v_err:'Kailangan ng internet ang mapa. Subukan ulit mamaya.',h_go:'Ipakita ang mga event',h_near:'Gamitin ang lokasyon ko',h_none:'Wala pa kami sa {X}. Pumili ng lungsod sa listahan.',h_n:'{N} event',h_sell:'Nagbebenta ng pagkain?',
       m_menu:'Menu',m_close:'Isara ang menu',m_find:'Pumili ng lungsod',m_markets:'Mga event sa {C}',m_tips:'Mga tip',m_by:'Islas Market, gawa ng Islas Tech. Pampublikong listahan, hindi partner.',
       tip_tap:'I-tap ang event para sa oras, bayad at source link.',tip_near:'Hinahanap ng pin button ang pinakamalapit na lungsod.'},
-    hi:{h_q:'आप किस शहर जा रहे हैं?',h_s:'शहर चुनें। हम वहाँ के बाज़ार और फ़ूड इवेंट दिखाएँगे।',h_ph:'शहर या देश लिखें',v_pic:'तस्वीरें',v_map:'नक्शा',v_err:'नक्शे के लिए इंटरनेट चाहिए। थोड़ी देर में फिर कोशिश करें।',h_go:'इवेंट देखें',h_near:'मेरी लोकेशन लें',h_none:'हम अभी {X} में नहीं हैं। सूची से कोई शहर चुनें।',h_n:'{N} इवेंट',h_sell:'खाना बेचते हैं?',
+    hi:{h_q:'आप किस शहर जा रहे हैं?',h_s:'शहर चुनें। हम वहाँ के बाज़ार और फ़ूड इवेंट दिखाएँगे।',h_ph:'शहर या देश लिखें',v_list:'सूची',v_det:'जानकारी देखें',v_more:'सूची में {N} और, जिनकी सटीक जगह नहीं है।',v_pic:'तस्वीरें',v_map:'नक्शा',v_err:'नक्शे के लिए इंटरनेट चाहिए। थोड़ी देर में फिर कोशिश करें।',h_go:'इवेंट देखें',h_near:'मेरी लोकेशन लें',h_none:'हम अभी {X} में नहीं हैं। सूची से कोई शहर चुनें।',h_n:'{N} इवेंट',h_sell:'खाना बेचते हैं?',
       m_menu:'मेन्यू',m_close:'मेन्यू बंद करें',m_find:'शहर चुनें',m_markets:'{C} के इवेंट',m_tips:'काम की बातें',m_by:'Islas Market, Islas Tech की ओर से। सार्वजनिक सूची, साझेदार नहीं।',
       tip_tap:'समय, प्रवेश और स्रोत के लिए किसी भी इवेंट पर टैप करें।',tip_near:'पिन बटन आपके सबसे पास का शहर ढूँढता है।'},
-    ru:{h_q:'Куда вы едете?',h_s:'Выберите город. Мы покажем ярмарки и гастрособытия там.',h_ph:'Введите город или страну',v_pic:'Картинки',v_map:'Карта',v_err:'Для карты нужен интернет. Попробуйте чуть позже.',h_go:'Показать события',h_near:'Моё местоположение',h_none:'Нас пока нет в {X}. Выберите город из списка.',h_n:'событий: {N}',h_sell:'Продаёте еду?',
+    ru:{h_q:'Куда вы едете?',h_s:'Выберите город. Мы покажем ярмарки и гастрособытия там.',h_ph:'Введите город или страну',v_list:'Список',v_det:'Подробнее',v_more:'Ещё {N} в списке, без точного места.',v_pic:'Картинки',v_map:'Карта',v_err:'Для карты нужен интернет. Попробуйте чуть позже.',h_go:'Показать события',h_near:'Моё местоположение',h_none:'Нас пока нет в {X}. Выберите город из списка.',h_n:'событий: {N}',h_sell:'Продаёте еду?',
       m_menu:'Меню',m_close:'Закрыть меню',m_find:'Выбрать город',m_markets:'События: {C}',m_tips:'Полезные советы',m_by:'Islas Market от Islas Tech. Открытые события, не партнёры.',
       tip_tap:'Нажмите на событие, чтобы увидеть часы, вход и источник.',tip_near:'Кнопка с меткой найдёт ближайший город.'},
-    fr:{h_q:'Où allez-vous ?',h_s:'Choisissez une ville. On vous montre ses marchés et événements food.',h_ph:'Tapez une ville ou un pays',v_pic:'Images',v_map:'Carte',v_err:'La carte a besoin d’internet. Réessayez dans un instant.',h_go:'Voir les événements',h_near:'Utiliser ma position',h_none:'Pas encore à {X}. Choisissez une ville de la liste.',h_n:'{N} événements',h_sell:'Vous vendez à manger ?',
+    fr:{h_q:'Où allez-vous ?',h_s:'Choisissez une ville. On vous montre ses marchés et événements food.',h_ph:'Tapez une ville ou un pays',v_list:'Liste',v_det:'Voir les détails',v_more:'{N} de plus dans la liste, sans lieu exact.',v_pic:'Images',v_map:'Carte',v_err:'La carte a besoin d’internet. Réessayez dans un instant.',h_go:'Voir les événements',h_near:'Utiliser ma position',h_none:'Pas encore à {X}. Choisissez une ville de la liste.',h_n:'{N} événements',h_sell:'Vous vendez à manger ?',
       m_menu:'Menu',m_close:'Fermer le menu',m_find:'Choisir une ville',m_markets:'Événements à {C}',m_tips:'Astuces',m_by:'Islas Market, par Islas Tech. Événements publics, pas des partenaires.',
       tip_tap:'Touchez un événement pour les horaires, l’entrée et la source.',tip_near:'Le bouton cible trouve la ville la plus proche.'},
-    zh:{h_q:'你要去哪个城市？',h_s:'选一个城市，我们为你展示那里的市集和美食活动。',h_ph:'输入城市或国家',v_pic:'图片',v_map:'地图',v_err:'地图需要联网，请稍后再试。',h_go:'查看活动',h_near:'使用我的位置',h_none:'我们暂未覆盖 {X}。请从列表中选择城市。',h_n:'{N} 个活动',h_sell:'你在卖美食？',
+    zh:{h_q:'你要去哪个城市？',h_s:'选一个城市，我们为你展示那里的市集和美食活动。',h_ph:'输入城市或国家',v_list:'列表',v_det:'查看详情',v_more:'列表中还有 {N} 个，没有确切地点。',v_pic:'图片',v_map:'地图',v_err:'地图需要联网，请稍后再试。',h_go:'查看活动',h_near:'使用我的位置',h_none:'我们暂未覆盖 {X}。请从列表中选择城市。',h_n:'{N} 个活动',h_sell:'你在卖美食？',
       m_menu:'菜单',m_close:'关闭菜单',m_find:'选择城市',m_markets:'{C}的活动',m_tips:'小贴士',m_by:'Islas Market，由 Islas Tech 出品。公开活动，非合作方。',
       tip_tap:'点开任一活动，查看时间、门票和来源。',tip_near:'定位按钮会找到离你最近的城市。'},
-    es:{h_q:'¿A dónde vas?',h_s:'Elige una ciudad. Te mostramos sus mercados y eventos de comida.',h_ph:'Escribe una ciudad o un país',v_pic:'Imágenes',v_map:'Mapa',v_err:'El mapa necesita internet. Inténtalo en un momento.',h_go:'Ver eventos',h_near:'Usar mi ubicación',h_none:'Aún no estamos en {X}. Elige una ciudad de la lista.',h_n:'{N} eventos',h_sell:'¿Vendes comida?',
+    es:{h_q:'¿A dónde vas?',h_s:'Elige una ciudad. Te mostramos sus mercados y eventos de comida.',h_ph:'Escribe una ciudad o un país',v_list:'Lista',v_det:'Ver detalles',v_more:'{N} más en la lista, sin lugar exacto.',v_pic:'Imágenes',v_map:'Mapa',v_err:'El mapa necesita internet. Inténtalo en un momento.',h_go:'Ver eventos',h_near:'Usar mi ubicación',h_none:'Aún no estamos en {X}. Elige una ciudad de la lista.',h_n:'{N} eventos',h_sell:'¿Vendes comida?',
       m_menu:'Menú',m_close:'Cerrar menú',m_find:'Elegir ciudad',m_markets:'Eventos en {C}',m_tips:'Consejos',m_by:'Islas Market, de Islas Tech. Eventos públicos, no socios.',
       tip_tap:'Toca un evento para ver horario, entrada y fuente.',tip_near:'El botón de ubicación encuentra la ciudad más cercana.'},
-    de:{h_q:'Wohin geht’s?',h_s:'Wähle eine Stadt. Wir zeigen dir Märkte und Food-Events dort.',h_ph:'Stadt oder Land eingeben',v_pic:'Bilder',v_map:'Landkarte',v_err:'Die Karte braucht Internet. Versuch es gleich noch einmal.',h_go:'Events zeigen',h_near:'Meinen Standort nutzen',h_none:'In {X} sind wir noch nicht. Wähle eine Stadt aus der Liste.',h_n:'{N} Events',h_sell:'Du verkaufst Essen?',
+    de:{h_q:'Wohin geht’s?',h_s:'Wähle eine Stadt. Wir zeigen dir Märkte und Food-Events dort.',h_ph:'Stadt oder Land eingeben',v_list:'Liste',v_det:'Details ansehen',v_more:'{N} weitere in der Liste, ohne genauen Ort.',v_pic:'Bilder',v_map:'Landkarte',v_err:'Die Karte braucht Internet. Versuch es gleich noch einmal.',h_go:'Events zeigen',h_near:'Meinen Standort nutzen',h_none:'In {X} sind wir noch nicht. Wähle eine Stadt aus der Liste.',h_n:'{N} Events',h_sell:'Du verkaufst Essen?',
       m_menu:'Menü',m_close:'Menü schließen',m_find:'Stadt wählen',m_markets:'Events in {C}',m_tips:'Tipps',m_by:'Islas Market, von Islas Tech. Öffentliche Events, keine Partner.',
       tip_tap:'Tippe auf ein Event für Zeiten, Eintritt und Quelle.',tip_near:'Der Standort-Button findet die nächste Stadt.'},
-    it:{h_q:'Dove sei diretto?',h_s:'Scegli una città. Ti mostriamo mercati ed eventi food.',h_ph:'Scrivi una città o un paese',v_pic:'Immagini',v_map:'Mappa',v_err:'La mappa ha bisogno di internet. Riprova tra poco.',h_go:'Vedi eventi',h_near:'Usa la mia posizione',h_none:'Non siamo ancora a {X}. Scegli una città dalla lista.',h_n:'{N} eventi',h_sell:'Vendi cibo?',
+    it:{h_q:'Dove sei diretto?',h_s:'Scegli una città. Ti mostriamo mercati ed eventi food.',h_ph:'Scrivi una città o un paese',v_list:'Elenco',v_det:'Vedi dettagli',v_more:'Altri {N} nell’elenco, senza un luogo esatto.',v_pic:'Immagini',v_map:'Mappa',v_err:'La mappa ha bisogno di internet. Riprova tra poco.',h_go:'Vedi eventi',h_near:'Usa la mia posizione',h_none:'Non siamo ancora a {X}. Scegli una città dalla lista.',h_n:'{N} eventi',h_sell:'Vendi cibo?',
       m_menu:'Menu',m_close:'Chiudi menu',m_find:'Scegli una città',m_markets:'Eventi a {C}',m_tips:'Consigli utili',m_by:'Islas Market, di Islas Tech. Eventi pubblici, non partner.',
       tip_tap:'Tocca un evento per orari, ingresso e fonte.',tip_near:'Il pulsante posizione trova la città più vicina.'},
-    ja:{h_q:'どの都市へ行きますか？',h_s:'都市を選ぶと、その街のマーケットやフードイベントが見られます。',h_ph:'都市名か国名を入力',v_pic:'イラスト',v_map:'地図',v_err:'地図にはインターネットが必要です。少し待ってお試しください。',h_go:'イベントを見る',h_near:'現在地を使う',h_none:'{X} はまだ対応していません。リストから選んでください。',h_n:'{N} 件',h_sell:'食べ物を販売していますか？',
+    ja:{h_q:'どの都市へ行きますか？',h_s:'都市を選ぶと、その街のマーケットやフードイベントが見られます。',h_ph:'都市名か国名を入力',v_list:'一覧',v_det:'詳しく見る',v_more:'一覧にあと{N}件、正確な場所はありません。',v_pic:'イラスト',v_map:'地図',v_err:'地図にはインターネットが必要です。少し待ってお試しください。',h_go:'イベントを見る',h_near:'現在地を使う',h_none:'{X} はまだ対応していません。リストから選んでください。',h_n:'{N} 件',h_sell:'食べ物を販売していますか？',
       m_menu:'メニュー',m_close:'メニューを閉じる',m_find:'都市を選ぶ',m_markets:'{C}のイベント',m_tips:'便利なヒント',m_by:'Islas Market（Islas Tech）。公開情報で、提携ではありません。',
       tip_tap:'イベントをタップすると時間・入場・情報元が見られます。',tip_near:'ピンのボタンで一番近い都市を探せます。'},
-    ko:{h_q:'어느 도시로 가세요?',h_s:'도시를 고르면 그곳의 마켓과 푸드 이벤트를 보여드려요.',h_ph:'도시나 나라 입력',v_pic:'그림',v_map:'지도',v_err:'지도를 보려면 인터넷이 필요해요. 잠시 후 다시 시도하세요.',h_go:'이벤트 보기',h_near:'내 위치 사용',h_none:'아직 {X}에는 없어요. 목록에서 도시를 골라 주세요.',h_n:'이벤트 {N}개',h_sell:'음식을 판매하시나요?',
+    ko:{h_q:'어느 도시로 가세요?',h_s:'도시를 고르면 그곳의 마켓과 푸드 이벤트를 보여드려요.',h_ph:'도시나 나라 입력',v_list:'목록',v_det:'자세히 보기',v_more:'정확한 위치가 없는 {N}개는 목록에 있어요.',v_pic:'그림',v_map:'지도',v_err:'지도를 보려면 인터넷이 필요해요. 잠시 후 다시 시도하세요.',h_go:'이벤트 보기',h_near:'내 위치 사용',h_none:'아직 {X}에는 없어요. 목록에서 도시를 골라 주세요.',h_n:'이벤트 {N}개',h_sell:'음식을 판매하시나요?',
       m_menu:'메뉴',m_close:'메뉴 닫기',m_find:'도시 선택',m_markets:'{C} 이벤트',m_tips:'유용한 팁',m_by:'Islas Market, Islas Tech 제공. 공개 정보이며 제휴가 아닙니다.',
       tip_tap:'이벤트를 누르면 시간, 입장, 출처를 볼 수 있어요.',tip_near:'위치 버튼으로 가장 가까운 도시를 찾아요.'}
   };
@@ -1019,11 +1021,22 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     });
     if (!list.length) html = '<p class="fine">'+esc(t('empty'))+'</p>';
     if (list.length < 4) html += techCard();
-    $('evlist').innerHTML = html;
+    $('evlist').innerHTML = html; paintStreets();
     /* No dead ends: a picture button only shows when it leads somewhere */
     document.querySelectorAll('.chip[data-f]').forEach(function(c){ c.hidden = c.dataset.f !== 'all' && c.dataset.f !== filter && !visible(c.dataset.f).length; });
     $('evUpdated').textContent = EVDATA.updated ? t('updated').replace('{D}', fmt({ day:'numeric', month:'short', year:'numeric' }).format(D(EVDATA.updated))) : '';
   }
+  /* The same events on a street map. Events held in many places, or without a checked spot, stay in the list. */
+  var stOn = false, ST = null;
+  function stData(){ var c = CITIES.filter(function(x){ return x.id === city; })[0];
+    return { at:[c.lat, c.lon], button:t('v_det'), pick:function(id){ openDetail(id); }, items:visible().filter(function(e){ return e.at; }).map(function(e){ return { id:e.id, at:e.at, title:e.title, when:whenOf(e), where:e.where, food:foodFor(e) }; }) }; }
+  function paintStreets(){ $('evMapBox').hidden = !stOn; $('evlist').hidden = stOn; $('evlist').style.display = stOn ? 'none' : 'grid'; $('asSt').setAttribute('aria-pressed', stOn); $('asList').setAttribute('aria-pressed', !stOn);
+    if (!stOn) return; var d = stData(), rest = visible().length - d.items.length; $('evMapMore').textContent = rest ? fill(t('v_more'), { N:rest }) : '';
+    if (curView !== 'markets') return;
+    if (ST){ ST.set(d); return; }
+    ST = window.ISLAS_STREETS($('evMap'), d);
+    ST.ready.catch(function(){ ST = null; $('evMap').className = ''; $('evMap').innerHTML = ''; stOn = false; paintStreets(); toast(t('v_err')); }); }
+  $('asSt').onclick = function(){ stOn = true; paintStreets(); }; $('asList').onclick = function(){ stOn = false; paintStreets(); };
   function savedEvents(){ var s = savedIds(); return EVENTS.filter(function(e){ return s.indexOf(e.id) >= 0 && !(e.end && D(e.end) < today); }); }
   function paintBadge(){ var n = savedEvents().length; $('savedN').textContent = n; $('savedN').hidden = !n; }
   function renderSaved(){
@@ -1100,6 +1113,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     if (name === 'markets') renderList(); // hearts may have changed
     $('main').scrollTop = 0;
     document.body.classList.toggle('at-home', name === 'home');
+    if (name === 'markets' && stOn) paintStreets(); /* the map measures itself, so it needs to be on screen */
     if (name !== 'home') closeMatches();
     closeSheet(); closeDrawer();
   }
@@ -1760,6 +1774,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   else if (qs.get('e')) openDetail(qs.get('e'));
   else if (qs.get('gift')){ show('home'); HOLIDAY.open(); }
   else if (qs.get('view') === 'stamps' || qs.get('view') === 'bingo'){ PLAY.open(qs.get('view')); show('play'); }
+  else if (qs.get('view') === 'map'){ stOn = true; show('markets'); paintStreets(); }
   else if (qs.get('city') || qs.get('view') === 'markets') show('markets');
   else show('home');
   if (ACCOUNT.badLink) show('account');

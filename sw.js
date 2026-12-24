@@ -1,6 +1,6 @@
 /* Islas Market service worker: offline app shell. Network first, cache as fallback, so updates show right away. */
-const CACHE = 'islas-market-v35';
-const SHELL = ['/app/', '/app/promos.js?v=1', '/app/profiles.js?v=4', '/app/art.js?v=8', '/site/signup.js?v=1', '/site/lenis.min.js', '/site/map.js?v=1', '/site/lang.js?v=2', '/site/fiesta.js?v=9', '/app/events.js', '/app/account.js?v=2', '/app/play.js?v=7', '/app/holiday.js?v=1', '/app/business.js?v=2', '/', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CACHE = 'islas-market-v36';
+const SHELL = ['/app/', '/app/promos.js?v=1', '/app/profiles.js?v=4', '/app/art.js?v=8', '/site/signup.js?v=1', '/site/lenis.min.js', '/site/map.js?v=2', '/site/lang.js?v=2', '/site/fiesta.js?v=10', '/app/events.js', '/app/account.js?v=2', '/app/play.js?v=7', '/app/holiday.js?v=1', '/app/business.js?v=2', '/', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
