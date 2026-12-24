@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "events": [
   {
    "id": "madinat",
@@ -328,19 +328,6 @@ window.ISLAS_EVENTS = {
    "src": "https://www.muenchen.de/en/events/munich-christkindlmarkt-info-about-christmas-market"
   },
   {
-   "id": "tollwood",
-   "city": "munich",
-   "type": "festival",
-   "start": "2026-11-24",
-   "end": "2026-12-23",
-   "title": "Tollwood Winter Festival",
-   "where": "Theresienwiese",
-   "hours": "Mon–Fri from 2pm, Sat–Sun from 11am",
-   "entry": "Free entry to the grounds (some shows ticketed)",
-   "about": "Winter festival with an international food and crafts market and shows.",
-   "src": "https://www.muenchen.de/veranstaltungen/freizeit/weihnachtsmarkt-christkindlmarkt/tollwood-winterfestival-2026"
-  },
-  {
    "id": "polarzauber",
    "city": "zurich",
    "type": "market",
@@ -352,29 +339,6 @@ window.ISLAS_EVENTS = {
    "entry": "Free",
    "about": "Indoor Christmas market in the main hall of Zurich HB.",
    "src": "https://www.myswitzerland.com/en/experiences/events/polarzauber/"
-  },
-  {
-   "id": "santallucia",
-   "city": "barcelona",
-   "type": "market",
-   "start": "2026-11-27",
-   "end": "2026-12-23",
-   "title": "Fira de Santa Llúcia",
-   "where": "Pla de la Seu, by Barcelona Cathedral",
-   "about": "Barcelona's oldest Christmas market, with crafts, nativity figures and gifts.",
-   "src": "https://barcelonahacks.com/barcelona-christmas-markets/"
-  },
-  {
-   "id": "sagrada",
-   "city": "barcelona",
-   "type": "market",
-   "start": "2026-11-21",
-   "end": "2026-12-23",
-   "title": "Sagrada Família Christmas Market",
-   "where": "Plaça de la Sagrada Família",
-   "hours": "Daily 10am–9pm",
-   "about": "Christmas market beside the basilica.",
-   "src": "https://barcelonahacks.com/barcelona-christmas-markets/"
   },
   {
    "id": "portvell",
@@ -510,10 +474,10 @@ window.ISLAS_EVENTS = {
    "end": "2027-01-10",
    "title": "DXB Winter Festival",
    "where": "Waterfront by Dubai Festival City Mall",
-   "hours": "Mon–Fri 4pm–midnight, Sat–Sun 2pm–midnight",
-   "entry": "Ticketed (from Dhs25 per What's On)",
+   "hours": "Daily 2pm–midnight (licensed area to 1am Fri–Sat)",
+   "entry": "Day admission from AED 35",
    "about": "Over 150 vendors, artisans and festive food stalls, plus a funfair and Santa's grotto.",
-   "src": "https://whatson.ae/2026/11/best-festive-events-dubai-christmas-2026/"
+   "src": "https://www.dxbwinterfestival.ae/"
   },
   {
    "id": "winterdistrict",
@@ -643,31 +607,6 @@ window.ISLAS_EVENTS = {
    "src": "https://www.rallytakesthetrain.com/christmas-events/kuala-lumpur-my"
   },
   {
-   "id": "bellevuenoel",
-   "city": "zurich",
-   "type": "market",
-   "start": "2026-11-19",
-   "end": "2026-12-23",
-   "title": "Bellevue Noël",
-   "where": "Sechseläutenplatz, by the Opera House",
-   "hours": "Mon–Sat 11am–10pm, Sun 11am–8pm",
-   "about": "About 100 stalls of local products and food, a walkable Advent wreath and a fondue chalet.",
-   "src": "https://www.tour-switzerland.ch/guides/zurich-christmas-markets/"
-  },
-  {
-   "id": "doerfli",
-   "city": "zurich",
-   "type": "market",
-   "start": "2026-11-19",
-   "end": "2026-12-23",
-   "title": "Christmas Market Dörfli",
-   "where": "Niederdorfstrasse, Old Town",
-   "hours": "Mon–Thu 11am–9pm, Fri–Sat 11am–10pm, Sun 11am–8pm",
-   "entry": "Free",
-   "about": "Zurich's oldest Christmas market, with crafts, food and mulled wine in the old lanes.",
-   "src": "https://www.tour-switzerland.ch/guides/zurich-christmas-markets/"
-  },
-  {
    "id": "paulaner",
    "city": "shanghai",
    "type": "market",
@@ -728,18 +667,6 @@ window.ISLAS_EVENTS = {
    "where": "Harbourside East Lawn, West Kowloon Cultural District",
    "about": "Waterfront market with local and international food and lifestyle brands.",
    "src": "https://www.thestandard.com.hk/leisure/article/350071/WestK-brings-waterfront-festive-magic-with-giant-tree-and-market-from-Friday"
-  },
-  {
-   "id": "adventsspektakel",
-   "city": "munich",
-   "type": "market",
-   "start": "2026-11-20",
-   "end": "2026-12-23",
-   "title": "Medieval Christmas Market (Adventsspektakel)",
-   "where": "Wittelsbacherplatz",
-   "hours": "11am–9pm daily",
-   "about": "Medieval-style market with old crafts, hearty food and mead.",
-   "src": "https://www.muenchen.de/en/node/23471"
   },
   {
    "id": "wintercity",
@@ -1446,6 +1373,223 @@ window.ISLAS_EVENTS = {
    "hours": "Fri 11am–9pm, Sat 10am–8pm, Sun 10am–7pm",
    "about": "Food and wine fair with producers and places to eat on site.",
    "src": "https://www.mer-et-vigne.fr/salons/printemps-paris-vincennes"
+  },
+  {
+   "id": "alserkalfarmers",
+   "city": "dubai",
+   "type": "market",
+   "start": "2026-11-07",
+   "end": "2027-04-25",
+   "title": "The Farmers’ Market at Alserkal Avenue",
+   "where": "Main Lane, Alserkal Avenue, Al Quoz",
+   "weekly": [
+    6,
+    0
+   ],
+   "when": "Every Sat & Sun, Nov 7, 2026 – Apr 25, 2027",
+   "hours": "9am–4pm",
+   "entry": "Free",
+   "about": "Weekend farmers’ market with local growers and small food vendors.",
+   "src": "https://dubaiedited.ae/the-farmers-market-dubai-returns-to-alserkal-avenue-on-7-november-with-37-vendors/"
+  },
+  {
+   "id": "burgerchamp",
+   "city": "dubai",
+   "type": "festival",
+   "start": "2027-01-14",
+   "end": "2027-01-17",
+   "title": "Dubai Burger Championship 2027",
+   "where": "Dubai Media City Amphitheatre",
+   "hours": "Thu 4–10pm, Fri 2pm–midnight, Sat noon–midnight, Sun noon–10pm",
+   "entry": "From AED 52.50",
+   "about": "Ten global and ten local burger brands, with live cook-offs at pop-up stalls.",
+   "src": "https://whatson.ae/2026/12/dubai-is-hosting-the-worlds-biggest-burger-championship/"
+  },
+  {
+   "id": "flea-festival",
+   "city": "dubai",
+   "type": "market",
+   "start": "2027-01-03",
+   "end": "2027-01-03",
+   "title": "Dubai Flea Market: Festival Plaza",
+   "where": "Festival Plaza, Level 1, near the food court",
+   "hours": "11am–8:30pm",
+   "entry": "Free",
+   "about": "Indoor community flea market. Second-hand finds and local sellers.",
+   "src": "https://dubai-fleamarket.com/events/"
+  },
+  {
+   "id": "bloodyvalentine",
+   "city": "toronto",
+   "type": "market",
+   "start": "2027-02-13",
+   "end": "2027-02-13",
+   "title": "My Bloody Valentine Market",
+   "where": "Ground Control, 1279 Queen St W",
+   "hours": "11am–5pm",
+   "entry": "Free",
+   "about": "Art, crafts, toys and oddities for people with darker, quirky tastes.",
+   "src": "https://www.todocanada.ca/city/toronto/event/my-bloody-valentine-market/"
+  },
+  {
+   "id": "heartstringsday",
+   "city": "toronto",
+   "type": "market",
+   "start": "2027-02-14",
+   "end": "2027-02-14",
+   "title": "Heart Strings: Valentine’s Day Market",
+   "where": "The Parkdale Hall, 1605 Queen St W",
+   "hours": "11am–4pm",
+   "entry": "Free (RSVP on Eventbrite)",
+   "about": "Handmade jewellery, chocolate, flowers and vintage finds, on Valentine’s Day itself.",
+   "src": "https://www.todocanada.ca/city/toronto/event/heart-strings-valentines-day-market/"
+  },
+  {
+   "id": "lnylondon",
+   "city": "london",
+   "type": "market",
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "title": "London Lunar New Year Fair 2027",
+   "where": "Woolwich Works, Royal Arsenal",
+   "hours": "Sessions at 12pm and 3pm",
+   "entry": "£2.85 online, £4.85 at the door. Under-12s free",
+   "about": "100+ stalls of East Asian street food, teas and handmade goods, plus workshops.",
+   "src": "https://www.woolwich.works/events/lunar-new-year-fair-2027"
+  },
+  {
+   "id": "twtcnewyear",
+   "city": "taipei",
+   "type": "trade",
+   "start": "2027-01-15",
+   "end": "2027-01-18",
+   "title": "Taipei New Year Goods and Gift Fair",
+   "where": "Taipei World Trade Center, Hall 1",
+   "hours": "10am–6pm",
+   "entry": "Free with online registration",
+   "about": "Lunar New Year food, treats and gifts under one roof.",
+   "src": "https://cpok.tw/74874"
+  },
+  {
+   "id": "fefcny",
+   "city": "singapore",
+   "type": "market",
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "title": "Blossoms of Prosperity: Chinese New Year Market",
+   "where": "Far East Flora Centre, 435 Clementi Road",
+   "entry": "Free",
+   "about": "Indoor Chinese New Year market at a flower centre.",
+   "src": "https://fareastfloramarket.com/pages/events-cny-market"
+  },
+  {
+   "id": "publicgardensg",
+   "city": "singapore",
+   "type": "market",
+   "start": "2027-01-30",
+   "end": "2027-01-31",
+   "title": "Public Garden",
+   "where": "Sands Expo, Marina Bay Sands, Halls A and B, Level 1",
+   "hours": "1pm–7pm",
+   "entry": "Free",
+   "about": "Weekend market of indie artists and small brands.",
+   "src": "https://www.misujuju.com/events"
+  },
+  {
+   "id": "seoulfood",
+   "city": "seoul",
+   "type": "trade",
+   "start": "2027-06-08",
+   "end": "2027-06-11",
+   "title": "SEOUL FOOD 2027",
+   "where": "KINTEX, Goyang (near Seoul)",
+   "about": "Korea’s big food trade show. Good for meeting suppliers and buyers.",
+   "src": "https://seoulfood.kotra.or.kr/fairContents.do?FAIRMENU_IDX=14120&hl=KOR"
+  },
+  {
+   "id": "prodexpo",
+   "city": "moscow",
+   "type": "trade",
+   "start": "2027-03-01",
+   "end": "2027-03-04",
+   "title": "Prodexpo 2027",
+   "where": "Crocus Expo, Krasnogorsk",
+   "about": "Large food and drink trade show for producers, suppliers and buyers.",
+   "src": "https://expomap.ru/en/expo/prodexpo/"
+  },
+  {
+   "id": "wofexbakes",
+   "city": "manila",
+   "type": "trade",
+   "start": "2027-01-28",
+   "end": "2027-01-30",
+   "title": "WOFEX Drinks + Bakes 2027",
+   "where": "SMX Convention Center Manila, Pasay",
+   "entry": "PHP 250 without registration. Ages 16 and up",
+   "about": "Trade show for drinks, coffee and baking. Good for meeting suppliers.",
+   "src": "https://wofex.com/"
+  },
+  {
+   "id": "nachtprinthouse",
+   "city": "munich",
+   "type": "market",
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "title": "Midnightbazar Giant Night Flea Market",
+   "where": "Printhouse Munich, Dessauerstraße 10",
+   "hours": "3pm–midnight",
+   "entry": "Ticketed",
+   "about": "Night flea market in three heated halls, with a long street food strip and live music.",
+   "src": "https://www.in-muenchen.de/events/midnightbazar-riesen-nachtflohmarkt-printhouse-2027.html"
+  },
+  {
+   "id": "nachtpaketpost",
+   "city": "munich",
+   "type": "market",
+   "start": "2027-01-08",
+   "end": "2027-01-29",
+   "title": "Midnightbazar Night Market and Street Food",
+   "where": "Alte Paketposthalle / Pineapple Park, Arnulfstraße 195–199",
+   "when": "Jan 8, 15, 23 and 29, 2027",
+   "hours": "5pm–11pm",
+   "entry": "Ticketed, about €1–3. Under-13s free",
+   "about": "Night flea market with street food and live music.",
+   "src": "https://midnightbazar.de/markte/nachtflohmarkt-live-musik-streetfood"
+  },
+  {
+   "id": "japanfoodfest",
+   "city": "zurich",
+   "type": "festival",
+   "start": "2027-03-27",
+   "end": "2027-03-29",
+   "title": "Japan Food Fest Zürich 2027",
+   "where": "Halle 550, Zurich Oerlikon",
+   "hours": "Sat–Sun 11am–9pm, Mon 11am–6pm",
+   "about": "Japanese food festival over the Easter weekend.",
+   "src": "https://www.japanfoodfest.ch/"
+  },
+  {
+   "id": "sinanflowers",
+   "city": "shanghai",
+   "type": "market",
+   "start": "2027-01-15",
+   "end": "2027-01-31",
+   "title": "New Year Flower Market",
+   "where": "Fuxing Park and Sinan Mansions",
+   "about": "Lunar New Year flowers and plants, with festive goods and heritage crafts.",
+   "src": "https://www.thepaper.cn/newsDetail_forward_34773771"
+  },
+  {
+   "id": "nianhuosh",
+   "city": "shanghai",
+   "type": "trade",
+   "start": "2027-01-08",
+   "end": "2027-01-12",
+   "title": "Shanghai New Year Goods Festival 2027",
+   "where": "Shanghai World Trade exhibition hall, 99 Xingyi Road, Changning",
+   "hours": "9am–5pm",
+   "about": "New Year food and gifts for local shoppers and trade buyers.",
+   "src": "https://www.sohu.com/a/1114278678_99919201"
   }
  ]
 };
