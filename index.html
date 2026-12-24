@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Islas Market</title>
-<meta name="description" content="Islas Market connects food and artisan creators with markets, organizers, sponsors and suppliers. Starting in Toronto.">
+<meta name="description" content="Find food markets, festivals and makers in your city. Islas Market brings food lovers, organizers, food creators and suppliers together. Starting in Toronto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<script>document.documentElement.className = 'js';</script>
 <style>
 html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
 /* Layout: market-stall rhythm. A teal awning hero, then plain sand rows; the creator app lives in a phone beside its explanation. */
@@ -59,21 +60,79 @@ header.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:9;backgroun
 .lang{background:transparent;color:#FBF6EE;border:1px solid rgba(251,246,238,.45);border-radius:999px;min-height:40px;padding:0 12px;font:500 .9rem var(--body)}
 .lang option{color:#1F2A27}
 .top .btn{min-height:40px;padding:0 16px;font-size:.92rem}
-@media (max-width:640px){.top nav a.link{display:none}}
+@media (max-width:760px){.top nav a.link{display:none}}
+@media (max-width:640px){.top .wrap{flex-wrap:nowrap;gap:10px}.top nav{flex-wrap:nowrap;gap:8px}.wordmark{font-size:1.15rem;white-space:nowrap}.logo svg{width:30px;height:30px}.lang{max-width:92px;padding:0 8px}}
 
-/* Hero */
-.hero{background:var(--lagoon-deep);color:#FBF6EE;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-block:56px 72px}
-.hero h1{font-size:clamp(2.4rem, 6vw, 4.3rem);font-weight:650}
-.hero h1 em{font-style:normal;color:var(--mango)}
-.hero .lede{font-size:1.15rem;max-width:34em;margin-top:20px;color:#E6EFEC}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.event{margin-top:32px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 18px;border-radius:var(--r);background:rgba(251,246,238,.08);border:1px solid rgba(251,246,238,.18);max-width:520px}
-.event .date{font-family:var(--display);font-size:1.6rem;line-height:1;color:var(--mango)}
-.event small{display:block;color:#CFE0DC;font-size:.85rem}
-.discs{position:relative;aspect-ratio:1/1;max-width:100%}
-.discs svg{width:100%;height:auto;display:block}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:40px 48px}.discs{max-width:320px;justify-self:center;order:-1}}
+/* Hero: the market street. Picking a city changes the sky, the landmark and the food. */
+:root{--awn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 18'%3E%3Cpath d='M0 0h24v6a12 12 0 0 1-24 0z' fill='%23D9573B'/%3E%3Cpath d='M24 0h24v6a12 12 0 0 1-24 0z' fill='%23FBF6EE'/%3E%3C/svg%3E");
+  --ease:cubic-bezier(.16,1,.3,1)}
+header.top::after{content:"";position:absolute;inset-inline:0;top:100%;height:18px;background:var(--awn) 50% 0/48px 18px repeat-x;filter:drop-shadow(0 3px 3px rgba(10,40,38,.18));pointer-events:none}
+.hero{position:relative;overflow:hidden;color:#1F2A27;background:var(--sky,#FFD27A);transition:background-color .9s ease;height:calc(100vh - 64px);height:calc(100svh - 64px);min-height:660px;max-height:1000px;isolation:isolate}
+.hero .wrap{position:relative;z-index:6;text-align:center;padding-top:clamp(46px,7vh,84px)}
+.hello{display:inline-block;background:#1F2A27;color:#FBF6EE;border-radius:999px;padding:6px 16px;font-weight:600;font-size:.95rem}
+.hero h1{font-size:clamp(2.7rem,8.4vw,6.2rem);font-weight:650;margin-top:12px;letter-spacing:-.025em;line-height:1.02}
+.hero h1 span{display:inline-block}
+.hero .lede{font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.5;max-width:33em;margin:12px auto 0;text-wrap:balance}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.btn-ink{background:#1F2A27;color:#FBF6EE}.btn-ink:hover{background:#0A4F4C}
+.picker{display:flex;align-items:center;gap:8px;max-width:760px;margin:20px auto 0}
+.pickrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;padding:4px;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);padding-inline:18px}
+.pickrow::-webkit-scrollbar{display:none}
+.pick{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 9px;border:0;border-radius:999px;background:rgba(255,255,255,.72);color:#1F2A27;font:600 .95rem var(--body);cursor:pointer;transition:background-color .3s,color .3s,transform .45s var(--ease)}
+.pick:hover{background:#fff;transform:translateY(-2px)}
+.pick svg{width:30px;height:30px}
+.pick[aria-pressed="true"]{background:#1F2A27;color:#FBF6EE}
+.pickarrow{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#1F2A27;color:#FBF6EE;display:grid;place-items:center;cursor:pointer}
+@media (max-width:640px){.pickarrow{display:none}.picker{margin-inline:-16px}}
+.stage{position:absolute;inset:0;z-index:1;pointer-events:none}
+.stage>div{position:absolute;inset-inline:0;will-change:transform}
+.stage svg{display:block;width:100%;height:100%}
+.l-sun{width:clamp(80px,11vw,150px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.5);inset-inline:auto 9%!important;top:17%}
+.l-far{bottom:0;height:44%}
+.l-land{bottom:9%;height:min(43%,46vw + 150px)}
+.l-land svg{overflow:visible}
+.l-land>div{position:absolute;inset:0;transform-origin:50% 100%}
+.l-bunting{top:14px;height:clamp(60px,8vw,110px)}
+.l-stalls{bottom:0;height:clamp(128px,22%,215px)}
+.toss{position:absolute;left:50%;bottom:16%;width:74px;height:74px;margin-left:-37px;opacity:0}
+.fleck{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx),108vh,0) rotate(var(--rot))}}
+@media (max-width:640px){.hero{min-height:680px}.l-land{height:38%}.l-stalls{height:18%}.l-sun{top:50%}}
+/* Wide screens: words on the left, the city standing tall on the right */
+@media (min-width:900px){.hero .wrap{text-align:start;padding-top:clamp(60px,11vh,130px)}.hero .wrap>*{max-width:570px;margin-inline:0}.hero h1{font-size:clamp(3.6rem,6.6vw,6rem)}.hero .hello{max-width:none}.hero .ctas{justify-content:flex-start}.l-land{height:80%;bottom:8%;inset-inline:50% 2%!important}.toss{left:74%}.l-sun{inset-inline:auto 8%!important;top:14%}}
+/* Movement: soft rise as sections arrive */
+.js [data-rise]{opacity:0;transform:translateY(38px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js [data-rise].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-rise]{opacity:1;transform:none}.fleck,.toss{display:none}}
+html.lenis{height:auto;scroll-behavior:auto}.lenis.lenis-stopped{overflow:clip}
+
+/* What's on */
+.on-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.onc{display:grid;grid-template-rows:auto 1fr;background:var(--surface);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--fg);box-shadow:0 2px 12px rgba(10,40,38,.1);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.onc:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(10,40,38,.16)}
+.onc .cap{position:relative;padding:32px 18px 14px;color:#fff;background:#0F6E6A;display:flex;align-items:baseline;gap:8px}
+.onc .cap::before{content:"";position:absolute;inset:0 0 auto;height:18px;background:var(--awn) 0 0/48px 18px repeat-x}
+.onc[data-type="festival"] .cap{background:#B8452B}.onc[data-type="trade"] .cap{background:#6A4189}
+.onc .cap b{font-family:var(--display);font-size:1.7rem;line-height:1;font-weight:650}
+.onc .cap span{font-weight:600;font-size:.95rem}
+.onc .bd{padding:16px 18px 18px;display:grid;gap:6px;align-content:start}
+.onc h3{font-weight:650}
+.onc p{color:var(--muted);font-size:.92rem;line-height:1.45}
+.on-foot{display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.on-foot .note{flex:1 1 300px}
+
+/* Travel: the page stands still while the cities go by */
+.travel{background:var(--sky,#FFD27A);transition:background-color .9s ease;color:#1F2A27}
+.travel-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,40px);padding-top:70px}
+.travel h2{max-width:14em}
+.track{display:flex;gap:20px;width:max-content;padding-inline:max(16px,calc((100vw - 1088px)/2));will-change:transform}
+.tcard{flex:none;width:clamp(250px,27vw,350px);padding:0;border:0;border-radius:26px;overflow:hidden;background:#fff;color:#1F2A27;font:inherit;text-align:start;cursor:pointer;box-shadow:0 10px 30px rgba(10,40,38,.16);transition:transform .5s var(--ease)}
+.tcard:hover{transform:translateY(-8px) rotate(-1deg)}
+.tcard svg{display:block;width:100%;aspect-ratio:160/112}
+.tcard b{display:block;font-family:var(--display);font-weight:650;font-size:1.55rem;line-height:1.1;padding:16px 20px 2px}
+.tcard small{display:block;color:#4A5753;font-size:.95rem;padding:0 20px 18px}
+@media (max-width:640px){.tcard{width:76vw}}
+.travel.flat{height:auto!important}.travel.flat .travel-pin{position:static;height:auto;padding-block:72px}.travel.flat .trackbox{overflow-x:auto}
 
 /* Sections */
 section.band{padding-block:72px}
@@ -81,12 +140,23 @@ section.band{padding-block:72px}
 .head{display:grid;gap:12px;max-width:44em;margin-bottom:36px}
 .head p{color:var(--muted);font-size:1.08rem}
 
-.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.role{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:10px;align-content:start}
-.role .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--chip);color:var(--brand)}
-.role .ic svg{width:22px;height:22px}
+/* Who it's for: four stalls that stack as you scroll */
+.stack{display:grid;gap:22px}
+.rolebig{position:sticky;top:calc(96px + var(--i)*14px);display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;border-radius:28px;overflow:hidden;padding:58px clamp(22px,5vw,60px) clamp(28px,4vw,48px);min-height:min(430px,64vh);box-shadow:0 -6px 30px rgba(10,40,38,.14);background:var(--c);color:var(--t,#FBF6EE)}
+.rolebig::before{content:"";position:absolute;inset:0 0 auto;height:27px;background:var(--awn) 0 0/72px 27px repeat-x}
+.rolebig h3{font-weight:650;font-size:clamp(1.9rem,4.4vw,3.2rem);line-height:1.05}
+.rolebig p{font-size:clamp(1.02rem,1.5vw,1.2rem);margin-top:14px;max-width:30em}
+.rolebig .get{display:block;font-weight:700;margin-top:12px}
+.rolebig .btn{margin-top:22px}
+.rolebig .art{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:330px;justify-self:center;width:100%}
+.rolebig .art svg{width:100%;transition:transform .6s var(--ease)}
+.rolebig .art span:nth-child(odd) svg{transform:rotate(-8deg)}.rolebig .art span:nth-child(even) svg{transform:rotate(7deg) translateY(10px)}
+.rolebig:hover .art svg{transform:none}
+@media (max-width:760px){.rolebig{grid-template-columns:1fr;gap:14px;padding-bottom:26px;min-height:0;top:calc(88px + var(--i)*10px)}.rolebig .art{grid-template-columns:repeat(4,1fr);order:-1;max-width:300px;justify-self:start}}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px}
+.role{background:var(--surface);border-radius:20px;padding:22px;display:grid;gap:8px;align-content:start;box-shadow:0 2px 12px rgba(10,40,38,.08)}
 .role p{color:var(--muted);font-size:.96rem}
-.role .get{font-size:.85rem;font-weight:600;color:var(--fg)}
+.role .get{font-size:.88rem;font-weight:600;color:var(--fg)}
 
 .loop{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:step}
 .loop li{list-style:none;display:grid;gap:8px;padding-top:18px;border-top:3px solid var(--brand)}
@@ -112,54 +182,7 @@ section.band{padding-block:72px}
 
 .phone-wrap{width:min(380px,100%)}
 .phone{background:var(--phone);border-radius:44px;padding:12px;box-shadow:0 30px 60px -30px rgba(10,40,38,.55)}
-.screen{background:#FBF6EE;color:#1F2A27;border-radius:34px;overflow:hidden;height:720px;display:flex;flex-direction:column;position:relative}
-.s-top{padding:18px 18px 10px;display:flex;align-items:center;gap:10px}
-.s-top .back{border:0;background:#EAF3F1;color:#0F6E6A;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
-.s-top h3{font-size:1.25rem;font-weight:650;color:#1F2A27}
-.s-top .city{margin-inline-start:auto;display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;background:#fff;border:1px solid #E4D9C6;border-radius:999px;padding:6px 12px;color:#1F2A27}
-.s-body{flex:1;overflow-y:auto;padding:4px 16px 16px;display:grid;gap:12px;align-content:start}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
-.chip{flex:none;border:1px solid #CFE0DC;background:#fff;color:#1F2A27;border-radius:999px;min-height:36px;padding:0 14px;font:500 .85rem var(--body);cursor:pointer}
-.chip[aria-pressed="true"]{background:#0F6E6A;border-color:#0F6E6A;color:#FBF6EE}
-.soon{background:#0F6E6A;color:#FBF6EE;border-radius:16px;padding:14px;display:grid;gap:4px}
-.soon b{font-family:var(--display);font-weight:600;font-size:1.05rem;line-height:1.2}
-.soon span{font-size:.85rem;color:#CFE0DC}
-.soon a{justify-self:start;margin-top:6px;background:#F2A31B;color:#0A2F2D;font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:999px;text-decoration:none}
-.month{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4A5753;margin-top:6px}
-.ev{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid #E4D9C6;border-radius:16px;padding:12px;text-align:start;cursor:pointer;font:inherit;color:inherit;width:100%}
-.ev:hover{border-color:#0F6E6A}
-.ev .d{background:#EAF3F1;border-radius:12px;text-align:center;padding:6px 0;line-height:1.1}
-.ev .d b{display:block;font-family:var(--display);font-size:1.3rem;color:#0F6E6A}
-.ev .d span{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4A5753}
-.ev .t{font-weight:600;font-size:.95rem}
-.ev .m{font-size:.8rem;color:#4A5753}
-.tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:2px 6px;margin-inline-end:4px}
-.tag.open{background:#E3EED9;color:#3B5E22}
-.tag.sample{background:#FDF0D5;color:#7A4E00}
-.tag.ws{background:#EAF3F1;color:#0F6E6A}
-.card{background:#fff;border:1px solid #E4D9C6;border-radius:16px;padding:14px;display:grid;gap:8px}
-.card h4{margin:0;font-size:.95rem}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.85rem}
-.kv dt{color:#4A5753}
-.kv dd{margin:0;font-weight:600}
-.cta{background:#0F6E6A;color:#FBF6EE;border:0;border-radius:999px;min-height:46px;font:600 .95rem var(--body);cursor:pointer;width:100%}
-.cta.alt{background:#F2A31B;color:#1F2A27}
-.toast{position:absolute;inset-inline:16px;bottom:84px;background:#1F2A27;color:#FBF6EE;border-radius:12px;padding:12px 14px;font-size:.85rem}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #E4D9C6;background:#fff;padding-bottom:10px}
-.tabs button{border:0;background:transparent;display:grid;justify-items:center;gap:2px;padding:10px 0 4px;font:600 .72rem var(--body);color:#4A5753;cursor:pointer;min-height:56px}
-.tabs button svg{width:22px;height:22px}
-.tabs button[aria-current="page"]{color:#0F6E6A}
-.prof-hero{display:flex;gap:14px;align-items:center}
-.avatar{width:64px;height:64px;border-radius:50%;background:#D9573B;color:#FBF6EE;display:grid;place-items:center;font-family:var(--display);font-size:1.6rem;flex:none}
-.menu-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;font-size:.85rem;align-items:center;padding:6px 0;border-bottom:1px solid #F0E8DA;font-variant-numeric:tabular-nums}
-.menu-row:last-child{border-bottom:0}
-.margin{font-weight:700;color:#3B5E22}
-.margin.low{color:#9A3A22}
-.tool{display:grid;gap:6px;background:#fff;border:1px solid #E4D9C6;border-radius:16px;padding:14px;text-decoration:none;color:#1F2A27}
-.tool:hover{border-color:#0F6E6A}
-.tool b{font-size:.98rem}
-.tool span{font-size:.82rem;color:#4A5753}
-.tool i{font-style:normal;font-size:.82rem;font-weight:600;color:#0F6E6A}
+.screen{display:block;border:0;width:100%;height:min(700px,78vh);border-radius:34px;background:#FBF6EE}
 
 /* Waitlist */
 .wl{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
@@ -208,10 +231,10 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
 </style>
 
 <meta property="og:title" content="Islas Market">
-<meta property="og:description" content="Find your next market. Islas Market connects food and artisan creators with markets, organizers, sponsors and suppliers. Starting in Toronto.">
+<meta property="og:description" content="Pick a city and find its food markets, festivals and makers. Starting in Toronto.">
 <meta property="og:url" content="https://www.islasmarket.com/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://www.islasmarket.com/og.png">
+<meta property="og:image" content="https://www.islasmarket.com/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -222,7 +245,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
 <meta name="theme-color" content="#0E4F55">
 </head>
 <body>
-<div class="lang-banner" id="langBanner" hidden><div class="wrap" id="langBannerText"></div></div>
+<div class="lang-banner" id="langBanner" hidden><div class="wrap" style="display:flex;gap:12px;align-items:center;justify-content:space-between"><span id="langBannerText"></span><button type="button" class="btn btn-ink" id="langEn" lang="en" dir="ltr" style="min-height:40px;padding:0 16px;font-size:.92rem;flex:none">English</button></div></div>
 
 <header class="top">
   <div class="wrap">
@@ -231,6 +254,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
       <span class="wordmark"><span class="a">Islas</span> Market<small>by Islas Tech</small></span>
     </a>
     <nav aria-label="Main">
+      <a class="link" href="#on" data-i18n="nav.on">What's on</a>
       <a class="link" href="#roles" data-i18n="nav.who">Who it's for</a>
       <a class="link" href="#app" data-i18n="nav.app">See the app</a>
       <label for="lang" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Language</label>
@@ -248,82 +272,106 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
         <option value="ja">日本語</option>
         <option value="ko">한국어</option>
       </select>
-      <a class="btn btn-mango" href="#join" data-i18n="cta.join">Join the waitlist</a>
+      <a class="btn btn-mango" href="#join" data-i18n="nav.join">Join</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-<section class="hero">
+<section class="hero" id="hero">
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="l-sun" data-depth=".25"></div>
+    <div class="l-far" id="lFar" data-depth=".16"></div>
+    <div class="l-land" id="lLand" data-depth=".3"></div>
+    <div class="l-bunting" id="lBunting" data-depth=".1"></div>
+    <div id="lToss" style="inset:0"></div>
+    <div class="l-stalls" id="lStalls" data-depth="0"></div>
+    <div id="lFleck" style="inset:0"></div>
+  </div>
   <div class="wrap">
-    <div>
-      <p class="eyebrow" style="color:#8FD6CC" data-i18n="hero.eyebrow">Starting in Toronto.</p>
-      <h1 id="heroTitle" style="margin-top:14px">Find your next <em>market.</em></h1>
-      <p class="lede" data-i18n="hero.lede">Islas Market connects food and artisan creators with markets, organizers, sponsors and suppliers. Know your numbers. Book the right stall. Grow city by city.</p>
-      <p class="lede" style="font-size:1rem;opacity:.85;margin-top:-4px" data-i18n="hero.brand">Islas Market brings food creators to the right markets, sponsors and suppliers. Islas Tech powers it.</p>
-      <div class="ctas">
-        <a class="btn btn-mango" href="#join" data-i18n="cta.join">Join the waitlist</a>
-        <a class="btn btn-ghost" href="#app" data-i18n="cta.app">Try the creator app</a>
-      </div>
+    <p class="hello" id="hello">Hello, Toronto!</p>
+    <h1 id="heroTitle" aria-live="polite">Taste <span id="heroCity">Toronto.</span></h1>
+    <p class="lede" data-i18n="hero.lede">Pick a city. Find its food markets, festivals and makers. We're starting in Toronto.</p>
+    <div class="picker">
+      <button type="button" class="pickarrow" id="cityPrev" aria-label="Previous city"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="pickrow" id="pickrow" role="group" aria-label="Pick a city" dir="ltr" data-lenis-prevent-touch></div>
+      <button type="button" class="pickarrow" id="cityNext" aria-label="Next city"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <div class="discs" aria-hidden="true">
-      <svg viewBox="0 0 400 400">
-        <circle cx="200" cy="200" r="190" fill="#0F6E6A"/>
-        <path d="M30 262 C110 238 290 238 370 262 L370 300 C290 276 110 276 30 300Z" fill="#0A4F4C" opacity=".6"/>
-        <circle cx="112" cy="250" r="44" fill="#FBF6EE"/>
-        <circle cx="200" cy="196" r="44" fill="#FBF6EE"/>
-        <circle cx="288" cy="142" r="44" fill="#F2A31B"/>
-        <circle cx="318" cy="300" r="10" fill="#D9573B"/>
-        <circle cx="86" cy="130" r="6" fill="#8FD6CC"/>
-      </svg>
+    <div class="ctas"><a class="btn btn-ink" id="heroGo" href="/app/?city=toronto">See what's on in Toronto</a></div>
+  </div>
+</section>
+
+<section class="band" id="on">
+  <div class="wrap">
+    <div class="head" data-rise>
+      <h2 id="onTitle">What's on in Toronto</h2>
     </div>
+    <div class="on-grid" id="onGrid"></div>
+    <div class="on-foot">
+      <a class="btn btn-mango" id="onAll" href="/app/?city=toronto">See all events</a>
+      <p class="note" data-i18n="on.note">Public listings from published sources. Islas Market is not a partner of these events. Check the source before you go.</p>
+    </div>
+  </div>
+</section>
+
+<section class="travel" id="travel">
+  <div class="travel-pin">
+    <div class="wrap" style="width:100%"><h2 data-i18n="travel.title">Every city has its own flavour. Where to next?</h2></div>
+    <div class="trackbox" dir="ltr"><div class="track" id="track"></div></div>
   </div>
 </section>
 
 <section class="band" id="roles">
   <div class="wrap">
-    <div class="head">
-      <p class="eyebrow" data-i18n="roles.eyebrow">Who it's for</p>
+    <div class="head" data-rise>
       <h2 data-i18n="roles.title">One place for everyone who makes a market work.</h2>
       <p data-i18n="roles.sub">Pick your role when you join. We'll send you what fits.</p>
-      <p class="note"><span data-i18n="roles.inv">We're open to conversations with partners and investors.</span> <a href="https://calendly.com/mariel-islastech" target="_blank" rel="noopener" data-i18n="roles.inv.cta">Book a chat</a></p>
     </div>
-    <div class="roles">
-      <article class="role">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-        <h3 data-i18n="r.att">Food lovers</h3>
+    <div class="stack">
+      <article class="rolebig" style="--i:0;--c:#F2A31B;--t:#1F2A27">
+        <div><h3 data-i18n="r.att">Food lovers</h3>
         <p data-i18n="r.att.d">Find markets near you and follow your favourite creators.</p>
         <span class="get" data-i18n="r.att.g">Free for food lovers</span>
+        <a class="btn btn-ink" href="#join" data-role="attendee" data-i18n="r.att.b">Join as a food lover</a></div>
+        <div class="art" data-food="noodles,gelato,boba,croissant" aria-hidden="true"></div>
       </article>
-      <article class="role">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16l-1.5 8.5a1 1 0 0 1-1 .5h-11a1 1 0 0 1-1-.5Z"/><path d="M8 11a4 4 0 0 1 8 0"/></svg></span>
-        <h3 data-i18n="r.creator">Food & artisan creators</h3>
-        <p data-i18n="r.creator.d">Home bakers, caterers, pop-up cooks and makers. Find markets in your city and price every dish with confidence.</p>
-        <span class="get" data-i18n="r.creator.g">Free calendar and costing tools</span>
-      </article>
-      <article class="role">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-        <h3 data-i18n="r.org">Market organizers</h3>
+      <article class="rolebig" style="--i:1;--c:#0F6E6A">
+        <div><h3 data-i18n="r.org">Market organizers</h3>
         <p data-i18n="r.org.d">List your market once. Get better-prepared vendors, free tools for them, and co-hosted prep workshops.</p>
         <span class="get" data-i18n="r.org.g">Founding organizers: featured free while we start</span>
+        <a class="btn btn-mango" href="#join" data-role="organizer" data-i18n="r.org.b">Join as an organizer</a></div>
+        <div class="art" data-food="paella,dimsum,pretzel,halohalo" aria-hidden="true"></div>
       </article>
+      <article class="rolebig" style="--i:2;--c:#B8452B">
+        <div><h3 data-i18n="r.creator">Food & artisan creators</h3>
+        <p data-i18n="r.creator.d">Home bakers, caterers, pop-up cooks and makers. Find markets in your city and price every dish with confidence.</p>
+        <span class="get" data-i18n="r.creator.g">Free calendar and costing tools</span>
+        <a class="btn btn-mango" href="#join" data-role="creator" data-i18n="r.creator.b">Join as a creator</a></div>
+        <div class="art" data-food="tart,satay,bao,pie" aria-hidden="true"></div>
+      </article>
+      <article class="rolebig" style="--i:3;--c:#6A4189">
+        <div><h3 data-i18n="r.supplier">Suppliers</h3>
+        <p data-i18n="r.supplier.d">Packaging, ingredients and equipment. Reach food creators as we grow, starting in Toronto.</p>
+        <span class="get" data-i18n="r.supplier.g">Directory later in 2027</span>
+        <a class="btn btn-mango" href="#join" data-role="supplier" data-i18n="r.supplier.b">Join as a supplier</a></div>
+        <div class="art" data-food="cheese,dates,coffee,samosa" aria-hidden="true"></div>
+      </article>
+    </div>
+    <div class="roles" data-rise>
       <article class="role">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></svg></span>
         <h3 data-i18n="r.sponsor">Sponsors</h3>
         <p data-i18n="r.sponsor.d">Food, drink and kitchen brands. Run cooking demos at real markets and reach creators directly.</p>
         <span class="get" data-i18n="r.sponsor.g">Cooking demos planned with you, start to finish</span>
       </article>
       <article class="role">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg></span>
-        <h3 data-i18n="r.supplier">Suppliers</h3>
-        <p data-i18n="r.supplier.d">Packaging, ingredients and equipment. Reach food creators as we grow, starting in Toronto.</p>
-        <span class="get" data-i18n="r.supplier.g">Directory later in 2027</span>
-      </article>
-      <article class="role">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14a4 4 0 1 1 1.5-7.7A4 4 0 0 1 16 5a4 4 0 0 1 1 7.9V20H7Z"/><path d="M7 17h10"/></svg></span>
         <h3 data-i18n="r.chef">Chefs</h3>
         <p data-i18n="r.chef.d">Freelance chefs and culinary students. Lead cooking demos at markets near you.</p>
         <span class="get" data-i18n="r.chef.g">Cooking demo opportunities (coming 2027)</span>
+      </article>
+      <article class="role">
+        <h3 data-i18n="roles.inv.t">Partners and investors</h3>
+        <p data-i18n="roles.inv">We're open to conversations with partners and investors.</p>
+        <span class="get"><a href="https://calendly.com/mariel-islastech" target="_blank" rel="noopener" data-i18n="roles.inv.cta">Book a chat</a></span>
       </article>
     </div>
   </div>
@@ -341,11 +389,11 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
 
 <section class="band band-alt" id="how">
   <div class="wrap">
-    <div class="head">
-      <p class="eyebrow" data-i18n="how.eyebrow">How it works</p>
+    <div class="head" data-rise>
+      <p class="eyebrow" data-i18n="how.eyebrow">For food creators</p>
       <h2 data-i18n="how.title">Know your numbers before you sell your first plate.</h2>
     </div>
-    <ol class="loop">
+    <ol class="loop" data-rise>
       <li><h3 data-i18n="how.1">Cost your menu</h3><p data-i18n="how.1d">Add ingredients, waste, packaging and labour once. See what every dish really costs.</p></li>
       <li><h3 data-i18n="how.2">Find your market</h3><p data-i18n="how.2d">Browse food and artisan markets in your city, with dates and vendor deadlines in one calendar.</p></li>
       <li><h3 data-i18n="how.3">Grow with sponsors</h3><p data-i18n="how.3d">Join prep workshops, apply for stalls, and soon lead cooking demos with brands (coming 2027).</p></li>
@@ -359,83 +407,21 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
 
 <section class="band" id="app">
   <div class="wrap appgrid">
-    <div class="copy">
-      <p class="eyebrow" data-i18n="app.eyebrow">The creator app</p>
+    <div class="copy" data-rise>
+      <p class="eyebrow" data-i18n="app.eyebrow">The app</p>
       <h2 data-i18n="app.title">Your week of markets, in your pocket.</h2>
-      <p style="color:var(--muted);font-size:1.08rem" data-i18n="app.sub">Tap around. This is an early prototype of what creators get first.</p>
+      <p style="color:var(--muted);font-size:1.08rem" data-i18n="app.sub">Tap around. This is the real app, in an early version.</p>
       <ul>
-        <li data-i18n="app.l1">A market calendar for Toronto, with vendor deadlines.</li>
-        <li data-i18n="app.l2">A vendor profile that shows your menu and where you'll be next.</li>
-        <li data-i18n="app.l3">The Islas Tech app (free), one tap away.</li>
+        <li data-i18n="app.l1">Markets, festivals and trade shows in 19 cities, checked every day.</li>
+        <li data-i18n="app.l2">Hours, entry and a link to the source for every event.</li>
+        <li data-i18n="app.l3">Profiles for vendors, organizers and suppliers, opening in Toronto first.</li>
       </ul>
-      <p class="note" data-i18n="app.note">Events marked "Sample" are placeholders for the demo. Real listings come from organizers who join.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-mango" href="/app/" data-i18n="cta.open">Open the app</a></div>
       <p class="note" data-i18n="app.install">On your phone, open the app and add it to your home screen.</p>
     </div>
 
-    <div class="phone-wrap">
-      <div class="phone">
-        <div class="screen" id="screen" dir="ltr">
-          <!-- Markets screen -->
-          <div id="s-markets" style="display:contents">
-            <div class="s-top"><h3>Markets</h3><span class="city"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Toronto</span></div>
-            <div class="s-body">
-              <div class="chips" role="group" aria-label="Filter">
-                <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
-                <button class="chip" type="button" data-f="market" aria-pressed="false">Markets</button>
-                <button class="chip" type="button" data-f="trade" aria-pressed="false">Trade shows</button>
-                <button class="chip" type="button" data-f="workshop" aria-pressed="false">Workshops</button>
-              </div>
-              <div id="evlist" style="display:grid;gap:10px"></div>
-            </div>
-          </div>
-          <!-- Detail screen -->
-          <div id="s-detail" style="display:none"></div>
-          <!-- Profile screen -->
-          <div id="s-profile" style="display:none">
-            <div class="s-top"><h3>My profile</h3><span class="city">Preview</span></div>
-            <div class="s-body">
-              <div class="prof-hero">
-                <div class="avatar">L</div>
-                <div><b style="font-size:1.05rem">Lea's Ube Kitchen</b><div style="font-size:.82rem;color:#4A5753">Home baker · Toronto</div><div style="margin-top:4px"><span class="tag sample">Sample profile</span></div></div>
-              </div>
-              <p style="font-size:.88rem">Ube cakes and Filipino treats, baked to order. I sell at weekend markets and take party orders by DM.</p>
-              <div class="card">
-                <h4>My menu</h4>
-                <div class="menu-row" style="font-size:.72rem;color:#4A5753;font-weight:700;text-transform:uppercase;letter-spacing:.06em"><span>Dish</span><span>Price</span><span>Margin</span></div>
-                <div class="menu-row"><span>Ube cheese pandesal (6)</span><span>CA$14</span><span class="margin">62%</span></div>
-                <div class="menu-row"><span>Ube crinkle cookies (box)</span><span>CA$12</span><span class="margin">58%</span></div>
-                <div class="menu-row"><span>Ube leche flan cake</span><span>CA$48</span><span class="margin low">31%</span></div>
-                <p style="font-size:.78rem;color:#4A5753">Example numbers. Margins come from the Islas Tech app.</p>
-              </div>
-              <div class="card">
-                <h4>Where I'll be next</h4>
-                <div style="font-size:.88rem">Toronto spring markets · dates coming soon</div>
-              </div>
-              <div class="card">
-                <h4>Languages</h4>
-                <div style="font-size:.88rem">English · Tagalog</div>
-              </div>
-            </div>
-          </div>
-          <!-- Tools screen -->
-          <div id="s-tools" style="display:none">
-            <div class="s-top"><h3>Islas Tech app</h3><span class="city">Free</span></div>
-            <div class="s-body">
-              <p style="font-size:.9rem">Price it right before market day. Free to use today (early version).</p>
-              <a class="tool" href="https://www.islastech.tech/app" target="_blank" rel="noopener"><b>Cost your menu free in the Islas Tech app</b><span>Ingredients, waste, packaging and labour. See the real cost of every dish.</span><i>Open the Islas Tech app (free) ↗</i></a>
-              <div class="card" style="background:#EAF3F1;border-color:#CFE0DC"><h4>AI drafts, you decide.</h4><p style="font-size:.82rem">The math runs in plain code. You approve every price before it goes out.</p></div>
-            </div>
-          </div>
-
-          <div class="toast" id="toast" hidden role="status"></div>
-          <nav class="tabs" aria-label="App">
-            <button type="button" data-tab="markets" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Markets</button>
-            <button type="button" data-tab="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2"/></svg>Tools</button>
-            <button type="button" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</button>
-          </nav>
-        </div>
-      </div>
+    <div class="phone-wrap" data-rise>
+      <div class="phone"><iframe class="screen" id="appFrame" src="/app/?view=markets" title="Islas Market app" loading="lazy" data-lenis-prevent></iframe></div>
     </div>
   </div>
 </section>
@@ -454,9 +440,9 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
     <div>
       <p class="eyebrow" data-i18n="join.eyebrow">Waitlist</p>
       <h2 style="margin-top:12px" data-i18n="join.title">Save your spot.</h2>
-      <p style="color:var(--muted);font-size:1.08rem;margin-top:14px" data-i18n="join.sub">We open to creators and organizers in Toronto first. Join now and we'll reach out before launch.</p>
+      <p style="color:var(--muted);font-size:1.08rem;margin-top:14px" data-i18n="join.sub">We're starting in Toronto. Join now and we'll reach out before launch.</p>
       <div class="perks">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="join.p1">Free to join for creators.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="join.p1">Free to join for food lovers and food creators.</span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="join.p2">Toronto market dates and vendor calls, as they open.</span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i18n="join.p3">No spam. Leave anytime.</span></div>
       </div>
@@ -471,12 +457,12 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
         <fieldset>
           <legend data-i18n="f.role">I am a…</legend>
           <div class="rolepick">
-            <input type="radio" name="role" id="role-creator" value="creator" checked><label for="role-creator" data-i18n="f.r1">Creator</label>
+            <input type="radio" name="role" id="role-attendee" value="attendee" checked><label for="role-attendee" data-i18n="f.r6">Food lover</label>
             <input type="radio" name="role" id="role-organizer" value="organizer"><label for="role-organizer" data-i18n="f.r2">Organizer</label>
-            <input type="radio" name="role" id="role-sponsor" value="sponsor"><label for="role-sponsor" data-i18n="f.r3">Sponsor</label>
+            <input type="radio" name="role" id="role-creator" value="creator"><label for="role-creator" data-i18n="f.r1">Food creator</label>
             <input type="radio" name="role" id="role-supplier" value="supplier"><label for="role-supplier" data-i18n="f.r4">Supplier</label>
+            <input type="radio" name="role" id="role-sponsor" value="sponsor"><label for="role-sponsor" data-i18n="f.r3">Sponsor</label>
             <input type="radio" name="role" id="role-chef" value="chef"><label for="role-chef" data-i18n="f.r5">Chef</label>
-            <input type="radio" name="role" id="role-attendee" value="attendee"><label for="role-attendee" data-i18n="f.r6">Food lover</label>
             <input type="radio" name="role" id="role-investor" value="investor"><label for="role-investor" data-i18n="f.r7">Investor</label>
           </div>
         </fieldset>
@@ -560,18 +546,12 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
   </div>
 </footer>
 
+<script src="/app/art.js?v=2"></script>
+<script src="/app/events.js"></script>
+<script src="/site/lenis.min.js"></script>
+<script src="/site/fiesta.js?v=1"></script>
 <script>
 (function(){
-  /* ---------- Hook A/B test (workbook Test 1) ---------- */
-  var HOOKS = {
-    a: 'Know your numbers before you sell your <em>first plate.</em>',
-    b: 'Find your next <em>market.</em>'
-  };
-  var variant = 'b';
-  try { variant = localStorage.getItem('im_hook') || (Math.random() < .5 ? 'a' : 'b'); localStorage.setItem('im_hook', variant); }
-  catch(e){ variant = Math.random() < .5 ? 'a' : 'b'; }
-  document.getElementById('heroTitle').innerHTML = HOOKS[variant];
-
   /* ---------- Languages: English live, others wired and waiting for reviewed copy ---------- */
   var LANGS = {
     en: { dir: 'ltr', ready: true },
@@ -607,73 +587,8 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
     try { localStorage.setItem('im_lang', code); } catch(e){}
   }
   langSel.addEventListener('change', function(){ setLang(langSel.value); });
+  document.getElementById('langEn').addEventListener('click', function(){ langSel.value = 'en'; setLang('en'); });
   try { var saved = localStorage.getItem('im_lang'); if (saved && LANGS[saved]) { langSel.value = saved; setLang(saved); } } catch(e){}
-
-  /* ---------- Prototype ---------- */
-  var EVENTS = [
-    { id:'ws1', type:'workshop', day:'—', mon:'Jan', month:'January 2027', title:'Price your menu before market day', meta:'Online · Meetup · date TBC', tags:['ws','sample'],
-      kv:[['When','January 2027, date to be set'],['Where','Online, on Meetup'],['Cost','Free']],
-      about:'A one-hour prep workshop. Cost three dishes live, set your stall price, and plan your first market day.', action:'Save my seat' }
-  ];
-  var TAGTXT = { open:['open','Listed'], sample:['sample','Sample'], ws:['ws','Workshop'] };
-  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function tags(t){ return t.map(function(x){ var d=TAGTXT[x]; return '<span class="tag '+d[0]+'">'+d[1]+'</span>'; }).join(''); }
-
-  var SOON = '<div class="soon"><b>Toronto markets coming in spring 2027.</b><span>Join to hear first.</span><a href="#join">Join the waitlist</a></div>';
-  var filter = 'all';
-  function renderList(){
-    var html = (filter === 'all' || filter === 'market') ? SOON : '', last = '';
-    EVENTS.filter(function(e){ return filter==='all' || e.type===filter; }).forEach(function(e){
-      if (e.month !== last){ html += '<div class="month">'+esc(e.month)+'</div>'; last = e.month; }
-      html += '<button type="button" class="ev" data-id="'+e.id+'"><span class="d"><b>'+esc(e.day)+'</b><span>'+esc(e.mon)+'</span></span>'+
-              '<span><span class="t">'+esc(e.title)+'</span><br><span class="m">'+esc(e.meta)+'</span><br>'+tags(e.tags)+'</span></button>';
-    });
-    document.getElementById('evlist').innerHTML = html || '<p style="font-size:.88rem;color:#4A5753">Nothing here yet.</p>';
-  }
-  document.querySelectorAll('.chip').forEach(function(c){
-    c.addEventListener('click', function(){
-      filter = c.dataset.f;
-      document.querySelectorAll('.chip').forEach(function(x){ x.setAttribute('aria-pressed', x===c ? 'true' : 'false'); });
-      renderList();
-    });
-  });
-
-  var screens = { markets:'s-markets', detail:'s-detail', profile:'s-profile', tools:'s-tools' };
-  function show(name){
-    Object.keys(screens).forEach(function(k){
-      var el = document.getElementById(screens[k]);
-      el.style.display = k===name ? (k==='markets' ? 'contents' : 'flex') : 'none';
-      if (k===name && k!=='markets'){ el.style.flexDirection='column'; el.style.flex='1'; el.style.minHeight='0'; }
-    });
-    var tab = name==='detail' ? 'markets' : name;
-    document.querySelectorAll('.tabs button').forEach(function(b){
-      if (b.dataset.tab===tab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
-    });
-    document.getElementById('toast').hidden = true;
-  }
-  function openDetail(id){
-    var e = EVENTS.filter(function(x){ return x.id===id; })[0]; if (!e) return;
-    var kv = e.kv.map(function(p){ return '<dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd>'; }).join('');
-    var d = document.getElementById('s-detail');
-    d.innerHTML = '<div class="s-top"><button type="button" class="back" id="backBtn" aria-label="Back to markets"><svg class="flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h3>'+esc(e.title)+'</h3></div>'+
-      '<div class="s-body"><div>'+tags(e.tags)+'</div><div class="card"><dl class="kv">'+kv+'</dl></div>'+
-      '<p style="font-size:.9rem">'+esc(e.about)+'</p>'+
-      (e.type==='market' ? '<div class="card" style="background:#FDF0D5;border-color:#F2D9A4"><h4>Before you apply</h4><p style="font-size:.84rem">Check your margins so the stall fee pays off.</p><button type="button" class="cta alt" id="toToolsBtn">Cost my menu</button></div>' : '')+
-      '<button type="button" class="cta" id="actBtn">'+esc(e.action)+'</button></div>';
-    show('detail');
-    document.getElementById('backBtn').onclick = function(){ show('markets'); };
-    var tt = document.getElementById('toToolsBtn'); if (tt) tt.onclick = function(){ show('tools'); };
-    document.getElementById('actBtn').onclick = function(){
-      var t = document.getElementById('toast');
-      t.textContent = 'Prototype only. In the app this ' + (e.action==='Apply for a stall' ? 'sends your profile to the organizer.' : 'saves it to your calendar.');
-      t.hidden = false;
-    };
-  }
-  document.getElementById('evlist').addEventListener('click', function(ev){
-    var b = ev.target.closest('.ev'); if (b) openDetail(b.dataset.id);
-  });
-  document.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.tab); }); });
-  renderList();
 
   /* ---------- Waitlist ---------- */
   var BIZ = { creator:'Business name (optional)', organizer:'Market or event name', sponsor:'Brand or company', supplier:'Company name', chef:'Where you cook now (optional)', attendee:'Favourite market or creator (optional)', investor:'Firm or fund (optional)' };
@@ -703,7 +618,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
     if (!FORM_ACTION) return;
     var vals = { interested:'Islas Market', role:ROLE_LABEL[e.role], name:e.name, email:e.email, whatsapp:e.whatsapp, business:e.business,
                  city:e.city || 'Toronto', language:LANG_LABEL[e.language], heard:e.heard, consent:CONSENT_TEXT, feedback:e.feedback,
-                 hook: (e.hook === 'a' ? 'A: Know your numbers' : 'B: Find your next market') + (SRC ? ' · src=' + SRC : '') };
+                 hook: 'C: Taste the city (' + e.hook + ')' + (SRC ? ' · src=' + SRC : '') };
     var fd = new FormData(), extra = [];
     Object.keys(ENTRY).forEach(function(k){
       var v = vals[k]; if (!v || k === 'hook') return;
@@ -719,7 +634,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
     try { fetch(FORM_ACTION, { method:'POST', mode:'no-cors', body:fd }).catch(function(){}); } catch(err){}
   }
   var form = document.getElementById('wlForm');
-  function role(){ var r = form.querySelector('input[name=role]:checked'); return r ? r.value : 'creator'; }
+  function role(){ var r = form.querySelector('input[name=role]:checked'); return r ? r.value : 'attendee'; }
   function updBiz(){ document.getElementById('bizLabel').textContent = BIZ[role()]; }
   form.querySelectorAll('input[name=role]').forEach(function(r){ r.addEventListener('change', updBiz); });
   updBiz();
@@ -738,7 +653,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
     /* Record shape for the real backend: */
     var entry = { role: role(), name: name, email: email, business: orgName, city: document.getElementById('f-city').value.trim(),
                   whatsapp: document.getElementById('f-wa').value.trim(), language: document.getElementById('f-lang').value,
-                  heard: document.getElementById('f-heard').value, hook: variant, feedback: document.getElementById('f-feedback').value.trim(),
+                  heard: document.getElementById('f-heard').value, hook: window.ISLAS_CITY || 'toronto', feedback: document.getElementById('f-feedback').value.trim(),
                   team: TEAM && document.getElementById('f-team').checked, source: 'landing', at: new Date().toISOString() };
     sendToForm(entry);
     document.getElementById('doneText').textContent = THANKS[entry.role];
