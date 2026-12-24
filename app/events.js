@@ -270,28 +270,6 @@ window.ISLAS_EVENTS = {
    "hours": "From 11am (shops 10am). To 9pm Sun–Thu, 10pm Fri–Sat. Closed Dec 25"
   },
   {
-   "id": "liwa",
-   "city": "abudhabi",
-   "type": "festival",
-   "start": "2026-12-11",
-   "end": "2027-01-03",
-   "title": "Liwa International Festival",
-   "where": "Tal Moreeb, Liwa",
-   "about": "Desert winter festival with food, heritage and family activities.",
-   "src": "https://whatson.ae/2026/09/7-brilliant-winter-festivals-coming-back-to-abu-dhabi/"
-  },
-  {
-   "id": "motn",
-   "city": "abudhabi",
-   "type": "festival",
-   "start": "2026-12-09",
-   "end": "2027-01-03",
-   "title": "M.O.T.N Abu Dhabi",
-   "where": "Abu Dhabi",
-   "about": "Winter festival with food, rides and shows.",
-   "src": "https://whatson.ae/2026/09/7-brilliant-winter-festivals-coming-back-to-abu-dhabi/"
-  },
-  {
    "id": "christmasland",
    "city": "taipei",
    "type": "festival",
@@ -694,29 +672,6 @@ window.ISLAS_EVENTS = {
    "src": "https://arte.ae/market-dates/"
   },
   {
-   "id": "maryahwinter",
-   "city": "abudhabi",
-   "type": "market",
-   "title": "Winter Wonderland, Al Maryah Island",
-   "where": "Al Maryah Island",
-   "about": "Festive stalls with hot chocolate and roasted chestnuts.",
-   "src": "https://yallaabudhabi.ae/abu-dhabi-news/best-things-to-do-december-abu-dhabi/",
-   "start": "2026-12-18",
-   "end": "2026-12-31"
-  },
-  {
-   "id": "fatimapark",
-   "city": "abudhabi",
-   "type": "festival",
-   "title": "Winter Festival at Sheikha Fatima Park",
-   "where": "Sheikha Fatima Park",
-   "about": "Evening winter festival with a pop-up market and food stalls.",
-   "src": "https://yallaabudhabi.ae/abu-dhabi-news/best-things-to-do-december-abu-dhabi/",
-   "start": "2026-12-28",
-   "end": "2027-01-01",
-   "hours": "5:30pm to 9:30pm"
-  },
-  {
    "id": "redsquarefair",
    "city": "moscow",
    "type": "market",
@@ -1076,19 +1031,6 @@ window.ISLAS_EVENTS = {
    "src": "https://www.khaleejtimes.com/uae/hatta-winter-dubai-festivals-fourth-edition-2026-to-2027"
   },
   {
-   "id": "zayedfest",
-   "city": "abudhabi",
-   "type": "festival",
-   "start": "2026-10-30",
-   "end": "2027-03-13",
-   "title": "Sheikh Zayed Festival",
-   "where": "Al Wathba",
-   "hours": "From 4pm. To midnight weekdays, 1am weekends and holidays",
-   "entry": "Dh10 (separate tickets for New Year’s Eve)",
-   "about": "Big heritage festival with a floating market, country pavilions and restaurants.",
-   "src": "https://www.emirates247.com/uae/sheikh-zayed-festival-2026-now-open-aed-10-tickets-timings-and-top-attractions/7446"
-  },
-  {
    "id": "bookish",
    "city": "toronto",
    "type": "market",
@@ -1267,17 +1209,6 @@ window.ISLAS_EVENTS = {
    "where": "Dubai World Trade Centre, Za’abeel Halls 4–6",
    "about": "Specialty coffee trade show. Meet roasters, producers, café founders and buyers.",
    "src": "https://dubai.worldofcoffee.org/about"
-  },
-  {
-   "id": "alhosn",
-   "city": "abudhabi",
-   "type": "festival",
-   "start": "2027-01-15",
-   "end": "2027-01-30",
-   "title": "Al Hosn Festival",
-   "where": "Al Hosn Cultural Site",
-   "about": "Emirati heritage festival with traditional crafts and local flavours.",
-   "src": "https://whatson.ae/2026/11/40-reasons-to-get-excited-about-abu-dhabis-epic-new-events-season/"
   },
   {
    "id": "kreateboxing",
@@ -1590,6 +1521,114 @@ window.ISLAS_EVENTS = {
    "hours": "9am–5pm",
    "about": "New Year food and gifts for local shoppers and trade buyers.",
    "src": "https://www.sohu.com/a/1114278678_99919201"
+  },
+  {
+   "id": "nycbryant",
+   "city": "newyork",
+   "type": "market",
+   "start": "2026-10-28",
+   "end": "2027-01-03",
+   "title": "Holiday Shops at Bryant Park",
+   "where": "Bryant Park, Midtown Manhattan",
+   "hours": "Mon–Fri 11am–8pm, Sat–Sun 10am–8pm; Dec 25 noon–5pm",
+   "about": "Artisan kiosks and a food market around the skating rink.",
+   "src": "https://www.fox5ny.com/news/bank-america-winter-village-bryant-park-2026-hours-free-admission-skating-holiday-shops"
+  },
+  {
+   "id": "nyccolumbus",
+   "city": "newyork",
+   "type": "market",
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "title": "Columbus Circle Holiday Market",
+   "where": "Columbus Circle, Central Park entrance",
+   "hours": "Mon–Thu 11am–7pm, Fri–Sun 10am–8pm",
+   "about": "Outdoor holiday market with gifts and food by Central Park.",
+   "src": "https://urbanspacemarkets.com/pages/market-hours-info"
+  },
+  {
+   "id": "nycherald",
+   "city": "newyork",
+   "type": "market",
+   "start": "2026-12-04",
+   "end": "2027-01-02",
+   "title": "Herald Square Holiday Market",
+   "where": "Broadway, 32nd to 36th St, Herald Square",
+   "about": "Outdoor holiday market by Macy’s. Check the source for daily hours.",
+   "src": "https://urbanspacemarkets.com/pages/market-hours-info"
+  },
+  {
+   "id": "nycunionsq",
+   "city": "newyork",
+   "type": "market",
+   "weekly": [
+    1,
+    3,
+    5,
+    6
+   ],
+   "start": "2026-12-26",
+   "title": "Union Square Greenmarket",
+   "where": "North and west sides of Union Square Park",
+   "when": "Every Mon, Wed, Fri & Sat",
+   "hours": "8am–6pm",
+   "about": "Year-round farmers’ market with regional farms, bakers and makers.",
+   "src": "https://www.grownyc.org/node/1274"
+  },
+  {
+   "id": "nycgrandarmy",
+   "city": "newyork",
+   "type": "market",
+   "weekly": [
+    6
+   ],
+   "title": "Grand Army Plaza Greenmarket",
+   "where": "Prospect Park West & Flatbush Ave, Brooklyn",
+   "when": "Every Saturday",
+   "hours": "8am–4pm",
+   "about": "Year-round farmers’ market at the entrance to Prospect Park.",
+   "src": "https://grownyc.org/locations/grand-army-plaza-greenmarket"
+  },
+  {
+   "id": "nyctompkins",
+   "city": "newyork",
+   "type": "market",
+   "weekly": [
+    0
+   ],
+   "title": "Tompkins Square Greenmarket",
+   "where": "Avenue A & 7th St, East Village",
+   "when": "Every Sunday",
+   "hours": "9am–4pm",
+   "about": "Year-round Sunday farmers’ market in the East Village.",
+   "src": "https://www.grownyc.org/greenmarket/manhattan/tompkins-square"
+  },
+  {
+   "id": "nycbazaar",
+   "city": "newyork",
+   "type": "market",
+   "weekly": [
+    0
+   ],
+   "title": "Grand Bazaar NYC",
+   "where": "Columbus Ave at 77th St, Upper West Side",
+   "when": "Every Sunday",
+   "hours": "10am–5pm",
+   "entry": "Free",
+   "about": "Year-round Sunday market with food makers, artists and vintage.",
+   "src": "https://www.timeout.com/newyork/things-to-do/grand-bazaar-nyc"
+  },
+  {
+   "id": "nyccoffeefest",
+   "city": "newyork",
+   "type": "trade",
+   "start": "2027-03-07",
+   "end": "2027-03-09",
+   "title": "Coffee Fest New York 2027",
+   "where": "Javits Center, 429 11th Ave",
+   "hours": "Show floor: Sun–Mon 10am–5pm, Tue 10am–4pm",
+   "about": "Coffee and tea trade show. For the trade only, not the public.",
+   "src": "https://www.coffeefest.com/new-york/attend"
   }
  ]
 };
