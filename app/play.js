@@ -103,7 +103,7 @@ window.ISLAS_PLAY = function(app){
       '<form class="form" id="mkF" novalidate><label>'+R.name+'<input type="text" name="name" maxlength="40" placeholder="'+R.ph+'"></label><label>'+R.line+'<input type="text" name="line" maxlength="60" placeholder="'+R.lph+'"></label>'+
       '<div role="group" aria-label="Colour" class="opts" id="mkCol">'+COLS.map(function(c){ return '<button type="button" data-v="'+c[1]+'" aria-label="'+c[0]+'" aria-pressed="'+(c[1] === st.col)+'" style="background:'+c[1]+'"></button>'; }).join('')+'</div>'+
       (kind === 'supplier' ? '' : '<div role="group" aria-label="Picture" class="opts" id="mkPic">'+PICS.map(function(c){ return '<button type="button" data-v="'+c[1]+'" aria-label="'+c[0]+'" aria-pressed="'+(c[1] === st.pic)+'">'+ART.food(c[1])+'</button>'; }).join('')+'</div>')+
-      (ART.fest ? '<button type="button" class="chip" id="mkFest" aria-pressed="true" style="justify-self:start">Holiday look</button>' : '')+
+      '<button type="button" class="chip" id="mkFest" aria-pressed="'+st.fest+'" style="justify-self:start">'+(ART.fest ? 'Holiday' : 'Season')+' look</button>'+
       '<p class="err" role="alert"></p><button class="big" type="submit">Get my poster</button></form><p class="fine" style="margin:0">Your poster is made on your phone. We don\'t keep a copy.</p>'+
       '<div class="card"><h3>What you can do here</h3><ul class="perks">'+R.perks.map(function(p){ return '<li><em class="'+(p[0] ? '' : 'soon')+'">'+(p[0] ? 'Now' : 'Soon')+'</em><span>'+p[1]+'</span></li>'; }).join('')+'</ul><button type="button" class="cta" id="mkGo">'+R.go+'</button></div></div>';
     app.show('maker');
@@ -112,7 +112,7 @@ window.ISLAS_PLAY = function(app){
     f.line.oninput = function(){ st.line = this.value.trim(); draw(); };
     pick('mkCol', 'col'); if (kind !== 'supplier') pick('mkPic', 'pic');
     function pick(id, key){ $(id).onclick = function(ev){ var b = ev.target.closest('button'); if (!b) return; st[key] = b.dataset.v; this.querySelectorAll('button').forEach(function(x){ pressed(x, x === b); }); draw(); }; }
-    if (ART.fest) $('mkFest').onclick = function(){ st.fest = !st.fest; pressed(this, st.fest); draw(); };
+    $('mkFest').onclick = function(){ st.fest = !st.fest; pressed(this, st.fest); draw(); };
     $('mkGo').onclick = function(){ app.create(kind, st.name); };
     f.onsubmit = function(ev){
       ev.preventDefault();

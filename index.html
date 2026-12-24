@@ -87,7 +87,8 @@ header.top::after{content:"";position:absolute;inset-inline:0;top:100%;height:18
 .stage{position:absolute;inset:0;z-index:1;pointer-events:none}
 .stage>div{position:absolute;inset-inline:0;will-change:transform}
 .stage svg{display:block;width:100%;height:100%}
-.l-sun{width:clamp(80px,11vw,150px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.5);inset-inline:auto 9%!important;top:17%}
+.l-sun svg{overflow:visible;transform:scale(2)}
+.l-sun{width:clamp(80px,11vw,150px);aspect-ratio:1;inset-inline:auto 9%!important;top:17%}
 .l-far{bottom:0;height:44%}
 .l-land{bottom:9%;height:min(43%,46vw + 150px)}
 .l-land svg{overflow:visible}
@@ -96,7 +97,7 @@ header.top::after{content:"";position:absolute;inset-inline:0;top:100%;height:18
 .l-stalls{bottom:0;height:clamp(128px,22%,215px)}
 .l-stalls svg{overflow:visible}
 .btn-gift{background:#B8452B;color:#fff}.btn-gift[hidden]{display:none}
-.fleck.snow{border-radius:50%;height:9px}
+.fleck.snow{border-radius:50%;height:9px}.fleck.petal{border-radius:80% 0 80% 20%;width:11px;height:9px}.fleck.leaf{border-radius:0 80% 0 80%;width:14px;height:12px}.fleck.rain{width:2px;height:18px;opacity:.7;transform:rotate(5deg)}
 @media (prefers-reduced-motion:no-preference){.bulb{animation:bulb 2.4s infinite}.bulb.b1{animation-delay:-.8s}.bulb.b2{animation-delay:-1.6s}}
 @keyframes bulb{50%{opacity:.45}}
 .toss{position:absolute;left:50%;bottom:16%;width:74px;height:74px;margin-left:-37px;opacity:0}
@@ -285,7 +286,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
 <main id="top">
 <section class="hero" id="hero">
   <div class="stage" id="stage" aria-hidden="true">
-    <div class="l-sun" data-depth=".25"></div>
+    <div class="l-sun" id="lSun" data-depth=".25"></div>
     <div class="l-far" id="lFar" data-depth=".16"></div>
     <div class="l-land" id="lLand" data-depth=".3"></div>
     <div class="l-bunting" id="lBunting" data-depth=".1"></div>
@@ -551,10 +552,10 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
   </div>
 </footer>
 
-<script src="/app/art.js?v=5"></script>
+<script src="/app/art.js?v=6"></script>
 <script src="/app/events.js"></script>
 <script src="/site/lenis.min.js"></script>
-<script src="/site/fiesta.js?v=4"></script>
+<script src="/site/fiesta.js?v=5"></script>
 <script>
 (function(){
   /* ---------- Languages: English live, others wired and waiting for reviewed copy ---------- */
