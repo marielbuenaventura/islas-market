@@ -477,10 +477,11 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
 
 <script src="/app/promos.js?v=1"></script>
 <script src="/app/profiles.js?v=4"></script>
-<script src="/app/art.js?v=6"></script>
+<script src="/site/signup.js?v=1"></script>
+<script src="/app/art.js?v=7"></script>
 <script src="/app/events.js"></script>
 <script src="/app/account.js?v=2"></script>
-<script src="/app/play.js?v=4"></script>
+<script src="/app/play.js?v=5"></script>
 <script src="/app/holiday.js?v=1"></script>
 <script src="/app/business.js?v=2"></script>
 <script>
@@ -1217,7 +1218,8 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   var CONSENT_TEXT = 'I agree Islas Tech can email me about Islas Market and early access. I can unsubscribe anytime.';
   var LANG_LABEL = { en:'English', ar:'Arabic', tl:'Tagalog', hi:'Hindi', ru:'Russian', fr:'French', zh:'Chinese', es:'Spanish', de:'German', it:'Italian', ja:'Japanese', ko:'Korean' };
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  function postForm(v){
+  function postForm(v){ return window.ISLAS_SIGNUP(v, function(){ return oldForm(v); }); }
+  function oldForm(v){
     if (!v.city) v.city = 'Not given'; /* City is required in the form */
     if (!v.language) v.language = 'English';
     var fd = new FormData(), extra = [];
