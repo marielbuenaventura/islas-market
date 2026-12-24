@@ -5,15 +5,15 @@
   var CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* id: [name, hello] */
   var CITY = {
-    toronto:['Toronto','Hello, Toronto!'], newyork:['New York','Hello, New York!'], dubai:['Dubai','Marhaba, Dubai!'], abudhabi:['Abu Dhabi','Marhaba, Abu Dhabi!'], london:['London','Hello, London!'],
+    toronto:['Toronto','Hello, Toronto!'], newyork:['New York','Hello, New York!'], dubai:['Dubai','Marhaba, Dubai!'], london:['London','Hello, London!'],
     paris:['Paris','Bonjour, Paris!'], hongkong:['Hong Kong','Nei hou, Hong Kong!'], mumbai:['Mumbai','Namaste, Mumbai!'], moscow:['Moscow','Privet, Moscow!'],
     manila:['Manila','Mabuhay, Manila!'], taipei:['Taipei','Ni hao, Taipei!'], singapore:['Singapore','Hello, Singapore!'], kualalumpur:['Kuala Lumpur','Selamat datang, Kuala Lumpur!'],
     munich:['Munich','Servus, Munich!'], zurich:['Zurich','Grüezi, Zurich!'], barcelona:['Barcelona','Hola, Barcelona!'], milan:['Milan','Ciao, Milan!'],
     tokyo:['Tokyo','Konnichiwa, Tokyo!'], seoul:['Seoul','Annyeonghaseyo, Seoul!'], shanghai:['Shanghai','Ni hao, Shanghai!']
   };
-  var IDS = Object.keys(CITY), city = 'toronto';
+  var IDS = Object.keys(CITY), city = 'toronto', OLD = { abudhabi:'dubai' };
   try { var last = localStorage.getItem('im_city'); if (CITY[last]) city = last; } catch(e){}
-  var asked = new URLSearchParams(location.search).get('city'); if (CITY[asked]) city = asked;
+  var asked = new URLSearchParams(location.search).get('city'); asked = OLD[asked] || asked; if (CITY[asked]) city = asked;
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function day(iso){ var p = iso.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }

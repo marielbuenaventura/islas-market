@@ -270,28 +270,6 @@ window.ISLAS_EVENTS = {
    "hours": "From 11am (shops 10am). To 9pm Sun–Thu, 10pm Fri–Sat. Closed Dec 25"
   },
   {
-   "id": "liwa",
-   "city": "abudhabi",
-   "type": "festival",
-   "start": "2026-12-11",
-   "end": "2027-01-03",
-   "title": "Liwa International Festival",
-   "where": "Tal Moreeb, Liwa",
-   "about": "Desert winter festival with food, heritage and family activities.",
-   "src": "https://whatson.ae/2026/09/7-brilliant-winter-festivals-coming-back-to-abu-dhabi/"
-  },
-  {
-   "id": "motn",
-   "city": "abudhabi",
-   "type": "festival",
-   "start": "2026-12-09",
-   "end": "2027-01-03",
-   "title": "M.O.T.N Abu Dhabi",
-   "where": "Abu Dhabi",
-   "about": "Winter festival with food, rides and shows.",
-   "src": "https://whatson.ae/2026/09/7-brilliant-winter-festivals-coming-back-to-abu-dhabi/"
-  },
-  {
    "id": "christmasland",
    "city": "taipei",
    "type": "festival",
@@ -694,29 +672,6 @@ window.ISLAS_EVENTS = {
    "src": "https://arte.ae/market-dates/"
   },
   {
-   "id": "maryahwinter",
-   "city": "abudhabi",
-   "type": "market",
-   "title": "Winter Wonderland, Al Maryah Island",
-   "where": "Al Maryah Island",
-   "about": "Festive stalls with hot chocolate and roasted chestnuts.",
-   "src": "https://yallaabudhabi.ae/abu-dhabi-news/best-things-to-do-december-abu-dhabi/",
-   "start": "2026-12-18",
-   "end": "2026-12-31"
-  },
-  {
-   "id": "fatimapark",
-   "city": "abudhabi",
-   "type": "festival",
-   "title": "Winter Festival at Sheikha Fatima Park",
-   "where": "Sheikha Fatima Park",
-   "about": "Evening winter festival with a pop-up market and food stalls.",
-   "src": "https://yallaabudhabi.ae/abu-dhabi-news/best-things-to-do-december-abu-dhabi/",
-   "start": "2026-12-28",
-   "end": "2027-01-01",
-   "hours": "5:30pm to 9:30pm"
-  },
-  {
    "id": "redsquarefair",
    "city": "moscow",
    "type": "market",
@@ -1076,19 +1031,6 @@ window.ISLAS_EVENTS = {
    "src": "https://www.khaleejtimes.com/uae/hatta-winter-dubai-festivals-fourth-edition-2026-to-2027"
   },
   {
-   "id": "zayedfest",
-   "city": "abudhabi",
-   "type": "festival",
-   "start": "2026-10-30",
-   "end": "2027-03-13",
-   "title": "Sheikh Zayed Festival",
-   "where": "Al Wathba",
-   "hours": "From 4pm. To midnight weekdays, 1am weekends and holidays",
-   "entry": "Dh10 (separate tickets for New Year’s Eve)",
-   "about": "Big heritage festival with a floating market, country pavilions and restaurants.",
-   "src": "https://www.emirates247.com/uae/sheikh-zayed-festival-2026-now-open-aed-10-tickets-timings-and-top-attractions/7446"
-  },
-  {
    "id": "bookish",
    "city": "toronto",
    "type": "market",
@@ -1267,17 +1209,6 @@ window.ISLAS_EVENTS = {
    "where": "Dubai World Trade Centre, Za’abeel Halls 4–6",
    "about": "Specialty coffee trade show. Meet roasters, producers, café founders and buyers.",
    "src": "https://dubai.worldofcoffee.org/about"
-  },
-  {
-   "id": "alhosn",
-   "city": "abudhabi",
-   "type": "festival",
-   "start": "2027-01-15",
-   "end": "2027-01-30",
-   "title": "Al Hosn Festival",
-   "where": "Al Hosn Cultural Site",
-   "about": "Emirati heritage festival with traditional crafts and local flavours.",
-   "src": "https://whatson.ae/2026/11/40-reasons-to-get-excited-about-abu-dhabis-epic-new-events-season/"
   },
   {
    "id": "kreateboxing",

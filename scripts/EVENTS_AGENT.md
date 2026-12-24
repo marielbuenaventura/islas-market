@@ -10,6 +10,7 @@ Runs once a day. Keeps the app's city event list (`app/events.js`) fresh, real a
    - **Dubai first and deepest** (launch city). Aim for 12–20 live listings.
    - **Toronto** next (second city). Aim for 5–10.
    - Then every other city in `CITIES` in `app/index.html`. Aim for 2–6 each. Fill empty cities first.
+   - The app shows **one top city per country**. Only list cities in `CITIES`. Abu Dhabi was taken out on Dec 24, 2026 because Dubai covers the UAE.
 4. Look for: food markets, night markets, farmers' and makers' markets, pop-ups, food festivals, festive/Christmas/Ramadan/Lunar New Year markets, artisan fairs, food trade shows. Skip brunches, restaurant set menus, concerts and theatre unless food stalls are the main draw.
 5. Check each existing listing still matches its source (dates, venue, hours). Fix anything that changed.
 6. Run `node scripts/check-events.js`. Fix every error before you publish.
