@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Islas Market</title>
-<meta name="description" content="Find food and artisan markets. Starting in Toronto, with listings in Dubai, Abu Dhabi, London, Paris, Hong Kong, Taipei, Singapore, Kuala Lumpur, Mumbai, Moscow, Manila, Munich, Zurich, Barcelona, Milan, Tokyo, Seoul and Shanghai. Early preview of the Islas Market app, by Islas Tech.">
+<meta name="description" content="Find food and artisan markets. Starting in Toronto, with listings in New York, Dubai, Abu Dhabi, London, Paris, Hong Kong, Taipei, Singapore, Kuala Lumpur, Mumbai, Moscow, Manila, Munich, Zurich, Barcelona, Milan, Tokyo, Seoul and Shanghai. Early preview of the Islas Market app, by Islas Tech.">
 <meta name="theme-color" content="#0E4F55">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -418,7 +418,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
 
 <script src="/app/promos.js?v=1"></script>
 <script src="/app/profiles.js?v=3"></script>
-<script src="/app/art.js?v=2"></script>
+<script src="/app/art.js?v=3"></script>
 <script src="/app/events.js"></script>
 <script>
 (function(){
@@ -763,6 +763,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   /* ---------- Cities: big visitor cities, one per language ---------- */
   var CITIES = [
     { id:'toronto', lat:43.65, lon:-79.38, name:'Toronto', native:'', lang:'en' },
+    { id:'newyork', lat:40.75, lon:-73.99, name:'New York', native:'', lang:'en' },
     { id:'dubai', lat:25.20, lon:55.27, name:'Dubai', native:'دبي', lang:'ar' },
     { id:'abudhabi', lat:24.45, lon:54.38, name:'Abu Dhabi', native:'أبوظبي', lang:'ar' },
     { id:'london', lat:51.51, lon:-0.13, name:'London', native:'', lang:'en' },
@@ -874,7 +875,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     if (n > 30) return null;
     try { return { x:new Intl.RelativeTimeFormat(LANGS[lang].loc, { numeric:'auto' }).format(n, 'day'), live:n === 0 }; } catch(x){ return null; }
   }
-  var FOODS = ['noodles','tart','coffee','pie','croissant','dimsum','samosa','halohalo','boba','satay','pretzel','cheese','paella','gelato','onigiri','bibimbap','bao','dates'];
+  var FOODS = ['noodles','pizza','tart','coffee','pie','croissant','dimsum','samosa','halohalo','boba','satay','pretzel','cheese','paella','gelato','onigiri','bibimbap','bao','dates'];
   function spot(e){ return EVENTS.filter(function(x){ return x.city === e.city; }).indexOf(e); }
   function foodFor(e){
     if (/coffee|cocoa/i.test(e.title + ' ' + e.about)) return 'coffee';
