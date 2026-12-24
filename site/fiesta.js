@@ -70,7 +70,7 @@
   function paintOn(){
     var list = inCity(city).filter(function(e){ return !e.sample; }).sort(function(a, b){ return nextDate(a) - nextDate(b) || (a.end || '9').localeCompare(b.end || '9'); }).slice(0, 4), name = CITY[city][0];
     $('onTitle').textContent = L.t('x.on', { C:name });
-    $('onAll').textContent = L.t('x.all', { C:name }); $('onAll').href = '/app/?city=' + city;
+    $('onAll').textContent = L.t('x.all', { C:name }); $('onAll').href = '/app/?city=' + city; $('onMap').href = '/app/?view=map&city=' + city;
     $('onGrid').innerHTML = list.map(function(e){ var c = cap(e);
       return '<a class="onc" data-type="'+esc(e.type)+'" href="/app/?city='+city+'&amp;e='+encodeURIComponent(e.id)+'"><span class="cap"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></span><span class="bd"><h3>'+esc(e.title)+'</h3><p>'+esc(e.where)+'</p></span></a>'; }).join('') ||
       '<p>'+esc(L.t('x.none', { C:name }))+'</p>';

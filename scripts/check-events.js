@@ -5,6 +5,7 @@ const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const src = fs.readFileSync(path.join(root, 'app/events.js'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'app/index.html'), 'utf8');
+const spots = {}; for (const m of html.matchAll(/\{ id:'([a-z]+)', lat:([-\d.]+), lon:([-\d.]+)/g)) spots[m[1]] = [+m[2], +m[3]];
 const cities = [...html.matchAll(/\{ id:'([a-z]+)', lat:/g)].map(m => m[1]);
 const errs = [];
 /* The website and the app must know the same cities, and each needs a drawing */
@@ -30,9 +31,14 @@ for (const e of data.events || []) {
     if (!iso.test(e.start || '') || !iso.test(e.end || '')) errs.push(n + ': start and end must be YYYY-MM-DD');
     else if (e.end < e.start) errs.push(n + ': end before start');
   } else if (!Array.isArray(e.weekly) || e.weekly.some(d => d < 0 || d > 6)) errs.push(n + ': weekly must be days 0-6');
+  if (e.at) { /* the pin on the street map: [lat, lon], within about 60 km of its city */
+    const c = spots[e.city], ok = Array.isArray(e.at) && e.at.length === 2 && e.at.every(Number.isFinite);
+    if (!ok || (c && Math.hypot(e.at[0] - c[0], (e.at[1] - c[1]) * Math.cos(c[0] * Math.PI / 180)) > .55)) errs.push(n + ': at must be [lat, lon] near ' + e.city);
+  }
   if (e.end && e.end < today) errs.push(n + ': ended ' + e.end + ', remove it');
 }
 const per = {}; for (const e of data.events || []) per[e.city] = (per[e.city] || 0) + 1;
 if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
 console.log('OK: ' + data.events.length + ' events, updated ' + data.updated);
+console.log(data.events.filter(e => e.at).length + ' have a map pin');
 console.log(cities.map(c => c + ' ' + (per[c] || 0)).join(', '));
