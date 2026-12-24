@@ -1,6 +1,6 @@
 /* Islas Market website: the city fiesta. Drawings come from /app/art.js, events from /app/events.js (refreshed daily). */
 (function(){
-  var ART = window.ISLAS_ART, $ = function(id){ return document.getElementById(id); };
+  var ART = window.ISLAS_ART, L = window.ISLAS_L10N, $ = function(id){ return document.getElementById(id); };
   if (!ART) return;
   var CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* id: [name, hello] */
@@ -11,6 +11,9 @@
     kualalumpur:['Kuala Lumpur','Selamat datang, Kuala Lumpur!'], munich:['Munich','Servus, Munich!'], zurich:['Zurich','Grüezi, Zurich!'], barcelona:['Barcelona','Hola, Barcelona!'],
     milan:['Milan','Ciao, Milan!'], seoul:['Seoul','Annyeonghaseyo, Seoul!'], shanghai:['Shanghai','Ni hao, Shanghai!']
   };
+  /* Cities with their own language: [code, its name, its name in English] */
+  var NATIVE = { paris:['fr','Français','French'], dubai:['ar','العربية','Arabic'], tokyo:['ja','日本語','Japanese'], hongkong:['zh','中文','Chinese'], mumbai:['hi','हिन्दी','Hindi'], moscow:['ru','Русский','Russian'], manila:['tl','Tagalog','Tagalog'],
+    taipei:['zh','中文','Chinese'], munich:['de','Deutsch','German'], zurich:['de','Deutsch','German'], barcelona:['es','Español','Spanish'], milan:['it','Italiano','Italian'], seoul:['ko','한국어','Korean'], shanghai:['zh','中文','Chinese'] };
   var IDS = Object.keys(CITY), city = 'toronto', OLD = { abudhabi:'dubai' };
   try { var last = localStorage.getItem('im_city'); if (CITY[last]) city = last; } catch(e){}
   var asked = new URLSearchParams(location.search).get('city'); asked = OLD[asked] || asked; if (CITY[asked]) city = asked;
@@ -22,24 +25,25 @@
   function inCity(id){ return EVENTS.filter(function(e){ return e.city === id; }); }
 
   /* ---------- What's on ---------- */
-  var WD = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function nextDate(e){ /* the next day this event is open, used to put the soonest first */
     var d = new Date(Math.max(today, e.start ? day(e.start) : today));
     if (e.weekly) for (var i = 0; i < 7 && e.weekly.indexOf(d.getDay()) < 0; i++) d.setDate(d.getDate() + 1);
     return d; }
+  function wd(n, w){ return L.day(new Date(2026, 0, 4 + n), { weekday:w }); } /* January 4, 2026 is a Sunday */
+  function dm(d){ return L.day(d, { day:'numeric', month:'short' }); }
   function cap(e){
-    if (e.weekly) return e.weekly.length === 1 ? ['Every ' + WD[e.weekly[0]], ''] : ['Every week', e.weekly.map(function(d){ return WD[d].slice(0,3); }).join(', ')];
+    if (e.weekly) return e.weekly.length === 1 ? [L.t('x.every', { D:wd(e.weekly[0], 'long') }), ''] : [L.t('x.week'), e.weekly.map(function(d){ return wd(d, 'short'); }).join(', ')];
     var a = day(e.start), b = day(e.end || e.start);
-    if (a <= today && b > today) return ['On now', 'until ' + b.getDate() + ' ' + MO[b.getMonth()]];
-    if (+b === +today) return ['Today', a < b ? 'last day' : ''];
-    return [a.getDate() + ' ' + MO[a.getMonth()], b > a ? 'to ' + b.getDate() + ' ' + MO[b.getMonth()] : '']; }
+    if (a <= today && b > today) return [L.t('x.now'), L.t('x.until', { D:dm(b) })];
+    if (+b === +today) return [L.t('x.today'), a < b ? L.t('x.last') : ''];
+    return [dm(a), b > a ? L.t('x.to', { D:dm(b) }) : '']; }
   function paintOn(){
     var list = inCity(city).filter(function(e){ return !e.sample; }).sort(function(a, b){ return nextDate(a) - nextDate(b) || (a.end || '9').localeCompare(b.end || '9'); }).slice(0, 4), name = CITY[city][0];
-    $('onTitle').textContent = "What's on in " + name;
-    $('onAll').textContent = 'See all ' + name + ' events'; $('onAll').href = '/app/?city=' + city;
+    $('onTitle').textContent = L.t('x.on', { C:name });
+    $('onAll').textContent = L.t('x.all', { C:name }); $('onAll').href = '/app/?city=' + city;
     $('onGrid').innerHTML = list.map(function(e){ var c = cap(e);
       return '<a class="onc" data-type="'+esc(e.type)+'" href="/app/?city='+city+'&amp;e='+encodeURIComponent(e.id)+'"><span class="cap"><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></span><span class="bd"><h3>'+esc(e.title)+'</h3><p>'+esc(e.where)+'</p></span></a>'; }).join('') ||
-      '<p>No listings in '+esc(name)+' right now. We check every day.</p>';
+      '<p>'+esc(L.t('x.none', { C:name }))+'</p>';
     if (!CALM) [].forEach.call($('onGrid').children, function(el, i){ el.animate && el.animate([{opacity:0, transform:'translateY(26px)'},{opacity:1, transform:'none'}], {duration:700, delay:i*70, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'}); });
   }
 
@@ -65,20 +69,31 @@
     if (old) old.animate([{transform:'none'},{transform:'translateY(115%)'}], {duration:420, easing:'cubic-bezier(.6,0,.9,.4)', fill:'forwards'}).onfinish = function(){ old.remove(); };
     el.animate([{transform:'translateY(115%) scale(1,.9)'},{transform:'translateY(-3%) scale(1,1.03)', offset:.7},{transform:'none'}], {duration:1000, delay:280, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});
   }
+  /* The words that change with the city, in the language that's on */
+  function words(){
+    var n = CITY[city][0], look = ART.look(city), h = L.t('x.taste').split('{C}'), end = h[1].length < 2 ? h[1] : '', own = NATIVE[city];
+    $('hello').textContent = ART.fest ? L.t('x.hol', { C:n }) : look === 'lunar' ? L.t('x.lunar', { C:n }) : CITY[city][1];
+    $('heroPre').textContent = h[0]; $('heroCity').textContent = n + end; $('heroPost').textContent = end ? '' : h[1];
+    $('heroGo').textContent = L.t('x.go', { C:n });
+    $('local').hidden = !own || own[0] === L.lang; if (own){ $('localBtn').textContent = own[1]; $('localBtn').lang = own[0]; $('localBtn').setAttribute('aria-label', own[1] + ' (' + own[2] + ')'); }
+  }
+  $('localBtn').onclick = function(){ if (NATIVE[city]) window.ISLAS_SETLANG(NATIVE[city][0]); };
+  function frame(){ var fr = $('appFrame'), u = '/app/?city=' + city + '&lang=' + L.lang; if (fr && fr.getAttribute('src') !== u) fr.src = u; }
+  function counts(){ [].forEach.call($('track').children, function(b){ var n = inCity(b.dataset.c).length; b.lastElementChild.textContent = n === 1 && L.lang === 'en' ? L.t('x.one') : L.t('x.n', { N:n }); }); }
+  window.ISLAS_REPAINT = function(){ words(); paintOn(); counts(); moreText(); frame(); size(); };
   function setCity(id, first){
     if (!CITY[id] || (id === city && !first)) return;
     city = id; window.ISLAS_CITY = id;
     if (!first) try { localStorage.setItem('im_city', id); } catch(e){}
     document.documentElement.style.setProperty('--sky', ART.sky(id));
-    $('hello').textContent = ART.fest ? 'Happy holidays, ' + CITY[id][0] + '!' : ART.look(id) === 'lunar' ? 'Happy Lunar New Year, ' + CITY[id][0] + '!' : CITY[id][1]; $('heroCity').textContent = CITY[id][0] + '.';
-    $('heroGo').textContent = "See what's on in " + CITY[id][0]; $('heroGo').href = '/app/?city=' + id;
+    words(); $('heroGo').href = '/app/?city=' + id;
     $('heroGift').hidden = !ART.fest || !inCity(id).length; $('heroGift').href = '/app/?gift=1&city=' + id; /* December 1 to January 7 */
     var look = ART.look(id); $('lBunting').innerHTML = ART.bunting(id); $('lSun').innerHTML = ART.sun(id); flecks(look === 'holiday' && !ART.snow(id) ? 'lunar' : look);
     setLand(first); $('lStalls').innerHTML = ART.stalls(id);
     if (!first && !CALM && $('heroCity').animate) $('heroCity').animate([{opacity:0, transform:'translateY(.45em)', filter:'blur(6px)'},{opacity:1, transform:'none', filter:'none'}], {duration:800, easing:'cubic-bezier(.16,1,.3,1)'});
     toss(); paintOn();
     var row = $('pickrow'); [].forEach.call(row.children, function(b){ var on = b.dataset.c === id; b.setAttribute('aria-pressed', on); if (on) row.scrollLeft = b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth)/2; });
-    var fr = $('appFrame'); if (fr) fr.src = '/app/?city=' + id;
+    frame();
   }
   $('pickrow').innerHTML = IDS.map(function(id){ return '<button type="button" class="pick" data-c="'+id+'">'+ART.food(ART.foodOf(id))+esc(CITY[id][0])+'</button>'; }).join('');
   $('pickrow').addEventListener('click', function(e){ var b = e.target.closest('[data-c]'); if (b) setCity(b.dataset.c); });
@@ -93,14 +108,14 @@
   function go(y){ if (lenis) lenis.scrollTo(y, { duration:1.3 }); else window.scrollTo(0, y); }
 
   /* ---------- Travel: cities slide past while the page is held ---------- */
-  $('track').innerHTML = IDS.map(function(id){ var n = inCity(id).length; return '<button type="button" class="tcard" data-c="'+id+'">'+ART.card(id)+'<b>'+esc(CITY[id][0])+'</b><small>'+(n === 1 ? '1 event' : n + ' events')+'</small></button>'; }).join('');
+  $('track').innerHTML = IDS.map(function(id){ return '<button type="button" class="tcard" data-c="'+id+'">'+ART.card(id)+'<b>'+esc(CITY[id][0])+'</b><small></small></button>'; }).join('');
   $('track').addEventListener('click', function(e){ var b = e.target.closest('[data-c]'); if (!b) return; go(0); setTimeout(function(){ setCity(b.dataset.c); }, CALM ? 0 : 900); });
   $('stampPic').innerHTML = ['toronto','newyork','paris'].map(function(id){ return '<i>'+ART.card(id)+'</i>'; }).join('');
   /* Phones: a few cities first, the rest behind one button */
   var more = $('moreCities');
-  function moreText(){ more.textContent = $('track').classList.contains('all') ? 'Show fewer cities' : 'See all ' + IDS.length + ' cities'; more.setAttribute('aria-expanded', $('track').classList.contains('all')); }
+  function moreText(){ more.textContent = $('track').classList.contains('all') ? L.t('x.few') : L.t('x.cities', { N:IDS.length }); more.setAttribute('aria-expanded', $('track').classList.contains('all')); }
   more.onclick = function(){ var open = $('track').classList.toggle('all'); moreText(); if (lenis) lenis.resize(); if (!open) go($('travel').offsetTop); };
-  moreText();
+  moreText(); counts();
   var travel = $('travel'), track = $('track'), dist = 0;
   function size(){ if (CALM){ travel.classList.add('flat'); return; } dist = Math.max(0, track.scrollWidth - innerWidth); travel.style.height = 'calc(100vh + ' + Math.round(dist * .8) + 'px)'; paint(); }
   $('track').addEventListener('focusin', function(e){ /* keyboard: bring the focused city into view */

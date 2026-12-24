@@ -1,7 +1,7 @@
 {
   "name": "Islas Market",
   "short_name": "Islas Market",
-  "description": "Find food and artisan markets in Toronto and beyond. By Islas Tech.",
+  "description": "Find food markets, festivals and makers in your city. By Islas Tech.",
   "id": "/app/",
   "start_url": "/app/?source=homescreen",
   "scope": "/",
