@@ -2,13 +2,13 @@
    Only preview addresses use this. The live app stays on-device until accounts have their own live project. */
 window.ISLAS_ACCOUNT = function(app){
   var ON = location.hostname === 'localhost' || /-projects\.vercel\.app$/.test(location.hostname);
-  if (!ON) return { change:function(){}, city:function(){}, render:function(){}, card:function(){ return ''; } };
+  if (!ON) return { on:false, change:function(){}, city:function(){}, render:function(){}, card:function(){ return ''; } };
 
   /* The publishable key is meant to be public. The database rules decide who can see what. */
   var URL_ = 'https://scseyzecqczgzzrolekn.supabase.co', KEY = 'sb_publishable_XQdnefSL_oeEKhvZAlrbHw_a40uVgZ1';
   var LOCAL = { event:'im_saved', follow:'im_follow' };
   var t = app.t, esc = app.esc, $ = function(id){ return document.getElementById(id); };
-  var sb = null, loading = null, user = null, view = 'form', sentTo = '', busy = false, again = false;
+  var watcher = null, sb = null, loading = null, user = null, view = 'form', sentTo = '', busy = false, again = false;
   var hash = new URLSearchParams(location.hash.slice(1));
   var fromLink = hash.has('access_token'), badLink = hash.has('error');
 
@@ -38,7 +38,7 @@ window.ISLAS_ACCOUNT = function(app){
       if (fromLink){ fromLink = false; app.show('saved'); app.toast(t('ac_on')); }
       sync();
     }
-    if ((user && user.id) !== was) app.refresh();
+    if ((user && user.id) !== was){ if (watcher) watcher(sb, user); app.refresh(); }
   }
   function wipe(){ [LOCAL.event, LOCAL.follow, 'im_sync', 'im_uid'].forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} }); }
 
@@ -137,11 +137,12 @@ window.ISLAS_ACCOUNT = function(app){
     sb.rpc('delete_my_account').then(check).then(function(){ return sb.auth.signOut({ scope:'local' }); })
       .then(function(){ leave(t('ac_gone')); }).catch(function(){ b.disabled = false; app.toast(t('ac_err')); });
   }
-  function leave(msg){ user = null; view = 'form'; wipe(); app.refresh(); app.show('home'); app.toast(msg); }
+  function leave(msg){ user = null; if (watcher) watcher(sb, null); view = 'form'; wipe(); app.refresh(); app.show('home'); app.toast(msg); }
   function download(){
-    Promise.all([sb.from('profiles').select('*').single(), sb.from('saves').select('kind,item_id,created_at').order('created_at')]).then(function(rs){
+    Promise.all([sb.from('profiles').select('*').single(), sb.from('saves').select('kind,item_id,created_at').order('created_at'),
+      sb.from('pages').select('*').eq('owner', user.id), sb.from('applications').select('*').eq('applicant', user.id), sb.from('quotes').select('*').eq('asker', user.id), sb.from('calls').select('*,pages!inner(owner)').eq('pages.owner', user.id)]).then(function(rs){
       rs.forEach(check);
-      var out = { email:user.email, account:rs[0].data, saved:rs[1].data.map(function(x){ return { type:x.kind, name:app.name(x.kind, x.item_id), id:x.item_id, saved_at:x.created_at }; }) };
+      var out = { email:user.email, account:rs[0].data, saved:rs[1].data.map(function(x){ return { type:x.kind, name:app.name(x.kind, x.item_id), id:x.item_id, saved_at:x.created_at }; }), pages:rs[2].data, stall_applications:rs[3].data, quote_requests:rs[4].data, calls_for_vendors:rs[5].data.map(function(c){ delete c.pages; return c; }) };
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type:'application/json' })); a.download = 'islas-market-my-information.json';
       document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     }).catch(function(){ app.toast(t('ac_err')); });
@@ -157,6 +158,9 @@ window.ISLAS_ACCOUNT = function(app){
   if (known || fromLink) load().catch(function(){});
 
   return {
+    on:true, watch:function(fn){ watcher = fn; if (user) fn(sb, user); },
+    /* For the market desk: the database connection and who is logged in, once both are known */
+    db:function(){ return load().then(function(){ return sb.auth.getSession(); }).then(function(r){ return { sb:sb, user:r.data.session ? r.data.session.user : null }; }); },
     change:function(kind, id, on){ if (!app.get('im_uid', '')) return; var p = app.get('im_sync', {}); p[kind + ':' + id] = on; app.set('im_sync', p); sync(); },
     city:sync, render:render, card:card, badLink:badLink
   };

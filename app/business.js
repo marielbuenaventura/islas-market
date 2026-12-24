@@ -1,0 +1,146 @@
+/* Market desk (test version): stall applications, calls for vendors and quote requests.
+   Needs an account, so it only shows where accounts are on. English only, like the profile forms.
+   The database rules decide who sees what. Pages and calls stay hidden until Islas Market approves them. */
+window.ISLAS_BUSINESS = function(app, account){
+  var esc = app.esc, $ = function(id){ return document.getElementById(id); }, screen = 'stalls', sb = null, me = null, run = 0, reviewer = false;
+  if (!account.on) return { card:function(){ return ''; }, wire:function(){}, render:function(){} };
+
+  var SCREENS = { stalls:['Find a stall','See who is looking for vendors. Apply in a few taps.','croissant'], organizer:['Call for vendors','Post your market, then pick who joins.','noodles'], quotes:['Get a quote','Ask suppliers, or answer requests.','boba'], review:['Review','Approve new pages and calls.','coffee'] };
+  var STATUS = { pending:['In review','sample'], live:['Live','pub'], declined:['Not approved','ws'], waiting:['Waiting','sample'], yes:['You\'re in!','pub'], no:['Not this time','ws'] };
+
+  function card(){ return '<div class="month" dir="ltr">Market desk · Test version</div><div class="desk" dir="ltr">'+Object.keys(SCREENS).filter(function(k){ return k !== 'review' || reviewer; }).map(function(k){ var S = SCREENS[k];
+    return '<button type="button" class="funrow" data-desk="'+k+'">'+app.art.food(S[2])+'<span>'+S[0]+'<small>'+S[1]+'</small></span></button>'; }).join('')+'</div>'; }
+  function wire(v){ v.querySelectorAll('[data-desk]').forEach(function(b){ b.onclick = function(){ screen = b.dataset.desk; app.show('desk'); }; }); }
+
+  function check(r){ if (r.error) throw r.error; return r.data; }
+  function tag(s){ var x = STATUS[s]; return '<span class="tag '+x[1]+'">'+x[0]+'</span>'; }
+  function day(s){ var p = s.split('-'); return new Intl.DateTimeFormat('en-CA', { day:'numeric', month:'short', year:'numeric' }).format(new Date(+p[0], +p[1] - 1, +p[2])); }
+  function cityName(id){ var c = app.cities.filter(function(x){ return x.id === id; })[0]; return c ? c.name : id; }
+  function cityPick(){ return '<label>City<select name="city">'+app.cities.map(function(c){ return '<option value="'+c.id+'"'+(c.id === app.city() ? ' selected' : '')+'>'+esc(c.name)+'</option>'; }).join('')+'</select></label>'; }
+  function field(name, label, max, ph, more){ return '<label>'+label+'<input type="text" name="'+name+'" maxlength="'+max+'" placeholder="'+(ph || '')+'" '+(more || 'required')+'></label>'; }
+  function area(name, label, max, ph){ return '<label>'+label+'<textarea name="'+name+'" rows="3" maxlength="'+max+'" placeholder="'+(ph || '')+'" required></textarea></label>'; }
+  function form(id, inner, go){ return '<form class="card form" id="'+id+'" novalidate>'+inner+'<p class="err" role="alert"></p><button class="big" type="submit">'+go+'</button></form>'; }
+  function callInfo(c){ return '<b class="big1">'+esc(c.title)+'</b><span>'+esc(c.place)+', '+esc(cityName(c.city))+'</span><span>'+day(c.starts)+(c.stalls ? ' · '+c.stalls+' stalls' : '')+' · Fee: '+esc(c.fee)+'</span><span>Looking for: '+esc(c.wants)+'</span><small>Apply by '+day(c.apply_by)+'</small>'; }
+
+  /* Send a form once, show what went wrong in plain words, then draw the screen again */
+  function onSend(id, work, done){
+    var f = $(id); if (!f) return;
+    f.onsubmit = function(ev){
+      ev.preventDefault();
+      var err = f.querySelector('.err'), b = f.querySelector('.big'), bad = [].filter.call(f.elements, function(x){ if (x.type === 'text' || x.tagName === 'TEXTAREA') x.value = x.value.trim(); return x.willValidate && !x.checkValidity(); })[0];
+      err.textContent = '';
+      if (bad){ err.textContent = bad.value ? 'Please check this one.' : 'Please fill this in.'; bad.focus(); return; }
+      b.disabled = true;
+      var o = {}; [].forEach.call(f.elements, function(x){ if (x.name) o[x.name] = x.value; });
+      act(work(o), done, function(m){ b.disabled = false; err.textContent = m; });
+    };
+  }
+  function act(p, done, fail){
+    return Promise.resolve(p).then(check).then(function(){ if (done) app.toast(done); return render(); }).catch(function(e){
+      (fail || app.toast)(e.code === '23505' ? 'You already sent this one.' : e.code === 'date' ? 'The apply-by day must be before the market day.' : e.code === '42501' ? 'This one is closed now.' : 'That didn\'t work. Check your connection and try again.'); });
+  }
+  function each(sel, fn){ $('v-desk').querySelectorAll(sel).forEach(function(b){ b.onclick = function(){ fn(b); }; }); }
+
+  function render(){
+    var v = $('v-desk'), S = SCREENS[screen], my = ++run, top = '<h2 class="title">'+S[0]+'</h2>';
+    function put(html){ if (my !== run) return false; v.innerHTML = '<div class="deskin" dir="ltr">'+top+html+'</div>'; return true; }
+    if (!v.innerHTML || v.dataset.s !== screen) put('<p role="status">One moment…</p>');
+    v.dataset.s = screen;
+    return account.db().then(function(x){
+      sb = x.sb; me = x.user;
+      if (!me){ put('<p>'+S[1]+'</p>' + account.card()); return; }
+      return DRAW[screen](put);
+    }).catch(function(){ if (put('<p role="alert">We couldn\'t load this. Check your connection.</p><button type="button" class="cta" id="deskAgain">Try again</button>')) $('deskAgain').onclick = render; });
+  }
+
+  var DRAW = {
+    /* Makers */
+    stalls:function(put){
+      return Promise.all([
+        sb.from('calls').select('*,pages(name)').eq('status', 'live').eq('closed', false).gte('apply_by', iso()).order('starts').limit(100),
+        sb.from('applications').select('id,call_id,answer,calls(title,place,city,starts)').eq('applicant', me.id).order('created_at', { ascending:false })
+      ]).then(function(rs){
+        var calls = check(rs[0]), mine = check(rs[1]), sent = mine.map(function(a){ return a.call_id; });
+        calls = calls.filter(function(c){ return sent.indexOf(c.id) < 0; }).sort(function(a, b){ return (b.city === app.city()) - (a.city === app.city()); });
+        if (!put((mine.length ? '<div class="month">My applications</div>'+mine.map(function(a){ return '<div class="card">'+tag(a.answer)+'<b class="big1">'+esc(a.calls ? a.calls.title : 'This call was removed')+'</b>'+(a.calls ? '<span>'+esc(a.calls.place)+' · '+day(a.calls.starts)+'</span>' : '')+(a.answer === 'yes' ? '<small>The organizer has your contact and will send the details.</small>' : '')+(a.answer === 'waiting' ? '<button type="button" class="ghost" data-back="'+a.id+'">Take it back</button>' : '')+'</div>'; }).join('') : '')+
+          '<div class="month">Looking for vendors</div>'+
+          (calls.length ? calls.map(function(c){ return '<div class="card">'+callInfo(c)+(c.pages ? '<small>By '+esc(c.pages.name)+'</small>' : '')+'<button type="button" class="cta" data-apply="'+c.id+'">Apply</button></div>'; }).join('') : '<div class="none">'+app.art.food('croissant')+'<p>No calls for vendors right now.</p><span>New ones show here as soon as organizers post them.</span></div>'))) return;
+        each('[data-back]', function(b){ b.disabled = true; act(sb.from('applications').delete().eq('id', b.dataset.back), 'Taken back'); });
+        each('[data-apply]', function(b){
+          var old = $('apF'); if (old) old.remove();
+          var c = calls.filter(function(x){ return x.id === b.dataset.apply; })[0];
+          b.closest('.card').insertAdjacentHTML('afterend', form('apF', '<h3>Apply to '+esc(c.title)+'</h3>'+field('name', 'Your stall\'s name', 60, 'e.g. Sunny Side Buns', 'required minlength="2"')+area('sells', 'What do you sell?', 300, 'e.g. Cinnamon buns and coffee')+field('contact', 'How can they reach you?', 120, 'Email or phone', 'required minlength="5"')+'<small>Only this organizer sees your application.</small>', 'Send my application'));
+          onSend('apF', function(o){ return sb.from('applications').insert({ call_id:c.id, name:o.name, sells:o.sells, contact:o.contact }); }, 'Sent! Good luck.');
+          $('apF').elements.name.focus();
+        });
+      });
+    },
+
+    /* Organizers */
+    organizer:function(put){
+      return myPage('organizer').then(function(p){
+        if (!p) return pageForm(put, 'organizer', 'First, tell us about your market.', 'e.g. Lakeside Night Market');
+        return sb.from('calls').select('*,applications(id,name,sells,contact,answer,created_at)').eq('page_id', p.id).order('created_at', { ascending:false }).then(check).then(function(calls){
+          if (!put(pageCard(p)+calls.map(function(c){
+            var A = c.applications || [], yes = A.filter(function(a){ return a.answer === 'yes'; }).length;
+            return '<div class="card">'+(c.closed ? '<span class="tag ws">Closed</span>' : tag(c.status))+callInfo(c)+'<b>'+A.length+(A.length === 1 ? ' application' : ' applications')+(yes ? ' · '+yes+' joining' : '')+'</b>'+
+              A.map(function(a){ return '<div class="appl"><b>'+esc(a.name)+'</b><span>'+esc(a.sells)+'</span><span class="mail">'+esc(a.contact)+'</span><div class="fun">'+[['yes','Yes, join us'],['no','Not this time']].map(function(x){ return '<button type="button" class="chip" data-ans="'+x[0]+'" data-app="'+a.id+'" aria-pressed="'+(a.answer === x[0])+'">'+x[1]+'</button>'; }).join('')+'</div></div>'; }).join('')+
+              (c.closed ? '' : '<button type="button" class="ghost" data-close="'+c.id+'">Close this call</button>')+'</div>'; }).join('')+
+            form('caF', '<h3>New call for vendors</h3>'+field('title', 'Name', 80, 'e.g. Spring Night Market', 'required minlength="2"')+field('place', 'Where?', 120, 'e.g. City Park, main gate', 'required minlength="2"')+cityPick()+
+              '<label>Market day<input type="date" name="starts" min="'+iso()+'" required></label><label>Apply by<input type="date" name="apply_by" min="'+iso()+'" required></label>'+
+              '<label>How many stalls? (if you know)<input type="number" name="stalls" min="1" max="2000" inputmode="numeric"></label>'+field('fee', 'Stall fee', 80, 'e.g. CA$80 a day, or Free')+area('wants', 'Who are you looking for?', 300, 'e.g. Bakers, hot food, crafts')+'<small>We check each call before it shows.</small>', 'Send for review'))) return;
+          onSend('caF', function(o){
+            if (o.apply_by > o.starts) return { error:{ code:'date' } };
+            return sb.from('calls').insert({ page_id:p.id, title:o.title, place:o.place, city:o.city, starts:o.starts, apply_by:o.apply_by, stalls:o.stalls ? +o.stalls : null, fee:o.fee, wants:o.wants }); }, 'Sent for review');
+          $('caF').elements.starts.onchange = function(){ $('caF').elements.apply_by.max = this.value; };
+          each('[data-ans]', function(b){ b.disabled = true; act(sb.from('applications').update({ answer:b.dataset.ans }).eq('id', b.dataset.app), b.dataset.ans === 'yes' ? 'They\'re in!' : 'Saved'); });
+          each('[data-close]', function(b){ if (!b.dataset.sure){ b.dataset.sure = 1; b.textContent = 'Close it for good? Tap again.'; return; } b.disabled = true; act(sb.from('calls').update({ closed:true }).eq('id', b.dataset.close), 'Closed'); });
+        });
+      });
+    },
+
+    /* Suppliers, and anyone who needs one */
+    quotes:function(put){
+      return Promise.all([myPage('supplier'), sb.from('pages').select('id,name,about,city').eq('kind', 'supplier').eq('status', 'live').neq('owner', me.id).order('name').limit(100).then(check), sb.from('quotes').select('id,page_id,need,reply,pages(name)').eq('asker', me.id).order('created_at', { ascending:false }).then(check)]).then(function(r){
+        var p = r[0], sup = r[1], asked = r[2];
+        return (p ? sb.from('quotes').select('id,need,contact,reply').eq('page_id', p.id).order('created_at', { ascending:false }).then(check) : Promise.resolve([])).then(function(inbox){
+          if (!put((asked.length ? '<div class="month">My requests</div>'+asked.map(function(q){ return '<div class="card"><b class="big1">'+esc(q.pages ? q.pages.name : 'Supplier')+'</b><span>'+esc(q.need)+'</span>'+(q.reply ? '<div class="appl"><b>Their answer</b><span>'+esc(q.reply)+'</span></div>' : tag('waiting'))+'</div>'; }).join('') : '')+
+            '<div class="month">Suppliers</div>'+(sup.length ? sup.map(function(s){ return '<div class="card"><b class="big1">'+esc(s.name)+'</b><span>'+esc(s.about)+'</span><small>'+esc(cityName(s.city))+'</small><button type="button" class="cta" data-ask="'+s.id+'">Ask for a quote</button></div>'; }).join('') : '<div class="none">'+app.art.food('boba')+'<p>No suppliers here yet.</p></div>')+
+            '<div class="month">For suppliers</div>'+(p ? pageCard(p)+(inbox.length ? inbox.map(function(q){ return '<div class="card"><b>'+esc(q.need)+'</b><span class="mail">'+esc(q.contact)+'</span>'+(q.reply ? '<div class="appl"><b>You answered</b><span>'+esc(q.reply)+'</span></div>' : '<button type="button" class="cta" data-reply="'+q.id+'">Answer</button>')+'</div>'; }).join('') : '<p class="fine" style="margin:0">No requests yet. They show here.</p>')
+              : '<button type="button" class="cta line" id="supNew">I\'m a supplier</button>'))) return;
+          if ($('supNew')) $('supNew').onclick = function(){ this.insertAdjacentHTML('afterend', pageFields('supplier', 'Tell us what you supply.', 'e.g. Green Box Co.')); wirePage('supplier'); this.remove(); $('pgF').elements.name.focus(); };
+          each('[data-ask]', function(b){ var old = $('quF'); if (old) old.remove(); var s = sup.filter(function(x){ return x.id === b.dataset.ask; })[0];
+            b.closest('.card').insertAdjacentHTML('afterend', form('quF', '<h3>Ask '+esc(s.name)+'</h3>'+area('need', 'What do you need?', 500, 'e.g. 200 small boxes by June 5').replace('required', 'required minlength="5"')+field('contact', 'How can they reach you?', 120, 'Email or phone', 'required minlength="5"')+'<small>Only this supplier sees your request.</small>', 'Send my request'));
+            onSend('quF', function(o){ return sb.from('quotes').insert({ page_id:s.id, need:o.need, contact:o.contact }); }, 'Request sent'); $('quF').elements.need.focus(); });
+          each('[data-reply]', function(b){ var old = $('reF'); if (old) old.remove();
+            b.closest('.card').insertAdjacentHTML('afterend', form('reF', area('reply', 'Your answer', 500, 'e.g. CA$48 for 200, ready June 2'), 'Send my answer'));
+            onSend('reF', function(o){ return sb.from('quotes').update({ reply:o.reply }).eq('id', b.dataset.reply); }, 'Answer sent'); $('reF').elements.reply.focus(); });
+        });
+      });
+    },
+
+    /* Islas Market only */
+    review:function(put){
+      return Promise.all([sb.from('pages').select('*').eq('status', 'pending').order('created_at').then(check), sb.from('calls').select('*,pages(name)').eq('status', 'pending').order('created_at').then(check)]).then(function(r){
+        function row(what, x, body){ return '<div class="card">'+body+'<div class="fun"><button type="button" class="big teal" data-ok="1" data-what="'+what+'" data-id="'+x.id+'">Approve</button><button type="button" class="big" data-ok="" data-what="'+what+'" data-id="'+x.id+'">Decline</button></div></div>'; }
+        if (!put(r[0].map(function(p){ return row('page', p, '<span class="tag sample">'+(p.kind === 'supplier' ? 'Supplier' : 'Organizer')+' page</span><b class="big1">'+esc(p.name)+'</b><span>'+esc(p.about)+'</span><small>'+esc(cityName(p.city))+'</small>'); }).join('')+
+          r[1].map(function(c){ return row('call', c, '<span class="tag sample">Call for vendors</span>'+callInfo(c)+'<small>By '+esc(c.pages ? c.pages.name : '')+'</small>'); }).join('') || '<div class="none">'+app.art.food('coffee')+'<p>All done. Nothing to review.</p></div>')) return;
+        each('[data-what]', function(b){ b.disabled = true; act(sb.rpc('review', { what:b.dataset.what, item:b.dataset.id, ok:!!b.dataset.ok }), b.dataset.ok ? 'Approved' : 'Declined'); });
+      });
+    }
+  };
+
+  function iso(){ var d = app.today; return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function myPage(kind){ return sb.from('pages').select('id,kind,name,about,city,status').eq('owner', me.id).eq('kind', kind).maybeSingle().then(check); }
+  function pageCard(p){ return '<div class="card">'+tag(p.status)+'<b class="big1">'+esc(p.name)+'</b><span>'+esc(p.about)+'</span><small>'+esc(cityName(p.city))+(p.status === 'pending' ? ' · We check each page before it shows.' : '')+'</small></div>'; }
+  function pageFields(kind, head, ph){ return form('pgF', '<h3>'+head+'</h3>'+field('name', 'Name', 60, ph, 'required minlength="2"')+area('about', 'What should people know?', 300)+cityPick()+'<small>Your page is public once we approve it.</small>', 'Send for review'); }
+  function wirePage(kind){ onSend('pgF', function(o){ return sb.from('pages').insert({ kind:kind, name:o.name, about:o.about, city:o.city }); }, 'Sent for review'); }
+  function pageForm(put, kind, head, ph){ if (put(pageFields(kind, head, ph))) wirePage(kind); }
+
+  /* Called when someone logs in or out */
+  account.watch(function(sb2, user){
+    reviewer = false;
+    if (user) sb2.rpc('am_i_reviewer').then(function(r){ if (r.data){ reviewer = true; app.refresh(); } });
+  });
+  return { card:card, wire:wire, render:render };
+};
