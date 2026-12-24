@@ -50,6 +50,12 @@
       var x = (i - (n-1)/2) / ((n-1)/2) * w, up = -(innerWidth < 900 ? 110 + (i % 3) * 30 : 240 + (i % 3) * 80), spin = (i % 2 ? 1 : -1) * 200;
       d.animate([{opacity:1, transform:'translate(0,40px) scale(.5)', easing:'cubic-bezier(.2,.7,.4,1)'},{opacity:1, transform:'translate('+x*.6+'px,'+up+'px) rotate('+spin*.6+'deg)', offset:.46, easing:'cubic-bezier(.6,0,.8,.4)'},{opacity:1, transform:'translate('+x+'px,70px) rotate('+spin+'deg)'}], {duration:1500 + (i % 3)*140, delay:160 + i*45}); }
   }
+  /* Confetti all year, snow or sparkles in the holidays */
+  function flecks(cols, snow){ if (CALM) return;
+    var fl = '', key = cols.join(); if ($('lFleck').dataset.k === key) return;
+    for (var i = 0; i < (snow ? 40 : 22); i++) fl += '<i class="fleck'+(snow ? ' snow' : '')+'" style="left:'+((i*37) % 100)+'%;background:'+cols[i % cols.length]+';--dx:'+((i*53) % 90 - 45)+'px;--rot:'+(360 + (i*71) % 500)+'deg;animation-duration:'+(9 + (i*13) % 8)+'s;animation-delay:-'+((i*29) % 17)+'s"></i>';
+    $('lFleck').innerHTML = fl; $('lFleck').dataset.k = key;
+  }
   function setLand(first){
     var box = $('lLand'), old = box.lastElementChild, el = document.createElement('div');
     while (box.children.length > 1) box.removeChild(box.firstElementChild); /* quick taps: only the newest city leaves */
@@ -63,8 +69,10 @@
     city = id; window.ISLAS_CITY = id;
     if (!first) try { localStorage.setItem('im_city', id); } catch(e){}
     document.documentElement.style.setProperty('--sky', ART.sky(id));
-    $('hello').textContent = CITY[id][1]; $('heroCity').textContent = CITY[id][0] + '.';
+    $('hello').textContent = ART.fest ? 'Happy holidays, ' + CITY[id][0] + '!' : CITY[id][1]; $('heroCity').textContent = CITY[id][0] + '.';
     $('heroGo').textContent = "See what's on in " + CITY[id][0]; $('heroGo').href = '/app/?city=' + id;
+    $('heroGift').hidden = !ART.fest || !inCity(id).length; $('heroGift').href = '/app/?gift=1&city=' + id; /* December 1 to January 7 */
+    if (ART.fest) flecks(ART.cold(id) ? ['#fff'] : ['#F4C543','#fff','#D9573B'], ART.cold(id));
     setLand(first); $('lStalls').innerHTML = ART.stalls(id);
     if (!first && !CALM && $('heroCity').animate) $('heroCity').animate([{opacity:0, transform:'translateY(.45em)', filter:'blur(6px)'},{opacity:1, transform:'none', filter:'none'}], {duration:800, easing:'cubic-bezier(.16,1,.3,1)'});
     toss(); paintOn();
@@ -76,9 +84,7 @@
   function step(n){ setCity(IDS[(IDS.indexOf(city) + n + IDS.length) % IDS.length]); }
   $('cityPrev').onclick = function(){ step(-1); }; $('cityNext').onclick = function(){ step(1); };
   $('lFar').innerHTML = ART.far(); $('lBunting').innerHTML = ART.bunting();
-  if (!CALM){ var fl = '', cols = ['#D9573B','#0F6E6A','#F2A31B','#7A4E9E','#FBF6EE','#5F9145'];
-    for (var i = 0; i < 22; i++) fl += '<i class="fleck" style="left:'+((i*37) % 100)+'%;background:'+cols[i % 6]+';--dx:'+((i*53) % 90 - 45)+'px;--rot:'+(360 + (i*71) % 500)+'deg;animation-duration:'+(9 + (i*13) % 8)+'s;animation-delay:-'+((i*29) % 17)+'s"></i>';
-    $('lFleck').innerHTML = fl; }
+  if (!ART.fest) flecks(['#D9573B','#0F6E6A','#F2A31B','#7A4E9E','#FBF6EE','#5F9145']);
   document.querySelectorAll('[data-food]').forEach(function(el){ el.innerHTML = el.dataset.food.split(',').map(function(f){ return '<span>'+ART.food(f)+'</span>'; }).join(''); });
 
   /* ---------- Smooth scrolling ---------- */

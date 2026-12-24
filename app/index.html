@@ -233,7 +233,7 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
 .big:disabled{opacity:.75;cursor:default}
 .citycard b{font-size:1.18rem;padding-top:0}.citycard{align-content:start}
 .citycard i{display:block;padding:9px 12px 0;font-style:normal;font-size:.74rem;font-weight:700;line-height:1.3;color:var(--lagoon)}.citycard svg+b{padding-top:9px}
-.tech{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;background:var(--mango);color:var(--ink);border-radius:20px;padding:12px 14px;text-decoration:none}
+.tech{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;overflow-wrap:anywhere;background:var(--mango);color:var(--ink);border-radius:20px;padding:12px 14px;text-decoration:none}
 .tech svg{width:58px;height:58px;display:block}
 .tech small{display:block;font-size:.88rem;font-weight:600}
 .tech b{display:block;font-family:var(--display);font-size:1.16rem;font-weight:650;line-height:1.2}
@@ -286,6 +286,46 @@ body.not-en main>.wrap,body.not-en .home{padding-bottom:88px}
 .none{display:grid;justify-items:center;gap:14px;text-align:center;padding:28px 8px}
 .none>svg{width:120px;height:120px}
 .none p{margin:0;font-size:1.1rem;font-weight:600;max-width:20em}
+.funrow{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;min-height:58px;padding:8px 14px;border:0;border-radius:20px;background:#EDE4F5;color:var(--ink);font:700 1rem/1.25 var(--body);text-align:start;cursor:pointer}
+.funrow svg{width:38px;height:38px;flex:none}.funrow span{flex:1}.funrow em{font-style:normal;background:var(--ube);color:#fff;border-radius:999px;padding:5px 11px;font-size:.88rem}
+.went[aria-pressed=true]{background:#5F9145;box-shadow:0 4px 0 #3F6A2C;color:#fff}.went{background:var(--ube);box-shadow:0 4px 0 #533072;color:#fff}
+.stamps2{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:12px}
+.stamp2{display:grid;justify-items:center;gap:4px;font-size:.8rem;font-weight:600;text-align:center;color:var(--soft)}
+.stamp2 i{box-sizing:border-box;width:82px;height:82px;border-radius:50%;overflow:hidden;border:3px dashed #CDBFA6;background:#F3EADB;filter:grayscale(1);opacity:.5}
+.stamp2 svg{display:block;width:100%;height:100%}
+.stamp2.got{color:var(--ink)}.stamp2.got i{filter:none;opacity:1;border:4px double var(--coral);transform:rotate(var(--r))}
+.greet{margin:0 auto -4px;padding:6px 18px;border-radius:999px;background:#B8452B;color:#fff;font:700 1rem/1.3 var(--body)}.greet[hidden]{display:none}
+.gift{width:100%;max-width:560px;margin:0 auto}.gift .giftrow{margin:0;background:#FBE3DB;min-height:72px;box-shadow:0 4px 0 #E8B9A8}.gift .giftrow svg{width:50px;height:50px;overflow:visible}
+.giftrow small{display:block;font-weight:500;font-size:.88rem;color:var(--soft)}
+.giftrow .lid{transform-origin:24px 18px}.giftrow.opening svg{animation:wig .16s 3 linear}.giftrow.opening .lid{animation:lid .4s .48s cubic-bezier(.2,.8,.3,1) both}@keyframes lid{to{transform:translateY(-16px) rotate(-18deg)}}
+.giftcard{display:grid;gap:6px;padding:16px;border-radius:20px;background:#fff;border:3px solid #F4C543;animation:thump2 .4s cubic-bezier(.2,1.5,.4,1)}@keyframes thump2{from{transform:scale(.9);opacity:0}}
+.giftcard b{font-family:var(--display);font-size:1.25rem;line-height:1.2}.giftcard small{color:var(--soft)}.giftcard .fun{margin-top:8px}.giftcard .fun .big:only-child{grid-column:1/-1}
+.holnote{margin:0;padding:10px 14px;border-radius:14px;background:#FFF1CF;font-weight:600;font-size:.92rem}
+@media (prefers-reduced-motion:no-preference){.bulb{animation:bulb 2.4s infinite}.bulb.b1{animation-delay:-.8s}.bulb.b2{animation-delay:-1.6s}.flake{animation:flake 8s linear infinite}}
+@keyframes bulb{50%{opacity:.45}}@keyframes flake{from{transform:translate(0,-190px)}to{transform:translate(14px,200px)}}
+@media (prefers-reduced-motion:reduce){.giftcard{animation:none}}
+.stamp2.new i{animation:thump .5s cubic-bezier(.2,1.6,.4,1)}@keyframes thump{from{transform:scale(2.4) rotate(20deg);opacity:0}}
+.bingo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bingo button{min-height:104px;padding:8px 4px;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font:600 .82rem/1.2 var(--body);display:grid;align-content:center;justify-items:center;gap:6px;cursor:pointer;overflow-wrap:anywhere}
+.bingo b{font-size:1.9rem;line-height:1.1}
+.bingo [aria-pressed=true]{background:#FFE3A8;border-color:var(--mango)}
+.bingo .line{background:#D6EBCB;border-color:var(--leaf)}
+.doors{display:grid;gap:10px}
+.door{display:grid;grid-template-columns:84px 1fr auto;align-items:center;gap:14px;border:0;border-radius:22px;padding:12px 16px 12px 12px;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.door svg{width:84px;height:72px;display:block}.door b{display:block;font-family:var(--display);font-size:1.25rem;font-weight:650;line-height:1.2}.door small{font-size:.9rem;color:var(--ink)}
+.door i{font-style:normal;font-size:1.5rem}
+.maker canvas{display:block;width:100%;max-width:340px;margin:0 auto;border-radius:20px;box-shadow:0 6px 20px rgba(10,40,38,.18)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{width:48px;height:48px;padding:5px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);background:#fff;cursor:pointer}
+.opts [aria-pressed=true]{box-shadow:0 0 0 3px var(--lagoon)}.opts svg{display:block;width:100%;height:100%}
+.perks{margin:0;padding:0;list-style:none;display:grid;gap:9px}.perks li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.perks em{font-style:normal;font-size:.75rem;font-weight:700;border-radius:999px;padding:3px 9px;background:#D6EBCB;color:#2F4F1E}.perks .soon{background:#F1E7D6;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.stamp2.new i{animation:none}}
+.acct{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;padding:12px 16px;border:2px solid #CFE0DC;border-radius:20px;background:var(--chip);color:var(--ink);font:500 .98rem/1.35 var(--body);text-align:start;cursor:pointer}
+.acct b{flex:none;background:var(--lagoon);color:#fff;border-radius:999px;padding:9px 16px}
+.acct.on b{background:none;color:var(--lagoon);padding:9px 0;text-decoration:underline}
+#v-account .card p{margin:0}#v-account .mail,#v-account .none span{overflow-wrap:anywhere}
+.cta.danger{background:#9A3A22;color:#fff}
 nav.tabs button{position:relative;font-size:.76rem;min-width:0;overflow-wrap:anywhere;line-height:1.2}
 nav.tabs svg{width:26px;height:26px}
 nav.tabs [data-tab=home]{--c:#C74A2D}nav.tabs [data-tab=markets]{--c:var(--lagoon)}nav.tabs [data-tab=saved]{--c:#C23A5B}nav.tabs [data-tab=profile]{--c:#9A5B00}nav.tabs [data-tab=pass]{--c:var(--ube)}
@@ -321,12 +361,15 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   <section class="home" id="v-home">
     <div class="scene" id="homeScene" aria-hidden="true"></div>
     <div class="home-in">
+      <p class="greet" id="greet" hidden></p>
       <h2 data-i="h_q">Where are you heading?</h2>
       <p class="sub" data-i="h_s"></p>
       <div class="fun">
         <button type="button" class="big" id="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><g fill="#C74A2D"><circle cx="8" cy="8" r="1.8"/><circle cx="16" cy="8" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="8" cy="16" r="1.8"/><circle cx="16" cy="16" r="1.8"/></g></svg><span data-i="srp"></span></button>
         <button type="button" class="big teal" id="askNear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7.5-6.6-7.5-12.3a7.5 7.5 0 0 1 15 0C19.500 15.400 12 22 12 22z" fill="#FFD27A"/><circle cx="12" cy="9.600" r="2.900" fill="#C74A2D"/></svg><span data-i="nearme"></span></button>
       </div>
+      <div class="gift" id="gift" hidden></div>
+      <button type="button" class="funrow" id="playGo"></button>
       <form class="ask" id="askForm" role="search" autocomplete="off">
         <div class="askbox">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
@@ -365,6 +408,13 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   <!-- Saved: every hearted event, all cities -->
   <section class="wrap" id="v-saved" hidden></section>
 
+  <!-- Stamps and bingo, and the poster maker (app/play.js) -->
+  <section class="wrap" id="v-play" hidden></section>
+  <section class="wrap" id="v-maker" hidden></section>
+
+  <!-- Account: log in, log out, download or delete (app/account.js) -->
+  <section class="wrap" id="v-account" hidden></section>
+
   <!-- Pass: event check-in, wheel, passport, or general sign-up -->
   <section class="wrap" id="v-pass" hidden></section>
 
@@ -390,6 +440,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     <button type="button" data-go="pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/><path d="M12 9l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 11.3l2-.3z"/></svg><span id="dPass"></span></button>
     <button type="button" data-go="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-i="t_profile">Profiles</span></button>
     <button type="button" data-go="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8c0 6.2-8.5 11.3-8.5 11.3z"/></svg><span data-i="saved"></span></button>
+    <button type="button" data-go="account" id="dAccount" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M5.500 19a7 7 0 0 1 13 0"/><circle cx="12" cy="12" r="9.500"/></svg><span data-i="ac_t"></span></button>
     <a class="hl" href="https://www.islastech.tech/app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18M16.5 7.5c0-1.7-2-3-4.5-3s-4.5 1.3-4.5 3 2 2.6 4.5 3 4.5 1.4 4.5 3.2-2 3-4.5 3-4.5-1.3-4.5-3"/></svg><span data-i="tools_t"></span></a>
   </nav>
   <div class="dsec">
@@ -419,8 +470,11 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
 
 <script src="/app/promos.js?v=1"></script>
 <script src="/app/profiles.js?v=3"></script>
-<script src="/app/art.js?v=3"></script>
+<script src="/app/art.js?v=5"></script>
 <script src="/app/events.js"></script>
+<script src="/app/account.js?v=1"></script>
+<script src="/app/play.js?v=2"></script>
+<script src="/app/holiday.js?v=1"></script>
 <script>
 (function(){
   /* ---------- Languages (non-English = beta, not yet native-speaker reviewed) ---------- */
@@ -759,7 +813,22 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     ja:{"home_t": "ホーム", "sell_t": "出店", "srp": "おまかせ！", "dir": "行き方", "cal2": "カレンダー", "share2": "共有", "save2": "保存", "free": "無料", "sv_none": "ハートをタップすると、ここに保存されます。", "h_s": "都市をタップして、おいしい楽しいを見つけよう。"},
     ko:{"home_t": "홈", "sell_t": "판매", "srp": "깜짝 추천!", "dir": "길 찾기", "cal2": "캘린더", "share2": "공유", "save2": "저장", "free": "무료", "sv_none": "하트를 누르면 여기에 모아 둘 수 있어요.", "h_s": "도시를 눌러 맛있고 즐거운 곳을 찾아보세요."}
   };
-  Object.keys(TE).forEach(function(k){ Object.keys(TE[k]).forEach(function(x){ T[k][x] = TE[k][x]; }); });
+  /* ---- Accounts ---- */
+  var TA = {
+    en:{"ac_t": "My account", "ac_pitch": "Keep your saved events on every phone and computer.", "ac_in": "Log in", "ac_send": "Email me a log-in link", "ac_sent": "Check your email!", "ac_sent2": "We sent a link to {E}. Tap it to log in.", "ac_again": "Use another email", "ac_keep": "No password needed. We keep your email, home city, saved events and the profiles you follow, only to run your account. This doesn't sign you up for marketing emails.", "ac_mail": "Please type your email address.", "ac_err": "That didn't work. Check your connection and try again.", "ac_wait": "Too many tries. Wait a little, then try again.", "ac_old": "That link is old or already used. Ask for a new one.", "ac_on": "You're logged in", "ac_sync": "Saved to your account", "ac_get": "Download my information", "ac_out": "Log out", "ac_del": "Delete my account", "ac_sure": "This deletes your account and everything saved in it. You can't undo it.", "ac_yes": "Yes, delete it", "ac_no": "Keep my account", "ac_gone": "Your account is deleted.", "ac_off": "Logged out. Your saved events are safe in your account."},
+    ar:{"ac_t": "حسابي", "ac_pitch": "احتفظ بفعالياتك المحفوظة على كل هاتف وكمبيوتر.", "ac_in": "تسجيل الدخول", "ac_send": "أرسلوا لي رابط الدخول", "ac_sent": "تفقّد بريدك الإلكتروني!", "ac_sent2": "أرسلنا رابطًا إلى {E}. اضغط عليه لتسجيل الدخول.", "ac_again": "استخدام بريد آخر", "ac_keep": "لا حاجة إلى كلمة مرور. نحتفظ ببريدك ومدينتك وفعالياتك المحفوظة والملفات التي تتابعها، فقط لتشغيل حسابك. هذا لا يشترك بك في رسائل تسويقية.", "ac_mail": "يرجى كتابة بريدك الإلكتروني.", "ac_err": "لم ينجح ذلك. تحقّق من اتصالك وحاول مرة أخرى.", "ac_wait": "محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.", "ac_old": "هذا الرابط قديم أو مستخدم. اطلب رابطًا جديدًا.", "ac_on": "تم تسجيل دخولك", "ac_sync": "محفوظ في حسابك", "ac_get": "تنزيل معلوماتي", "ac_out": "تسجيل الخروج", "ac_del": "حذف حسابي", "ac_sure": "سيؤدي هذا إلى حذف حسابك وكل ما حُفظ فيه. لا يمكن التراجع.", "ac_yes": "نعم، احذفه", "ac_no": "الاحتفاظ بحسابي", "ac_gone": "تم حذف حسابك.", "ac_off": "تم تسجيل الخروج. فعالياتك المحفوظة آمنة في حسابك."},
+    tl:{"ac_t": "Account ko", "ac_pitch": "Itago ang mga na-save mong event sa bawat phone at computer.", "ac_in": "Mag-log in", "ac_send": "I-email sa akin ang log-in link", "ac_sent": "Tingnan ang email mo!", "ac_sent2": "Nagpadala kami ng link sa {E}. I-tap ito para mag-log in.", "ac_again": "Gumamit ng ibang email", "ac_keep": "Walang password na kailangan. Itinatago namin ang email, lungsod, mga na-save na event at mga sinusundan mong profile para lang gumana ang account mo. Hindi ka nito isinasali sa marketing emails.", "ac_mail": "Pakilagay ang email address mo.", "ac_err": "Hindi gumana. Tingnan ang koneksyon at subukan ulit.", "ac_wait": "Masyadong maraming subok. Maghintay sandali, tapos subukan ulit.", "ac_old": "Luma na o nagamit na ang link na iyan. Humingi ng bago.", "ac_on": "Naka-log in ka na", "ac_sync": "Naka-save sa account mo", "ac_get": "I-download ang impormasyon ko", "ac_out": "Mag-log out", "ac_del": "Burahin ang account ko", "ac_sure": "Buburahin nito ang account mo at lahat ng naka-save dito. Hindi na ito maibabalik.", "ac_yes": "Oo, burahin", "ac_no": "Panatilihin ang account ko", "ac_gone": "Nabura na ang account mo.", "ac_off": "Naka-log out na. Ligtas sa account mo ang mga na-save mong event."},
+    hi:{"ac_t": "मेरा अकाउंट", "ac_pitch": "अपने सेव किए इवेंट हर फ़ोन और कंप्यूटर पर रखें।", "ac_in": "लॉग इन", "ac_send": "मुझे लॉग-इन लिंक ईमेल करें", "ac_sent": "अपना ईमेल देखें!", "ac_sent2": "हमने {E} पर लिंक भेजा है। लॉग इन करने के लिए उस पर टैप करें।", "ac_again": "दूसरा ईमेल इस्तेमाल करें", "ac_keep": "पासवर्ड की ज़रूरत नहीं। हम आपका ईमेल, शहर, सेव किए इवेंट और फ़ॉलो की गई प्रोफ़ाइल सिर्फ़ आपका अकाउंट चलाने के लिए रखते हैं। इससे आपको मार्केटिंग ईमेल नहीं मिलेंगे।", "ac_mail": "कृपया अपना ईमेल पता लिखें।", "ac_err": "यह नहीं हो पाया। कनेक्शन देखें और फिर कोशिश करें।", "ac_wait": "बहुत बार कोशिश हुई। थोड़ा रुककर फिर कोशिश करें।", "ac_old": "यह लिंक पुराना है या इस्तेमाल हो चुका है। नया लिंक माँगें।", "ac_on": "आप लॉग इन हैं", "ac_sync": "आपके अकाउंट में सेव है", "ac_get": "मेरी जानकारी डाउनलोड करें", "ac_out": "लॉग आउट", "ac_del": "मेरा अकाउंट मिटाएँ", "ac_sure": "इससे आपका अकाउंट और उसमें सेव सब कुछ मिट जाएगा। इसे वापस नहीं लाया जा सकता।", "ac_yes": "हाँ, मिटाएँ", "ac_no": "मेरा अकाउंट रखें", "ac_gone": "आपका अकाउंट मिटा दिया गया है।", "ac_off": "लॉग आउट हो गया। आपके सेव किए इवेंट अकाउंट में सुरक्षित हैं।"},
+    ru:{"ac_t": "Мой аккаунт", "ac_pitch": "Сохранённые события на каждом телефоне и компьютере.", "ac_in": "Войти", "ac_send": "Прислать ссылку для входа", "ac_sent": "Проверьте почту!", "ac_sent2": "Мы отправили ссылку на {E}. Нажмите на неё, чтобы войти.", "ac_again": "Другая почта", "ac_keep": "Пароль не нужен. Мы храним вашу почту, город, сохранённые события и профили, на которые вы подписаны, только для работы аккаунта. Рекламных писем не будет.", "ac_mail": "Введите адрес эл. почты.", "ac_err": "Не получилось. Проверьте связь и попробуйте ещё раз.", "ac_wait": "Слишком много попыток. Подождите немного и попробуйте снова.", "ac_old": "Ссылка устарела или уже использована. Запросите новую.", "ac_on": "Вы вошли", "ac_sync": "Сохранено в аккаунте", "ac_get": "Скачать мои данные", "ac_out": "Выйти", "ac_del": "Удалить аккаунт", "ac_sure": "Аккаунт и всё сохранённое в нём будет удалено. Отменить это нельзя.", "ac_yes": "Да, удалить", "ac_no": "Оставить аккаунт", "ac_gone": "Аккаунт удалён.", "ac_off": "Вы вышли. Сохранённые события остались в аккаунте."},
+    fr:{"ac_t": "Mon compte", "ac_pitch": "Gardez vos événements enregistrés sur tous vos appareils.", "ac_in": "Se connecter", "ac_send": "M'envoyer un lien de connexion", "ac_sent": "Regardez vos e-mails !", "ac_sent2": "Nous avons envoyé un lien à {E}. Touchez-le pour vous connecter.", "ac_again": "Utiliser un autre e-mail", "ac_keep": "Pas de mot de passe. Nous gardons votre e-mail, votre ville, vos événements enregistrés et les profils que vous suivez, uniquement pour faire fonctionner votre compte. Cela ne vous inscrit à aucun e-mail publicitaire.", "ac_mail": "Écrivez votre adresse e-mail.", "ac_err": "Ça n'a pas marché. Vérifiez votre connexion et réessayez.", "ac_wait": "Trop d'essais. Attendez un peu, puis réessayez.", "ac_old": "Ce lien est trop ancien ou déjà utilisé. Demandez-en un nouveau.", "ac_on": "Vous êtes connecté(e)", "ac_sync": "Enregistré dans votre compte", "ac_get": "Télécharger mes informations", "ac_out": "Se déconnecter", "ac_del": "Supprimer mon compte", "ac_sure": "Votre compte et tout son contenu seront supprimés. C'est définitif.", "ac_yes": "Oui, supprimer", "ac_no": "Garder mon compte", "ac_gone": "Votre compte est supprimé.", "ac_off": "Déconnecté. Vos événements restent dans votre compte."},
+    zh:{"ac_t": "我的账户", "ac_pitch": "在每部手机和电脑上都能看到你收藏的活动。", "ac_in": "登录", "ac_send": "把登录链接发到我的邮箱", "ac_sent": "请查看邮箱！", "ac_sent2": "我们已把链接发到 {E}。点一下即可登录。", "ac_again": "换一个邮箱", "ac_keep": "无需密码。我们只保存你的邮箱、所在城市、收藏的活动和关注的主页，仅用于你的账户。登录不会订阅营销邮件。", "ac_mail": "请输入你的邮箱地址。", "ac_err": "没有成功。请检查网络后再试。", "ac_wait": "尝试次数太多。请稍等再试。", "ac_old": "链接已过期或已使用。请重新获取。", "ac_on": "你已登录", "ac_sync": "已保存到你的账户", "ac_get": "下载我的信息", "ac_out": "退出登录", "ac_del": "删除我的账户", "ac_sure": "这会删除你的账户和其中保存的所有内容，无法恢复。", "ac_yes": "是的，删除", "ac_no": "保留我的账户", "ac_gone": "你的账户已删除。", "ac_off": "已退出。你收藏的活动仍在账户中。"},
+    es:{"ac_t": "Mi cuenta", "ac_pitch": "Ten tus eventos guardados en todos tus teléfonos y ordenadores.", "ac_in": "Entrar", "ac_send": "Envíame un enlace para entrar", "ac_sent": "¡Mira tu correo!", "ac_sent2": "Enviamos un enlace a {E}. Tócalo para entrar.", "ac_again": "Usar otro correo", "ac_keep": "Sin contraseña. Guardamos tu correo, tu ciudad, tus eventos guardados y los perfiles que sigues, solo para que funcione tu cuenta. Esto no te suscribe a correos publicitarios.", "ac_mail": "Escribe tu correo electrónico.", "ac_err": "No funcionó. Revisa tu conexión e inténtalo de nuevo.", "ac_wait": "Demasiados intentos. Espera un poco e inténtalo de nuevo.", "ac_old": "Ese enlace es antiguo o ya se usó. Pide uno nuevo.", "ac_on": "Ya entraste", "ac_sync": "Guardado en tu cuenta", "ac_get": "Descargar mi información", "ac_out": "Salir", "ac_del": "Eliminar mi cuenta", "ac_sure": "Se eliminará tu cuenta y todo lo guardado en ella. No se puede deshacer.", "ac_yes": "Sí, eliminarla", "ac_no": "Conservar mi cuenta", "ac_gone": "Tu cuenta se eliminó.", "ac_off": "Saliste. Tus eventos siguen a salvo en tu cuenta."},
+    de:{"ac_t": "Mein Konto", "ac_pitch": "Deine gemerkten Events auf jedem Handy und Computer.", "ac_in": "Anmelden", "ac_send": "Schick mir einen Anmeldelink", "ac_sent": "Schau in deine E-Mails!", "ac_sent2": "Wir haben einen Link an {E} geschickt. Tippe darauf, um dich anzumelden.", "ac_again": "Andere E-Mail verwenden", "ac_keep": "Kein Passwort nötig. Wir speichern deine E-Mail, deine Stadt, gemerkte Events und Profile, denen du folgst, nur für dein Konto. Du bekommst dadurch keine Werbe-E-Mails.", "ac_mail": "Bitte gib deine E-Mail-Adresse ein.", "ac_err": "Das hat nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal.", "ac_wait": "Zu viele Versuche. Warte kurz und versuch es noch einmal.", "ac_old": "Der Link ist alt oder schon benutzt. Fordere einen neuen an.", "ac_on": "Du bist angemeldet", "ac_sync": "In deinem Konto gespeichert", "ac_get": "Meine Daten herunterladen", "ac_out": "Abmelden", "ac_del": "Mein Konto löschen", "ac_sure": "Dein Konto und alles darin wird gelöscht. Das lässt sich nicht rückgängig machen.", "ac_yes": "Ja, löschen", "ac_no": "Konto behalten", "ac_gone": "Dein Konto ist gelöscht.", "ac_off": "Abgemeldet. Deine Events sind sicher in deinem Konto."},
+    it:{"ac_t": "Il mio account", "ac_pitch": "Tieni i tuoi eventi salvati su ogni telefono e computer.", "ac_in": "Accedi", "ac_send": "Inviami un link per accedere", "ac_sent": "Controlla la tua email!", "ac_sent2": "Abbiamo inviato un link a {E}. Toccalo per accedere.", "ac_again": "Usa un'altra email", "ac_keep": "Nessuna password. Conserviamo email, città, eventi salvati e profili che segui, solo per far funzionare il tuo account. Non ti iscrive a email pubblicitarie.", "ac_mail": "Scrivi il tuo indirizzo email.", "ac_err": "Non ha funzionato. Controlla la connessione e riprova.", "ac_wait": "Troppi tentativi. Aspetta un po' e riprova.", "ac_old": "Il link è vecchio o già usato. Chiedine uno nuovo.", "ac_on": "Hai effettuato l'accesso", "ac_sync": "Salvato nel tuo account", "ac_get": "Scarica le mie informazioni", "ac_out": "Esci", "ac_del": "Elimina il mio account", "ac_sure": "Il tuo account e tutto ciò che contiene saranno eliminati. Non si può annullare.", "ac_yes": "Sì, elimina", "ac_no": "Tieni il mio account", "ac_gone": "Il tuo account è stato eliminato.", "ac_off": "Sei uscito. I tuoi eventi sono al sicuro nel tuo account."},
+    ja:{"ac_t": "マイアカウント", "ac_pitch": "保存したイベントを、どのスマホやパソコンでも見られます。", "ac_in": "ログイン", "ac_send": "ログイン用リンクをメールで受け取る", "ac_sent": "メールを確認してください！", "ac_sent2": "{E} にリンクを送りました。タップするとログインできます。", "ac_again": "別のメールを使う", "ac_keep": "パスワードは不要です。メール、都市、保存したイベント、フォロー中のプロフィールを、アカウントの運営のためだけに保存します。宣伝メールの登録にはなりません。", "ac_mail": "メールアドレスを入力してください。", "ac_err": "うまくいきませんでした。接続を確認して、もう一度お試しください。", "ac_wait": "回数が多すぎます。少し待ってからお試しください。", "ac_old": "このリンクは古いか、使用済みです。新しいリンクを受け取ってください。", "ac_on": "ログイン中です", "ac_sync": "アカウントに保存済み", "ac_get": "自分の情報をダウンロード", "ac_out": "ログアウト", "ac_del": "アカウントを削除", "ac_sure": "アカウントと保存した内容がすべて削除されます。元に戻せません。", "ac_yes": "はい、削除します", "ac_no": "アカウントを残す", "ac_gone": "アカウントを削除しました。", "ac_off": "ログアウトしました。保存したイベントはアカウントに残っています。"},
+    ko:{"ac_t": "내 계정", "ac_pitch": "저장한 이벤트를 모든 휴대폰과 컴퓨터에서 볼 수 있어요.", "ac_in": "로그인", "ac_send": "로그인 링크를 이메일로 받기", "ac_sent": "이메일을 확인하세요!", "ac_sent2": "{E}(으)로 링크를 보냈어요. 눌러서 로그인하세요.", "ac_again": "다른 이메일 사용", "ac_keep": "비밀번호가 필요 없어요. 이메일, 도시, 저장한 이벤트, 팔로우한 프로필만 계정 운영을 위해 보관해요. 광고 메일에 가입되지 않아요.", "ac_mail": "이메일 주소를 입력하세요.", "ac_err": "잘 되지 않았어요. 연결을 확인하고 다시 시도하세요.", "ac_wait": "시도가 너무 많아요. 잠시 후 다시 시도하세요.", "ac_old": "오래되었거나 이미 사용한 링크예요. 새 링크를 받으세요.", "ac_on": "로그인했어요", "ac_sync": "내 계정에 저장됨", "ac_get": "내 정보 다운로드", "ac_out": "로그아웃", "ac_del": "내 계정 삭제", "ac_sure": "계정과 저장한 내용이 모두 삭제돼요. 되돌릴 수 없어요.", "ac_yes": "네, 삭제할게요", "ac_no": "계정 유지하기", "ac_gone": "계정을 삭제했어요.", "ac_off": "로그아웃했어요. 저장한 이벤트는 계정에 안전하게 있어요."}
+  };
+  [TE, TA].forEach(function(TE){ Object.keys(TE).forEach(function(k){ Object.keys(TE[k]).forEach(function(x){ T[k][x] = TE[k][x]; }); }); });
 
   /* ---------- Cities: one top city per country. cc is the country code; the browser names it in every language.
      No cc where the city is listed by its own name (Hong Kong, Taipei, Singapore). id must come right before lat (scripts/check-events.js) ---------- */
@@ -813,7 +882,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   /* ---------- Pickers ---------- */
   $('citySel').innerHTML = CITIES.map(function(c){ return '<option value="'+c.id+'">'+esc(c.name + (c.native ? ' · ' + c.native : ''))+'</option>'; }).join('');
   $('langSel').innerHTML = Object.keys(LANGS).map(function(k){ return '<option value="'+k+'">'+esc(LANGS[k].name)+(k==='en'?'':' (beta)')+'</option>'; }).join('');
-  $('citySel').onchange = function(){ city = this.value; store('im_city', city); store('im_sugg_x', ''); renderAll(); show('markets'); };
+  $('citySel').onchange = function(){ city = this.value; store('im_city', city); ACCOUNT.city(); store('im_sugg_x', ''); renderAll(); show('markets'); };
   $('langSel').onchange = function(){ setLang(this.value, true); };
   $('enBtn').onclick = function(){ setLang('en', true); };
   function setLang(l, manual){ lang = l; store('im_lang', l); if (manual) store('im_lang_set', '1'); applyLang(); renderAll(); }
@@ -916,7 +985,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
       html += tile(e, i);
     });
     if (!list.length) html += '<div class="none">'+ART.food('gelato')+'<p>'+esc(t('sv_none'))+'</p><button type="button" class="big" id="svGo">'+esc(t('m_find'))+'</button></div>';
-    $('v-saved').innerHTML = html;
+    $('v-saved').innerHTML = html + ACCOUNT.card();
     if (!list.length) $('svGo').onclick = function(){ show('home'); };
   }
   /* A little party. Skipped when the phone asks for less motion. */
@@ -946,6 +1015,9 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     if (curView === 'pass') renderPass();
     if (curView === 'profile') renderProfileTab();
     if (curView === 'saved') renderSaved();
+    if (curView === 'account') ACCOUNT.render();
+    if (curView === 'play') PLAY.render();
+    PLAY.paintHome();
     paintBadge();
     var open = !$('v-detail').hidden && $('v-detail').dataset.id;
     if (open) openDetail(open, true);
@@ -959,8 +1031,8 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   });
 
   /* ---------- Views ---------- */
-  var VIEWS = ['home','markets','detail','saved','profile','pass','vprof','create'];
-  var curView = 'markets', prevView = 'markets', SUB = { detail:1, vprof:1, create:1 };
+  var VIEWS = ['home','markets','detail','saved','profile','pass','vprof','create','account','play','maker'];
+  var curView = 'markets', prevView = 'markets', SUB = { detail:1, vprof:1, create:1, account:1, play:1, maker:1 };
   function show(name){
     if (SUB[name] && !SUB[curView]) prevView = curView;
     curView = name;
@@ -972,6 +1044,9 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     if (name !== 'detail') $('v-detail').dataset.id = '';
     if (name === 'pass') renderPass();
     if (name === 'saved') renderSaved();
+    if (name === 'account') ACCOUNT.render();
+    if (name === 'play') PLAY.render();
+    if (name === 'home') PLAY.paintHome();
     if (name === 'markets') renderList(); // hearts may have changed
     $('main').scrollTop = 0;
     document.body.classList.toggle('at-home', name === 'home');
@@ -994,7 +1069,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     return starts.concat(has).slice(0, 6);
   }
   var hits = [], hi = -1;
-  function goCity(id){ city = id; store('im_city', city); store('im_sugg_x', ''); filter = 'all';
+  function goCity(id){ city = id; store('im_city', city); ACCOUNT.city(); store('im_sugg_x', ''); filter = 'all';
     document.querySelectorAll('.chip[data-f]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.f === 'all' ? 'true' : 'false'); });
     $('askIn').value = ''; closeMatches(); renderAll(); show('markets'); }
   function closeMatches(){ $('askList').hidden = true; $('askIn').setAttribute('aria-expanded', 'false'); hi = -1; }
@@ -1024,6 +1099,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   });
   document.addEventListener('click', function(e){ if (!e.target.closest('#askForm')) closeMatches(); });
   function paintHome(){
+    HOLIDAY.paint();
     var last = store('im_city');
     var list = CITIES.filter(function(c){ return c.id === last; }).concat(CITIES.filter(function(c){ return c.id !== last; }));
     $('homeScene').innerHTML = $('cityScene').innerHTML = ART.scene(city);
@@ -1076,11 +1152,13 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
       '<div class="acts"><button type="button" class="act" id="saveBtn" data-save="'+e.id+'">'+HEART+'<span></span></button>'+
       '<button type="button" class="act" id="calBtn">'+ic(CAL)+esc(t('cal2'))+'</button>'+
       '<button type="button" class="act" id="shareBtn">'+ic('<path d="M12 15V4M8 7.500 12 3.500l4 4M5 12v7h14v-7"/>')+'<span>'+esc(t('share2'))+'</span></button></div>'+
+      HOLIDAY.note()+PLAY.wentBtn(e)+
       '<p style="margin:0" dir="auto">'+esc(e.about)+'</p>'+
       '<a class="cta line" href="'+esc(e.src)+'" target="_blank" rel="noopener">'+esc(t('source'))+' ↗</a>'+
       '<p class="fine" style="margin:0">'+esc(host(e.src))+'</p>' + eventProfilesHTML(e.id) + techCard();
     if (!keep) show('detail');
     v.querySelectorAll('[data-prof]').forEach(function(b){ b.onclick = function(){ openProfile(b.dataset.prof); }; });
+    PLAY.wireWent(e);
     var sb = $('saveBtn');
     function paintSave(){ var on = savedIds().indexOf(e.id) >= 0; sb.setAttribute('aria-pressed', on); sb.querySelector('span').textContent = on ? t('saveOn') : t('save2'); }
     paintSave();
@@ -1143,7 +1221,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   function toggleSaved(id){
     var s = savedIds(), i = s.indexOf(id);
     if (i >= 0) s.splice(i, 1); else s.push(id);
-    setJSON('im_saved', s); if (i < 0) toast(t('saveOn'));
+    setJSON('im_saved', s); ACCOUNT.change('event', id, i < 0); if (i < 0) toast(t('saveOn'));
     paintBadge(); return i < 0;
   }
   function ymd(d){ return d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0'); }
@@ -1198,7 +1276,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   function toggleFollow(id){
     var f = follows(), i = f.indexOf(id);
     if (i >= 0) f.splice(i, 1); else f.push(id);
-    setJSON('im_follow', f); return i < 0;
+    setJSON('im_follow', f); ACCOUNT.change('follow', id, i < 0); return i < 0;
   }
 
   /* ---- Event check-in state ---- */
@@ -1386,6 +1464,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
       if (profKind === 'supplier' && supCat && p.category !== supCat) return false;
       return true;
     });
+    html += PLAY.doors();
     html += '<div class="techbig">'+ART.food('noodles')+'<h2>'+esc(t('cost_t'))+'</h2><p>'+esc(t('calc_d'))+'</p><a class="cta" href="https://www.islastech.tech/app" target="_blank" rel="noopener">'+esc(t('app_open'))+'</a></div>';
     if (mine.length) html += '<div class="month">'+esc(t('following'))+'</div>' + mine.map(profRow).join('');
     html += '<div class="month">On Islas Market · ' + esc(c.name) + '</div>';
@@ -1394,13 +1473,10 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     if (profKind === 'supplier') html += '<div class="chips" role="group" aria-label="Supplier category">' + [''].concat(SUP_CATS).map(function(k){
       return '<button type="button" class="chip" data-cat="'+esc(k)+'" aria-pressed="'+(supCat===k)+'">'+esc(k || 'All categories')+'</button>'; }).join('') + '</div>';
     html += here.length ? here.map(profRow).join('') : '<p class="fine" style="margin:0">No profiles here yet. Be the first in ' + esc(c.name) + '.</p>';
-    html += '<div class="card" style="background:#FDF0D5;border-color:#F2D9A4"><h3>Sell at markets?</h3><p style="margin:0;font-size:.9rem">Create a free vendor profile. Attendees can follow you and tap through to your Instagram, TikTok and WhatsApp, at the event and after.</p><button type="button" class="cta alt" data-create="vendor">Create your vendor profile</button></div>';
-    html += '<div class="card" style="background:var(--chip);border-color:#CFE0DC"><h3>Run markets or events?</h3><p style="margin:0;font-size:.9rem">Create an organizer page with your events, photos and socials. Vendors and attendees can follow you.</p><button type="button" class="cta" data-create="organizer">Create your organizer page</button></div>';
-    html += '<div class="card"><h3>Supply vendors and organizers?</h3><p style="margin:0;font-size:.9rem">Packaging, ingredients, equipment, tents, printing and more. Show what you offer so organizers, vendors and attendees can follow you.</p><button type="button" class="cta line" data-create="supplier">Create your supplier profile</button></div>';
     html += '<p class="fine" style="margin:0">Profiles are early. We review each one before it goes live.</p>';
     v.innerHTML = html;
     v.querySelectorAll('[data-prof]').forEach(function(b){ b.onclick = function(){ openProfile(b.dataset.prof); }; });
-    v.querySelectorAll('[data-create]').forEach(function(b){ b.onclick = function(){ openCreate(b.dataset.create, ''); }; });
+    v.querySelectorAll('[data-maker]').forEach(function(b){ b.onclick = function(){ PLAY.maker(b.dataset.maker); }; });
     v.querySelectorAll('[data-kind]').forEach(function(b){ b.onclick = function(){ profKind = b.dataset.kind; supCat = ''; renderProfileTab(); }; });
     v.querySelectorAll('[data-cat]').forEach(function(b){ b.onclick = function(){ supCat = b.dataset.cat; renderProfileTab(); }; });
   }
@@ -1553,14 +1629,35 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
   /* Inside the phone on the website: links to the site open in the full page, not inside the phone */
   if (window.top !== window) document.addEventListener('click', function(e){ var a = e.target.closest('a[href^="/#"]'); if (a) a.target = '_top'; }, true);
 
+  /* ---------- Accounts (test version, preview addresses only) ---------- */
+  var ACCOUNT = window.ISLAS_ACCOUNT({
+    t:t, esc:esc, get:getJSON, set:setJSON, toast:toast, show:show, art:ART.food('gelato'),
+    refresh:function(){ paintBadge(); if (curView === 'saved') renderSaved(); if (curView === 'markets') renderList(); if (curView === 'account') ACCOUNT.render(); },
+    city:function(){ return store('im_city'); },
+    setCity:function(id){ if (!CITIES.some(function(c){ return c.id === id; })) return; city = id; store('im_city', id); renderAll(); },
+    name:function(kind, id){ var x = kind === 'event' ? EVENTS.filter(function(e){ return e.id === id; })[0] : profileById(id); return x ? x.title || x.name : id; }
+  });
+
+  /* ---------- Stamps, bingo, posters ---------- */
+  var PLAY = window.ISLAS_PLAY({
+    T:T, t:t, esc:esc, get:getJSON, set:setJSON, toast:toast, show:show, confetti:confetti, art:ART, cities:CITIES, calm:calm,
+    city:function(){ return city; }, today:today, day:D,
+    create:function(kind, name){ openCreate(kind, ''); if (name) $('v-create').querySelector('[name=business]').value = name; }
+  });
+
+  /* ---------- Holiday greeting and gift (December 1 to January 7) ---------- */
+  var HOLIDAY = window.ISLAS_HOLIDAY({ T:T, t:t, esc:esc, art:ART, events:EVENTS, today:today, day:D, calm:calm, confetti:confetti, when:whenOf, detail:function(id){ openDetail(id); }, city:function(){ return city; } });
+
   applyLang(); renderAll();
   if (qs.get('create') && /^(vendor|organizer|supplier)$/.test(qs.get('create'))) openCreate(qs.get('create'), qs.get('invite') || '');
   else if (pendingStamp && pendingStamp.vendor && profileById(pendingStamp.vendor) && evState(activeId).signed) openProfile(pendingStamp.vendor);
   else if (pendingStamp){ show('pass'); toast(fill(t('pp_got'), { S:pendingStamp.name })); pendingStamp = null; }
   else if (qs.get('ev') && activeId) show('pass');
   else if (qs.get('e')) openDetail(qs.get('e'));
+  else if (qs.get('gift')){ show('home'); HOLIDAY.open(); }
   else if (qs.get('city') || qs.get('view') === 'markets') show('markets');
   else show('home');
+  if (ACCOUNT.badLink) show('account');
 
   if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }
 })();

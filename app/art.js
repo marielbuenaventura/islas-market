@@ -98,6 +98,7 @@
   var PLATE = e(32,52,29,7,'#1F2A27')+e(32,49,29,7.5,S)+e(32,48,22,4.8,'#EADFCB');
   function bowl(f, band){ return p('M5 32h54q-2 24-18 26H23Q7 56 5 32z',f)+l('M10 42q22 8 44 0',band,3)+r(23,57,18,4,band,2); }
   var FOOD = {
+    candle:e(32,55,22,5,'#D9CDB8')+r(16,30,32,26,'#8FD6CC',5)+r(20,38,24,11,S,2)+l('M24 43h16',TEAL,2)+r(30.8,22,2.4,9,BROWN)+p('M32 8q8 9 0 16q-8-7 0-16z',MANGO)+p('M32 14q3 5 0 9q-3-4 0-9z','#FFF1D2'),
     tart:PLATE+p('M8 32h48l-7 18H15z',CRUST)+l('M17 35l3 13M27 35l1 14M37 35l-1 14M47 35l-3 13',BROWN,2)+e(32,31,25,9,CRUST)+e(32,30.5,19.5,6,'#A85A1C')+e(27,29,7,2,'#E9A44A')+each([[24,31],[36,29],[42,32],[32,33]],function(q){ return e(q[0],q[1],2.6,1.6,'#5B2A14'); }),
     pizza:p('M7 17 32 62 57 17q-25-9-50 0z','#FFD766')+p('M5 18q27-14 54 0l-3 6q-24-11-48 0z',CRUST)+each([[24,30,5],[41,29,5],[32,43,5]],function(q){ return c(q[0],q[1],q[2],CORAL)+c(q[0]-1.500,q[1]-1.500,1.200,'#F28B6D'); })+l('M33 25l3 3M27 38l-2 3M39 37l2 2',LEAF,2.200),
     dates:PLATE+each([[17,41,-20],[46,41,20],[32,43,0],[24,31,14],[40,31,-14]],function(q){ return '<g transform="translate('+q[0]+' '+q[1]+') rotate('+q[2]+')">'+e(0,0,10.5,6.5,'#7A3418')+e(-2,-2.2,5,1.5,'#B5623A')+r(-1,-6,6,3,'#F6E3B4',1.5)+'</g>'; })+l('M32 22q0-10 8-14',LEAF,3)+p('M40 8q10-2 13 5q-9 3-13-5z',LEAF),
@@ -120,6 +121,23 @@
     bao:r(5,40,54,18,'#C98A45',4)+r(5,40,54,4,'#E4B06B',2)+r(5,50,54,3,'#9A6229')+p('M10 42q-2-24 22-27q24 3 22 27q-22 6-44 0z','#FFF7E8')+l('M32 16q-8 6-10 16M32 16q8 6 10 16M32 16v17M31 16q-14 4-17 15M33 16q14 4 17 15','#DCC7A4',2)+c(32,15,3.5,'#F1E2C6')
   };
 
+  /* Holiday look: December 1 to January 7, then it switches itself off. Snow in cold cities, gold sparkles in warm ones. */
+  var now = new Date(), FEST = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() < 8), fest = FEST, snowy = false;
+  var WARM = ['dubai','singapore','hongkong','mumbai','manila','taipei','kualalumpur','barcelona'], BULBS = ['#D9573B','#F4C543','#0F6E6A','#fff'];
+  function cold(id){ return WARM.indexOf(id) < 0; }
+  function star(x, y, k, col){ return '<path transform="translate('+x+' '+y+') scale('+k+')" d="m0-10 2.900 6.200 6.700.900-4.900 4.700 1.200 6.700L0 5.300l-5.900 3.200 1.200-6.700-4.900-4.700 6.700-.9z" fill="'+col+'"/>'; }
+  /* A tree with lights, 40 wide and 90 tall, standing on y = 0. Manila hangs a parol, its star lantern. */
+  function tree(x, id, k){ var o = '';
+    if (id === 'manila'){ o = l('M0-100v104','#7A4A21',2.5)+c(0,-72,25,'#F4C543" fill-opacity=".35')+star(0,-72,2.2,'#D9573B')+star(0,-72,1.3,'#F4C543')+l('M-9-52q-4 9 0 18M9-52q4 9 0 18','#D9573B',3); }
+    else { o = r(-4,-12,8,14,'#7A4A21')+p('M0-84 27-10h-54z','#1F6B45')+p('M0-84 19-36h-38z','#2C8257')+p('M0-84 12-58h-24z','#3B9A69');
+      if (snowy) o += l('M-10-60q10 6 20 0M-17-38q17 8 34 0M-25-13q25 9 50 0','#fff',3);
+      [[-4,-50],[7,-44],[-11,-28],[2,-30],[13,-24],[-6,-18],[17,-15]].forEach(function(q, i){ o += '<g class="bulb b'+(i % 3)+'">'+c(q[0],q[1],2.6,BULBS[[0,1,3][i % 3]])+'</g>'; });
+      o += star(0,-86,.9,'#F4C543'); }
+    return '<g transform="translate('+x+' 198) scale('+(k || 1)+')">'+o+'</g>'; }
+  function falling(id){ var o = '', i, x; if (!fest) return o;
+    for (i = 0; i < 54; i++){ x = -320 + (i * 283) % 1280; o += '<g class="flake" style="animation-duration:'+(6 + (i * 7) % 6)+'s;animation-delay:-'+((i * 13) % 12)+'s">'+(cold(id) ? c(x,(i * 47) % 190,1.3 + (i % 3) * .6,'#fff') : star(x,(i * 47) % 190,.26 + (i % 3) * .08,'#fff'))+'</g>'; }
+    return o; }
+
   function pal(id){ return CITY[id] || PLAIN; }
   function land(id){ var a = pal(id); return (LAND[id] || plain)(a[1], a[2], a[3]); }
   function food(name){ return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+(FOOD[name] || FOOD.noodles)+'</svg>'; }
@@ -135,21 +153,38 @@
     o += r(x+2,77,94,5,'#B97A3C',1)+r(x+5,82,88,26,col);
     for (i = 0; i < 6; i++) o += l('M'+(x+13+i*14.5)+' 85v20','rgba(255,255,255,.22)',1.5);
     for (i = 0; i < 7; i++){ var f = i % 2 ? S : col, a = x + i*14, t = x + 7 + i*12; o += p('M'+t+' 26h12L'+(a+14)+' 44v2a7 7 0 0 1-14 0v-2z', f); }
+    if (fest && snowy) o += p('M'+(x+4)+' 29q1-7 9-7h72q8 0 9 7-3 5-7 1-4 6-10 1-6 7-13 0-5 5-11 0-7 6-13 0-6 5-11 0-6 6-12 0-5 4-13-2z','#fff');
     return o; }
   /* The scene in layers. Wide on purpose: the edges are cropped on phones, and the row repeats on big screens. */
   function far(){ var side = '#fff" fill-opacity=".38';
     return each([[0,70,34],[38,92,26],[68,60,30],[104,84,30],[140,64,24],[170,96,34],[420,88,28],[452,62,30],[486,96,26],[516,70,34],[554,90,30],[588,58,24],[614,84,26]],function(q){ return each([-640,0,640],function(s){ return r(q[0]+s,q[1]+20,q[2],180-q[1],side); }); }); }
   function bunting(){ var o = l('M-640 10Q-480 44-320 10Q-160 44 0 10Q160 44 320 10Q480 44 640 10Q800 44 960 10Q1120 44 1280 10','#fff" stroke-opacity=".9',1.6), cols = [CORAL, S, TEAL, MANGO];
-    for (var i = -26; i < 52; i++){ var x = (i + .5)*24.615, h = ((x + 640) % 320)/320, y = 10 + 68*h*(1-h); o += p('M'+(x-6).toFixed(1)+' '+y.toFixed(1)+'h12l-6 12z', cols[(i + 28) % 4]); }
+    if (fest) o = o.replace('#fff" stroke-opacity=".9', '#1F2A27" stroke-opacity=".6');
+    for (var i = -26; i < 52; i++){ var x = (i + .5)*24.615, h = ((x + 640) % 320)/320, y = 10 + 68*h*(1-h);
+      if (fest){ var k = BULBS[(i + 28) % 4]; o += '<g class="bulb b'+((i + 27) % 3)+'">'+c(x.toFixed(1),(y+6).toFixed(1),8.5,k+'" fill-opacity=".28')+c(x.toFixed(1),(y+6).toFixed(1),4.6,k)+'</g>'+r((x-1.8).toFixed(1),(y-1).toFixed(1),3.6,3.5,INK); continue; }
+      o += p('M'+(x-6).toFixed(1)+' '+y.toFixed(1)+'h12l-6 12z', cols[(i + 28) % 4]); }
     return o; }
-  function stalls(id){ var g = pal(id)[4];
+  function stalls(id){ var g = pal(id)[4]; snowy = cold(id);
     var row = stall(16,LEAF,['cheese','tart','croissant'])+stall(124,CORAL,['dimsum','noodles','boba'])+stall(236,TEAL,['samosa',g,'gelato'])+stall(344,'#D88A0E',['halohalo','paella','pretzel'])+stall(452,UBE,['bao','satay','coffee'])+stall(558,CORAL,['pie','bibimbap','onigiri']);
-    return each([-650,0,650],function(s){ return '<g transform="translate('+s+' 92)">'+row+'</g>'; })+r(-640,197,1920,4,'#1F2A27" fill-opacity=".25'); }
+    var trees = fest ? each([-421,-203,229,447,879],function(x){ return tree(x, id, 1.6); }) : '', ground = fest && snowy ? p('M-640 201v-6q40-6 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0v6z','#fff') : r(-640,197,1920,4,'#1F2A27" fill-opacity=".25');
+    return trees+each([-650,0,650],function(s){ return '<g transform="translate('+s+' 92)">'+row+'</g>'; })+ground; }
   function svg(box, body, fit){ return '<svg viewBox="'+box+'" preserveAspectRatio="'+(fit || 'xMidYMax slice')+'" aria-hidden="true" focusable="false">'+body+'</svg>'; }
   /* Market street in front of the city skyline, as one picture (app) */
-  function scene(id){ return svg('-320 0 1280 200', r(-640,0,1920,200,pal(id)[0])+'<g class="sun">'+c(404,40,20,'#fff" fill-opacity=".55')+'</g>'+far()+'<g transform="translate(230 9) scale(1.5)">'+land(id)+'</g>'+bunting()+stalls(id)); }
+  function scene(id){ return svg('-320 0 1280 200', r(-640,0,1920,200,pal(id)[0])+'<g class="sun">'+c(404,40,20,'#fff" fill-opacity=".55')+'</g>'+far()+'<g transform="translate(230 9) scale(1.5)">'+land(id)+'</g>'+bunting()+stalls(id)+falling(id)); }
 
-  window.ISLAS_ART = { card:card, scene:scene, food:food, foodOf:function(id){ return pal(id)[4]; }, sky:function(id){ return pal(id)[0]; }, ids:Object.keys(CITY),
+  /* Poster picture (Sell tab): a stall, a market or a delivery van in the city. The words are added on the canvas. */
+  function van(col){ return p('M10 20h132q8 0 8 8v82H2V28q0-8 8-8z',S)+r(2,84,148,26,col)+p('M150 44h34q8 0 12 8l16 26q3 4 3 9v23h-65z',col)+p('M160 54h22q4 0 6 4l11 18h-39z','#CFE9F3')+r(2,102,213,10,INK,2)+r(207,86,9,8,'#FFE3A8',2)+
+    each([42,176],function(x){ return c(x,112,19,INK)+c(x,112,8,'#D9D3C6'); }); }
+  function poster(kind, id, col, f, holiday){ fest = !!holiday; snowy = cold(id); var a = pal(id), out, front = '', at = function(x, y, k, s){ return '<g transform="translate('+x+' '+y+') scale('+k+')">'+s+'</g>'; };
+    var pair = [f, ['croissant','cheese','gelato','pretzel'].filter(function(x){ return x !== f; })[0], f];
+    if (kind === 'supplier') front = at(68,170,1.12,van(col));
+    else if (kind === 'organizer') front = [TEAL,CORAL,MANGO,UBE,LEAF].filter(function(x){ return x !== col; }).slice(0,2).map(function(x, i){ return at(i ? 244 : -2,186,1.18,stall(0,x,i ? ['bao','noodles','boba'] : ['tart','satay','coffee'])); }).join('')+at(107,153,1.5,stall(0,col,pair));
+    else front = at(136,104,1.95,stall(0,col,pair));
+    out = '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 360 450">'+r(0,0,360,450,a[0])+c(300,82,24,'#fff" fill-opacity=".55')+at(-80,112,1.05,far())+at(kind === 'vendor' ? -34 : 60,kind === 'vendor' ? 92 : 78,kind === 'vendor' ? 2.24 : 2,land(id))+
+      at(0,0,1.15,bunting())+r(0,300,360,20,'#1F2A27" fill-opacity=".16')+(fest ? '<g transform="translate(0 118)">'+tree(kind === 'supplier' ? 322 : 34, id)+tree(kind === 'supplier' ? 278 : 326, id)+'</g>' : '')+front+(fest ? '<g transform="translate(0 40) scale(1.4)">'+falling(id)+'</g>' : '')+r(0,316,360,134,S)+r(0,316,360,5,col)+'</svg>';
+    fest = FEST; return out; }
+
+  window.ISLAS_ART = { fest:FEST, cold:cold, card:card, poster:poster, scene:scene, food:food, foodOf:function(id){ return pal(id)[4]; }, sky:function(id){ return pal(id)[0]; }, ids:Object.keys(CITY),
     /* separate layers, so the website can move them on their own */
     far:function(){ return svg('-320 60 1280 140', far()); }, bunting:function(){ return svg('-320 0 1280 60', bunting(), 'xMidYMin slice'); },
     stalls:function(id){ return svg('-320 116 1280 84', stalls(id)); }, landmark:function(id){ return svg('0 0 120 100', land(id), 'xMidYMax meet'); } };
