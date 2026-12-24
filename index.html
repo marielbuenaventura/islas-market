@@ -54,7 +54,7 @@ header.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:9;backgroun
 .logo svg{width:34px;height:34px;flex:none}
 .wordmark{font-family:var(--display);font-size:1.35rem;font-weight:650;letter-spacing:-.01em}
 .wordmark .a{color:#8FD6CC}
-.top nav{margin-inline-start:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top nav{margin-inline-start:auto;display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap;min-width:0;max-width:100%}
 .top nav a.link{color:#FBF6EE;text-decoration:none;font-weight:500;font-size:.95rem}
 .top nav a.link:hover{text-decoration:underline}
 .lang{background:transparent;color:#FBF6EE;border:1px solid rgba(251,246,238,.45);border-radius:999px;min-height:40px;padding:0 12px;font:500 .9rem var(--body)}
@@ -138,6 +138,11 @@ html.lenis{height:auto;scroll-behavior:auto}.lenis.lenis-stopped{overflow:clip}
 .tcard b{display:block;font-family:var(--display);font-weight:650;font-size:1.55rem;line-height:1.1;padding:16px 20px 2px}
 .tcard small{display:block;color:#4A5753;font-size:.95rem;padding:0 20px 18px}
 @media (max-width:640px){.tcard{width:76vw}}
+.morewrap{display:none}
+@media (max-width:760px){.travel{height:auto!important}.travel .travel-pin{position:static;height:auto;overflow:visible;padding-block:64px;gap:22px}
+.travel .trackbox{overflow:visible}.travel .track{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:auto;padding-inline:16px;transform:none!important}
+.travel .tcard{width:auto;min-width:0;border-radius:18px}.travel .tcard b{font-size:1.1rem;padding:10px 12px 2px;overflow-wrap:anywhere}.travel .tcard small{padding:0 12px 12px}
+.travel .track:not(.all) .tcard:nth-child(n+5){display:none}.morewrap{display:flex;justify-content:center;width:100%}}
 .travel.flat{height:auto!important}.travel.flat .travel-pin{position:static;height:auto;padding-block:72px}.travel.flat .trackbox{overflow-x:auto}
 
 /* Sections */
@@ -324,6 +329,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
   <div class="travel-pin">
     <div class="wrap" style="width:100%"><h2 data-i18n="travel.title">Every city has its own flavour. Where to next?</h2></div>
     <div class="trackbox" dir="ltr"><div class="track" id="track"></div></div>
+    <div class="wrap morewrap"><button type="button" class="btn btn-ink" id="moreCities" aria-expanded="false" aria-controls="track"></button></div>
   </div>
 </section>
 
@@ -397,7 +403,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
   <div class="wrap">
     <div class="head" data-rise>
       <p class="eyebrow" data-i18n="how.eyebrow">For food creators</p>
-      <h2 data-i18n="how.title">Know your numbers before you sell your first plate.</h2>
+      <h2 data-i18n="how.title">Cost your menu free. Get a free website preview from one menu photo.</h2>
     </div>
     <ol class="loop" data-rise>
       <li><h3 data-i18n="how.1">Cost your menu</h3><p data-i18n="how.1d">Add ingredients, waste, packaging and labour once. See what every dish really costs.</p></li>
@@ -406,7 +412,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
     </ol>
     <div class="toolstrip">
       <p><b data-i18n="tools.t">The Islas Tech app is free to use today (early version).</b> <span data-i18n="tools.d">Cost your menu free in the Islas Tech app.</span></p>
-      <a class="btn btn-mango" href="https://www.islastech.tech/app" target="_blank" rel="noopener" data-i18n="tools.cta">Open the Islas Tech app (free)</a>
+      <a class="btn btn-mango" href="https://www.islastech.tech/app/?src=islasmarket" target="_blank" rel="noopener" data-i18n="tools.cta">Islas Tech app for businesses (free)</a>
     </div>
   </div>
 </section>
@@ -422,7 +428,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
         <li data-i18n="app.l2">Hours, entry and a link to the source for every event.</li>
         <li data-i18n="app.l3">Profiles for vendors, organizers and suppliers, opening in Toronto first.</li>
       </ul>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-mango" href="/app/" data-i18n="cta.open">Open the app</a></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-mango" href="/app/" data-i18n="cta.open">Open Islas Market</a></div>
       <p class="note" data-i18n="app.install">On your phone, open the app and add it to your home screen.</p>
     </div>
 
@@ -489,7 +495,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
           <label class="l" for="f-heard" data-i18n="f.heard">How did you hear about us?</label>
           <select class="f" id="f-heard" name="heard">
             <option value="">Choose one</option>
-            <option>A restaurant or shop</option><option>A Toronto event</option><option>A friend</option><option>Market visit</option><option>A Market Organizer</option><option>Instagram</option><option>LinkedIn</option><option>Flyer / QR Code</option><option>Expand North Star</option><option>GITEX</option><option>Dubai Event</option>
+            <option>A restaurant or shop</option><option>A Toronto event</option><option>A friend</option><option>Market visit</option><option>A Market Organizer</option><option>Instagram</option><option>LinkedIn</option><option>Flyer / QR Code</option>
           </select>
         </div>
         <div class="field">
@@ -532,7 +538,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
       <div class="fgroup">
         <h4>Islas Tech</h4>
         <span>Islas Market <small>(this site)</small></span>
-        <a href="https://www.islastech.tech/app" target="_blank" rel="noopener">The Islas Tech app (free)</a>
+        <a href="https://www.islastech.tech/app/?src=islasmarket" target="_blank" rel="noopener">The Islas Tech app (free)</a>
         <a href="https://islastech.tech" target="_blank" rel="noopener">Islas Tech</a>
       </div>
       <div class="fgroup">
@@ -555,7 +561,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
 <script src="/app/art.js?v=7"></script>
 <script src="/app/events.js"></script>
 <script src="/site/lenis.min.js"></script>
-<script src="/site/fiesta.js?v=5"></script>
+<script src="/site/fiesta.js?v=6"></script>
 <script>
 (function(){
   /* ---------- Languages: English live, others wired and waiting for reviewed copy ---------- */
