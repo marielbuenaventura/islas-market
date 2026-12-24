@@ -5,11 +5,11 @@
   var CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* id: [name, hello] */
   var CITY = {
-    toronto:['Toronto','Hello, Toronto!'], newyork:['New York','Hello, New York!'], dubai:['Dubai','Marhaba, Dubai!'], london:['London','Hello, London!'],
-    paris:['Paris','Bonjour, Paris!'], hongkong:['Hong Kong','Nei hou, Hong Kong!'], mumbai:['Mumbai','Namaste, Mumbai!'], moscow:['Moscow','Privet, Moscow!'],
-    manila:['Manila','Mabuhay, Manila!'], taipei:['Taipei','Ni hao, Taipei!'], singapore:['Singapore','Hello, Singapore!'], kualalumpur:['Kuala Lumpur','Selamat datang, Kuala Lumpur!'],
-    munich:['Munich','Servus, Munich!'], zurich:['Zurich','Grüezi, Zurich!'], barcelona:['Barcelona','Hola, Barcelona!'], milan:['Milan','Ciao, Milan!'],
-    tokyo:['Tokyo','Konnichiwa, Tokyo!'], seoul:['Seoul','Annyeonghaseyo, Seoul!'], shanghai:['Shanghai','Ni hao, Shanghai!']
+    toronto:['Toronto','Hello, Toronto!'], newyork:['New York','Hello, New York!'], dubai:['Dubai','Marhaba, Dubai!'], paris:['Paris','Bonjour, Paris!'],
+    tokyo:['Tokyo','Konnichiwa, Tokyo!'], singapore:['Singapore','Hello, Singapore!'], london:['London','Hello, London!'], hongkong:['Hong Kong','Nei hou, Hong Kong!'],
+    mumbai:['Mumbai','Namaste, Mumbai!'], moscow:['Moscow','Privet, Moscow!'], manila:['Manila','Mabuhay, Manila!'], taipei:['Taipei','Ni hao, Taipei!'],
+    kualalumpur:['Kuala Lumpur','Selamat datang, Kuala Lumpur!'], munich:['Munich','Servus, Munich!'], zurich:['Zurich','Grüezi, Zurich!'], barcelona:['Barcelona','Hola, Barcelona!'],
+    milan:['Milan','Ciao, Milan!'], seoul:['Seoul','Annyeonghaseyo, Seoul!'], shanghai:['Shanghai','Ni hao, Shanghai!']
   };
   var IDS = Object.keys(CITY), city = 'toronto', OLD = { abudhabi:'dubai' };
   try { var last = localStorage.getItem('im_city'); if (CITY[last]) city = last; } catch(e){}
