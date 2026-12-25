@@ -3,5 +3,6 @@
 window.ISLAS_SIGNUP = function(v, oldForm){
   return fetch('/api/join', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(v), keepalive:true })
     .then(function(r){ if (!r.ok) throw new Error('join ' + r.status); })
-    .catch(oldForm);
+    .catch(oldForm)
+    .then(function(r){ if (window.ISLAS_JOINED) window.ISLAS_JOINED(); return r; });
 };
