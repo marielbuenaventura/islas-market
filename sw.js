@@ -1,6 +1,6 @@
 /* Islas Market service worker: offline app shell. Network first, cache as fallback, so updates show right away. */
-const CACHE = 'islas-market-v36';
-const SHELL = ['/app/', '/app/promos.js?v=1', '/app/profiles.js?v=4', '/app/art.js?v=8', '/site/signup.js?v=1', '/site/lenis.min.js', '/site/map.js?v=2', '/site/lang.js?v=2', '/site/fiesta.js?v=10', '/app/events.js', '/app/account.js?v=2', '/app/play.js?v=7', '/app/holiday.js?v=1', '/app/business.js?v=2', '/', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CACHE = 'islas-market-v38';
+const SHELL = ['/app/', '/app/promos.js?v=1', '/app/profiles.js?v=4', '/app/art.js?v=8', '/site/count.js?v=1', '/site/signup.js?v=2', '/site/lenis.min.js', '/site/map.js?v=2', '/site/lang.js?v=2', '/site/fiesta.js?v=10', '/app/events.js', '/app/account.js?v=2', '/app/play.js?v=7', '/app/holiday.js?v=1', '/app/business.js?v=2', '/', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -12,7 +12,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; /* never touch Google Forms, fonts, or other sites */
-  if (url.pathname.startsWith('/api/')) return; /* live lists: never serve an old copy */
+  if (/^\/(api|_vercel)\//.test(url.pathname)) return; /* live lists and the visit counter: never serve an old copy */
   e.respondWith(fetch(req).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
     return res;
