@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "events": [
   {
    "id": "madinat",
@@ -307,33 +307,6 @@ window.ISLAS_EVENTS = {
    "src": "https://thehoneycombers.com/singapore/christmas-markets-bazaars-pop-ups-shopping-singapore/",
    "hours": "Mon–Thu 5–11pm, Fri–Sun 4–11pm, Dec 24 and 31 4pm–1am",
    "at": [1.29402, 103.84601]
-  },
-  {
-   "id": "christkindl",
-   "city": "munich",
-   "type": "market",
-   "start": "2026-11-20",
-   "end": "2026-12-24",
-   "title": "Munich Christkindlmarkt",
-   "where": "Marienplatz and Rindermarkt",
-   "hours": "Mon–Sat 10am–9pm, Sun 10am–8pm, Dec 24 10am–2pm (closed Nov 22)",
-   "about": "Munich's main Christmas market in the old town, with a nativity market by St. Peter's.",
-   "src": "https://www.muenchen.de/en/events/munich-christkindlmarkt-info-about-christmas-market",
-   "at": [48.13714, 11.5754]
-  },
-  {
-   "id": "polarzauber",
-   "city": "zurich",
-   "type": "market",
-   "start": "2026-11-19",
-   "end": "2026-12-24",
-   "title": "Polarzauber Christmas Market",
-   "where": "Zurich Main Station (Haupthalle)",
-   "hours": "Market Sun–Wed 11am–9pm, Thu–Sat 11am–10pm (food until later)",
-   "entry": "Free",
-   "about": "Indoor Christmas market in the main hall of Zurich HB.",
-   "src": "https://www.myswitzerland.com/en/experiences/events/polarzauber/",
-   "at": [47.3781, 8.53936]
   },
   {
    "id": "portvell",
@@ -1197,6 +1170,47 @@ window.ISLAS_EVENTS = {
    "at": [35.67141, 139.69517]
   },
   {
+   "id": "hiroshimafest",
+   "city": "tokyo",
+   "type": "festival",
+   "start": "2027-01-08",
+   "end": "2027-01-11",
+   "title": "Hiroshima Furusato Matsuri 2027",
+   "where": "Fountain Square, Ueno Park",
+   "hours": "Fri 11am–5:30pm, Sat–Mon 10am–5:30pm",
+   "entry": "Free. Sake tasting tickets extra",
+   "about": "Okonomiyaki, oysters, Onomichi ramen and sake from Hiroshima.",
+   "src": "https://tokyocheapo.com/events/hiroshima-furusato-matsuri/"
+  },
+  {
+   "id": "tokyocrafts",
+   "city": "tokyo",
+   "type": "market",
+   "start": "2027-01-07",
+   "end": "2027-01-11",
+   "title": "70th Tokyo Traditional Crafts Fair",
+   "where": "Takashimaya Shinjuku, 11th floor, 5-24-2 Sendagaya",
+   "hours": "10:30am–7:30pm, to 6pm on Jan 11",
+   "entry": "Free",
+   "about": "Watch artisans at work and tour their booths.",
+   "src": "https://tokyocheapo.com/events/tokyo-traditional-crafts-fair/",
+   "at": [35.68791, 139.70214]
+  },
+  {
+   "id": "unufarmers",
+   "city": "tokyo",
+   "type": "market",
+   "start": "2026-12-26",
+   "end": "2027-01-09",
+   "title": "Farmers Market @ UNU",
+   "where": "United Nations University front courtyard, 5-53-70 Jingumae, Shibuya",
+   "when": "Dec 26 and 27, 2026, then Jan 9, 2027. Runs most weekends",
+   "hours": "10am–4pm",
+   "about": "Growers and small food makers in the UNU courtyard.",
+   "src": "https://moyuhi.jp/en/event/346d015e-063c-4f86-8cd4-288f2e16220a",
+   "at": [35.66247, 139.70822]
+  },
+  {
    "id": "slowfoodzrh",
    "city": "zurich",
    "type": "festival",
@@ -1257,6 +1271,19 @@ window.ISLAS_EVENTS = {
    "about": "Chocolate show for professionals and the public. Two days in BKC.",
    "src": "https://www.tradefairdates.com/Salon-du-Chocolat-M14570/Mumbai.html",
    "at": [19.06361, 72.86749]
+  },
+  {
+   "id": "gatheringmumbai",
+   "city": "mumbai",
+   "type": "festival",
+   "start": "2027-01-15",
+   "end": "2027-01-17",
+   "title": "The Gathering 2027",
+   "where": "Mukesh Mills, Colaba",
+   "about": "Food, art and culture festival with open-fire cooking and food stations.",
+   "entry": "Ticketed",
+   "src": "https://www.thegathering.in/",
+   "at": [18.91238, 72.82732]
   },
   {
    "id": "merchmakers",
@@ -1432,6 +1459,34 @@ window.ISLAS_EVENTS = {
    "at": [25.02936, 55.1073]
   },
   {
+   "id": "seafoodfest",
+   "city": "dubai",
+   "type": "festival",
+   "start": "2026-12-10",
+   "end": "2027-01-07",
+   "title": "Waterfront Market Seafood Festival",
+   "where": "Waterfront Market, Deira",
+   "hours": "Daily 4pm–9pm",
+   "entry": "Free",
+   "about": "Fresh seafood, market-to-table dining and free crafts for kids.",
+   "src": "https://whatson.ae/2026/12/head-to-waterfront-market-for-the-freshest-festive-seafood-themed-festival/",
+   "at": [25.29187, 55.32361]
+  },
+  {
+   "id": "quozarts",
+   "city": "dubai",
+   "type": "festival",
+   "start": "2027-01-30",
+   "end": "2027-01-31",
+   "title": "Quoz Arts Fest 2027",
+   "where": "Alserkal Avenue, Al Quoz",
+   "hours": "10am–10pm",
+   "entry": "AED 100 a day in advance. Free under 18 and over 60, with registration",
+   "about": "Art, music and homegrown food concepts across Alserkal Avenue.",
+   "src": "https://aeworld.com/lifestyle/art/dubais-quoz-arts-fest-returns-for-its-15th-edition-this-january",
+   "at": [25.14187, 55.22558]
+  },
+  {
    "id": "bloodyvalentine",
    "city": "toronto",
    "type": "market",
@@ -1458,6 +1513,66 @@ window.ISLAS_EVENTS = {
    "about": "Handmade jewellery, chocolate, flowers and vintage finds, on Valentine’s Day itself.",
    "src": "https://www.todocanada.ca/city/toronto/event/heart-strings-valentines-day-market/",
    "at": [43.63899, -79.444]
+  },
+  {
+   "id": "stlawrencesat",
+   "city": "toronto",
+   "type": "market",
+   "start": "2027-01-02",
+   "weekly": [
+    6
+   ],
+   "title": "St. Lawrence Market Saturday Farmers Market",
+   "where": "St. Lawrence Market North, 92 Front St E",
+   "when": "Saturdays, from Jan 2, 2027 (closed Dec 26)",
+   "hours": "5am–3pm",
+   "about": "Farmers and food makers in the North building. Go early for the best pick.",
+   "src": "https://www.stlawrencemarket.com/pages/hours_parking/",
+   "at": [43.64913, -79.37184]
+  },
+  {
+   "id": "wychwoodsat",
+   "city": "toronto",
+   "type": "market",
+   "start": "2027-01-02",
+   "weekly": [
+    6
+   ],
+   "title": "The Stop Farmers’ Market at Wychwood Barns",
+   "where": "Wychwood Barns, 601 Christie St",
+   "when": "Every Saturday. Indoors November to April",
+   "hours": "8am–1pm",
+   "about": "Neighbourhood farmers’ market inside the main Barn for winter.",
+   "src": "https://www.thestop.org/programs-and-services/farmersmarket/",
+   "at": [43.68007, -79.42346]
+  },
+  {
+   "id": "eidbazaarsauga",
+   "city": "toronto",
+   "type": "market",
+   "start": "2027-02-20",
+   "end": "2027-03-09",
+   "title": "Grand Eid Bazaar 2027",
+   "where": "IKON Event Space, 6887 Dixie Rd, Mississauga",
+   "when": "Feb 20–21, Feb 26–28 and Mar 5–9, 2027",
+   "hours": "2pm–1am",
+   "entry": "Free",
+   "about": "Clothing, jewellery, henna, gifts and food ahead of Eid.",
+   "src": "https://www.todocanada.ca/city/toronto/event/eid-bazaar-2027-mississauga/"
+  },
+  {
+   "id": "hallfemme",
+   "city": "toronto",
+   "type": "market",
+   "start": "2027-03-07",
+   "end": "2027-03-07",
+   "title": "Hall of Femme: International Women’s Day Market",
+   "where": "The Parkdale Hall, 1605 Queen St W",
+   "hours": "11am–4pm",
+   "entry": "Free",
+   "about": "Women-owned makers, artists and food businesses under one roof.",
+   "src": "https://www.todocanada.ca/city/toronto/event/hall-of-femme-international-womens-day-market/",
+   "at": [43.63904, -79.44389]
   },
   {
    "id": "lnylondon",
@@ -1552,6 +1667,18 @@ window.ISLAS_EVENTS = {
    "at": [14.53203, 120.98158]
   },
   {
+   "id": "aranetaxmas",
+   "city": "manila",
+   "type": "market",
+   "start": "2026-11-19",
+   "end": "2027-01-11",
+   "title": "Araneta Christmas Village Market",
+   "where": "Coliseum Plaza, Araneta City, Cubao, Quezon City",
+   "about": "Christmas village market in Cubao, on until early January.",
+   "src": "https://www.manilashopper.com/p/bazaar-expo-list.html",
+   "at": [14.62117, 121.05462]
+  },
+  {
    "id": "nachtprinthouse",
    "city": "munich",
    "type": "market",
@@ -1581,6 +1708,26 @@ window.ISLAS_EVENTS = {
    "at": [48.14695, 11.52335]
   },
   {
+   "id": "viktualien",
+   "city": "munich",
+   "type": "market",
+   "weekly": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "title": "Viktualienmarkt",
+   "where": "Viktualienmarkt, 80331 München",
+   "when": "Monday to Saturday. Closed Sundays and public holidays",
+   "hours": "Most stalls Mon–Fri 10am–5pm, Sat 10am–3pm in winter",
+   "about": "Traditional food market in the old town. Each stall sets its own hours.",
+   "src": "https://www.muenchen.de/en/sights/viktualienmarkt",
+   "at": [48.13576, 11.57695]
+  },
+  {
    "id": "japanfoodfest",
    "city": "zurich",
    "type": "festival",
@@ -1592,6 +1739,38 @@ window.ISLAS_EVENTS = {
    "about": "Japanese food festival over the Easter weekend.",
    "src": "https://www.japanfoodfest.ch/",
    "at": [47.41166, 8.53885]
+  },
+  {
+   "id": "burkliplatz",
+   "city": "zurich",
+   "type": "market",
+   "weekly": [
+    2,
+    5
+   ],
+   "title": "Weekly Market at Bürkliplatz",
+   "where": "Bürkliplatz, 8001 Zürich",
+   "when": "Tuesdays and Fridays. Check before going on a public holiday",
+   "hours": "6am–11am",
+   "about": "Herbs, vegetables, farm specialties and flowers by the lake.",
+   "src": "https://www.zuerich.com/en/visit/place/weekly-market-at-burkliplatz",
+   "at": [47.36647, 8.54135]
+  },
+  {
+   "id": "helvetiaplatz",
+   "city": "zurich",
+   "type": "market",
+   "weekly": [
+    2,
+    5
+   ],
+   "title": "Market at Helvetiaplatz",
+   "where": "Helvetiaplatz, 8004 Zürich",
+   "when": "Tuesdays and Fridays. Check before going on a public holiday",
+   "hours": "6am–11am",
+   "about": "Multicultural produce market near Langstrasse, with regional food and flowers.",
+   "src": "https://www.zuerich.com/en/visit/shopping/market-at-helvetiaplatz",
+   "at": [47.37607, 8.52694]
   },
   {
    "id": "sinanflowers",
@@ -1760,6 +1939,23 @@ window.ISLAS_EVENTS = {
    "where": "Restaurants and venues across Vancouver",
    "about": "City-wide food festival with special menus and food events. Bookings open Jan 12.",
    "src": "https://www.destinationvancouver.com/events/listings/Dine-Out-Vancouver-Festival-2701182300"
+  },
+  {
+   "id": "kitswinter",
+   "city": "vancouver",
+   "type": "market",
+   "start": "2027-01-10",
+   "end": "2027-04-25",
+   "weekly": [
+    0
+   ],
+   "title": "Kitsilano Winter Farmers Market",
+   "where": "Kitsilano Secondary School, 2706 Trafalgar St",
+   "when": "Sundays to Apr 25, 2027 (closed Dec 27 and Jan 3)",
+   "hours": "10am–2pm",
+   "about": "Winter farmers market on the west side, every Sunday.",
+   "src": "https://eatlocal.org/markets/kitsilano-winter/",
+   "at": [49.26211, -123.16361]
   },
   {
    "id": "mtlxmas",
@@ -1931,6 +2127,20 @@ window.ISLAS_EVENTS = {
    "about": "Farm produce, prepared food and crafts on the streets of Hollywood.",
    "src": "https://hollywoodpartnership.com/do/hollywood-farmers-market",
    "at": [34.09955, -118.32813]
+  },
+  {
+   "id": "santamonicawed",
+   "city": "losangeles",
+   "type": "market",
+   "weekly": [
+    3
+   ],
+   "title": "Santa Monica Downtown Farmers Market",
+   "where": "Arizona Ave and 2nd St, Santa Monica",
+   "when": "Wednesdays",
+   "hours": "8:30am–1:30pm",
+   "about": "Large grower-only market, popular with local chefs.",
+   "src": "https://www.santamonica.com/event/downtown-farmers-market/2027-04-07/"
   },
   {
    "id": "christkindl-wrigley",
@@ -2273,6 +2483,25 @@ window.ISLAS_EVENTS = {
    "src": "https://www.theasianaffairs.com/sinulog-festival-2027-dates-events-cebu-guide/"
   },
   {
+   "id": "carbonmkt",
+   "city": "cebu",
+   "type": "market",
+   "weekly": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "title": "Carbon Market",
+   "where": "M.C. Briones St, Ermita, Cebu City",
+   "when": "Monday to Saturday. Sunday hours vary",
+   "hours": "About 5am–10pm. Each vendor sets their own hours",
+   "about": "Cebu’s big public market. Produce by day, food stalls in the evening.",
+   "src": "https://www.philippinescompass.com/carbon-market-cebu-city-market-food-heritage-guide/"
+  },
+  {
    "id": "roxasnight",
    "city": "davao",
    "type": "market",
@@ -2310,6 +2539,17 @@ window.ISLAS_EVENTS = {
    "about": "Open-air weekend market with food stalls.",
    "src": "https://mindanao.live/places/davao-global-township-dgt/",
    "at": [7.05577, 125.58208]
+  },
+  {
+   "id": "davaocoastal",
+   "city": "davao",
+   "type": "market",
+   "start": "2026-12-28",
+   "end": "2026-12-30",
+   "title": "Holiday Bazaar at Davao Coastal Road",
+   "where": "Tulip Drive area, Davao Coastal Road",
+   "about": "Year-end bazaar by the coast. Hours not published, so check first.",
+   "src": "https://jontotheworld.com/pasko-fiesta-sa-davao-2026-complete-schedule-of-events-christmas-lights-bazaars-and-attractions/"
   },
   {
    "id": "baguionight",
