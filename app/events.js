@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "events": [
   {
    "id": "madinat",
@@ -362,47 +362,6 @@ window.ISLAS_EVENTS = {
    "at": [45.47457, 9.20035]
   },
   {
-   "id": "tcm-toyosu",
-   "city": "tokyo",
-   "type": "market",
-   "start": "2026-11-20",
-   "end": "2026-12-25",
-   "title": "Tokyo Christmas Market (Shin-Toyosu)",
-   "where": "2 min from Shin-Toyosu Station",
-   "hours": "11:00–21:30 (last entry 20:30)",
-   "entry": "¥1,000 weekdays, ¥1,500 weekends, ¥2,000 Dec 24–25",
-   "about": "German-style Christmas market with food, mulled wine and gifts.",
-   "src": "https://tokyocheapo.com/events/tokyo-christmas-market/",
-   "at": [35.64875, 139.79019]
-  },
-  {
-   "id": "tcm-shiba",
-   "city": "tokyo",
-   "type": "market",
-   "start": "2026-12-04",
-   "end": "2026-12-25",
-   "title": "Tokyo Christmas Market (Shiba Park)",
-   "where": "Shiba Park, by Onarimon Station",
-   "hours": "11:00–22:00 (last entry 21:00)",
-   "entry": "¥1,000 weekdays, ¥1,500 weekends, ¥2,000 Dec 24–25",
-   "about": "Second site of the Tokyo Christmas Market, near Tokyo Tower.",
-   "src": "https://tokyocheapo.com/events/tokyo-christmas-market/",
-   "at": [35.65395, 139.74753]
-  },
-  {
-   "id": "roppongi",
-   "city": "tokyo",
-   "type": "market",
-   "start": "2026-11-21",
-   "end": "2026-12-25",
-   "title": "Roppongi Hills Christmas Market",
-   "where": "Oyane Plaza, Roppongi Hills",
-   "hours": "11am–9pm",
-   "about": "Christmas market with German food and gifts, under the Keyakizaka lights.",
-   "src": "https://www.haveagood-holiday.com/en/articles/roppongi-hills-christmas-2026",
-   "at": [35.6602, 139.72983]
-  },
-  {
    "id": "gwanghwamun",
    "city": "seoul",
    "type": "market",
@@ -478,10 +437,11 @@ window.ISLAS_EVENTS = {
    "start": "2026-12-07",
    "end": "2027-01-07",
    "title": "Culinara Christmas Market",
-   "where": "Culinara, The Link",
+   "where": "Culinara, Level 24, The Link, One Za’abeel",
    "entry": "Pay as you go",
    "about": "Month-long Christmas food market: raclette, mince pies, stollen, panettone and more.",
-   "src": "https://whatson.ae/2026/11/best-festive-events-dubai-christmas-2026/"
+   "src": "https://www.thenationalnews.com/lifestyle/2026/12/22/festive-christmas-markets-dubai-abu-dhabi-uae/",
+   "hours": "Daily 12pm–11:30pm"
   },
   {
    "id": "motb",
@@ -766,21 +726,6 @@ window.ISLAS_EVENTS = {
    "at": [19.05354, 72.85084]
   },
   {
-   "id": "hibiyaxmas",
-   "city": "tokyo",
-   "type": "market",
-   "start": "2026-12-19",
-   "end": "2026-12-25",
-   "title": "Hibiya Christmas Market (Creema)",
-   "where": "Hibiya Arcade, B1, Tokyo Midtown Hibiya",
-   "when": "Dec 19–21 and 23–25 (closed Dec 22)",
-   "hours": "12pm–7pm",
-   "entry": "Free",
-   "about": "A 66-creator handmade market, plus a plant-based Christmas donut shop.",
-   "src": "https://www.haveagood-holiday.com/en/articles/tokyo-midtown-hibiya-christmas-2026",
-   "at": [35.67347, 139.75925]
-  },
-  {
    "id": "kerryxmas",
    "city": "shanghai",
    "type": "market",
@@ -956,20 +901,6 @@ window.ISLAS_EVENTS = {
    "about": "Winter village facing the Eiffel Tower. Ice rink and food stalls.",
    "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/34166-the-most-beautiful-christmas-markets-to-discover-in-paris-and-the-ile-de-france-region",
    "at": [48.86135, 2.28936]
-  },
-  {
-   "id": "gongguanxmas",
-   "city": "taipei",
-   "type": "market",
-   "start": "2026-12-25",
-   "end": "2026-12-25",
-   "title": "Gongguan Christmas Season Market",
-   "where": "Taipei Water Park, 1 Siyuan St., Zhongzheng District",
-   "hours": "Market 2pm–7pm",
-   "entry": "Free",
-   "about": "Christmas Day market with stage shows from 4pm. Free to walk in.",
-   "src": "https://news.tvbs.com.tw/life/4065114",
-   "at": [25.01338, 121.53036]
   },
   {
    "id": "artmas",
@@ -1211,6 +1142,20 @@ window.ISLAS_EVENTS = {
    "at": [35.66247, 139.70822]
   },
   {
+   "id": "sakanafest",
+   "city": "tokyo",
+   "type": "festival",
+   "start": "2027-02-19",
+   "end": "2027-02-23",
+   "title": "Sakana & Japan Festival 2027",
+   "where": "Yoyogi Park, Shibuya",
+   "hours": "10am–8pm, to 6pm on Feb 23 (planned)",
+   "entry": "Free. Pay for what you eat",
+   "about": "Seafood festival: rice bowls, grilled scallops and more from around Japan.",
+   "src": "https://prtimes.com/main/html/rd/p/000000063.000068543.html",
+   "at": [35.67141, 139.69517]
+  },
+  {
    "id": "slowfoodzrh",
    "city": "zurich",
    "type": "festival",
@@ -1337,6 +1282,32 @@ window.ISLAS_EVENTS = {
    "about": "Monthly market with design, food and music. Next one is Feb 6–7.",
    "src": "https://palomarketfest.com/en/barcelona/calendar",
    "at": [41.40455, 2.21079]
+  },
+  {
+   "id": "placadelpi",
+   "city": "barcelona",
+   "type": "market",
+   "start": "2027-01-15",
+   "end": "2027-01-17",
+   "title": "Plaça del Pi Artisan Food Fair",
+   "where": "Plaça del Pi, Barri Gòtic",
+   "hours": "10am–9pm",
+   "about": "Artisan food makers. Runs the first and third Friday to Sunday of each month.",
+   "src": "https://guia.barcelona.cat/en/detall/fira-del-col-lectiu-d-artesans-d-alimentacio-a-la-placa-del-pi_99400322741.html",
+   "at": [41.3824, 2.17365]
+  },
+  {
+   "id": "bcnbeerfest",
+   "city": "barcelona",
+   "type": "festival",
+   "start": "2027-03-12",
+   "end": "2027-03-14",
+   "title": "Barcelona Beer Festival 2027",
+   "where": "Museu Marítim de Barcelona",
+   "hours": "Fri–Sat 11am–11pm, Sun 11am–7pm",
+   "about": "Craft beer festival at the Maritime Museum. Check the site for tickets.",
+   "src": "https://barcelonabeerfestival.com/en/what-when-where/",
+   "at": [41.3755, 2.17643]
   },
   {
    "id": "dbcny",
@@ -1487,6 +1458,49 @@ window.ISLAS_EVENTS = {
    "at": [25.14187, 55.22558]
   },
   {
+   "id": "globalvillage",
+   "city": "dubai",
+   "type": "festival",
+   "start": "2026-10-14",
+   "weekly": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "title": "Global Village Season 31",
+   "where": "Global Village",
+   "when": "Daily until May 2027. Last day not announced yet",
+   "hours": "Sun–Wed 4pm–midnight, Thu–Sat and public holidays 4pm–1am",
+   "entry": "From AED 25",
+   "about": "29 pavilions of crafts and goods from many cultures, plus 250+ places to eat.",
+   "src": "https://gulfnews.com/lifestyle/global-village-season-31-opens-today-whats-new-whats-back-and-what-to-eat-first-1.500710188"
+  },
+  {
+   "id": "marsablvd",
+   "city": "dubai",
+   "type": "festival",
+   "start": "2026-10-30",
+   "weekly": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "title": "Marsa Boulevard",
+   "where": "Al Kheeran, Marsa Al Khor, by Dubai Festival City Mall",
+   "when": "Daily this season. Closing date not announced",
+   "entry": "Free",
+   "about": "Creekside pop-ups: homegrown bakeries, coffee, matcha and sweets. Check hours before you go.",
+   "src": "https://whatson.ae/2026/10/marsa-boulevard-the-popular-waterfront-pop-up-returns-on-october-30/"
+  },
+  {
    "id": "bloodyvalentine",
    "city": "toronto",
    "type": "market",
@@ -1575,6 +1589,45 @@ window.ISLAS_EVENTS = {
    "at": [43.63904, -79.44389]
   },
   {
+   "id": "winterlicious",
+   "city": "toronto",
+   "type": "festival",
+   "start": "2027-01-29",
+   "end": "2027-02-11",
+   "title": "Winterlicious 2027",
+   "where": "Restaurants across Toronto",
+   "entry": "Set menus $20–$75",
+   "about": "City-run food festival. More than 200 restaurants with set menus. Book ahead.",
+   "src": "https://www.todocanada.ca/city/toronto/event/winterlicious/"
+  },
+  {
+   "id": "torspringfest",
+   "city": "toronto",
+   "type": "festival",
+   "start": "2027-02-06",
+   "end": "2027-02-07",
+   "title": "Toronto Spring Festival 2027",
+   "where": "Nathan Phillips Square, 100 Queen St W",
+   "entry": "Free",
+   "about": "Lunar New Year at City Hall. The market line-up is still to be confirmed.",
+   "src": "https://www.torontospringfestival.ca/",
+   "at": [43.6536, -79.38401]
+  },
+  {
+   "id": "sprung",
+   "city": "toronto",
+   "type": "market",
+   "start": "2027-03-21",
+   "end": "2027-03-21",
+   "title": "Sprung! Spring Makers Market",
+   "where": "The Parkdale Hall, 1605 Queen St W",
+   "hours": "11am–4pm",
+   "entry": "Free with RSVP",
+   "about": "Local makers, plants, vintage, artists and food vendors.",
+   "src": "https://www.todocanada.ca/city/toronto/event/sprung-spring-makers-market/",
+   "at": [43.63899, -79.444]
+  },
+  {
    "id": "lnylondon",
    "city": "london",
    "type": "market",
@@ -1601,6 +1654,56 @@ window.ISLAS_EVENTS = {
    "about": "Lunar New Year food, treats and gifts under one roof.",
    "src": "https://cpok.tw/74874",
    "at": [25.03464, 121.56208]
+  },
+  {
+   "id": "tanwan",
+   "city": "taipei",
+   "type": "market",
+   "start": "2027-01-01",
+   "end": "2027-01-31",
+   "weekly": [
+    5,
+    6,
+    0
+   ],
+   "title": "Tanwan New Year Market (攤玩市集)",
+   "where": "Ximending Cinema Park (電影公園)",
+   "when": "Fri–Sun, Jan 1–31, 2027",
+   "hours": "2pm–8pm",
+   "about": "Weekend creative market in Ximending for the new year.",
+   "src": "https://blog.pinkoi.com/tw/news/expo/2611-taipei-craft-markets/"
+  },
+  {
+   "id": "expofarmers",
+   "city": "taipei",
+   "type": "market",
+   "weekly": [
+    6,
+    0
+   ],
+   "title": "Taipei Expo Farmers’ Market (花博農民市集)",
+   "where": "Taipei Expo Park, Yuanshan Park Area, 1 Yumen St",
+   "when": "Every Sat & Sun",
+   "hours": "10am–6pm",
+   "about": "Farmers from around Taiwan. Seasonal fruit and vegetables, rice, tea and farm-made foods.",
+   "src": "https://blog.pinkoi.com/tw/news/expo/2611-taipei-craft-markets/",
+   "at": [25.06947, 121.52124]
+  },
+  {
+   "id": "tianmu",
+   "city": "taipei",
+   "type": "market",
+   "weekly": [
+    5,
+    6,
+    0
+   ],
+   "title": "Tianmu Creative Market (天母創意生活市集)",
+   "where": "Tianmu Square, 1 Tianmu West Rd, Shilin",
+   "when": "Every Fri–Sun. May cancel in bad weather",
+   "hours": "Fri–Sat 4–10pm, Sun 3–9pm (Nov–Jun)",
+   "about": "Handmade accessories, small creative goods and second-hand finds.",
+   "src": "https://blog.pinkoi.com/tw/news/expo/2611-taipei-craft-markets/"
   },
   {
    "id": "fefcny",
@@ -1958,6 +2061,20 @@ window.ISLAS_EVENTS = {
    "at": [49.26211, -123.16361]
   },
   {
+   "id": "streetfoodcity",
+   "city": "vancouver",
+   "type": "festival",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "title": "Street Food City 2027",
+   "where": "Vancouver Art Gallery plaza, downtown",
+   "hours": "Fri 11am–3pm, Sat–Sun 11am–5pm",
+   "entry": "Free. Pay for what you eat",
+   "about": "Food trucks gather downtown during Dine Out Vancouver.",
+   "src": "https://www.travelandtourworld.com/news/article/vancouver-to-host-street-food-city-festival-from-january-22-to-24-2027/",
+   "at": [49.2832, -123.12048]
+  },
+  {
    "id": "mtlxmas",
    "city": "montreal",
    "type": "market",
@@ -2096,6 +2213,45 @@ window.ISLAS_EVENTS = {
    "about": "The capital’s big winter festival, with ice, snow and winter fun.",
    "src": "https://www.canada.ca/winterlude",
    "at": [45.42237, -75.6916]
+  },
+  {
+   "id": "ottawanye",
+   "city": "ottawa",
+   "type": "market",
+   "start": "2026-12-31",
+   "end": "2026-12-31",
+   "title": "Ottawa Christmas Market: New Year’s Eve",
+   "where": "Aberdeen Plaza, Lansdowne Park, 1015 Bank St",
+   "hours": "6pm–1am",
+   "entry": "Free",
+   "about": "Last night of the market. Food vendors, live music, a drone show and midnight fireworks.",
+   "src": "https://www.todocanada.ca/visit-ottawas-christmas-market-this-holiday-season-2026/"
+  },
+  {
+   "id": "beertaco",
+   "city": "ottawa",
+   "type": "festival",
+   "start": "2027-03-06",
+   "end": "2027-03-06",
+   "title": "Ottawa I Heart Beer & Taco Festival",
+   "where": "Cohere Centre, 4899 Uplands Dr",
+   "hours": "Two sessions: 1–5pm and 5–10pm",
+   "entry": "Tickets needed. Ages 19+",
+   "about": "Tacos and craft beer under one roof, with an ’80s theme.",
+   "src": "https://www.showpass.com/ottawa2027/",
+   "at": [45.33215, -75.65403]
+  },
+  {
+   "id": "originalsott",
+   "city": "ottawa",
+   "type": "market",
+   "start": "2027-04-15",
+   "end": "2027-04-18",
+   "title": "Originals Spring Craft Sale",
+   "where": "Cohere Centre, 4899 Uplands Dr",
+   "about": "Four days of Canadian makers. Hours are not posted yet, so check first.",
+   "src": "https://signatures.ca/market/originals-spring-craft-sale/",
+   "at": [45.33215, -75.65403]
   },
   {
    "id": "smorgasburgla",
@@ -2405,6 +2561,21 @@ window.ISLAS_EVENTS = {
    "at": [24.48234, 54.35528]
   },
   {
+   "id": "wintergarden",
+   "city": "abudhabi",
+   "type": "market",
+   "start": "2026-12-22",
+   "end": "2027-01-20",
+   "title": "Winter Garden Festive Market",
+   "where": "Grand Millennium Al Wahda, Abu Dhabi",
+   "when": "Until Jan 20, 2027",
+   "hours": "Sun–Thu 5pm–midnight, Fri–Sat 4pm–1am",
+   "entry": "Free",
+   "about": "Evening festive market at a city hotel. Free to walk in.",
+   "src": "https://www.thenationalnews.com/lifestyle/2026/12/22/festive-christmas-markets-dubai-abu-dhabi-uae/",
+   "at": [24.47119, 54.37387]
+  },
+  {
    "id": "shjoutdoor",
    "city": "sharjah",
    "type": "market",
@@ -2584,6 +2755,26 @@ window.ISLAS_EVENTS = {
    "about": "Holiday lights in the pines, with local food, crafts and gifts.",
    "src": "https://jontotheworld.com/baguio-christmas-2026-complete-schedule-of-events-christmas-village-lantern-parade-and-best-attractions/",
    "at": [16.39747, 120.6161]
+  },
+  {
+   "id": "baguiopublic",
+   "city": "baguio",
+   "type": "market",
+   "weekly": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "title": "Baguio City Public Market",
+   "where": "Magsaysay Ave, Baguio",
+   "when": "Daily",
+   "hours": "About 6am–6pm. Stalls set their own hours",
+   "about": "Highland vegetables, strawberries, ube jam and local crafts.",
+   "src": "https://baguiocityguide.com/directory/baguio-city-market/"
   }
  ]
 };
