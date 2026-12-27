@@ -67,8 +67,9 @@
     if (a <= today && b > today) return [L.t('x.now'), L.t('x.until', { D:dm(b) })];
     if (+b === +today) return [L.t('x.today'), a < b ? L.t('x.last') : ''];
     return [dm(a), b > a ? L.t('x.to', { D:dm(b) }) : '']; }
+  function soonest(id){ return inCity(id).filter(function(e){ return !e.sample; }).sort(function(a, b){ return nextDate(a) - nextDate(b) || (a.end || '9').localeCompare(b.end || '9'); }); }
   function paintOn(){
-    var list = inCity(city).filter(function(e){ return !e.sample; }).sort(function(a, b){ return nextDate(a) - nextDate(b) || (a.end || '9').localeCompare(b.end || '9'); }).slice(0, 4), name = CITY[city][0];
+    var list = soonest(city).slice(0, 4), name = CITY[city][0];
     $('onTitle').textContent = L.t('x.on', { C:name });
     $('onAll').textContent = L.t('x.all', { C:name }); $('onAll').href = '/app/?city=' + city; $('onMap').href = '/app/?view=map&city=' + city;
     $('onGrid').innerHTML = list.map(function(e){ var c = cap(e);
@@ -78,7 +79,12 @@
   }
 
   /* ---------- The scene ---------- */
-  function toss(){ if (CALM) return;
+  /* The 3D island takes over from the drawing in the cities that have one (site/island.js) */
+  var ISLE = window.ISLAS_ISLAND && window.ISLAS_ISLAND($('isle'), { beside:true, lang:function(){ return L.lang; },
+    free:function(){ return document.querySelector('#hero .wrap').offsetHeight - 26; },
+    stops:function(id){ return soonest(id).slice(0, 6).map(function(e){ return { title:e.title, when:cap(e).filter(Boolean).join(' · '), where:e.where, href:'/app/?city=' + id + '&e=' + encodeURIComponent(e.id) }; }); },
+    on:function(v){ $('hero').classList.toggle('is3d', v); } });
+  function toss(){ if (CALM || (ISLE && ISLE.on)) return;
     var box = $('lToss'), f = ART.food(ART.foodOf(city)), n = 7, w = innerWidth < 900 ? innerWidth * .4 : innerWidth * .2; box.innerHTML = '';
     for (var i = 0; i < n; i++){ var d = document.createElement('div'); d.className = 'toss'; d.innerHTML = f; box.appendChild(d);
       var x = (i - (n-1)/2) / ((n-1)/2) * w, up = -(innerWidth < 900 ? 110 + (i % 3) * 30 : 240 + (i % 3) * 80), spin = (i % 2 ? 1 : -1) * 200;
@@ -111,7 +117,7 @@
   function frame(){ var fr = $('appFrame'), u = '/app/?city=' + city + '&lang=' + L.lang; if (fr && fr.getAttribute('src') !== u) fr.src = u; }
   function howMany(id){ var n = inCity(id).length; return n === 1 && L.lang === 'en' ? L.t('x.one') : L.t('x.n', { N:n }); }
   function counts(){ [].forEach.call($('track').children, function(b){ b.lastElementChild.textContent = howMany(b.dataset.c); }); }
-  window.ISLAS_REPAINT = function(){ words(); paintOn(); counts(); moreText(); paintNations(); find(); if (MAP) MAP.repaint(); frame(); size(); };
+  window.ISLAS_REPAINT = function(){ words(); paintOn(); counts(); moreText(); paintNations(); find(); if (MAP) MAP.repaint(); if (ISLE) ISLE.repaint(); frame(); size(); };
   function setCity(id, first){
     if (!CITY[id] || (id === city && !first)) return;
     city = id; window.ISLAS_CITY = id;
@@ -124,7 +130,7 @@
     if (!first && !CALM && $('heroCity').animate) $('heroCity').animate([{opacity:0, transform:'translateY(.45em)', filter:'blur(6px)'},{opacity:1, transform:'none', filter:'none'}], {duration:800, easing:'cubic-bezier(.16,1,.3,1)'});
     toss(); paintOn();
     var row = $('pickrow'); [].forEach.call(row.children, function(b){ var on = b.dataset.c === id; b.setAttribute('aria-pressed', on); if (on) row.scrollLeft = b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth)/2; });
-    frame();
+    frame(); if (ISLE && !first) ISLE.set(id);
   }
   $('pickrow').innerHTML = IDS.map(function(id){ return '<button type="button" class="pick" data-c="'+id+'">'+ART.food(ART.foodOf(id))+esc(CITY[id][0])+'</button>'; }).join('');
   $('pickrow').addEventListener('click', function(e){ var b = e.target.closest('[data-c]'); if (b) setCity(b.dataset.c); });
@@ -199,4 +205,7 @@
   document.querySelectorAll('[data-role]').forEach(function(a){ a.addEventListener('click', function(){ var r = $('role-' + a.dataset.role); if (r){ r.checked = true; r.dispatchEvent(new Event('change')); } }); });
 
   setCity(city, true); size();
+  /* The page first, the island after: it waits until everything else has loaded */
+  function isle(){ if (ISLE) (window.requestIdleCallback || setTimeout)(function(){ ISLE.set(city); }, { timeout:1500 }); }
+  if (document.readyState === 'complete') isle(); else addEventListener('load', isle);
 })();
