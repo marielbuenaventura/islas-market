@@ -303,6 +303,12 @@
     return out; }
 
   window.ISLAS_ART = { fest:FEST, look:season, snow:cold, card:card, poster:poster, scene:scene, food:food, foodOf:function(id){ return pal(id)[4]; }, sky:function(id){ return pal(id)[0]; }, ids:Object.keys(CITY),
+    /* cut-out picture with no box around it: the landmark behind three stalls (website, app section) */
+    corner:function(id){ wear(id); var g = pal(id)[4], T = treats(g), at = function(x, y, k, s){ return '<g transform="translate('+x+' '+y+') scale('+k+')">'+s+'</g>'; };
+      return svg('0 0 400 360', '<ellipse cx="200" cy="330" rx="196" ry="26" fill="#F2A31B" fill-opacity=".28"/>'+at(44,8,2.6,land(id))+at(4,176,1.42,stall(0,CORAL,T[0]))+at(258,176,1.42,stall(0,UBE,T[1]))+at(110,146,1.84,stall(0,TEAL,[g,g,g])), 'xMidYMax meet'); },
+    /* cut-out stall, two stalls or van, no box around it (app, Sell tab) */
+    cut:function(kind, col){ wear('none', FEST ? '' : 'plain'); var pair = ['noodles','noodles','noodles'];
+      return kind === 'supplier' ? svg('0 0 216 134', van(col), 'xMidYMid meet') : kind === 'organizer' ? svg('0 20 176 98', '<g transform="translate(0 3)">'+stall(0,CORAL,['tart','satay','coffee'])+'</g><g transform="translate(76 8)">'+stall(0,col,pair)+'</g>', 'xMidYMid meet') : svg('-2 20 104 92', stall(0,col,pair), 'xMidYMid meet'); },
     /* separate layers, so the website can move them on their own */
     far:function(){ return svg('-320 60 1280 140', far()); }, bunting:function(id){ wear(id); return svg('-320 0 1280 60', bunting(), 'xMidYMin slice'); },
     sun:function(id){ wear(id); return svg('-44 -40 88 80', sky(), 'xMidYMid meet'); },

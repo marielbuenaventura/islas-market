@@ -114,10 +114,10 @@
     $('local').hidden = !own || own[0] === L.lang; if (own){ $('localBtn').textContent = own[1]; $('localBtn').lang = own[0]; $('localBtn').setAttribute('aria-label', own[1] + ' (' + own[2] + ')'); }
   }
   $('localBtn').onclick = function(){ if (NATIVE[city]) window.ISLAS_SETLANG(NATIVE[city][0]); };
-  function frame(){ var fr = $('appFrame'), u = '/app/?city=' + city + '&lang=' + L.lang; if (fr && fr.getAttribute('src') !== u) fr.src = u; }
+  function appArt(){ var box = $('appArt'); if (box) box.innerHTML = ART.corner(city); }
   function howMany(id){ var n = inCity(id).length; return n === 1 && L.lang === 'en' ? L.t('x.one') : L.t('x.n', { N:n }); }
   function counts(){ [].forEach.call($('track').children, function(b){ b.lastElementChild.textContent = howMany(b.dataset.c); }); }
-  window.ISLAS_REPAINT = function(){ words(); paintOn(); counts(); moreText(); paintNations(); find(); if (MAP) MAP.repaint(); if (ISLE) ISLE.repaint(); frame(); size(); };
+  window.ISLAS_REPAINT = function(){ words(); paintOn(); counts(); moreText(); paintNations(); find(); if (MAP) MAP.repaint(); if (ISLE) ISLE.repaint(); appArt(); size(); };
   function setCity(id, first){
     if (!CITY[id] || (id === city && !first)) return;
     city = id; window.ISLAS_CITY = id;
@@ -130,7 +130,7 @@
     if (!first && !CALM && $('heroCity').animate) $('heroCity').animate([{opacity:0, transform:'translateY(.45em)', filter:'blur(6px)'},{opacity:1, transform:'none', filter:'none'}], {duration:800, easing:'cubic-bezier(.16,1,.3,1)'});
     toss(); paintOn();
     var row = $('pickrow'); [].forEach.call(row.children, function(b){ var on = b.dataset.c === id; b.setAttribute('aria-pressed', on); if (on) row.scrollLeft = b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth)/2; });
-    frame(); if (ISLE && !first) ISLE.set(id);
+    appArt(); if (ISLE && !first) ISLE.set(id);
   }
   $('pickrow').innerHTML = IDS.map(function(id){ return '<button type="button" class="pick" data-c="'+id+'">'+ART.food(ART.foodOf(id))+esc(CITY[id][0])+'</button>'; }).join('');
   $('pickrow').addEventListener('click', function(e){ var b = e.target.closest('[data-c]'); if (b) setCity(b.dataset.c); });
