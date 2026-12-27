@@ -94,7 +94,7 @@ window.ISLAS_PLAY = function(app){
   var PICS = [['BBQ','satay'],['Noodles','noodles'],['Pastry','croissant'],['Pizza','pizza'],['Tart','tart'],['Dumplings','dimsum'],['Ice cream','gelato'],['Coffee','coffee'],['Cheese','cheese'],['Crafts','candle']];
   function doors(){
     return '<h2 class="title">What do you do?</h2><div class="doors" dir="ltr">'+Object.keys(ROLE).map(function(k, i){
-      var R = ROLE[k], art = ART.poster(k, 'none', ['#D9573B','#0F6E6A','#7A4E9E'][i], 'noodles', ART.fest).replace(/width="1080" height="1350" viewBox="[^"]+"/, 'viewBox="'+['138 150 190 163','92 186 190 130','60 184 256 134'][i]+'" aria-hidden="true"');
+      var R = ROLE[k], art = ART.cut(k, ['#D9573B','#0F6E6A','#7A4E9E'][i]);
       return '<button type="button" class="door" data-maker="'+k+'" style="background:'+R.bg+'">'+art+'<span><b>'+R.door+'</b><small>'+R.sub+'</small></span><i aria-hidden="true">›</i></button>'; }).join('')+'</div>';
   }
   function maker(kind){

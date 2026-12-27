@@ -11,22 +11,22 @@
 <script>document.documentElement.className = 'js';</script>
 <style>
 html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
-/* Layout: market-stall rhythm. A teal awning hero, then plain sand rows; the creator app lives in a phone beside its explanation. */
+/* Layout: market-stall rhythm. A teal awning hero, then plain sand rows; the app section has a drawing of the picked city beside it. */
 :root{
   --lagoon:#0F6E6A; --lagoon-deep:#0A4F4C; --sand:#FBF6EE; --sand-2:#F3EADB; --ink:#1F2A27; --ink-soft:#4A5753;
   --mango:#F2A31B; --coral:#D9573B; --pandan:#4F7A2F;
   --bg:var(--sand); --surface:#FFFFFF; --line:#E4D9C6; --fg:var(--ink); --muted:var(--ink-soft);
-  --brand:var(--lagoon); --on-brand:#FBF6EE; --chip:#EAF3F1; --phone:#14201D;
+  --brand:var(--lagoon); --on-brand:#FBF6EE; --chip:#EAF3F1;
   --display:"Fraunces", Georgia, "Times New Roman", serif;
   --body:"Noto Sans", "Noto Sans Arabic", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
   --r:14px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#111917; --surface:#18231F; --line:#2A3833; --fg:#F1EBDF; --muted:#B5BFB9;
-  --brand:#3FA39C; --on-brand:#0B1412; --chip:#1E302B; --phone:#05100D; --sand-2:#1A2622; --lagoon-deep:#0A3F3C; color-scheme:dark}}
+  --brand:#3FA39C; --on-brand:#0B1412; --chip:#1E302B; --sand-2:#1A2622; --lagoon-deep:#0A3F3C; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#111917; --surface:#18231F; --line:#2A3833; --fg:#F1EBDF; --muted:#B5BFB9;
-  --brand:#3FA39C; --on-brand:#0B1412; --chip:#1E302B; --phone:#05100D; --sand-2:#1A2622; --lagoon-deep:#0A3F3C; color-scheme:dark}
+  --brand:#3FA39C; --on-brand:#0B1412; --chip:#1E302B; --sand-2:#1A2622; --lagoon-deep:#0A3F3C; color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
@@ -206,15 +206,14 @@ section.band{padding-block:72px}
 .owners p{margin-top:10px;font-size:1.08rem;color:#E6EFEC}
 
 /* App section */
-.appgrid{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:start}
+.appgrid{display:grid;grid-template-columns:1fr minmax(0,440px);gap:56px;align-items:center}
 .appgrid .copy{display:grid;gap:18px;min-width:0}
 .appgrid .copy ul{margin:0;padding-inline-start:20px;display:grid;gap:8px;color:var(--muted)}
 .note{font-size:.85rem;color:var(--muted)}
-@media (max-width:900px){.appgrid{grid-template-columns:1fr}.phone-wrap{justify-self:center}}
+@media (max-width:900px){.appgrid{grid-template-columns:1fr}.appart{justify-self:center;max-width:360px}}
 
-.phone-wrap{width:min(380px,100%)}
-.phone{background:var(--phone);border-radius:44px;padding:12px;box-shadow:0 30px 60px -30px rgba(10,40,38,.55)}
-.screen{display:block;border:0;width:100%;height:min(700px,78vh);border-radius:34px;background:#FBF6EE}
+.appart{width:min(440px,100%)}
+.appart svg{display:block;width:100%;height:auto;aspect-ratio:400/360;overflow:visible}
 
 /* Waitlist */
 .wl{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
@@ -467,7 +466,6 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
     <div class="copy" data-rise>
       <p class="eyebrow" data-i18n="app.eyebrow">The app</p>
       <h2 data-i18n="app.title">Your week of markets, in your pocket.</h2>
-      <p style="color:var(--muted);font-size:1.08rem" data-i18n="app.sub">Tap around. This is the real app, in an early version.</p>
       <ul>
         <li data-i18n="app.l1">Markets, festivals and trade shows in 34 cities, checked every day.</li>
         <li data-i18n="app.l2">Hours, entry and a link to the source for every event.</li>
@@ -477,9 +475,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
       <p class="note"><span data-i18n="app.install">You can save it on your phone like any other app.</span> <a href="#keepit" data-i18n="app.how">See how</a></p>
     </div>
 
-    <div class="phone-wrap" data-rise>
-      <div class="phone"><iframe class="screen" id="appFrame" src="/app/?view=markets" title="Islas Market app" loading="lazy" data-lenis-prevent></iframe></div>
-    </div>
+    <div class="appart" id="appArt" aria-hidden="true" data-rise></div>
   </div>
 </section>
 
@@ -606,13 +602,13 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
 
 <script src="/site/count.js?v=1"></script>
 <script src="/site/signup.js?v=2"></script>
-<script src="/app/art.js?v=8"></script>
+<script src="/app/art.js?v=9"></script>
 <script src="/site/map.js?v=2"></script>
 <script src="/app/events.js"></script>
 <script src="/site/lenis.min.js"></script>
-<script src="/site/lang.js?v=2"></script>
+<script src="/site/lang.js?v=3"></script>
 <script src="/site/island.js?v=1"></script>
-<script src="/site/fiesta.js?v=11"></script>
+<script src="/site/fiesta.js?v=12"></script>
 <script>
 (function(){
   /* ---------- Languages: words live in /site/lang.js. English is the default everywhere. ---------- */
