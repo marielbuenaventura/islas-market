@@ -112,6 +112,11 @@ header.top::after{content:"";position:absolute;inset-inline:0;top:100%;height:18
 @media (max-width:640px){.hero{min-height:680px}.l-land{height:38%}.l-stalls{height:18%}.l-sun{top:50%}}
 /* Wide screens: words on the left, the city standing tall on the right */
 @media (min-width:900px){.hero .wrap{text-align:start;padding-top:clamp(60px,11vh,130px)}.hero .wrap>*{max-width:570px;margin-inline:0}.hero h1{font-size:clamp(3.6rem,6.6vw,6rem)}.hero .hello{max-width:none}.hero .ctas{justify-content:flex-start}.l-land{height:80%;bottom:8%;inset-inline:50% 2%!important}.toss{left:74%}.l-sun{inset-inline:auto 8%!important;top:14%}}
+/* The 3D island (site/island.js) replaces the drawn city where there is one */
+.stage>div{transition:opacity .5s}.hero.is3d .l-sun,.hero.is3d .l-far,.hero.is3d .l-land,.hero.is3d .l-stalls,.hero.is3d #lToss{opacity:0}
+.hero.is3d .wrap{pointer-events:none;transition:opacity .35s,visibility .35s}.hero.is3d .wrap>*{pointer-events:auto}.hero.near .wrap{opacity:0;visibility:hidden}
+.hero.night{background:var(--night);color:#FBF6EE}.night .btn-ink,.night .pick[aria-pressed="true"]{background:#F2A31B;color:#1F2A27}
+@media (max-width:899px){.hero.is3d{min-height:max(calc(100svh - 64px),850px)}}
 /* Movement: soft rise as sections arrive */
 .js [data-rise]{opacity:0;transform:translateY(38px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .js [data-rise].in{opacity:1;transform:none}
@@ -315,6 +320,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
     <div class="l-stalls" id="lStalls" data-depth="0"></div>
     <div id="lFleck" style="inset:0"></div>
   </div>
+  <div id="isle"></div>
   <div class="wrap">
     <p class="hello" id="hello">Hello, Toronto!</p>
     <h1 id="heroTitle" aria-live="polite"><span id="heroPre">Taste </span><span id="heroCity">Toronto.</span><span id="heroPost"></span></h1>
@@ -594,7 +600,7 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
       <a href="#privacy" data-i18n="ft.priv">Privacy</a>
       <a href="mailto:info@islastech.tech">info@islastech.tech</a>
     </nav>
-    <p class="fine flegal" lang="en" dir="ltr">© 2026 Islas Tech, a business name of 1001561700 Ontario Inc., Toronto, Canada. All rights reserved. Islas Market is a product of Islas Tech.</p>
+    <p class="fine flegal" lang="en" dir="ltr">© 2026 Islas Tech, a business name of 1001561700 Ontario Inc., Toronto, Canada. All rights reserved. Islas Market is a product of Islas Tech. <a href="/credits/" style="color:inherit">3D credits</a></p>
   </div>
 </footer>
 
@@ -605,7 +611,8 @@ footer .fwrap{display:grid;gap:24px;justify-content:stretch}
 <script src="/app/events.js"></script>
 <script src="/site/lenis.min.js"></script>
 <script src="/site/lang.js?v=2"></script>
-<script src="/site/fiesta.js?v=10"></script>
+<script src="/site/island.js?v=1"></script>
+<script src="/site/fiesta.js?v=11"></script>
 <script>
 (function(){
   /* ---------- Languages: words live in /site/lang.js. English is the default everywhere. ---------- */

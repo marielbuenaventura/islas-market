@@ -185,6 +185,7 @@ main>.wrap{padding-top:34px}
 .scene{display:block;overflow:hidden}
 .scene svg{display:block;width:100%;height:100%}
 #v-home .scene{height:max(clamp(196px,29vh,270px),15.7vw);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.homeisle{position:relative;transition:background-color .6s}.homeisle.is3d{height:clamp(330px,50svh,460px);margin:0 calc(-1*max(16px,env(safe-area-inset-right,0px))) 0 calc(-1*max(16px,env(safe-area-inset-left,0px)));background:var(--sky)}.homeisle.is3d.near{height:clamp(440px,68svh,620px)}.homeisle.night{background:var(--night)}.homeisle.is3d #homeScene{display:none}
 #cityScene{height:196px;margin:-34px calc(-1*max(16px,env(safe-area-inset-right,0px))) 2px calc(-1*max(16px,env(safe-area-inset-left,0px)))}
 #v-detail .scene{height:132px;border-radius:18px}
 @media (min-width:640px){#cityScene{border-radius:0 0 22px 22px;margin-inline:0;height:230px}}
@@ -370,7 +371,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
 <main id="main">
   <!-- Home: one warm question -->
   <section class="home" id="v-home">
-    <div class="scene" id="homeScene" aria-hidden="true"></div>
+    <div class="homeisle"><div class="scene" id="homeScene" aria-hidden="true"></div><div id="isle"></div></div>
     <div class="home-in">
       <p class="greet" id="greet" hidden></p>
       <h2 data-i="h_q">Where are you heading?</h2>
@@ -478,6 +479,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     <label class="dlang"><span data-i="lang">Language</span><select id="langSel" aria-label="Language"></select></label>
   </div>
   <p class="fine" data-i="m_by">Islas Market, by Islas Tech.</p>
+  <p class="fine" style="margin:0;padding:0" lang="en" dir="ltr"><a href="/credits/">3D credits</a></p>
 </aside>
 
 <button type="button" class="en-btn" id="enBtn" lang="en" dir="ltr" aria-label="Switch to English" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9s.6-6 3.6-9z"/></svg>English</button>
@@ -497,6 +499,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
 <script src="/app/art.js?v=8"></script>
 <script src="/site/map.js?v=2"></script>
 <script src="/app/events.js"></script>
+<script src="/site/island.js?v=1"></script>
 <script src="/app/account.js?v=2"></script>
 <script src="/app/play.js?v=7"></script>
 <script src="/app/holiday.js?v=1"></script>
@@ -1178,6 +1181,14 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     $('soonUp').innerHTML = list.length ? '<b>'+esc(SOON[lang] || SOON.en)+'</b>'+list.map(function(x){ return '<button type="button" class="funrow" data-soon="'+esc(x.e.id)+'">'+ART.food(foodFor(x.e))+'<span dir="auto">'+esc(x.e.title)+'<small>'+esc(x.x)+'</small></span></button>'; }).join('') : '';
   }
   $('soonUp').addEventListener('click', function(ev){ var b = ev.target.closest('[data-soon]'); if (b) openDetail(b.dataset.soon); });
+  /* The 3D island takes over from the drawn street in the cities that have one (site/island.js). It waits until the app has loaded. */
+  var isleGo = false, isleCity = '', ISLE = window.ISLAS_ISLAND && window.ISLAS_ISLAND($('isle'), { lang:function(){ return lang; },
+    stops:function(id){ return EVENTS.filter(function(e){ return e.city === id && !e.sample && !(e.end && D(e.end) < today); }).map(function(e){ return [nextOn(e), e]; }).sort(function(a, b){ return a[0] - b[0] || (a[1].end || '9').localeCompare(b[1].end || '9'); }).slice(0, 6)
+      .map(function(x){ var e = x[1], s = soonOf(e), w = whenOf(e); return { id:e.id, title:e.title, when:(s && s.x !== w ? s.x + ' · ' : '') + w, where:e.where, href:'/app/?city=' + id + '&e=' + e.id }; }); },
+    open:function(s){ openDetail(s.id); }, on:function(v){ document.querySelector('.homeisle').classList.toggle('is3d', v); } });
+  function nextOn(e){ var d = e.start ? D(e.start) : today; if (d < today) d = new Date(today); if (e.weekly) for (var i = 0; i < 7 && e.weekly.indexOf(d.getDay()) < 0; i++) d = addDays(d, 1); return +d; }
+  function isleStart(){ if (ISLE) (window.requestIdleCallback || setTimeout)(function(){ isleGo = true; ISLE.set(city); }, { timeout:1500 }); }
+  if (document.readyState === 'complete') isleStart(); else addEventListener('load', isleStart);
   function paintHome(){
     paintSoon();
     HOLIDAY.paint();
@@ -1185,6 +1196,7 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     var last = store('im_city');
     var list = nation ? inNation(nation) : CITIES.filter(function(c){ return c.id === last; }).concat(CITIES.filter(function(c){ return c.id !== last; }));
     $('homeScene').innerHTML = $('cityScene').innerHTML = ART.scene(city);
+    if (ISLE){ if (ISLE.on && isleCity === city) ISLE.repaint(); else if (isleGo) ISLE.set(city); isleCity = city; document.querySelector('.homeisle').style.setProperty('--sky', ART.sky(city)); }
     $('cities').setAttribute('aria-label', t('m_find'));
     $('cities').innerHTML = list.map(function(c, i){ var n = countIn(c.id);
       return (i === 4 && !nation ? techCard() : '') + '<button type="button" class="citycard pop" style="--n:'+Math.min(i, 8)+'" data-c="'+c.id+'">'+ART.card(c.id)+(country(c) ? '<i>'+esc(country(c))+'</i>' : '')+'<b>'+esc(c.name)+'</b><small>'+(n ? esc(fill(t('h_n'), { N:n })) : '')+'</small></button>'; }).join('');
@@ -1211,13 +1223,13 @@ nav.tabs [aria-current="page"] svg{width:50px;height:30px;background:#FFE3A8}
     var b = this, pool = CITIES.filter(function(c){ return c.id !== city && countIn(c.id); }), pick = pool[Math.floor(Math.random() * pool.length)], k = 0;
     function land(){ goCity(pick.id); toast(pick.name + '!'); confetti(innerWidth/2, innerHeight/3, 60); }
     if (calm.matches){ land(); return; }
-    b.disabled = true; b.classList.add('wig'); $('main').scrollTop = 0;
+    b.disabled = true; b.classList.add('wig'); $('main').scrollTop = 0; if (ISLE) ISLE.set('');
     var tm = setInterval(function(){
       if (curView !== 'home'){ stop(); return; }
       if (++k > 7){ stop(); land(); return; }
       $('homeScene').innerHTML = ART.scene(k === 7 ? pick.id : pool[Math.floor(Math.random() * pool.length)].id);
     }, 190);
-    function stop(){ clearInterval(tm); b.disabled = false; b.classList.remove('wig'); }
+    function stop(){ clearInterval(tm); if (ISLE) ISLE.set(city); b.disabled = false; b.classList.remove('wig'); }
   };
 
   /* ---------- Side menu ---------- */
