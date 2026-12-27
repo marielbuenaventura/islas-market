@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "events": [
   {
    "id": "madinat",
@@ -453,20 +453,6 @@ window.ISLAS_EVENTS = {
    "where": "The Square, Nad Al Sheba",
    "about": "Outdoor market with food, shopping, pop-ups and entertainment.",
    "src": "https://gulfnews.com/uae/dubai/dubai-shopping-festival-kicks-off-today-45-days-of-deals-drone-shows-and-events-1.500770782"
-  },
-  {
-   "id": "flea-alkhail",
-   "city": "dubai",
-   "type": "market",
-   "start": "2026-12-26",
-   "end": "2026-12-26",
-   "title": "Dubai Flea Market: Winter Pop-up",
-   "where": "Al Khail Gate Park",
-   "hours": "4pm–10pm",
-   "entry": "Free",
-   "about": "Winter-themed community flea market. Second-hand finds and local sellers.",
-   "src": "https://dubai-fleamarket.com/events/",
-   "at": [25.14, 55.25139]
   },
   {
    "id": "dxbfarmers",
@@ -1255,20 +1241,6 @@ window.ISLAS_EVENTS = {
    "about": "Specialty coffee trade show. Meet roasters, producers, café founders and buyers.",
    "src": "https://dubai.worldofcoffee.org/about",
    "at": [25.2238, 55.28772]
-  },
-  {
-   "id": "kreateboxing",
-   "city": "toronto",
-   "type": "market",
-   "start": "2026-12-26",
-   "end": "2026-12-26",
-   "title": "Kreate Boxing Day Market",
-   "where": "STACKT market, 28 Bathurst St",
-   "hours": "From noon",
-   "entry": "Free",
-   "about": "Indoor market with local artisans, small brands and handmade goods.",
-   "src": "https://stacktmarket.com/event/kreate-boxing-day-market/",
-   "at": [43.64094, -79.40197]
   },
   {
    "id": "palomarket",
@@ -2775,6 +2747,323 @@ window.ISLAS_EVENTS = {
    "hours": "About 6am–6pm. Stalls set their own hours",
    "about": "Highland vegetables, strawberries, ube jam and local crafts.",
    "src": "https://baguiocityguide.com/directory/baguio-city-market/"
+  },
+  {
+   "id": "firstavenue",
+   "city": "dubai",
+   "type": "market",
+   "start": "2026-10-28",
+   "end": "2027-02-28",
+   "title": "Family Winter Market",
+   "where": "First Avenue Mall, Motor City",
+   "about": "Rotating stalls from UAE homegrown labels. Check opening days with the mall.",
+   "src": "https://aktubot.com/whats-on/first-avenue-winter-market-2026-27",
+   "at": [25.04707, 55.24327]
+  },
+  {
+   "id": "lovelocal",
+   "city": "toronto",
+   "type": "market",
+   "start": "2027-04-25",
+   "end": "2027-04-25",
+   "title": "Love Local",
+   "where": "The Parkdale Hall, 1605 Queen St W",
+   "hours": "11am–4pm",
+   "entry": "Free",
+   "about": "A Sunday market for local makers, artists and small food brands.",
+   "src": "https://www.todocanada.ca/city/toronto/event/love-local/",
+   "at": [43.63899, -79.444]
+  },
+  {
+   "id": "sikkatdibba",
+   "city": "sharjah",
+   "type": "market",
+   "start": "2026-12-09",
+   "end": "2027-01-03",
+   "title": "Sikkat Dibba 2",
+   "where": "Heritage Souq, Dibba Al Hisn",
+   "hours": "Daily 4:30pm–10pm",
+   "about": "Heritage souq festival with stalls from local makers and productive families.",
+   "src": "https://sharjah24.ae/en/Articles/2026/12/10/AL014"
+  },
+  {
+   "id": "khorfakkanmarine",
+   "city": "sharjah",
+   "type": "festival",
+   "start": "2026-12-25",
+   "end": "2027-01-03",
+   "title": "Khorfakkan Marine Festival",
+   "where": "Khorfakkan Beach",
+   "hours": "4:30pm–10pm, to 11pm on weekends, to 1am on Dec 31",
+   "about": "Sea heritage by the beach, with crafts and food from 10 countries.",
+   "src": "https://sharjah24.ae/en/Articles/2026/12/24/mm20"
+  },
+  {
+   "id": "greencitychi",
+   "city": "chicago",
+   "type": "market",
+   "weekly": [
+    6
+   ],
+   "start": "2027-01-09",
+   "end": "2027-03-20",
+   "title": "Green City Market, Indoor Season",
+   "where": "3031 N Rockwell St, Avondale",
+   "when": "Saturdays to Mar 20, 2027 (closed Jan 2)",
+   "hours": "8am–1pm",
+   "about": "Chicago farmers and food makers, indoors for winter.",
+   "src": "https://312chicagotravel.com/guide/chicago-farmers-markets/",
+   "at": [41.93657, -87.69275]
+  },
+  {
+   "id": "logansqindoor",
+   "city": "chicago",
+   "type": "market",
+   "weekly": [
+    6
+   ],
+   "start": "2026-11-28",
+   "end": "2027-03-27",
+   "title": "Logan Square Indoor Farmers Market",
+   "where": "2800 N Milwaukee Ave",
+   "when": "Saturdays to Mar 27, 2027",
+   "hours": "10am–2pm",
+   "about": "Neighbourhood farmers market, indoors until spring.",
+   "src": "https://www.loganchamber.org/event-details-registration/2026-27-logan-square-indoor-farmers-market-2026-11-28-10-00",
+   "at": [41.93211, -87.71273]
+  },
+  {
+   "id": "southloopindoor",
+   "city": "chicago",
+   "type": "market",
+   "weekly": [
+    0
+   ],
+   "start": "2027-01-03",
+   "end": "2027-03-21",
+   "title": "South Loop Farmers Market at Water Tower Place",
+   "where": "Water Tower Place, 835 N Michigan Ave",
+   "when": "Sundays, Jan 3 – Mar 21, 2027",
+   "hours": "12pm–4pm",
+   "about": "Indoor winter farmers market on the Magnificent Mile.",
+   "src": "https://oazis.app/en/event/indoor-winter-farmers-market-at-water-tower-place-chicago-2027-01-17",
+   "at": [41.89811, -87.62293]
+  },
+  {
+   "id": "market61st",
+   "city": "chicago",
+   "type": "market",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "title": "61st Street Farmers Market, Indoors",
+   "where": "Experimental Station, 6100 S Blackstone Ave",
+   "hours": "9am–2pm",
+   "about": "Local farms and food makers. Second Saturday of each month to April.",
+   "src": "https://www.experimentalstation.org/market",
+   "at": [41.78421, -87.59049]
+  },
+  {
+   "id": "montereylny",
+   "city": "losangeles",
+   "type": "festival",
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "title": "Monterey Park Lunar New Year Festival",
+   "where": "Garvey Ave, between Garfield and Alhambra Aves, Monterey Park",
+   "hours": "Sat 10am–9pm, Sun 10am–7pm",
+   "entry": "Free",
+   "about": "Big free street festival with food and vendors, east of downtown LA.",
+   "src": "https://www.montereypark.ca.gov/669/Lunar-New-Year-Festival"
+  },
+  {
+   "id": "texaslny",
+   "city": "houston",
+   "type": "festival",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "title": "Texas Lunar New Year Festival",
+   "where": "Alief ISD Center for Advanced Careers, 12160 Richmond Ave",
+   "hours": "10:30am–4pm",
+   "entry": "Free",
+   "about": "Asian food, crafts, games and performances for the new year.",
+   "src": "https://oazis.app/en/event/texas-lunar-new-year-festival",
+   "at": [29.73056, -95.59448]
+  },
+  {
+   "id": "winterparkfm",
+   "city": "orlando",
+   "type": "market",
+   "weekly": [
+    6
+   ],
+   "title": "Winter Park Farmers’ Market",
+   "where": "Central Park West Meadow, New York Ave and Morse Blvd, Winter Park",
+   "when": "Saturdays",
+   "hours": "8am–1pm",
+   "about": "Saturday farmers market. It moves a few times a year, so check before you go.",
+   "src": "https://cityofwinterpark.org/farmers-market"
+  },
+  {
+   "id": "swampchomp",
+   "city": "orlando",
+   "type": "market",
+   "start": "2027-02-21",
+   "end": "2027-02-21",
+   "title": "Milk Mart: Swamp Chomp",
+   "where": "The Milk District, Robinson St and Bumby Ave",
+   "about": "Local art and food festival in the Milk District. Check hours before you go.",
+   "src": "https://www.milkmartorlando.com/"
+  },
+  {
+   "id": "chinookblast",
+   "city": "calgary",
+   "type": "festival",
+   "start": "2027-01-29",
+   "end": "2027-02-15",
+   "title": "Chinook Blast 2027",
+   "where": "Eau Claire Plaza and Prince’s Island Park",
+   "entry": "Free",
+   "about": "Free winter festival over three weekends. Food line-up to be announced in January.",
+   "src": "https://www.chinookblast.ca/mark-your-calendars-and-ready-your-boots-chinook-blast-returns-for-2027/"
+  },
+  {
+   "id": "marketcollective",
+   "city": "calgary",
+   "type": "market",
+   "start": "2027-01-29",
+   "end": "2027-01-31",
+   "title": "Market Collective × Authentically Curated",
+   "where": "Calgary Chinese Cultural Centre",
+   "about": "Independent artists, makers and Indigenous creators, during Chinook Blast.",
+   "src": "https://www.chinookblast.ca/mark-your-calendars-and-ready-your-boots-chinook-blast-returns-for-2027/",
+   "at": [51.0513, -114.06552]
+  },
+  {
+   "id": "gujaratifood",
+   "city": "mumbai",
+   "type": "festival",
+   "start": "2027-01-08",
+   "end": "2027-01-10",
+   "title": "Biggest Gujarati Food Festival 2027",
+   "where": "Kora Kendra Grounds, Borivali",
+   "hours": "From 5pm",
+   "entry": "From ₹95",
+   "about": "Three evenings of Gujarati food in Borivali.",
+   "src": "https://mumbai2go.in/event/biggest-gujarati-food-festival-2027-20270108-43b2d6"
+  },
+  {
+   "id": "navimumbaifood",
+   "city": "mumbai",
+   "type": "festival",
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "title": "Navi Mumbai Food Festival",
+   "where": "Tandel Grounds, Nerul, Navi Mumbai",
+   "hours": "4pm–10pm",
+   "entry": "₹50",
+   "about": "A weekend food festival in Nerul.",
+   "src": "https://mumbai2go.in/event/navi-mumbai-food-festival-20270109-bb8372"
+  },
+  {
+   "id": "templestreetsg",
+   "city": "singapore",
+   "type": "market",
+   "start": "2027-01-15",
+   "end": "2027-02-05",
+   "title": "Chinatown Temple Street New Year Fair",
+   "where": "Temple Street, Chinatown",
+   "about": "Chinese New Year street stalls in Chinatown. Hours not confirmed yet.",
+   "src": "https://www.landnpop.com/calendar/temple-street-cny-fair",
+   "at": [1.28348, 103.84311]
+  },
+  {
+   "id": "makersplq",
+   "city": "singapore",
+   "type": "market",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "title": "Makers’ Market at PLQ",
+   "where": "PLQ Mall, Paya Lebar",
+   "about": "Local makers and small brands, one weekend. Check hours before you go.",
+   "src": "https://www.landnpop.com/calendar/singapore",
+   "at": [1.31762, 103.89285]
+  },
+  {
+   "id": "societymk",
+   "city": "kualalumpur",
+   "type": "market",
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "title": "January Market at Society Mont Kiara",
+   "where": "Society Mont Kiara",
+   "about": "Weekend market with Chinese New Year finds. Back on January 30 and 31.",
+   "src": "https://thepeak.com.my/art-culture/the-best-events-to-check-out-in-kl-this-january-2027/"
+  },
+  {
+   "id": "publikabazaar",
+   "city": "kualalumpur",
+   "type": "market",
+   "start": "2027-01-05",
+   "end": "2027-01-10",
+   "title": "Happy New Year Bazaar at Publika",
+   "where": "Publika Shopping Gallery, Level G2",
+   "about": "New year bazaar at Publika. Check hours before you go.",
+   "src": "https://www.landnpop.com/calendar/malaysia",
+   "at": [3.17119, 101.66579]
+  },
+  {
+   "id": "southbankfood",
+   "city": "london",
+   "type": "market",
+   "weekly": [
+    5,
+    6,
+    0
+   ],
+   "start": "2027-01-29",
+   "title": "Southbank Centre Food Market",
+   "where": "Southbank Centre, Belvedere Road",
+   "when": "Fridays to Sundays from Jan 29, 2027",
+   "hours": "Fri 12pm–8pm, Sat 11am–8pm, Sun 12pm–6pm",
+   "about": "Street food behind the Royal Festival Hall. Reopens January 29.",
+   "src": "https://www.southbankcentre.co.uk/food-and-drink/southbank-centre-food-market/",
+   "at": [51.50578, -0.11679]
+  },
+  {
+   "id": "dihua",
+   "city": "taipei",
+   "type": "market",
+   "start": "2027-01-23",
+   "end": "2027-02-04",
+   "title": "Dihua Street New Year Market (迪化街年貨大街)",
+   "where": "Dihua Street Section 1, Dadaocheng",
+   "hours": "12pm–12am, last day to 10:30pm",
+   "about": "Taipei’s best-known New Year food street. Check official notices before you go.",
+   "src": "https://cpok.tw/74874"
+  },
+  {
+   "id": "phfoodexpo",
+   "city": "manila",
+   "type": "trade",
+   "start": "2027-04-16",
+   "end": "2027-04-18",
+   "title": "Philippine Food Expo 2027",
+   "where": "World Trade Center Metro Manila, Pasay",
+   "about": "Trade show for Filipino food makers. Visitors register online.",
+   "src": "https://philippinefoodexpo.ph/",
+   "at": [14.55032, 120.9876]
+  },
+  {
+   "id": "wofexmindanao",
+   "city": "davao",
+   "type": "trade",
+   "start": "2027-06-17",
+   "end": "2027-06-19",
+   "title": "WOFEX Mindanao 2027",
+   "where": "SMX Convention Center Davao",
+   "hours": "10am–6pm",
+   "about": "Food trade show for Mindanao makers, suppliers and buyers.",
+   "src": "https://wofex.com/mindanao/"
   }
  ]
 };
