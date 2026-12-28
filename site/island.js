@@ -37,7 +37,7 @@ window.ISLAS_ISLAND = (function(){
   function svg(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; }
   var MOON = svg('M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z'), SUN = svg('M12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600 19 19M19 5l-1.400 1.400M6.400 17.600 5 19');
   function script(src){ return new Promise(function(ok, no){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function(){ s.remove(); no(new Error(src)); }; document.head.appendChild(s); }); }
-  function load(){ return code || (code = script('/site/three-0.160.1.min.js').then(function(){ return Promise.all([script('/site/island-world.js?v=2'), script('/site/island/light.js')]); }).then(function(){ return script('/site/island-cities.js?v=1'); }).catch(function(e){ code = null; throw e; })); }
+  function load(){ return code || (code = script('/site/three-0.160.1.min.js').then(function(){ return Promise.all([script('/site/island-world.js?v=2'), script('/site/island/light.js')]); }).then(function(){ return script('/site/island-cities.js?v=2'); }).catch(function(e){ code = null; throw e; })); }
   function able(){ var n = navigator, c = n.connection || {}; if (c.saveData || /2g/.test(c.effectiveType || '') || (n.deviceMemory && n.deviceMemory < 3)) return false;
     try { var g = document.createElement('canvas').getContext('webgl2'); if (!g) return false; var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true; } catch(e){ return false; } }
 

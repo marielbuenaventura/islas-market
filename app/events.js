@@ -1523,6 +1523,18 @@ window.ISLAS_EVENTS = {
    "at": [14.53203, 120.98158]
   },
   {
+   "id": "parolanaraneta",
+   "city": "manila",
+   "type": "market",
+   "start": "2026-12-28",
+   "end": "2026-12-31",
+   "title": "Parolan: Parol Lantern Market",
+   "where": "Expo Centro Parking, Farmers Garden, Araneta City, Cubao, Quezon City",
+   "about": "Handmade parol lanterns, nativity sets and Christmas food in Cubao, daily until New Year's Eve.",
+   "hours": "Daily 6am–10pm",
+   "src": "https://www.lionheartv.net/2026/12/make-araneta-city-your-christmas-city-this-holiday-season/"
+  },
+  {
    "id": "aranetaxmas",
    "city": "manila",
    "type": "market",
