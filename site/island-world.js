@@ -1,6 +1,6 @@
 /* The 3D market island: a small model village. The stalls, city and people are built in code, with real-looking wood, cloth,
  * stone, fir and snow drawn by the shader below. The food is scanned from real food (site/island/, credits in /credits/).
- * To give a city its own island: add a line to CITY and a landmark to LAND (ground at y=0, up to about 9 tall, 1.2 wide at the base).
+ * Toronto, Paris and Dubai are here; the other cities, and how to add one, are in site/island-cities.js.
  * Loaded by site/island.js only when it is needed. */
 window.ISLAS_WORLD=(()=>{
 const T=THREE, V=(x,y,z)=>new T.Vector3(x,y,z);
@@ -84,7 +84,6 @@ function tower(k,g,x,z,w,h,c,ry=0){k.of(WALL).at(x,0,z,1,ry,k=>k.add(soft(w,h,w,
 const LAND={
  toronto(k,g){k.of(STONE).add(cyl(.2,.62,5.4,6),'#128580',0,2.7);times(3,(i,t)=>k.at(0,0,0,1,t*TAU,k=>k.add(slab([[0,0],[1.05,0],[.24,5.2],[0,5.2]],.14),C.teal,0,0,-.07)));
   k.add(cyl(.95,.5,.5,28),C.deep,0,5.5).add(cyl(.72,.95,.35,28),C.deep,0,6.22).add(cyl(.42,.5,.3),C.teal,0,6.5).add(cyl(.13,.24,1.1),C.teal,0,7.1).add(cyl(.26,.26,.22),C.sand,0,7.6).add(cyl(.03,.1,1.7,8),C.teal,0,8.4);g.add(cyl(1,1,.3,28),C.cream,0,5.9)},
- newyork(k,g){const c='#4C9A86';tower(k,g,0,0,2,2.4,c);tower(k,g,0,0,1.55,4.5,'#48AD94');tower(k,g,0,0,1.15,6,c);k.add(soft(.7,.6,.7,.08),'#48AD94',0,6.3).add(cyl(.16,.3,.7),c,0,6.9).add(cyl(.02,.09,1.6,8),C.sand,0,8)},
  paris(k,g){const c='#6B5A78',r=y=>.14+1.55*Math.exp(-y*.56),P=(s,t,y)=>V(s*r(y),y,t*r(y)),Y=[0,.7,1.5,2.4,3.4,4.6,6,7.3];
   for(let i=0;i<Y.length-1;i++)[[1,1],[1,-1],[-1,-1],[-1,1]].forEach(([s,t],j,A)=>{const[u,v]=A[(j+1)%4];k.bar(P(s,t,Y[i]),P(s,t,Y[i+1]),.17-.016*i,c,.155-.016*i);if(i){k.bar(P(s,t,Y[i]),P(u,v,Y[i+1]),.045,'#9379B0').bar(P(u,v,Y[i]),P(s,t,Y[i+1]),.045,'#9379B0')}
    if(i<7)g.add(ball(.055,6),C.cream,...P(s*1.12,t*1.12,Y[i]+.25).toArray())});
@@ -94,7 +93,6 @@ const LAND={
 };
 const CITY={
  toronto:{walls:['#2E7F7A','#1F5F5C','#4A9A93','#C4573E'],food:['pie','muffin','strawberry','donut','lemontart','icecream']},
- newyork:{walls:['#C46A3C','#8E4A2C','#2A7465','#E0A25C'],food:['pizza','donut','cookie','icecream','pancakes','coffee']},
  paris:{walls:['#F3E4CC','#E6D0B4','#FFF1DC','#D9BFA2'],food:['croissant','lemontart','figtart','painchocolat','coffee','icecream']},
  dubai:{palms:1,walls:['#F3DDBE','#E2BE92','#C98A66','#FFEBD0'],food:['figtart','mandarin','coffee','strawberry','lemon','icecream']}
 };
@@ -131,16 +129,17 @@ function flip(g){const f=g.toNonIndexed(),P=f.attributes.position,N=f.attributes
 function fir(k){k.of(POST).add(cyl(.1,.14,.5,8),C.brown,0,.25).of(FIR);times(9,j=>{const t=j/8,R=.95*(1-t)+.13,y=.42+t*2,n=22,g=new T.ConeGeometry(R,.62-.2*t,n,3,true),P=g.attributes.position;
  for(let q=0;q<P.count;q++){const x=P.getX(q),z=P.getZ(q),r=Math.hypot(x,z)/R,b=Math.round((Math.atan2(z,x)/TAU+1)*n)%n,s=1-(b%2?.32:.02+.1*((b*7+j*3)%5)/5)*r;P.setXYZ(q,x*s,P.getY(q)-(b%2?-.05:.07)*r,z*s)}g.computeVertexNormals();k.add(g,['#1F5A3A','#2A6B45','#24613F'][j%3],0,y+.2,0,0,j*1.3,0)})}
 
+function palm(k,x,z,h){const n=Math.round(h/.44);k.of(POST);times(n,j=>k.add(cyl(.13,.17,.45,8),j%2?'#A9743F':'#8F5E30',x+Math.sin(j*.35)*.12,.22+j*(h-.45)/(n-1),z));k.of(FIR);times(8,(j,u)=>k.at(x+.1,h,z,1,u*TAU,k=>k.add(ball(.6,10),j%2?'#4E8F5B':'#5FA56C',0,-.08,.6,.45,0,0,[.3,.08,1])));times(4,(j,u)=>k.add(ball(.1,8),'#8E4422',x+.1+Math.cos(u*TAU)*.18,h-.2,z+Math.sin(u*TAU)*.18))}
 /* look: {snow, fest, season} */
 async function city(id,look){const G=new T.Group(),D=CITY[id],k=new Kit(),g=new Kit();G.stalls=[];
  const food=await Promise.all(D.food.map(scan));
  LAND[id](k,g);
- times(6,(i,t)=>{const a=(t+1/12)*TAU;tower(k,g,Math.sin(a)*2.55,Math.cos(a)*2.55,.95,[2.7,3.6,2.3,3.9,2.9,3.3][i],D.walls[i%4],a)});
+ if(!D.open)times(6,(i,t)=>{const a=(t+1/12)*TAU;tower(k,g,Math.sin(a)*2.55,Math.cos(a)*2.55,.95,[2.7,3.6,2.3,3.9,2.9,3.3][i]*(D.low||1),D.walls[i%4],a)});
  /* trees between the stalls */
  times(6,(i,t)=>{const a=(t+1/12)*TAU,x=Math.sin(a)*4.15,z=Math.cos(a)*4.15;k.at(x,0,z,1,a,k=>{k.of(FIR);
   if(!D.palms&&(look.snow||look.fest)){fir(k)}
   else if(!D.palms){const[a,b]={spring:['#F29CB4','#FBD3DE'],fall:['#C2542C','#E9862E']}[look.season]||['#4E8F5B','#6BB077'];k.of(POST).add(cyl(.11,.15,1.1,8),C.brown,0,.55).of(FIR);[[0,1.55,0,.62],[.38,1.35,.1,.42],[-.36,1.4,-.1,.44],[.05,2.05,.05,.42]].forEach(([x,y,z,r],j)=>k.add(ball(r,14),j%2?b:a,x,y,z))}
-  else{k.of(POST);times(6,j=>k.add(cyl(.13,.17,.45,8),j%2?'#A9743F':'#8F5E30',Math.sin(j*.35)*.12,.22+j*.42));k.of(FIR);times(8,(j,u)=>k.at(.1,2.65,0,1,u*TAU,k=>k.add(ball(.6,10),j%2?'#4E8F5B':'#5FA56C',0,-.08,.6,.45,0,0,[.3,.08,1])));times(4,(j,u)=>k.add(ball(.1,8),'#8E4422',.1+Math.cos(u*TAU)*.18,2.45,Math.sin(u*TAU)*.18))}});
+  else palm(k,0,0,2.65)});
   g.at(x,0,z,1,a,g=>{if(look.fest&&!D.palms){times(16,j=>{const y=.62+j*.115,r=.93-j*.052;g.add(ball(.055,6),[C.coral,C.mango,C.sand][j%3],Math.cos(j*2.4)*r,y,Math.sin(j*2.4)*r)});g.add(ball(.14,8),'#FFD34D',0,2.6)}})});
  /* lamp posts and strings of lights */
  const Rp=6.05,H=3.5,pt=i=>{const a=(i+.5)/6*TAU;return V(Math.sin(a)*Rp,H,Math.cos(a)*Rp)};
@@ -158,5 +157,5 @@ function island(){const k=new Kit().of(STONE);
  k.of(STONE);for(let r=3.9,q=0;r<7.3;r+=.36,q++){const n=Math.round(TAU*r/.44);times(n,(i,t)=>{const a=(t+q*.37/n)*TAU,h=(i*37+q*17)%7;k.add(cobble,['#D9C4A0','#CDB58E','#E3D1B0','#C4AD8A','#D6C2A4','#BFA98B','#DDCAA8'][h],Math.sin(a)*r,.0+h*.003,Math.cos(a)*r,0,a+(h-3)*.02,0)})}
  k.add(cyl(3.8,3.8,.03,48),'#C9B48F',0,.01);
  return k.mesh()}
-return{T,V,CITY,city,island,person,Kit,glow,shared,TAU}
+return{T,V,CITY,LAND,city,island,person,Kit,glow,shared,TAU,kit:{C,box,cyl,ball,dome,ring,pill,soft,slab,tower,times,keep,palm,PLAIN,WOOD,POST,STONE,FIR,SNOW,WATER,WALL}}
 })();
