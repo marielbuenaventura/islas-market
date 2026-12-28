@@ -35,6 +35,8 @@ function lights(g,w,y0,y1,step,cols,x=0,z=0,c=C.cream){g.at(x,0,z,1,0,g=>four(g,
 /* a big wheel standing across the x axis */
 function wheel(k,g,x,y,z,r,rim,cab,n=12,ry=0){k.at(x,y,z,1,ry,k=>{k.of(PLAIN);[-.14,.14].forEach(q=>k.add(keep(`W${r}`,()=>new T.TorusGeometry(r,.055,8,48)),rim,0,0,q));times(n,(i,t)=>{const a=t*TAU,p=V(Math.cos(a)*r,Math.sin(a)*r,0);k.bar(V(0,0,.1),p.clone().setZ(.14),.018,'#F4F1EA').bar(V(0,0,-.1),p.clone().setZ(-.14),.018,'#F4F1EA');k.add(pill(.13,.1),cab[i%cab.length],p.x*1.09,p.y*1.09,0,0,0,PI/2)});k.add(cyl(.2,.2,.5),rim,0,0,0,PI/2);
   [-1,1].forEach(s=>[-1,1].forEach(q=>k.bar(V(s*r*.48,-y,q*.62),V(0,0,q*.26),.09,rim,.06)))});g.at(x,y,z,1,ry,g=>times(n*2,(i,t)=>g.add(ball(.045,6),C.cream,Math.cos(t*TAU)*r,Math.sin(t*TAU)*r,.2).add(ball(.045,6),C.cream,Math.cos(t*TAU)*r,Math.sin(t*TAU)*r,-.2)))}
+/* a flat five-point star facing +z, as for a parol */
+const starGeo=r=>keep('star'+r,()=>{const s=new T.Shape();for(let i=0;i<10;i++){const a=i/10*TAU,q=i%2?r*.46:r;s[i?'lineTo':'moveTo'](Math.sin(a)*q,Math.cos(a)*q)}s.closePath();const e=new T.ExtrudeGeometry(s,{depth:.08,bevelEnabled:false});e.translate(0,0,-.04);return e});
 const pond=(k,r,c='#2B8C93')=>k.of(WATER).add(cyl(r,r,.08,48),c,0,.05);
 
 Object.assign(LAND,{
@@ -67,10 +69,26 @@ Object.assign(LAND,{
   k.of(WALL).add(cyl(.62,.75,3.2,8),r,0,3.1).add(cyl(.12,.7,2,8),r,0,5.6).of(STONE).add(cyl(.76,.76,.12,8),w,0,4.62);times(8,(i,t)=>k.at(0,0,0,1,t*TAU,k=>k.bar(V(0,4.65,.68),V(0,6.6,.12),.035,w)));onion(k.of(PLAIN),.36,0,6.55,0,GOLD);cross(k,0,7.2,0,1.1);
   const D=[['#2E8B6E','#F1D28A'],['#C8362B','#F6EBD8'],['#2C6FB0','#F6EBD8'],['#E0A02E','#2E8B6E'],['#7A4E9E','#F1D28A'],['#2E8B6E','#C8362B'],['#D9573B','#F1D28A'],['#2C6FB0','#E9B949']];times(8,(i,t)=>{const a=t*TAU,R=1.32,h=i%2?3.5:4.5,x=Math.sin(a)*R,z=Math.cos(a)*R,q=i%2?.42:.52;k.of(WALL).add(cyl(q*.68,q*.76,h-1.2,10),r,x,(h+1.2)/2,z).of(STONE).add(cyl(q*.82,q*.82,.1,12),w,x,h,z).add(cyl(q*.8,q*.8,.08,12),w,x,h-.5,z);onion(k.of(PLAIN),q,x,h+.05,z,...D[i]);cross(k,x,h+q*1.85,z,.7);lamp(g,Math.sin(a)*(R+q*.74),h-1.15,Math.cos(a)*(R+q*.74),a,.15,.5)})},
 
- manila(k,g){const s='#F1DDB8',d='#D2B27F',t='#2F8F7B';k.of(STONE).add(soft(4.4,.5,5.6,.08),'#C9B08A',0,.25);k.at(-.35,.5,-.2,1,0,k=>{g.at(-.35,.5,-.2,1,0,g=>nave(k,g,2.1,2.3,4,s,'#B4472F',1))
-   k.of(STONE).add(arches(2.5,2.7,.4,[[0,.72,1.5],[-.82,.42,1.1],[.82,.42,1.1]],1.15),s,0,0,2.15).add(box(2.6,.1,.5),d,0,1.75,2.15).add(box(2.6,.1,.5),d,0,2.65,2.15).add(ring(.36,.07),d,0,2.25,2.38);cross(k,0,3.8,2.15,1.1);k.add(cyl(.78,.8,.7,16),s,0,3.35,-1).of(PLAIN).add(dome(.82,24),t,0,3.7,-1,0,0,0,[1,1.05,1]).add(cyl(.18,.2,.35,10),s,0,4.68,-1).add(dome(.2),t,0,4.85,-1);cross(k,0,5,-1,1)});
-  g.at(-.35,.5,-.2,1,0,g=>{g.add(cyl(.33,.33,.03,20),'#FFE3A8',0,2.25,2.36,PI/2);times(8,(i,u)=>lamp(g,Math.sin(u*TAU)*.8,3.15,-1+Math.cos(u*TAU)*.8,u*TAU,.16,.42))});
-  k.at(1.45,.5,1.75,1,0,k=>{[0,1,2].forEach(i=>k.of(WALL).add(soft(1.15-i*.12,1.55,1.15-i*.12,.04),s,0,.78+i*1.6).of(STONE).add(soft(1.32-i*.12,.12,1.32-i*.12,.02),d,0,1.6+i*1.6));k.of(PLAIN).add(dome(.5),t,0,4.88,0,0,0,0,[1,1.2,1]);cross(k,0,5.45,0,1.1)});g.at(1.45,.5,1.75,1,0,g=>[0,1,2].forEach(i=>four(g,g=>lamp(g,0,.5+i*1.6,.58-i*.06,0,.32,.72))))},
+ /* the Rizal Monument: the granite obelisk, Rizal in his long coat with a book, his family statues, and parols all around */
+ manila(k,g){const G='#B9B2A8',D='#8E877E',B='#6B5438',L='#806745',STAR=['#D9573B','#F2A31B','#2E8B6E','#7A4E9E','#2C6FB0','#C8362B'];
+  k.of(STONE).add(soft(4.6,.35,4.6,.08),'#C9B08A',0,.18).add(soft(3.7,.35,3.7,.05),D,0,.5).add(soft(2.9,.4,2.9,.05),G,0,.86).add(soft(2.1,1.45,2.1,.06),'#A8766A',0,1.75).add(soft(2.35,.22,2.35,.04),G,0,2.58);
+  /* the obelisk, narrowing to a point, with three gold stars */
+  k.add(keep('obel',()=>{const o=new T.CylinderGeometry(.3,.52,5.4,4).toNonIndexed();o.computeVertexNormals();return o}),G,0,5.85,-.2,0,PI/4);pyr(k,.43,.55,G,0,8.55,-.2);
+  [7.15,7.6,8.05].forEach((y,i)=>{const w=.3+(.52-.3)*(8.55-y)/5.4;k.of(PLAIN).add(starGeo(.17),GOLD,0,y,-.2+w*.72+.02)});
+  /* Rizal, standing in front */
+  k.of(STONE).add(soft(1,.95,.85,.04),D,0,3.15,.66);k.at(0,3.62,.7,1.42,0,k=>{k.of(PLAIN);
+   [-.12,.12].forEach(x=>k.add(cyl(.085,.075,.62,10),B,x,.31,0).add(soft(.15,.09,.27,.03),B,x,.04,.05));
+   k.add(lathe('coat',[[.34,0],[.29,.35],[.23,.72],[.29,1.05],[.24,1.2],[.09,1.28]],16),B,0,.34,0,0,0,0,[1,1,.72]).add(box(.05,.8,.02),L,0,.95,.19);
+   k.add(cyl(.07,.08,.14,10),L,0,1.64,0).add(ball(.17,16),L,0,1.84,0,0,0,0,[.92,1.1,.95]).add(ball(.18,14),B,0,1.9,-.035,0,0,0,[1,1,1]);
+   k.bar(V(-.27,1.46,0),V(-.34,1.02,.06),.085,B,.065).bar(V(-.34,1.02,.06),V(-.3,.7,.1),.065,B,.05).bar(V(.27,1.46,0),V(.33,1.12,.1),.085,B,.065).bar(V(.33,1.12,.1),V(.08,1.14,.27),.065,B,.05).add(soft(.24,.3,.08,.02),'#C9A24A',.03,1.18,.3,-.2,.15,.05)});
+  /* the family statues: a mother with her child on one side, two boys reading on the other */
+  const sit=(x,z,s,ry)=>k.at(x,2.69,z,s,ry,k=>{k.of(PLAIN).add(lathe('skirt',[[.3,0],[.25,.2],[.15,.45],[.17,.68],[.07,.82]],12),B,0,0,0).add(ball(.13,12),L,0,.96,.02).add(soft(.3,.16,.42,.06),B,0,.2,.2)});
+  sit(1.0,-.15,1,PI/2);sit(1.02,.35,.55,PI/2);sit(-1.0,-.35,.72,-PI/2);sit(-1.0,.22,.72,-PI/2);k.of(PLAIN).add(box(.24,.03,.18),'#C9A24A',-1.12,3.05,-.05,.4,-PI/2);
+  /* parols on poles around the monument */
+  times(8,(i,t)=>{const a=t*TAU+PI/8,R=2.95,x=Math.sin(a)*R,z=Math.cos(a)*R,h=i%2?3.5:4.4,c=STAR[i%6];
+   k.of(WOOD).add(cyl(.035,.05,h,6),'#8A5A33',x,h/2,z);
+   k.at(x,h+.44,z,1.35,a,k=>{k.of(PLAIN).add(starGeo(.5),c,0,0,0).add(ring(.52,.028),GOLD,0,0,0);[-.3,.3].forEach(q=>k.add(cyl(.012,.012,.34,5),GOLD,q,-.6,0).add(cyl(.02,.09,.22,8),c,q,-.86,0))});
+   g.at(x,h+.44,z,1.35,a,g=>[.07,-.07].forEach(q=>g.add(starGeo(.24),'#FFF1C2',0,0,q)))});},
 
  taipei(k,g){const m='#2F8C79',d='#1F6A5C',w='#BFE5D6';k.of(WALL).add(soft(2.7,.7,2.7,.06),'#C9C1AE',0,.35).of(PLAIN).add(keep('t0',()=>new T.CylinderGeometry(.82,1.22,1.6,4)),d,0,1.5,0,0,PI/4);times(8,i=>{const s=1-i*.022,y=2.62+i*.62;k.add(keep('t1',()=>new T.CylinderGeometry(1.06,.8,.6,4)),i%2?m:'#379C87',0,y,0,0,PI/4,0,[s,1,s]).add(soft(1.56,.06,1.56,.02),w,0,y+.3,0,0,0,0,s);four(g,g=>[-.36,0,.36].forEach(x=>g.add(box(.18,.1,.02),C.cream,x*s,y+.08,.69*s,.3).add(box(.18,.1,.02),C.cream,x*s,y-.14,.64*s,.3)));four(k,k=>k.add(ball(.09,8),GOLD,0,y+.26,.8*s))});
   k.add(soft(.86,.4,.86,.04),d,0,7.45).add(soft(.56,.45,.56,.04),m,0,7.85).add(cyl(.12,.2,.4,10),w,0,8.25).add(cyl(.015,.07,1.1,8),w,0,8.95);four(g,g=>lamp(g,0,1.1,1.02,0,.5,.5))},
