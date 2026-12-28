@@ -3,33 +3,8 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "events": [
-  {
-   "id": "madinat",
-   "city": "dubai",
-   "type": "market",
-   "start": "2026-12-04",
-   "end": "2026-12-27",
-   "title": "Madinat Jumeirah Festive Market",
-   "where": "Fort Island, Madinat Jumeirah",
-   "hours": "3pm till late Mon–Thu, noon till late Fri–Sun",
-   "entry": "Free",
-   "about": "Festive market on Fort Island with a giant tree, gifts, treats, rides and live music.",
-   "src": "https://whatson.ae/2026/11/5-of-the-best-christmas-markets-in-dubai-to-visit-in-2026/",
-   "at": [25.13443, 55.18656]
-  },
-  {
-   "id": "canteen",
-   "city": "dubai",
-   "type": "festival",
-   "start": "2026-12-10",
-   "end": "2026-12-27",
-   "title": "etisalat Beach Canteen (Dubai Shopping Festival)",
-   "where": "Nessnass Beach, Jumeirah",
-   "about": "Beachside food festival with restaurants, pop-ups, workshops and live entertainment.",
-   "src": "https://whatson.ae/2026/10/dubai-shopping-festival-announces-2026-2027-dates/"
-  },
   {
    "id": "dsf",
    "city": "dubai",
@@ -283,18 +258,6 @@ window.ISLAS_EVENTS = {
    "at": [43.65064, -79.35966]
   },
   {
-   "id": "christmasland",
-   "city": "taipei",
-   "type": "festival",
-   "start": "2026-11-13",
-   "end": "2026-12-27",
-   "title": "Christmasland in New Taipei City",
-   "where": "New Taipei City Hall, Banqiao",
-   "about": "Big winter festival. Christmas markets with food and souvenirs run daily at New Taipei City Plaza and Banqiao Station Plaza, and on weekends at Fuzhong Plaza.",
-   "src": "https://focustaiwan.tw/culture/202611110010",
-   "at": [25.0125, 121.46545]
-  },
-  {
    "id": "worldxmas",
    "city": "singapore",
    "type": "market",
@@ -417,20 +380,6 @@ window.ISLAS_EVENTS = {
    "at": [25.22187, 55.35259]
   },
   {
-   "id": "winterdistrict",
-   "city": "dubai",
-   "type": "market",
-   "start": "2026-12-12",
-   "end": "2026-12-27",
-   "title": "Winter District",
-   "where": "Jumeirah Emirates Towers",
-   "hours": "12pm–12am",
-   "entry": "Free",
-   "about": "Outdoor Christmas market with festive stalls, seasonal food and kids' activities.",
-   "src": "https://whatson.ae/2026/11/best-festive-events-dubai-christmas-2026/",
-   "at": [25.21753, 55.2829]
-  },
-  {
    "id": "culinara",
    "city": "dubai",
    "type": "market",
@@ -525,32 +474,6 @@ window.ISLAS_EVENTS = {
    "at": [43.64534, -79.38708]
   },
   {
-   "id": "christmaslah",
-   "city": "kualalumpur",
-   "type": "market",
-   "start": "2026-12-25",
-   "end": "2026-12-27",
-   "title": "Christmas Lah",
-   "where": "SINI, Level 2, Sungei Wang Plaza, Bukit Bintang",
-   "hours": "10am–8pm",
-   "about": "Christmas market with local crafts, food, drinks and live shows.",
-   "src": "https://www.rallytakesthetrain.com/christmas-events/kuala-lumpur-my",
-   "at": [3.14464, 101.71097]
-  },
-  {
-   "id": "paulaner",
-   "city": "shanghai",
-   "type": "market",
-   "start": "2026-12-04",
-   "end": "2026-12-27",
-   "title": "Paulaner Christkindlmarkt at the North Bund",
-   "where": "Paulaner Wirtshaus, 500 Dongdaming Lu",
-   "when": "Fri–Sun, Dec 4–27, plus Dec 24 & 25",
-   "entry": "RMB 30, redeemable for food and drink",
-   "about": "German-style market over three floors with crafts, festive food and Glühwein.",
-   "src": "https://www.smartshanghai.com/event/2026-paulaner-christkindlmarkt-at-the-north-bund"
-  },
-  {
    "id": "gbtbwonder",
    "city": "singapore",
    "type": "festival",
@@ -576,20 +499,6 @@ window.ISLAS_EVENTS = {
    "about": "300+ rotating vendors: vintage, vinyl, antiques and makers by the harbour.",
    "src": "https://thebeat.asia/hong-kong/the-list/events/harbour-christmas-market",
    "at": [22.2855, 114.1621]
-  },
-  {
-   "id": "stanleyxmas",
-   "city": "hongkong",
-   "type": "market",
-   "start": "2026-12-18",
-   "end": "2026-12-27",
-   "when": "Dec 18–20 and 24–27",
-   "title": "Stanley Christmas Market",
-   "where": "Stanley Plaza and Murray House",
-   "entry": "Free",
-   "about": "100+ stalls with food, craft beer, wine, ornaments and live music by the sea.",
-   "src": "https://thebeat.asia/hong-kong/the-list/events/stanley-christmas-market-2026",
-   "at": [22.21793, 114.20974]
   },
   {
    "id": "westkxmas",
@@ -692,26 +601,6 @@ window.ISLAS_EVENTS = {
    "src": "https://gulfnews.com/lifestyle/taste-of-dubai-2027-dates-tickets-things-you-can-expect-1.500766221"
   },
   {
-   "id": "worldxmas-bkc",
-   "city": "mumbai",
-   "type": "festival",
-   "weekly": [
-    5,
-    6,
-    0
-   ],
-   "start": "2026-12-11",
-   "end": "2026-12-27",
-   "title": "World of Christmas",
-   "where": "Jio World Drive, BKC",
-   "when": "Fridays to Sundays",
-   "hours": "2pm–10pm",
-   "entry": "From ₹499",
-   "about": "Weekend Christmas festival at Jio World Drive, with festive food treats included.",
-   "src": "https://www.timeout.com/mumbai/news/the-best-christmas-events-and-markets-to-visit-in-mumbai-in-2026-120726",
-   "at": [19.05354, 72.85084]
-  },
-  {
    "id": "kerryxmas",
    "city": "shanghai",
    "type": "market",
@@ -722,23 +611,6 @@ window.ISLAS_EVENTS = {
    "about": "Circus-themed market with stalls round a giant tree. Parades and shows on weekends.",
    "src": "https://www.smartshanghai.com/event/jing-an-kerry-centre-christmas-market",
    "at": [31.22587, 121.44459]
-  },
-  {
-   "id": "bfcxmas",
-   "city": "shanghai",
-   "type": "market",
-   "start": "2026-12-12",
-   "end": "2026-12-27",
-   "weekly": [
-    0,
-    6
-   ],
-   "when": "Weekends: Dec 12–13, 19–20, 26–27",
-   "title": "BFC Christmas Market",
-   "where": "Bund Finance Center (BFC), South Bund",
-   "about": "Weekend Christmas market on the South Bund. Decorations stay into January.",
-   "src": "https://www.smartshanghai.com/articles/activities/shanghai-christmas-markets-2026",
-   "at": [31.22861, 121.49341]
   },
   {
    "id": "panlongxmas",
@@ -758,33 +630,6 @@ window.ISLAS_EVENTS = {
    "about": "Canal-side market with a floating tree, night boat parades and an ice rink nearby.",
    "src": "https://www.smartshanghai.com/event/panlong-tiandi-christmas-market",
    "at": [31.191, 121.27156]
-  },
-  {
-   "id": "xintiandixmas",
-   "city": "shanghai",
-   "type": "market",
-   "start": "2026-12-23",
-   "end": "2026-12-27",
-   "title": "Xintiandi Christmas Market",
-   "where": "Xintiandi, Lane 181 Taicang Lu",
-   "entry": "Free",
-   "about": "British-themed market: indie brands, tableware, craft beer, hot drinks and puddings.",
-   "src": "https://www.smartshanghai.com/event/xintiandi-christmas-market",
-   "at": [31.22193, 121.47044]
-  },
-  {
-   "id": "huashanxmas",
-   "city": "taipei",
-   "type": "market",
-   "title": "Huashan Handmade Christmas Market",
-   "where": "Huashan Theater, Huashan 1914 Creative Park",
-   "start": "2026-12-24",
-   "end": "2026-12-27",
-   "about": "Four days of original design, handmade crafts and lifestyle brands in the Christmas Village.",
-   "src": "https://supertaste.tvbs.com.tw/travel/362970",
-   "hours": "11am–7pm",
-   "entry": "Free",
-   "at": [25.04461, 121.52918]
   },
   {
    "id": "jiangren",
@@ -840,31 +685,6 @@ window.ISLAS_EVENTS = {
    "at": [43.63899, -79.444]
   },
   {
-   "id": "salttbazaar",
-   "city": "mumbai",
-   "type": "market",
-   "start": "2026-12-25",
-   "end": "2026-12-27",
-   "title": "Saltt’s Christmas Bazaar 2026",
-   "where": "Saltt Restaurant & Bar, Oleander Farms, Karjat",
-   "hours": "11am onwards",
-   "entry": "Tickets from ₹700",
-   "about": "Three-day Christmas bazaar at a farm restaurant in Karjat, a drive out of Mumbai.",
-   "src": "https://www.timeout.com/mumbai/news/the-best-christmas-events-and-markets-to-visit-in-mumbai-in-2026-120726"
-  },
-  {
-   "id": "notredamexmas",
-   "city": "paris",
-   "type": "market",
-   "start": "2026-11-26",
-   "end": "2026-12-27",
-   "title": "Notre-Dame Christmas Market",
-   "where": "Square René Viviani, 75005 Paris",
-   "about": "Small market by Notre-Dame. French crafts and regional food.",
-   "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/34166-the-most-beautiful-christmas-markets-to-discover-in-paris-and-the-ile-de-france-region",
-   "at": [48.85212, 2.34754]
-  },
-  {
    "id": "stgermainxmas",
    "city": "paris",
    "type": "market",
@@ -887,32 +707,6 @@ window.ISLAS_EVENTS = {
    "about": "Winter village facing the Eiffel Tower. Ice rink and food stalls.",
    "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/34166-the-most-beautiful-christmas-markets-to-discover-in-paris-and-the-ile-de-france-region",
    "at": [48.86135, 2.28936]
-  },
-  {
-   "id": "artmas",
-   "city": "kualalumpur",
-   "type": "market",
-   "start": "2026-12-14",
-   "end": "2026-12-27",
-   "title": "Artmas 2026",
-   "where": "Main Atrium side walkway, ground floor, LaLaport BBCC",
-   "entry": "Free (weekend workshops paid)",
-   "about": "Art and gift market by A4 Art Gallery. Local artists, prints and handmade gifts.",
-   "src": "https://www.thestar.com.my/lifestyle/culture/2026/12/11/five-christmas-gift-stops-for-the-artful-shopper-in-the-klang-valley",
-   "at": [3.14062, 101.70818]
-  },
-  {
-   "id": "flea-dip",
-   "city": "dubai",
-   "type": "market",
-   "start": "2026-12-27",
-   "end": "2026-12-27",
-   "title": "Dubai Flea Market: The Market Mall",
-   "where": "The Market Mall, DIP 1 (outdoor car park)",
-   "hours": "3pm–9:30pm",
-   "entry": "Free",
-   "about": "Community flea market in Dubai Investments Park. Second-hand finds and local sellers.",
-   "src": "https://dubai-fleamarket.com/"
   },
   {
    "id": "flea-zabeel",
@@ -1033,19 +827,6 @@ window.ISLAS_EVENTS = {
    "where": "The International Centre, Mississauga",
    "about": "Canada’s big foodservice trade show. Good for meeting suppliers and buyers.",
    "src": "https://www.cantechletter.com/newswires/rc-show-2027-calls-on-canadas-foodservice-industry-to-meet-the-moment/"
-  },
-  {
-   "id": "kempinskixmas",
-   "city": "singapore",
-   "type": "market",
-   "start": "2026-12-21",
-   "end": "2026-12-27",
-   "title": "Capitol Kempinski Christmas Market",
-   "where": "Capitol Singapore",
-   "hours": "12pm–9pm",
-   "about": "Christmas week market of local crafters, in the heart of the city.",
-   "src": "https://crafterssingapore.com/events/",
-   "at": [1.29302, 103.85098]
   },
   {
    "id": "nyfestkl",
@@ -3064,6 +2845,210 @@ window.ISLAS_EVENTS = {
    "hours": "10am–6pm",
    "about": "Food trade show for Mindanao makers, suppliers and buyers.",
    "src": "https://wofex.com/mindanao/"
+  },
+  {
+   "id": "sikka",
+   "city": "dubai",
+   "type": "festival",
+   "start": "2027-01-15",
+   "end": "2027-01-24",
+   "title": "Sikka Art & Design Festival",
+   "where": "Al Shindagha and Al Fahidi historic neighbourhoods",
+   "about": "Local artists and designers, exhibitions and workshops in old Dubai.",
+   "src": "https://gulfbusiness.com/en/2026/events/calvin-harris-michael-mcintyre-yuja-wang-and-more-dubais-january-2027-events-calendar-revealed/"
+  },
+  {
+   "id": "ooakspring",
+   "city": "toronto",
+   "type": "market",
+   "start": "2027-04-01",
+   "end": "2027-04-04",
+   "title": "One of a Kind Spring Show 2027",
+   "where": "Enercare Centre, Exhibition Place",
+   "about": "Big handmade show from Canadian makers. Tickets are on sale.",
+   "src": "https://oneofakindshow.com/home/",
+   "at": [43.63536, -79.41324]
+  },
+  {
+   "id": "hkbpe",
+   "city": "hongkong",
+   "type": "market",
+   "start": "2026-12-12",
+   "end": "2027-01-04",
+   "title": "60th Hong Kong Brands and Products Expo",
+   "where": "Victoria Park, Causeway Bay",
+   "hours": "11am–9pm, last day to 8pm",
+   "entry": "HK$10, free from 7pm except the last day",
+   "about": "Big outdoor fair of Hong Kong food, snacks and home goods.",
+   "src": "https://thebeat.asia/hong-kong/the-list/events/the-60th-hong-kong-brands-and-products-expo",
+   "at": [22.2824, 114.18878]
+  },
+  {
+   "id": "motnad",
+   "city": "abudhabi",
+   "type": "festival",
+   "start": "2026-12-09",
+   "end": "2027-01-03",
+   "title": "MOTN Festival",
+   "where": "Abu Dhabi Corniche",
+   "hours": "4pm–midnight, Dec 31 to 1am",
+   "about": "Food stalls, shops, rides and shows by the sea. Bring a card, it is cashless.",
+   "src": "https://gulfnews.com/lifestyle/motn-festival-2026-in-abu-dhabi-rides-food-and-all-you-need-to-know-before-you-go-1.500776659"
+  },
+  {
+   "id": "admallvillage",
+   "city": "abudhabi",
+   "type": "market",
+   "start": "2026-12-28",
+   "end": "2027-01-07",
+   "title": "Abu Dhabi Mall Winter Village",
+   "where": "Abu Dhabi Mall, Al Zahiyah",
+   "hours": "11am–3pm and 4pm–7:30pm",
+   "about": "Stalls with decorations and handmade gifts, plus food and drink.",
+   "src": "https://www.thenationalnews.com/lifestyle/2026/12/22/festive-christmas-markets-dubai-abu-dhabi-uae/",
+   "at": [24.49611, 54.38318]
+  },
+  {
+   "id": "zahiaplaza",
+   "city": "sharjah",
+   "type": "festival",
+   "start": "2026-12-28",
+   "end": "2027-01-24",
+   "title": "Winter Plaza at City Centre Al Zahia",
+   "where": "City Centre Al Zahia",
+   "hours": "Daily from 10am",
+   "about": "Outdoor plaza with nine places to eat, carnival games and rides.",
+   "src": "https://www.thenationalnews.com/lifestyle/2026/12/18/festive-christmas-markets-dubai-abu-dhabi-uae/",
+   "at": [25.31689, 55.45573]
+  },
+  {
+   "id": "sfnightmkt",
+   "city": "sanfrancisco",
+   "type": "market",
+   "start": "2027-02-12",
+   "end": "2027-02-12",
+   "title": "Sunset Night Market: Lunar New Year",
+   "where": "Irving St, 20th to 25th Ave",
+   "hours": "5pm–10pm",
+   "about": "Neighbourhood night market for Lunar New Year.",
+   "src": "https://sunsetmercantilesf.com/"
+  },
+  {
+   "id": "cnystreetfair",
+   "city": "sanfrancisco",
+   "type": "festival",
+   "start": "2027-02-20",
+   "end": "2027-02-21",
+   "title": "Chinese New Year Community Street Fair",
+   "where": "Grant Ave, California St to Broadway",
+   "hours": "Sat 10am–4:30pm, Sun 9am–5pm",
+   "about": "Chinatown street fair with stalls and a stage, on parade weekend.",
+   "src": "https://chineseparade.com/communityfair/"
+  },
+  {
+   "id": "seoulcafebakery",
+   "city": "seoul",
+   "type": "trade",
+   "start": "2027-03-04",
+   "end": "2027-03-07",
+   "title": "Seoul Cafe & Bakery Fair, Season 1",
+   "where": "SETEC",
+   "hours": "10am–6pm, Sun to 5pm",
+   "about": "Cafe, bakery and dessert trade fair. Free if you register by February 17.",
+   "src": "https://showala.com/ex/ex_detail.php?idx=4927",
+   "at": [37.49545, 127.0721]
+  },
+  {
+   "id": "seoulcoffeeexpo",
+   "city": "seoul",
+   "type": "trade",
+   "start": "2027-04-28",
+   "end": "2027-05-01",
+   "title": "Coffee Expo Seoul 2027",
+   "where": "Coex, Halls A and B",
+   "about": "Coffee trade show, held alongside the Korea International Bakery Fair.",
+   "src": "https://bakery-show.com/sub-1-3",
+   "at": [37.51187, 127.05911]
+  },
+  {
+   "id": "identitamilano",
+   "city": "milan",
+   "type": "trade",
+   "start": "2027-03-07",
+   "end": "2027-03-09",
+   "title": "Identità Milano 2027",
+   "where": "Allianz MiCo North Wing",
+   "about": "Cooking and pastry congress with leading chefs. Register before you go.",
+   "src": "https://www.identitagolose.it/sito/it/515/47346/ig2027-nutrire-lalba/nutrire-lalba-e-il-tema-didentita-milano-il-congresso-torna-dal-7-al-9-marzo-2027.html"
+  },
+  {
+   "id": "sinulogtrade",
+   "city": "cebu",
+   "type": "market",
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "title": "Sinulog Trade Fair",
+   "where": "SM City Cebu",
+   "about": "Trade fair by the Department of Trade and Industry. Check closing day before you go.",
+   "src": "https://sinulogfestival.com/",
+   "at": [10.31164, 123.91813]
+  },
+  {
+   "id": "londoncoffee",
+   "city": "london",
+   "type": "festival",
+   "start": "2027-05-13",
+   "end": "2027-05-16",
+   "title": "The London Coffee Festival 2027",
+   "where": "The Truman Brewery, Brick Lane",
+   "about": "Coffee makers and tastings. Trade days Thu and Fri, public days Sat and Sun.",
+   "src": "https://londoncoffeefestival.com/",
+   "at": [51.52052, -0.0735]
+  },
+  {
+   "id": "pandawinter",
+   "city": "munich",
+   "type": "festival",
+   "start": "2027-02-05",
+   "end": "2027-02-07",
+   "title": "Street Food Panda Winter Festival",
+   "where": "Werksviertel-Mitte",
+   "about": "Three days of street food and mulled wine by the big wheel.",
+   "src": "https://streetfoodpanda.de/events/winter-festival-werksviertel-2027/"
+  },
+  {
+   "id": "terroirzh",
+   "city": "zurich",
+   "type": "festival",
+   "start": "2027-04-03",
+   "end": "2027-04-03",
+   "title": "Terroir Zürisee",
+   "where": "Mühle Tiefenbrunnen",
+   "about": "Food event at the old mill by the lake.",
+   "src": "https://www.zuerich.com/de/events-nachtleben/food-festivals-in-zuerich"
+  },
+  {
+   "id": "foodielandhou",
+   "city": "houston",
+   "type": "festival",
+   "start": "2027-04-09",
+   "end": "2027-04-11",
+   "title": "FoodieLand Houston",
+   "where": "Reliant Park (formerly NRG Park)",
+   "hours": "Fri 3pm–10pm, Sat–Sun 1pm–10pm",
+   "about": "Food and drink festival with 250+ vendors. Tickets needed.",
+   "src": "https://foodielandnm.com/city/houston"
+  },
+  {
+   "id": "nutcrackerspring",
+   "city": "houston",
+   "type": "market",
+   "start": "2027-04-16",
+   "end": "2027-04-18",
+   "title": "Nutcracker Market Spring",
+   "where": "Reliant Center",
+   "about": "Houston Ballet’s spring shopping market.",
+   "src": "https://www.houstonballet.org/support-us/special-events/nutcracker-market/about/nutcracker-market-spring/"
   }
  ]
 };
