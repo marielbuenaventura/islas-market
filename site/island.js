@@ -1,5 +1,5 @@
 /* The 3D market island, shared by the website's opening screen and the app's Home.
- * It is an extra on top of the drawn scene in app/art.js: the drawing always shows first, and stays for cities with no island,
+ * It is an extra on top of the drawn scene in app/art.js: the drawing always shows first, and stays for a city with no island,
  * phones that can't do 3D, data saver, or a phone that turns out to be too slow.
  *
  * var isle = ISLAS_ISLAND(box, { stops, open, free, look, on });
@@ -7,7 +7,11 @@
  *   lang(): language code   on(showing): called when the island takes over from the drawing, or hands back
  * isle.set(city): show that city   isle.set(''): back to the drawing   isle.repaint(): after a language change */
 window.ISLAS_ISLAND = (function(){
-  var HAS = { toronto:'#17324A', newyork:'#14293F', paris:'#352A52', dubai:'#4A2440' }; /* cities with an island, and their night sky */
+  /* cities with an island, and their night sky */
+  var HAS = { toronto:'#17324A', newyork:'#14293F', paris:'#352A52', dubai:'#4A2440', london:'#1E3548', hongkong:'#481E2D', mumbai:'#481E28', moscow:'#1E3D48', manila:'#1E483D',
+    taipei:'#2F1E48', singapore:'#481E2C', kualalumpur:'#1E4848', munich:'#1E3548', zurich:'#1E3848', barcelona:'#481E27', milan:'#481E27', tokyo:'#1E3748', seoul:'#1E4848',
+    shanghai:'#371E48', vancouver:'#1E4548', montreal:'#1E2748', calgary:'#481E29', ottawa:'#1E4848', losangeles:'#481E2B', chicago:'#1E3548', sanfrancisco:'#1E4148', lasvegas:'#351E48',
+    houston:'#1E3A48', orlando:'#481E27', abudhabi:'#1E4842', sharjah:'#481E29', cebu:'#1E3F48', davao:'#481E27', baguio:'#1E4848' };
   var TXT = { /* hint, see, night, day, previous, next, close */
     en:['Swipe to look around. Tap a stall.','See it','See it at night','Back to day','Previous stall','Next stall','Close'],
     ar:['اسحب لتتجوّل، واضغط على أي كشك.','شاهده','شاهده ليلًا','العودة إلى النهار','الكشك السابق','الكشك التالي','إغلاق'],
@@ -33,7 +37,7 @@ window.ISLAS_ISLAND = (function(){
   function svg(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; }
   var MOON = svg('M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z'), SUN = svg('M12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.400 1.400M17.600 17.600 19 19M19 5l-1.400 1.400M6.400 17.600 5 19');
   function script(src){ return new Promise(function(ok, no){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function(){ s.remove(); no(new Error(src)); }; document.head.appendChild(s); }); }
-  function load(){ return code || (code = script('/site/three-0.160.1.min.js').then(function(){ return Promise.all([script('/site/island-world.js?v=1'), script('/site/island/light.js')]); }).catch(function(e){ code = null; throw e; })); }
+  function load(){ return code || (code = script('/site/three-0.160.1.min.js').then(function(){ return Promise.all([script('/site/island-world.js?v=2'), script('/site/island/light.js')]); }).then(function(){ return script('/site/island-cities.js?v=1'); }).catch(function(e){ code = null; throw e; })); }
   function able(){ var n = navigator, c = n.connection || {}; if (c.saveData || /2g/.test(c.effectiveType || '') || (n.deviceMemory && n.deviceMemory < 3)) return false;
     try { var g = document.createElement('canvas').getContext('webgl2'); if (!g) return false; var x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return true; } catch(e){ return false; } }
 
@@ -68,7 +72,7 @@ window.ISLAS_ISLAND = (function(){
       scene.environment = sunset(T, R);
       scene.add(W3.island());
       var walkers = []; for (var i = 0; i < 9; i++){ var k = new W3.Kit(); W3.person(k, i); var m = k.mesh(); scene.add(m); walkers.push({ m:m, a:i / 9 * TAU + (i % 3) * .2, r:[6.45, 6.8, 7][i % 3], v:(i % 2 ? 1 : -1) * (.045 + .012 * (i % 4)), i:i }); }
-      var cache = {}, town = null, pop = 1, yaw = .3, yawTo = 0, spin = 0, z = 0, dusk = 0, W = 1, H = 1, dpr = Math.min(window.devicePixelRatio || 1, 2), dirty = 4, glowing = 9, idle = 0, grab = null, seen = true, dead = false, last = 0, slow = 0, now = 0, ray = new T.Raycaster(), cA = new T.Color(), cB = new T.Color();
+      var cache = {}, recent = [], town = null, pop = 1, yaw = .3, yawTo = 0, spin = 0, z = 0, dusk = 0, W = 1, H = 1, dpr = Math.min(window.devicePixelRatio || 1, 2), dirty = 4, glowing = 9, idle = 0, grab = null, seen = true, dead = false, last = 0, slow = 0, now = 0, ray = new T.Raycaster(), cA = new T.Color(), cB = new T.Color();
       /* the light of a real sunset sky, from a tiny panorama */
       function sunset(T, R){ var b = Uint8Array.from(atob(window.ISLAS_LIGHT), function(c){ return c.charCodeAt(0); }), h = new Uint16Array(b.length); for (var i = 0; i < b.length; i += 4){ var m = Math.pow(2, b[i + 3] - 136); for (var k = 0; k < 3; k++) h[i + k] = T.DataUtils.toHalfFloat(Math.min(b[i + k] * m, 16)); h[i + 3] = T.DataUtils.toHalfFloat(1); }
         var t = new T.DataTexture(h, 128, 64, T.RGBAFormat, T.HalfFloatType); t.mapping = T.EquirectangularReflectionMapping; t.magFilter = t.minFilter = T.LinearFilter; t.flipY = true; t.needsUpdate = true; return new T.PMREMGenerator(R).fromEquirectangular(t).texture; }
@@ -106,11 +110,13 @@ window.ISLAS_ISLAND = (function(){
       if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ seen = e[e.length - 1].isIntersecting; }).observe(box);
       if ('ResizeObserver' in window) new ResizeObserver(size).observe(box);
       requestAnimationFrame(tick);
+      /* phones have little graphics memory: only the last three cities stay on the chip (anything shared is sent again when needed) */
+      function keep(key){ recent = [key].concat(recent.filter(function(k){ return k !== key; })); recent.splice(3).forEach(function(k){ cache[k].traverse(function(m){ if (m.geometry) m.geometry.dispose(); if (m.material && m.material.map) m.material.map.dispose(); }); delete cache[k]; }); }
       var api = { canvas:canvas, size:size, wake:function(){ dirty = 4; }, stop:function(){ dead = true; R.dispose(); canvas.remove(); },
         facing:function(){ return Math.min(list.length - 1, ((Math.round(yaw / TAU * 6) % 6) + 6) % 6); },
         face:function(i){ var w = i / 6 * TAU; yawTo = w + Math.round((yaw - w) / TAU) * TAU; spin = 0; },
         make:function(id){ var look = window.ISLAS_ART.look(id), key = id + look; if (cache[key]) return Promise.resolve(); return W3.city(id, { snow:window.ISLAS_ART.snow(id) && (look === 'holiday' || look === 'winter'), fest:look === 'holiday', season:look }).then(function(g){ cache[key] = g; }); },
-        town:function(id, move){ var look = window.ISLAS_ART.look(id); if (town) scene.remove(town); town = cache[id + look]; scene.add(town); W3.shared.frost.value = window.ISLAS_ART.snow(id) && (look === 'holiday' || look === 'winter') ? 1 : 0; pop = CALM ? 1 : 0; if (move) yawTo += .5; dirty = 4; },
+        town:function(id, move){ var look = window.ISLAS_ART.look(id); if (town) scene.remove(town); town = cache[id + look]; scene.add(town); keep(id + look); W3.shared.frost.value = window.ISLAS_ART.snow(id) && (look === 'holiday' || look === 'winter') ? 1 : 0; pop = CALM ? 1 : 0; if (move) yawTo += .5; dirty = 4; },
         test:function(n, dt){ seen = false; for (var i = 0; i < n; i++) draw(dt); return R.info.render; } };
       return api;
     }
