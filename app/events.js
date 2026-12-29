@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "events": [
   {
    "id": "dsf",
@@ -352,20 +352,6 @@ window.ISLAS_EVENTS = {
    "at": [37.56921, 126.97798]
   },
   {
-   "id": "bundxmas",
-   "city": "shanghai",
-   "type": "market",
-   "start": "2026-11-18",
-   "end": "2026-12-28",
-   "title": "Christkindlmarkt on the Bund",
-   "where": "YiFeng Galleria, Yuanmingyuan Lu",
-   "hours": "Wed–Fri 3–10pm, Sat–Sun 12–10pm",
-   "entry": "RMB 30 pre-sale, RMB 40 at the door",
-   "about": "German-style Christmas market by the Bund.",
-   "src": "https://www.smartshanghai.com/event/christkindlmarkt-on-the-bund-2026-at-yifeng-galleria",
-   "at": [31.2421, 121.48367]
-  },
-  {
    "id": "dxbwinter",
    "city": "dubai",
    "type": "festival",
@@ -401,7 +387,9 @@ window.ISLAS_EVENTS = {
    "title": "etisalat MOTB (Dubai Shopping Festival)",
    "where": "The Square, Nad Al Sheba",
    "about": "Outdoor market with food, shopping, pop-ups and entertainment.",
-   "src": "https://gulfnews.com/uae/dubai/dubai-shopping-festival-kicks-off-today-45-days-of-deals-drone-shows-and-events-1.500770782"
+   "src": "https://www.few.ae/etisalat-motb-nad-al-sheba-dubai-2027/",
+   "hours": "Mon–Thu 4pm–11pm, Fri 4pm–2am, Sat–Sun 2pm–2am",
+   "entry": "Free"
   },
   {
    "id": "dxbfarmers",
@@ -533,7 +521,7 @@ window.ISLAS_EVENTS = {
    "end": "2027-01-30",
    "title": "ARTE Market",
    "where": "Times Square Center, Al Quoz",
-   "when": "Jan 9, 23 and 30, 2027",
+   "when": "Jan 9 and 30, 2027",
    "about": "Weekend artisan market. Local makers, crafts and small food brands. Check hours with ARTE.",
    "src": "https://arte.ae/market-dates/",
    "at": [25.13954, 55.22004]
@@ -1137,6 +1125,33 @@ window.ISLAS_EVENTS = {
    "at": [48.82048, 2.44673]
   },
   {
+   "id": "salonagri",
+   "city": "paris",
+   "type": "festival",
+   "start": "2027-02-27",
+   "end": "2027-03-07",
+   "title": "Paris International Agricultural Show 2027",
+   "where": "Paris Expo Porte de Versailles, 75015 Paris",
+   "hours": "9am–7pm",
+   "about": "Nine days of farming and food in one big public show.",
+   "src": "https://www.sortiraparis.com/en/what-to-do-in-paris/shows-and-fairs/articles/47329-2027-paris-international-agricultural-show-dates-and-everything-you-need-to-know-to-make-the-most-of-this-edition-in-paris",
+   "at": [48.82872, 2.28898]
+  },
+  {
+   "id": "barbecueexpo",
+   "city": "paris",
+   "type": "festival",
+   "start": "2027-03-12",
+   "end": "2027-03-14",
+   "title": "Barbecue Expo 2027",
+   "where": "Parc Floral de Paris, 75012 Paris",
+   "hours": "Fri 9:30am–9pm, Sat 9:30am–7pm, Sun 9:30am–6pm",
+   "entry": "€16 for one day",
+   "about": "Barbecue show, open to everyone.",
+   "src": "https://parisjetaime.com/eng/event/barbecue-expo-e2155",
+   "at": [48.83732, 2.44556]
+  },
+  {
    "id": "alserkalfarmers",
    "city": "dubai",
    "type": "market",
@@ -1665,6 +1680,31 @@ window.ISLAS_EVENTS = {
    "src": "https://www.sohu.com/a/1114278678_99919201"
   },
   {
+   "id": "melodymarket",
+   "city": "shanghai",
+   "type": "market",
+   "start": "2027-01-01",
+   "end": "2027-01-03",
+   "title": "Melody Market Winter Street Fair (旋外之音冬日街市)",
+   "where": "Shanghai Music Valley, Liaoning Lu and Zhegao Lu, Hongkou",
+   "hours": "12pm–9pm",
+   "entry": "Free, with QR sign-up on site",
+   "about": "Winter street market with handmade goods and warm snacks.",
+   "src": "https://www.thepaper.cn/newsDetail_forward_34799150"
+  },
+  {
+   "id": "hotelex",
+   "city": "shanghai",
+   "type": "trade",
+   "start": "2027-03-30",
+   "end": "2027-04-02",
+   "title": "HOTELEX Shanghai 2027",
+   "where": "National Exhibition and Convention Center, Shanghai",
+   "about": "Big trade show for hospitality, food service and coffee.",
+   "src": "https://macaubusiness.com/china-expands-coffee-market-access-as-global-suppliers-eye-new-opportunities-at-hotelex-shanghai-2027/",
+   "at": [31.19205, 121.2972]
+  },
+  {
    "id": "nycbryant",
    "city": "newyork",
    "type": "market",
@@ -1840,6 +1880,20 @@ window.ISLAS_EVENTS = {
    "at": [49.2832, -123.12048]
   },
   {
+   "id": "firegoatyvr",
+   "city": "vancouver",
+   "type": "market",
+   "start": "2027-02-27",
+   "end": "2027-02-27",
+   "title": "Lunar New Year Market: Fire Goat and Friends",
+   "where": "St. Stephen’s United Church, 7025 Granville St",
+   "hours": "10am–4pm",
+   "entry": "Free, with a ticket",
+   "about": "Lunar New Year market hosted by Whisker Beans Coffee Company.",
+   "src": "https://oazis.app/en/event/2027-lunar-new-year-market-fire-goat-and-friends",
+   "at": [49.22127, -123.14063]
+  },
+  {
    "id": "mtlxmas",
    "city": "montreal",
    "type": "market",
@@ -1894,6 +1948,19 @@ window.ISLAS_EVENTS = {
    "about": "Winter festival of food, lights and shows in the heart of the city.",
    "src": "https://www.mtl.org/en/experience/montreal-winter-festivals-shine-bright",
    "at": [45.50744, -73.56737]
+  },
+  {
+   "id": "marcheamour",
+   "city": "montreal",
+   "type": "market",
+   "start": "2027-02-06",
+   "end": "2027-02-07",
+   "title": "Marché de l’amour",
+   "where": "Auditorium de Verdun, 4110 Boulevard LaSalle",
+   "hours": "10am–5pm",
+   "about": "Valentine market by Collectif Créatif MTL, a local makers’ group.",
+   "src": "https://www.collectifcreatifmtl.com/marches-a-venir",
+   "at": [45.46252, -73.56174]
   },
   {
    "id": "cfmsouth",
@@ -2378,11 +2445,11 @@ window.ISLAS_EVENTS = {
    "city": "sharjah",
    "type": "festival",
    "start": "2027-02-18",
-   "end": "2027-03-07",
+   "end": "2027-03-08",
    "title": "Ramadan Nights 2027",
    "where": "Expo Centre Sharjah",
    "about": "Big Ramadan shopping fair with food products, gifts and homeware.",
-   "src": "https://gulfnews.com/gn-reach/expo-centre-sharjah-partners-with-liz-exhibitions-to-organise-ramadan-nights-and-eid-al-adha-exhibitions-1.500795039",
+   "src": "https://expo-centre.ae/events/",
    "at": [25.31153, 55.37077]
   },
   {
@@ -2669,6 +2736,30 @@ window.ISLAS_EVENTS = {
    "src": "https://www.montereypark.ca.gov/669/Lunar-New-Year-Festival"
   },
   {
+   "id": "aaexpo",
+   "city": "losangeles",
+   "type": "festival",
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "title": "Asian American Expo 2027",
+   "where": "Fairplex, Pomona",
+   "hours": "10am–7pm",
+   "entry": "From $15 a day online, $25 at the door",
+   "about": "Lunar New Year expo with 120+ food vendors from 10+ Asian cuisines.",
+   "src": "https://aaexpo.com/pages/visitor.html"
+  },
+  {
+   "id": "alhambralny",
+   "city": "losangeles",
+   "type": "festival",
+   "start": "2027-02-13",
+   "end": "2027-02-13",
+   "title": "Alhambra Lunar New Year Festival",
+   "where": "Main Street, Alhambra",
+   "about": "All-day street festival with local vendors and food. Hours not published yet.",
+   "src": "https://alhambralunarnewyear.com/"
+  },
+  {
    "id": "texaslny",
    "city": "houston",
    "type": "festival",
@@ -2870,6 +2961,17 @@ window.ISLAS_EVENTS = {
    "src": "https://gulfbusiness.com/en/2026/events/calvin-harris-michael-mcintyre-yuja-wang-and-more-dubais-january-2027-events-calendar-revealed/"
   },
   {
+   "id": "barriofiesta",
+   "city": "dubai",
+   "type": "festival",
+   "start": "2027-02-06",
+   "end": "2027-02-06",
+   "title": "Barrio Fiesta Dubai 2027",
+   "where": "Zabeel Park, Gate 5",
+   "about": "Filipino fiesta in the park with home-style food, shopping stalls, a funfair and live acts.",
+   "src": "https://theglobalfilipinomagazine.com/klarisse-de-guzman-and-joshua-garcia-to-headline-barrio-fiesta-dubai-2027-at-zabeel-park/"
+  },
+  {
    "id": "ooakspring",
    "city": "toronto",
    "type": "market",
@@ -2880,6 +2982,31 @@ window.ISLAS_EVENTS = {
    "about": "Big handmade show from Canadian makers. Tickets are on sale.",
    "src": "https://oneofakindshow.com/home/",
    "at": [43.63536, -79.41324]
+  },
+  {
+   "id": "thewellholiday",
+   "city": "toronto",
+   "type": "market",
+   "start": "2026-11-18",
+   "end": "2026-12-31",
+   "title": "The Holiday Market at The Well",
+   "where": "The Well, Upper Ground",
+   "hours": "Tue–Fri 4–8pm, Sat 12–8pm, Sun 12–6pm. Closed Mondays",
+   "about": "Small holiday market set around the skating rink.",
+   "src": "https://thewelltoronto.com/whats-on/holidaymarket/",
+   "at": [43.64296, -79.3959]
+  },
+  {
+   "id": "markhamlny",
+   "city": "toronto",
+   "type": "festival",
+   "start": "2027-01-23",
+   "end": "2027-01-23",
+   "title": "Markham Multicultural Lunar New Year Celebration",
+   "where": "Activae Centre, 221 Whitehall Dr, Markham",
+   "hours": "11am–5pm",
+   "about": "Community celebration with a Lunar New Year market of festive goods and treats.",
+   "src": "https://www.yrcsa.ca/2027-markham-lunar-new-year-celebration"
   },
   {
    "id": "hkbpe",
@@ -2932,6 +3059,28 @@ window.ISLAS_EVENTS = {
    "about": "Outdoor plaza with nine places to eat, carnival games and rides.",
    "src": "https://www.thenationalnews.com/lifestyle/2026/12/18/festive-christmas-markets-dubai-abu-dhabi-uae/",
    "at": [25.31689, 55.45573]
+  },
+  {
+   "id": "daryaaljada",
+   "city": "sharjah",
+   "type": "market",
+   "start": "2026-12-24",
+   "end": "2027-01-03",
+   "title": "Darya at Aljada",
+   "where": "Aljada, Sharjah",
+   "about": "Outdoor pop-up of home-grown brands and cafes. Back from Jan 28. Check hours first.",
+   "src": "https://aktubot.com/whats-on/darya-aljada-sharjah-2026-27"
+  },
+  {
+   "id": "aldhaidagri",
+   "city": "sharjah",
+   "type": "trade",
+   "start": "2027-01-28",
+   "end": "2027-01-31",
+   "title": "Al Dhaid Agriculture Exhibition 2027",
+   "where": "Expo Al Dhaid",
+   "about": "Farming show for growers and suppliers. Useful if you source local produce.",
+   "src": "https://expo-centre.ae/events/"
   },
   {
    "id": "sfnightmkt",
@@ -2994,6 +3143,22 @@ window.ISLAS_EVENTS = {
    "src": "https://www.identitagolose.it/sito/it/515/47346/ig2027-nutrire-lalba/nutrire-lalba-e-il-tema-didentita-milano-il-congresso-torna-dal-7-al-9-marzo-2027.html"
   },
   {
+   "id": "cuccagna",
+   "city": "milan",
+   "type": "market",
+   "weekly": [
+    2
+   ],
+   "end": "2027-01-19",
+   "title": "Cuccagna Farmers’ Market",
+   "where": "Cascina Cuccagna, Via Cuccagna 2/4",
+   "when": "Tuesdays, listed to Jan 19, 2027",
+   "hours": "3:30pm–7:30pm",
+   "about": "Farm produce in an old city farmhouse. Check first over the holidays.",
+   "src": "https://mercatidimilano.com/en/events/mercato-agricolo-cuccagna-2027",
+   "at": [45.45119, 9.21158]
+  },
+  {
    "id": "sinulogtrade",
    "city": "cebu",
    "type": "market",
@@ -3018,6 +3183,38 @@ window.ISLAS_EVENTS = {
    "at": [51.52052, -0.0735]
   },
   {
+   "id": "lowermarsh",
+   "city": "london",
+   "type": "market",
+   "weekly": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "start": "2027-01-04",
+   "title": "Lower Marsh Market",
+   "where": "Lower Marsh, Waterloo, SE1 7RG",
+   "when": "Monday to Friday, back from Jan 4, 2027",
+   "hours": "11am–3pm",
+   "about": "Weekday street food and handmade crafts near Waterloo.",
+   "src": "https://www.lowermarshmarket.com/visit",
+   "at": [51.50129, -0.11171]
+  },
+  {
+   "id": "ifelondon",
+   "city": "london",
+   "type": "trade",
+   "start": "2027-04-05",
+   "end": "2027-04-07",
+   "title": "IFE London 2027",
+   "where": "ExCeL London, Royal Victoria Dock",
+   "about": "International food and drink trade show. Meet buyers, brands and suppliers.",
+   "src": "https://www.potatopro.com/potato-conferences-tradeshows/international-food-drink-event-ife-2027",
+   "at": [51.50811, 0.02971]
+  },
+  {
    "id": "pandawinter",
    "city": "munich",
    "type": "festival",
@@ -3038,6 +3235,30 @@ window.ISLAS_EVENTS = {
    "where": "Mühle Tiefenbrunnen",
    "about": "Food event at the old mill by the lake.",
    "src": "https://www.zuerich.com/de/events-nachtleben/food-festivals-in-zuerich"
+  },
+  {
+   "id": "expovinaprim",
+   "city": "zurich",
+   "type": "festival",
+   "start": "2027-04-08",
+   "end": "2027-04-15",
+   "title": "Expovina Primavera 2027",
+   "where": "Puls 5, Zurich West",
+   "about": "Spring wine fair. Good for meeting wine makers and merchants.",
+   "src": "https://www.zuerich.com/en/events-nightlife/food-festivals-in-zurich",
+   "at": [47.39078, 8.51798]
+  },
+  {
+   "id": "streetfoodparkzh",
+   "city": "zurich",
+   "type": "festival",
+   "start": "2027-04-20",
+   "end": "2027-04-25",
+   "title": "Zürich Street Food Park: Season Opening",
+   "where": "Zürich HB, main hall, 8001 Zürich",
+   "about": "Street food festival inside the main train station. Hours not published yet.",
+   "src": "https://www.streetfoodparkzh.com/event",
+   "at": [47.3781, 8.53936]
   },
   {
    "id": "foodielandhou",
