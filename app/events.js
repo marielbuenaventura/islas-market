@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "events": [
   {
    "id": "dsf",
@@ -450,18 +450,6 @@ window.ISLAS_EVENTS = {
    "at": [43.64094, -79.40197]
   },
   {
-   "id": "ritzmkt",
-   "city": "toronto",
-   "type": "market",
-   "start": "2026-11-05",
-   "end": "2026-12-30",
-   "title": "Ritz-Carlton Holiday Market",
-   "where": "The Ritz-Carlton, Entertainment District",
-   "about": "European-style festive market with makers, seasonal sweets and firepits.",
-   "src": "https://www.destinationtoronto.com/leisure-blog/post/holiday-markets-popups-toronto",
-   "at": [43.64534, -79.38708]
-  },
-  {
    "id": "gbtbwonder",
    "city": "singapore",
    "type": "festival",
@@ -563,18 +551,6 @@ window.ISLAS_EVENTS = {
    "hours": "11:30am to 10pm",
    "entry": "Free (Fast Pass ₩15,000)",
    "at": [37.51255, 127.10268]
-  },
-  {
-   "id": "gvfestive",
-   "city": "dubai",
-   "type": "market",
-   "start": "2026-12-09",
-   "end": "2026-12-30",
-   "title": "Global Village Festive Market",
-   "where": "Global Village",
-   "about": "New festive market with seasonal goods from local vendors, plus shopping and dining carts.",
-   "src": "https://www.khaleejtimes.com/uae/dubai-global-village-fireworks-drone-show-festive-market-december",
-   "at": [25.06815, 55.30731]
   },
   {
    "id": "tasteofdubai",
@@ -911,6 +887,32 @@ window.ISLAS_EVENTS = {
    "at": [35.67141, 139.69517]
   },
   {
+   "id": "umaimono",
+   "city": "tokyo",
+   "type": "festival",
+   "start": "2026-12-29",
+   "end": "2027-01-24",
+   "title": "Tokyo Solamachi Umaimono Festival",
+   "where": "Sky Arena, 4F, Tokyo Skytree Town",
+   "hours": "11am–9pm, last order 8pm",
+   "entry": "Free. Pay for what you eat",
+   "about": "Thirteen food booths with regional dishes, sweets and craft beer from across Japan.",
+   "src": "https://www.tokyo-solamachi.jp/event/20261229_umaimono/"
+  },
+  {
+   "id": "hobonichifood",
+   "city": "tokyo",
+   "type": "festival",
+   "start": "2027-01-09",
+   "end": "2027-01-11",
+   "title": "Hobonichi Joy of Eating Fair (食べるたのしみ展)",
+   "where": "Azabudai Hills Central Plaza, Minato",
+   "hours": "11am–6pm, to 5pm on Jan 11",
+   "entry": "Free",
+   "about": "Small food makers, hot pots, coffee and cakes in one plaza.",
+   "src": "https://www.1101.com/store/hobochika/event/2027_winter/index.html"
+  },
+  {
    "id": "slowfoodzrh",
    "city": "zurich",
    "type": "festival",
@@ -1051,6 +1053,48 @@ window.ISLAS_EVENTS = {
    "at": [41.3755, 2.17643]
   },
   {
+   "id": "mercatterra",
+   "city": "barcelona",
+   "type": "market",
+   "weekly": [
+    6
+   ],
+   "title": "Mercat de la Terra (Slow Food)",
+   "where": "Jardins de les Tres Xemeneies, Av. Paral·lel 49",
+   "when": "Saturdays. Closed in August",
+   "hours": "9am–3pm, September to May",
+   "about": "Slow Food farmers’ market with small local growers and makers.",
+   "src": "https://guia.barcelona.cat/en/detall/mercat-de-la-terra-slow-food-barcelona_99400400031.html"
+  },
+  {
+   "id": "alladavermell",
+   "city": "barcelona",
+   "type": "market",
+   "weekly": [
+    6,
+    0
+   ],
+   "title": "Allada Vermell Art and Craft Market",
+   "where": "Carrer d’Allada Vermell 10, Ciutat Vella",
+   "when": "Every Sat & Sun",
+   "hours": "12pm–8pm",
+   "about": "Handmade crafts, design and art from local makers.",
+   "src": "https://agenda500.barcelona.cat/en/detall/fira-d-artesania-a-la-placa-allada-vermell_99400078987.html"
+  },
+  {
+   "id": "winefestbcn",
+   "city": "barcelona",
+   "type": "festival",
+   "start": "2027-01-02",
+   "end": "2027-01-05",
+   "title": "Wine Festival Sant Antoni",
+   "where": "Avinguda Mistral at Carrer de Rocafort",
+   "hours": "12pm–10pm",
+   "entry": "Free to enter",
+   "about": "Wine tastings and live music in the street.",
+   "src": "https://beteve.cat/agenda/mercats-del-cap-de-setmana-barcelona/"
+  },
+  {
    "id": "dbcny",
    "city": "hongkong",
    "type": "market",
@@ -1150,6 +1194,32 @@ window.ISLAS_EVENTS = {
    "about": "Barbecue show, open to everyone.",
    "src": "https://parisjetaime.com/eng/event/barbecue-expo-e2155",
    "at": [48.83732, 2.44556]
+  },
+  {
+   "id": "cestbonjapon",
+   "city": "paris",
+   "type": "festival",
+   "start": "2027-02-05",
+   "end": "2027-02-07",
+   "title": "C’est Bon le Japon 2027",
+   "where": "Paris Montreuil Expo, 128 rue de Paris, Montreuil",
+   "hours": "11am–7pm, to 6pm on Feb 7",
+   "entry": "€12, reduced €10",
+   "about": "Japanese food festival with crafts, shows and tea tastings.",
+   "src": "https://parisjetaime.com/eng/event/c-est-bon-le-japon-paris-montreuil-expo-e1215",
+   "at": [48.85683, 2.42592]
+  },
+  {
+   "id": "saveursparis",
+   "city": "paris",
+   "type": "market",
+   "start": "2027-03-12",
+   "end": "2027-03-14",
+   "title": "Salon Saveurs des Plaisirs Gourmands, Spring 2027",
+   "where": "Espace Champerret, 6 rue Jean Oestreicher",
+   "about": "Food fair for gourmet and artisan products.",
+   "src": "https://parisjetaime.com/eng/convention/event/salon-saveurs-des-plaisirs-gourmands-e2219",
+   "at": [48.88663, 2.28909]
   },
   {
    "id": "alserkalfarmers",
@@ -2148,14 +2218,15 @@ window.ISLAS_EVENTS = {
    "city": "chicago",
    "type": "market",
    "start": "2027-01-10",
-   "end": "2027-01-10",
+   "end": "2027-03-07",
    "title": "Wicker Park Indoor Farmers Market",
    "where": "Royal Palms Shuffleboard Club, 1750 N Milwaukee Ave",
    "hours": "10am–2pm",
    "entry": "Free",
    "about": "Local farms and food makers, indoors on select winter Sundays.",
-   "src": "https://www.choosechicago.com/event/wicker-parks-indoor-farmers-market/2027-01-10/",
-   "at": [41.91315, -87.68197]
+   "src": "https://www.choosechicago.com/event/series/wicker-parks-indoor-farmers-market/",
+   "at": [41.91315, -87.68197],
+   "when": "Sundays Jan 10, 24 and 31, Feb 7 and 21, Mar 7, 2027"
   },
   {
    "id": "lunarchi",
@@ -2505,6 +2576,31 @@ window.ISLAS_EVENTS = {
    "src": "https://www.philippinescompass.com/carbon-market-cebu-city-market-food-heritage-guide/"
   },
   {
+   "id": "wofexvisayas",
+   "city": "cebu",
+   "type": "trade",
+   "start": "2027-04-15",
+   "end": "2027-04-17",
+   "title": "WOFEX Visayas 2027",
+   "where": "SMX Convention Center Seaside Cebu",
+   "hours": "10am–6pm",
+   "about": "Food trade show for Visayas makers, suppliers and buyers.",
+   "src": "https://wofex.com/visayas/",
+   "at": [10.28335, 123.88341]
+  },
+  {
+   "id": "mafbexcebu",
+   "city": "cebu",
+   "type": "trade",
+   "start": "2027-09-09",
+   "end": "2027-09-12",
+   "title": "MAFBEX Cebu 2027",
+   "where": "SMX Convention Center Seaside Cebu",
+   "about": "Food and drinks expo with makers, suppliers and buyers.",
+   "src": "https://mafbex.com",
+   "at": [10.28335, 123.88341]
+  },
+  {
    "id": "roxasnight",
    "city": "davao",
    "type": "market",
@@ -2542,17 +2638,6 @@ window.ISLAS_EVENTS = {
    "about": "Open-air weekend market with food stalls.",
    "src": "https://mindanao.live/places/davao-global-township-dgt/",
    "at": [7.05577, 125.58208]
-  },
-  {
-   "id": "davaocoastal",
-   "city": "davao",
-   "type": "market",
-   "start": "2026-12-28",
-   "end": "2026-12-30",
-   "title": "Holiday Bazaar at Davao Coastal Road",
-   "where": "Tulip Drive area, Davao Coastal Road",
-   "about": "Year-end bazaar by the coast. Hours not published, so check first.",
-   "src": "https://jontotheworld.com/pasko-fiesta-sa-davao-2026-complete-schedule-of-events-christmas-lights-bazaars-and-attractions/"
   },
   {
    "id": "baguionight",
@@ -2799,6 +2884,20 @@ window.ISLAS_EVENTS = {
    "src": "https://www.milkmartorlando.com/"
   },
   {
+   "id": "sevenseas",
+   "city": "orlando",
+   "type": "festival",
+   "start": "2027-01-29",
+   "end": "2027-05-16",
+   "title": "Seven Seas Food Festival",
+   "where": "SeaWorld Orlando",
+   "when": "Select dates, Jan 29 – May 16, 2027. Check the park calendar",
+   "entry": "Park ticket needed",
+   "about": "Food and drink stands from around the world.",
+   "src": "https://seaworld.com/orlando/events/seven-seas-food-festival",
+   "at": [28.41101, -81.46188]
+  },
+  {
    "id": "chinookblast",
    "city": "calgary",
    "type": "festival",
@@ -2847,6 +2946,19 @@ window.ISLAS_EVENTS = {
    "entry": "₹50",
    "about": "A weekend food festival in Nerul.",
    "src": "https://mumbai2go.in/event/navi-mumbai-food-festival-20270109-bb8372"
+  },
+  {
+   "id": "mumbaiartbazaar",
+   "city": "mumbai",
+   "type": "market",
+   "start": "2027-01-22",
+   "end": "2027-01-24",
+   "title": "Mumbai Art Bazaar 2027",
+   "where": "Carter Road Promenade Amphitheatre, Bandra West",
+   "hours": "11am–9pm",
+   "entry": "Free",
+   "about": "Artists sell their own work from stalls by the sea.",
+   "src": "https://www.altbollywood.com/post/mumbai-art-bazaar-2027-carter-road-bandra-22-24-january"
   },
   {
    "id": "templestreetsg",
@@ -2936,6 +3048,18 @@ window.ISLAS_EVENTS = {
    "about": "Trade show for Filipino food makers. Visitors register online.",
    "src": "https://philippinefoodexpo.ph/",
    "at": [14.55032, 120.9876]
+  },
+  {
+   "id": "mafbexmanila",
+   "city": "manila",
+   "type": "trade",
+   "start": "2027-06-10",
+   "end": "2027-06-13",
+   "title": "MAFBEX 2027",
+   "where": "World Trade Center Metro Manila and SMXCITE, Pasay",
+   "hours": "10am–7pm",
+   "about": "Big food and drinks expo for makers, suppliers and buyers.",
+   "src": "https://mafbex.com"
   },
   {
    "id": "wofexmindanao",
@@ -3203,6 +3327,20 @@ window.ISLAS_EVENTS = {
    "at": [51.50811, 0.02971]
   },
   {
+   "id": "veganuaryfest",
+   "city": "london",
+   "type": "festival",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "title": "Veganuary Fest",
+   "where": "Signature Brew, Blackhorse Lane, Walthamstow",
+   "hours": "12pm–9pm",
+   "entry": "Free",
+   "about": "Plant-based food day at a Walthamstow brewery.",
+   "src": "https://thenudge.com/veganuary-fest/",
+   "at": [51.59165, -0.04308]
+  },
+  {
    "id": "pandawinter",
    "city": "munich",
    "type": "festival",
@@ -3296,6 +3434,26 @@ window.ISLAS_EVENTS = {
    "src": "https://dubai-fleamarket.com/",
    "hours": "3pm–9:30pm",
    "entry": "Free. Paid parking"
+  },
+  {
+   "id": "alrigga",
+   "city": "dubai",
+   "type": "market",
+   "start": "2026-10-17",
+   "weekly": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "title": "DSF Al Rigga Night Market",
+   "where": "Al Rigga, Deira",
+   "when": "Evenings this season. Closing date not announced",
+   "about": "Filipino street food, bazaar stalls and live acts, loved by the local community.",
+   "src": "https://gulfnews.com/uae/people/why-dubais-filipino-community-keeps-coming-back-to-al-rigga-night-market-1.500715049"
   },
   {
    "id": "biofarmfest",
@@ -3469,6 +3627,19 @@ window.ISLAS_EVENTS = {
    "when": "Daily until Feb 28, 2027"
   },
   {
+   "id": "vdnhcrafts",
+   "city": "moscow",
+   "type": "market",
+   "start": "2026-12-24",
+   "end": "2027-01-09",
+   "title": "Folk Crafts Fair at VDNH (Заповедный сувенир)",
+   "where": "VDNH, behind Pavilion 58",
+   "hours": "12pm–8pm",
+   "entry": "Free",
+   "about": "Handmade crafts from Russia’s regions, with a farm zone and food court.",
+   "src": "https://www.onetwotrip.com/ru/blog/travel-ideas/winter/kuda-shodit-v-moskve-na-yanvarskih-prazdnikah-2027-goda-bolshaya-afisha-meropriyatij/"
+  },
+  {
    "id": "lieflatcny",
    "city": "kualalumpur",
    "type": "market",
@@ -3508,6 +3679,17 @@ window.ISLAS_EVENTS = {
    "hours": "12pm–11pm (last entry 10pm)",
    "entry": "Tickets from S$4",
    "at": [1.33431, 103.95926]
+  },
+  {
+   "id": "twilightsg",
+   "city": "singapore",
+   "type": "market",
+   "start": "2027-03-05",
+   "end": "2027-03-07",
+   "title": "Twilight: Flea & Feast",
+   "where": "NTUC Downtown East, Pasir Ris",
+   "about": "Flea market and food stalls over one weekend.",
+   "src": "https://landnpop.com/calendar/singapore"
   },
   {
    "id": "jiabeiflowers",
