@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "events": [
   {
    "id": "dsf",
@@ -48,16 +48,24 @@ window.ISLAS_EVENTS = {
    "id": "borough",
    "city": "london",
    "type": "market",
-   "start": "2026-11-30",
-   "end": "2026-12-31",
-   "title": "Borough Market at Christmas",
+   "start": "2027-01-02",
+   "title": "Borough Market",
    "where": "Borough Market, Southwark",
-   "when": "Open daily to Dec 31, 2026 (closed Dec 25–27 and Jan 1)",
-   "hours": "Mon–Fri 10am–5pm, Sat 9am–5pm, Sun 10am–4pm. Dec 23 10am–6pm, Dec 24 8am–3pm, Dec 31 10am–3pm",
-   "about": "London's famous food market, with extra festive days.",
-   "src": "https://boroughmarket.org.uk/events/christmas-at-borough-market",
+   "when": "Open daily, from Jan 2, 2027 (closed Jan 1)",
+   "hours": "Mon–Fri 10am–5pm, Sat 9am–5pm, Sun 10am–4pm",
+   "about": "London's famous food market. Fresh produce, bakers, cheese and street food.",
+   "src": "https://boroughmarket.org.uk/events/bank-holiday-opening-times",
    "entry": "Free",
-   "at": [51.50558, -0.0902]
+   "at": [51.50558, -0.0902],
+   "weekly": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
   },
   {
    "id": "southbank",
@@ -119,17 +127,6 @@ window.ISLAS_EVENTS = {
    "where": "Lower Champs-Élysées, 8th arr.",
    "about": "Christmas chalets on the lower avenue.",
    "src": "https://www.sortiraparis.com/en/what-to-visit-in-paris/walks/articles/46357-tuileries-christmas-market-2026-dates-for-the-gourmet-fair"
-  },
-  {
-   "id": "defense",
-   "city": "paris",
-   "type": "market",
-   "start": "2026-11-12",
-   "end": "2026-12-31",
-   "title": "La Défense Christmas Market",
-   "where": "La Défense (Hauts-de-Seine)",
-   "about": "One of the largest Christmas markets in the Paris region.",
-   "src": "https://www.sortiraparis.com/en/news/christmas-and-holidays/guides/321079-these-xxl-christmas-markets-are-waiting-for-you-in-paris-and-ile-de-france-this-winter-2026-2027"
   },
   {
    "id": "winterwonder",
@@ -486,20 +483,6 @@ window.ISLAS_EVENTS = {
    "where": "Harbourside East Lawn, West Kowloon Cultural District",
    "about": "Waterfront market with local and international food and lifestyle brands.",
    "src": "https://www.thestandard.com.hk/leisure/article/350071/WestK-brings-waterfront-festive-magic-with-giant-tree-and-market-from-Friday"
-  },
-  {
-   "id": "wintercity",
-   "city": "dubai",
-   "type": "festival",
-   "title": "Winter City at Expo City Dubai",
-   "where": "Al Wasl Plaza, Expo City Dubai",
-   "about": "Festive markets, seasonal treats and a bakery under the Al Wasl Dome. Ticketed.",
-   "src": "https://dubai.platinumlist.net/event-tickets/109164/winter-city-disney-present-once-upon-a-holiday",
-   "start": "2026-12-11",
-   "end": "2026-12-31",
-   "hours": "4pm to 10pm",
-   "entry": "From AED 60",
-   "at": [24.96086, 55.15073]
   },
   {
    "id": "arte",
@@ -1608,18 +1591,6 @@ window.ISLAS_EVENTS = {
    "at": [14.53203, 120.98158]
   },
   {
-   "id": "parolanaraneta",
-   "city": "manila",
-   "type": "market",
-   "start": "2026-12-28",
-   "end": "2026-12-31",
-   "title": "Parolan: Parol Lantern Market",
-   "where": "Expo Centro Parking, Farmers Garden, Araneta City, Cubao, Quezon City",
-   "about": "Handmade parol lanterns, nativity sets and Christmas food in Cubao, daily until New Year's Eve.",
-   "hours": "Daily 6am–10pm",
-   "src": "https://www.lionheartv.net/2026/12/make-araneta-city-your-christmas-city-this-holiday-season/"
-  },
-  {
    "id": "aranetaxmas",
    "city": "manila",
    "type": "market",
@@ -1786,19 +1757,6 @@ window.ISLAS_EVENTS = {
    "about": "Artisan kiosks and a food market around the skating rink.",
    "src": "https://www.fox5ny.com/news/bank-america-winter-village-bryant-park-2026-hours-free-admission-skating-holiday-shops",
    "at": [40.75375, -73.98354]
-  },
-  {
-   "id": "nyccolumbus",
-   "city": "newyork",
-   "type": "market",
-   "start": "2026-12-01",
-   "end": "2026-12-31",
-   "title": "Columbus Circle Holiday Market",
-   "where": "Columbus Circle, Central Park entrance",
-   "hours": "Mon–Thu 11am–7pm, Fri–Sun 10am–8pm",
-   "about": "Outdoor holiday market with gifts and food by Central Park.",
-   "src": "https://urbanspacemarkets.com/pages/market-hours-info",
-   "at": [40.76807, -73.98189]
   },
   {
    "id": "nycherald",
@@ -2117,19 +2075,6 @@ window.ISLAS_EVENTS = {
    "at": [45.42237, -75.6916]
   },
   {
-   "id": "ottawanye",
-   "city": "ottawa",
-   "type": "market",
-   "start": "2026-12-31",
-   "end": "2026-12-31",
-   "title": "Ottawa Christmas Market: New Year’s Eve",
-   "where": "Aberdeen Plaza, Lansdowne Park, 1015 Bank St",
-   "hours": "6pm–1am",
-   "entry": "Free",
-   "about": "Last night of the market. Food vendors, live music, a drone show and midnight fireworks.",
-   "src": "https://www.todocanada.ca/visit-ottawas-christmas-market-this-holiday-season-2026/"
-  },
-  {
    "id": "beertaco",
    "city": "ottawa",
    "type": "festival",
@@ -2199,19 +2144,6 @@ window.ISLAS_EVENTS = {
    "hours": "8:30am–1:30pm",
    "about": "Large grower-only market, popular with local chefs.",
    "src": "https://www.santamonica.com/event/downtown-farmers-market/2027-04-07/"
-  },
-  {
-   "id": "christkindl-wrigley",
-   "city": "chicago",
-   "type": "market",
-   "start": "2026-11-20",
-   "end": "2026-12-31",
-   "title": "Christkindlmarket Wrigleyville",
-   "where": "Gallagher Way, 3635 N Clark St",
-   "entry": "Free",
-   "about": "German-style holiday market with warm drinks, sweets and gifts.",
-   "src": "https://www.wbez.org/things-to-do/2026/11/20/christkindlmarket-daley-plaza-wrigleyville-aurora",
-   "at": [41.94806, -87.65708]
   },
   {
    "id": "wickerindoor",
@@ -2477,18 +2409,6 @@ window.ISLAS_EVENTS = {
    "about": "Evening festive market at a city hotel. Free to walk in.",
    "src": "https://www.thenationalnews.com/lifestyle/2026/12/22/festive-christmas-markets-dubai-abu-dhabi-uae/",
    "at": [24.47119, 54.37387]
-  },
-  {
-   "id": "shjoutdoor",
-   "city": "sharjah",
-   "type": "market",
-   "start": "2026-12-17",
-   "end": "2026-12-31",
-   "title": "JRCC Outdoor Market",
-   "where": "Al Jawaher Reception and Convention Centre (JRCC)",
-   "hours": "Mon–Wed 5–11pm, Thu–Sun 5pm–midnight",
-   "about": "Outdoor winter market with food trucks.",
-   "src": "https://www.khaleejtimes.com/uae/sharjah-e88-outdoor-market-returns-december-17-2026?amp=1"
   },
   {
    "id": "aljubail",
@@ -3108,19 +3028,6 @@ window.ISLAS_EVENTS = {
    "at": [43.63536, -79.41324]
   },
   {
-   "id": "thewellholiday",
-   "city": "toronto",
-   "type": "market",
-   "start": "2026-11-18",
-   "end": "2026-12-31",
-   "title": "The Holiday Market at The Well",
-   "where": "The Well, Upper Ground",
-   "hours": "Tue–Fri 4–8pm, Sat 12–8pm, Sun 12–6pm. Closed Mondays",
-   "about": "Small holiday market set around the skating rink.",
-   "src": "https://thewelltoronto.com/whats-on/holidaymarket/",
-   "at": [43.64296, -79.3959]
-  },
-  {
    "id": "markhamlny",
    "city": "toronto",
    "type": "festival",
@@ -3433,7 +3340,8 @@ window.ISLAS_EVENTS = {
    "about": "Second-hand finds from 100+ sellers, a short walk from DMCC Metro.",
    "src": "https://dubai-fleamarket.com/",
    "hours": "3pm–9:30pm",
-   "entry": "Free. Paid parking"
+   "entry": "Free. Paid parking",
+   "at": [25.06929, 55.13913]
   },
   {
    "id": "alrigga",
@@ -3710,6 +3618,136 @@ window.ISLAS_EVENTS = {
     5,
     6
    ]
+  },
+  {
+   "id": "kokanmela",
+   "city": "dubai",
+   "type": "festival",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "title": "Kokan Mela, Season 7",
+   "where": "Amphitheatre, Al Mamzar Beach Park",
+   "hours": "12pm–11pm",
+   "entry": "From AED 60. Park entry is separate",
+   "about": "Home chefs cook Konkani dishes, with stalls for packaged food and crafts, plus live music.",
+   "src": "https://uaeagenda.com/events/kokan-mela-season-7-dubai-2027-01-30"
+  },
+  {
+   "id": "sugarshackto",
+   "city": "toronto",
+   "type": "festival",
+   "start": "2027-03-13",
+   "end": "2027-03-14",
+   "title": "Sugar Shack TO 2027",
+   "where": "George Brown Polytechnic, 51 Dockside Drive",
+   "hours": "11am–6pm",
+   "entry": "Free",
+   "about": "Maple taffy on snow and maple comfort food by the waterfront.",
+   "src": "https://www.todocanada.ca/sugar-shack-to-returns-for-march-break-2027-with-indoor-and-outdoor-activities/",
+   "at": [43.64414, -79.36574]
+  },
+  {
+   "id": "mothersdaymkt",
+   "city": "toronto",
+   "type": "market",
+   "start": "2027-05-09",
+   "end": "2027-05-09",
+   "title": "Mother’s Day Market",
+   "where": "The Parkdale Hall, 1605 Queen Street West",
+   "hours": "11am–4pm",
+   "entry": "Free",
+   "about": "Local makers with ceramics, candles, flowers and chocolate, plus food vendors.",
+   "src": "https://www.todocanada.ca/city/toronto/event/mothers-day-market-6/",
+   "at": [43.63904, -79.44389]
+  },
+  {
+   "id": "cnylondon",
+   "city": "london",
+   "type": "festival",
+   "start": "2027-02-07",
+   "end": "2027-02-07",
+   "title": "Chinese New Year in London",
+   "where": "Chinatown and Trafalgar Square",
+   "entry": "Free",
+   "about": "Parade, festive food and craft stalls in Chinatown. Full programme not out yet.",
+   "src": "https://www.visitlondon.com/things-to-do/event/4733685-chinese-new-year-in-london"
+  },
+  {
+   "id": "breramarket",
+   "city": "milan",
+   "type": "market",
+   "start": "2027-01-02",
+   "end": "2027-01-24",
+   "title": "Brera Street Market",
+   "where": "Via Brera",
+   "when": "Jan 2–3, 9–10 and 23–24, 2027",
+   "hours": "9am–7pm",
+   "about": "Handmade crafts, art, vintage and collectibles. Dates can change, so check first.",
+   "src": "https://www.cosedicasa.com/mercatini/provincia/milano/mese/gennaio-2027",
+   "at": [45.47029, 9.1878]
+  },
+  {
+   "id": "lnynyc",
+   "city": "newyork",
+   "type": "festival",
+   "start": "2027-02-21",
+   "end": "2027-02-21",
+   "title": "Chinatown Lunar New Year Parade",
+   "where": "Mott Street to Sara D. Roosevelt Park, Chinatown",
+   "hours": "Parade starts 1pm",
+   "entry": "Free",
+   "about": "Lion dances and floats. Stalls on Bayard Street usually sell snacks and crafts.",
+   "src": "https://www.inyourpocket.com/newyorkcity/lunar-new-year-parade_31888e"
+  },
+  {
+   "id": "coffeefestad",
+   "city": "abudhabi",
+   "type": "festival",
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "title": "The Coffee Festival, Season 3",
+   "where": "Umbrella Street, Andalus Al Seef Resort & Spa",
+   "hours": "From 2pm",
+   "entry": "Free. You may need to register",
+   "about": "A free two-day coffee festival at Al Seef Village.",
+   "src": "https://uaeagenda.com/events/the-coffee-festival-2027-season-3-abu-dhabi-2027-01-09"
+  },
+  {
+   "id": "scenepopup",
+   "city": "abudhabi",
+   "type": "market",
+   "start": "2027-01-29",
+   "end": "2027-01-31",
+   "title": "THE SCENE Pop-up Market",
+   "where": "Marriott Hotel Al Forsan, Khalifa City",
+   "hours": "4pm–12am",
+   "about": "An indoor and outdoor pop-up market over three evenings.",
+   "src": "https://thescenepopup.com/",
+   "at": [24.4074, 54.54839]
+  },
+  {
+   "id": "amouredavao",
+   "city": "davao",
+   "type": "market",
+   "start": "2027-02-07",
+   "end": "2027-02-14",
+   "title": "Amouré: The Valentine’s Lifestyle Market",
+   "where": "The Tent, Azuela Cove, Lanang",
+   "about": "Food, specialty coffee, fashion and artisan gifts. Opens 5pm on Feb 7. Check hours first.",
+   "src": "https://allevents.in/davao/amour%C3%89-the-valentines-lifestyle-market/200031398448126"
+  },
+  {
+   "id": "sunnyvibes",
+   "city": "orlando",
+   "type": "market",
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "title": "Sunny Vibes Winter Market",
+   "where": "Ivanhoe Park Brewing Co., 1300 Alden Rd",
+   "hours": "12pm–5pm",
+   "about": "An afternoon market at a local brewery.",
+   "src": "https://www.fairsandfestivals.net/events/details/2027-sunny-vibes-winter-market",
+   "at": [28.56252, -81.37212]
   }
  ]
 };
