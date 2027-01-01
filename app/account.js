@@ -140,7 +140,7 @@ window.ISLAS_ACCOUNT = function(app){
   function leave(msg){ user = null; if (watcher) watcher(sb, null); view = 'form'; wipe(); app.refresh(); app.show('home'); app.toast(msg); }
   function download(){
     Promise.all([sb.from('profiles').select('*').single(), sb.from('saves').select('kind,item_id,created_at').order('created_at'),
-      sb.from('pages').select('*').eq('owner', user.id), sb.from('applications').select('*').eq('applicant', user.id), sb.from('quotes').select('*').eq('asker', user.id), sb.from('calls').select('*,pages!inner(owner)').eq('pages.owner', user.id)]).then(function(rs){
+      sb.from('pages').select('*').eq('owner', user.id), sb.from('applications').select('*').eq('applicant', user.id), sb.from('quotes').select('*').eq('asker', user.id), sb.from('calls').select('*,floor_plans(*),event_plans(*),event_notes(*),pages!inner(owner)').eq('pages.owner', user.id)]).then(function(rs){
       rs.forEach(check);
       var out = { email:user.email, account:rs[0].data, saved:rs[1].data.map(function(x){ return { type:x.kind, name:app.name(x.kind, x.item_id), id:x.item_id, saved_at:x.created_at }; }), pages:rs[2].data, stall_applications:rs[3].data, quote_requests:rs[4].data, calls_for_vendors:rs[5].data.map(function(c){ delete c.pages; return c; }) };
       var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type:'application/json' })); a.download = 'islas-market-my-information.json';
