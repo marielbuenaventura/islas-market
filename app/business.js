@@ -5,11 +5,12 @@ window.ISLAS_BUSINESS = function(app, account){
   var esc = app.esc, $ = function(id){ return document.getElementById(id); }, F = window.ISLAS_FLOOR, floor = null, screen = 'stalls', sb = null, me = null, run = 0, reviewer = false;
   if (!account.on) return { card:function(){ return ''; }, wire:function(){}, render:function(){}, shortcut:function(){ return { html:'', wire:function(){} }; } };
 
-  var SCREENS = { stalls:['Find a stall','See who is looking for vendors. Apply in a few taps.','croissant'], organizer:['Call for vendors','Post your market, then pick who joins.','noodles'], quotes:['Get a quote','Ask suppliers, or answer requests.','boba'], review:['Review','Approve new pages and calls.','coffee'], floor:['Floor plan','Draw it, price it, pick a booth.','noodles'] };
+  var SCREENS = { stalls:['Find a stall','See who is looking for vendors. Apply in a few taps.','croissant'], organizer:['Call for vendors','Post your market, then pick who joins.','noodles'], quotes:['Get a quote','Ask suppliers, or answer requests.','boba'], review:['Review','Approve new pages and calls.','coffee'], floor:['Floor plan','Draw it, price it, pick a booth.','noodles'], plan:['Event plan','Dates, people and press in one place.','noodles'] };
   var MONEY = { CA:'CAD', US:'USD', AE:'AED', PH:'PHP' };
+  var PLAN = window.ISLAS_PLAN({ esc:esc, each:each, check:check, toast:app.toast, today:function(){ var d = app.today; return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }, sb:function(){ return sb; }, back:function(){ screen = 'organizer'; app.show('desk'); } });
   var STATUS = { pending:['In review','sample'], live:['Live','pub'], declined:['Not approved','ws'], waiting:['Waiting','sample'], yes:['You\'re in!','pub'], no:['Not this time','ws'] };
 
-  function card(){ return '<div class="month" dir="ltr">Market desk · Test version</div><div class="desk" dir="ltr">'+Object.keys(SCREENS).filter(function(k){ return k !== 'floor' && (k !== 'review' || reviewer); }).map(function(k){ var S = SCREENS[k];
+  function card(){ return '<div class="month" dir="ltr">Market desk · Test version</div><div class="desk" dir="ltr">'+Object.keys(SCREENS).filter(function(k){ return k !== 'floor' && k !== 'plan' && (k !== 'review' || reviewer); }).map(function(k){ var S = SCREENS[k];
     return '<button type="button" class="funrow" data-desk="'+k+'">'+app.art.food(S[2])+'<span>'+S[0]+'<small>'+S[1]+'</small></span></button>'; }).join('')+'</div>'; }
   function wire(v){ v.querySelectorAll('[data-desk]').forEach(function(b){ b.onclick = function(){ screen = b.dataset.desk; app.show('desk'); }; }); }
 
@@ -63,11 +64,11 @@ window.ISLAS_BUSINESS = function(app, account){
     stalls:function(put){
       return Promise.all([
         sb.from('calls').select('*,pages(name),floor_plans(open)').eq('status', 'live').eq('closed', false).gte('apply_by', iso()).order('starts').limit(100),
-        sb.from('applications').select('id,call_id,answer,booth,booth_price,booth_currency,calls(title,place,city,starts,floor_plans(open))').eq('applicant', me.id).order('created_at', { ascending:false })
+        sb.from('applications').select('id,call_id,answer,booth,booth_price,booth_currency,ready,calls(title,place,city,starts,floor_plans(open),event_notes(setup,teardown,guests))').eq('applicant', me.id).order('created_at', { ascending:false })
       ]).then(function(rs){
         var calls = check(rs[0]), mine = check(rs[1]), sent = mine.map(function(a){ return a.call_id; });
         calls = calls.filter(function(c){ return sent.indexOf(c.id) < 0; }).sort(function(a, b){ return (b.city === app.city()) - (a.city === app.city()); });
-        if (!put((mine.length ? '<div class="month">My applications</div>'+mine.map(function(a){ return '<div class="card">'+tag(a.answer)+'<b class="big1">'+esc(a.calls ? a.calls.title : 'This call was removed')+'</b>'+(a.calls ? '<span>'+esc(a.calls.place)+' · '+day(a.calls.starts)+'</span>' : '')+(a.answer === 'yes' ? '<small>The organizer has your contact and will send the details.</small>' : '')+(a.answer === 'yes' && a.booth ? '<div class="appl"><b>Your booth: '+F.label(a.booth)+'</b><span>'+F.money(a.booth_price, a.booth_currency)+'</span></div>' : '')+(a.calls && a.calls.floor_plans ? '<button type="button" class="cta'+(a.answer === 'yes' && !a.booth ? '' : ' line')+'" data-floor="'+a.call_id+'">'+(a.answer !== 'yes' ? 'See the floor plan' : a.booth ? 'See or change my booth' : 'Pick my booth')+'</button>' : '')+(a.answer === 'waiting' ? '<button type="button" class="ghost" data-back="'+a.id+'">Take it back</button>' : '')+'</div>'; }).join('') : '')+
+        if (!put((mine.length ? '<div class="month">My applications</div>'+mine.map(function(a){ return '<div class="card">'+tag(a.answer)+'<b class="big1">'+esc(a.calls ? a.calls.title : 'This call was removed')+'</b>'+(a.calls ? '<span>'+esc(a.calls.place)+' · '+day(a.calls.starts)+'</span>' : '')+(a.answer === 'yes' ? '<small>The organizer has your contact.</small>' : '')+(a.answer === 'yes' && a.booth ? '<div class="appl"><b>Your booth: '+F.label(a.booth)+'</b><span>'+F.money(a.booth_price, a.booth_currency)+'</span></div>' : '')+(a.answer === 'yes' ? PLAN.vendorList(a) : '')+(a.calls && a.calls.floor_plans ? '<button type="button" class="cta'+(a.answer === 'yes' && !a.booth ? '' : ' line')+'" data-floor="'+a.call_id+'">'+(a.answer !== 'yes' ? 'See the floor plan' : a.booth ? 'See or change my booth' : 'Pick my booth')+'</button>' : '')+(a.answer === 'waiting' ? '<button type="button" class="ghost" data-back="'+a.id+'">Take it back</button>' : '')+'</div>'; }).join('') : '')+
           '<div class="month">Looking for vendors</div>'+
           (calls.length ? calls.map(function(c){ return '<div class="card">'+callInfo(c)+(c.pages ? '<small>By '+esc(c.pages.name)+'</small>' : '')+(c.floor_plans ? '<button type="button" class="cta line" data-floor="'+c.id+'">See the floor plan</button>' : '')+'<button type="button" class="cta" data-apply="'+c.id+'">Apply</button></div>'; }).join('') : '<div class="none">'+app.art.food('croissant')+'<p>No calls for vendors right now.</p><span>New ones show here as soon as organizers post them.</span></div>'))) return;
         each('[data-floor]', function(b){ var a = mine.filter(function(x){ return x.call_id === b.dataset.floor; })[0], c = a ? a.calls : calls.filter(function(x){ return x.id === b.dataset.floor; })[0]; openFloor({ id:b.dataset.floor, title:c.title, can:!!a && a.answer === 'yes', from:'stalls' }); });
@@ -91,7 +92,7 @@ window.ISLAS_BUSINESS = function(app, account){
             var A = c.applications || [], yes = A.filter(function(a){ return a.answer === 'yes'; }).length;
             return '<div class="card">'+(c.closed ? '<span class="tag ws">Closed</span>' : tag(c.status))+callInfo(c)+'<b>'+A.length+(A.length === 1 ? ' application' : ' applications')+(yes ? ' · '+yes+' joining' : '')+'</b>'+
               A.map(function(a){ return '<div class="appl"><b>'+esc(a.name)+'</b><span>'+esc(a.sells)+'</span><span class="mail">'+esc(a.contact)+'</span>'+(a.booth ? '<span><b>Booth '+F.label(a.booth)+'</b> · '+F.money(a.booth_price, a.booth_currency)+'</span>' : '')+'<div class="fun">'+[['yes','Yes, join us'],['no','Not this time']].map(function(x){ return '<button type="button" class="chip" data-ans="'+x[0]+'" data-app="'+a.id+'" aria-pressed="'+(a.answer === x[0])+'">'+x[1]+'</button>'; }).join('')+'</div></div>'; }).join('')+
-              '<button type="button" class="cta line" data-floor="'+c.id+'">'+(!c.floor_plans ? 'Make a floor plan' : c.floor_plans.open ? 'Floor plan · open for picking' : 'Floor plan · draft')+'</button>'+
+              '<button type="button" class="cta" data-plan="'+c.id+'">Event plan</button><button type="button" class="cta line" data-floor="'+c.id+'">'+(!c.floor_plans ? 'Make a floor plan' : c.floor_plans.open ? 'Floor plan · open for picking' : 'Floor plan · draft')+'</button>'+
               (c.closed ? '' : '<button type="button" class="ghost" data-close="'+c.id+'">Close this call</button>')+'</div>'; }).join('')+
             form('caF', '<h3>New call for vendors</h3>'+field('title', 'Name', 80, 'e.g. Spring Night Market', 'required minlength="2"')+field('place', 'Where?', 120, 'e.g. City Park, main gate', 'required minlength="2"')+cityPick()+
               '<label>Market day<input type="date" name="starts" min="'+iso()+'" required></label><label>Apply by<input type="date" name="apply_by" min="'+iso()+'" required></label>'+
@@ -101,6 +102,7 @@ window.ISLAS_BUSINESS = function(app, account){
             return sb.from('calls').insert({ page_id:p.id, title:o.title, place:o.place, city:o.city, starts:o.starts, apply_by:o.apply_by, stalls:o.stalls ? +o.stalls : null, fee:o.fee, wants:o.wants }); }, 'Sent for review');
           $('caF').elements.starts.onchange = function(){ $('caF').elements.apply_by.max = this.value; };
           each('[data-floor]', function(b){ var c = calls.filter(function(x){ return x.id === b.dataset.floor; })[0]; openFloor({ id:c.id, title:c.title, fee:c.fee, stalls:c.stalls, city:c.city, edit:true, from:'organizer' }); });
+          each('[data-plan]', function(b){ PLAN.open(calls.filter(function(x){ return x.id === b.dataset.plan; })[0], p.name); screen = 'plan'; app.show('desk'); });
           each('[data-ans]', function(b){ b.disabled = true; act(sb.from('applications').update({ answer:b.dataset.ans }).eq('id', b.dataset.app), b.dataset.ans === 'yes' ? 'They\'re in!' : 'Saved'); });
           each('[data-close]', function(b){ if (!b.dataset.sure){ b.dataset.sure = 1; b.textContent = 'Close it for good? Tap again.'; return; } b.disabled = true; act(sb.from('calls').update({ closed:true }).eq('id', b.dataset.close), 'Closed'); });
         });
@@ -126,6 +128,8 @@ window.ISLAS_BUSINESS = function(app, account){
         });
       });
     },
+
+    plan:function(put){ return PLAN.draw(put); },
 
     /* Floor plan: organizers draw and price it, vendors pick a booth */
     floor:function(put){
