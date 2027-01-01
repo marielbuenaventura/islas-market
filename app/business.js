@@ -1,4 +1,4 @@
-/* Market desk (test version): stall applications, calls for vendors and quote requests.
+/* Market desk: stall applications, calls for vendors and quote requests.
    Needs an account, so it only shows where accounts are on. English only, like the profile forms.
    The database rules decide who sees what. Pages and calls stay hidden until Islas Market approves them. */
 window.ISLAS_BUSINESS = function(app, account){
@@ -10,12 +10,12 @@ window.ISLAS_BUSINESS = function(app, account){
   var PLAN = window.ISLAS_PLAN({ esc:esc, each:each, check:check, toast:app.toast, today:function(){ var d = app.today; return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }, sb:function(){ return sb; }, back:function(){ screen = 'organizer'; app.show('desk'); } });
   var STATUS = { pending:['In review','sample'], live:['Live','pub'], declined:['Not approved','ws'], waiting:['Waiting','sample'], yes:['You\'re in!','pub'], no:['Not this time','ws'] };
 
-  function card(){ return '<div class="month" dir="ltr">Market desk · Test version</div><div class="desk" dir="ltr">'+Object.keys(SCREENS).filter(function(k){ return k !== 'floor' && k !== 'plan' && (k !== 'review' || reviewer); }).map(function(k){ var S = SCREENS[k];
+  function card(){ return '<div class="month" dir="ltr">Market desk'+(account.test ? ' · Test version' : '')+'</div><div class="desk" dir="ltr">'+Object.keys(SCREENS).filter(function(k){ return k !== 'floor' && k !== 'plan' && (k !== 'review' || reviewer); }).map(function(k){ var S = SCREENS[k];
     return '<button type="button" class="funrow" data-desk="'+k+'">'+app.art.food(S[2])+'<span>'+S[0]+'<small>'+S[1]+'</small></span></button>'; }).join('')+'</div>'; }
   function wire(v){ v.querySelectorAll('[data-desk]').forEach(function(b){ b.onclick = function(){ screen = b.dataset.desk; app.show('desk'); }; }); }
 
   /* A button from the poster maker straight to the right desk screen */
-  function shortcut(kind){ var k = { vendor:'stalls', organizer:'organizer', supplier:'quotes' }[kind]; return { html:'<button type="button" class="cta line" data-desk="'+k+'">'+(kind === 'supplier' ? 'See quote requests' : SCREENS[k][0])+' (test version)</button>', wire:wire }; }
+  function shortcut(kind){ var k = { vendor:'stalls', organizer:'organizer', supplier:'quotes' }[kind]; return { html:'<button type="button" class="cta line" data-desk="'+k+'">'+(kind === 'supplier' ? 'See quote requests' : SCREENS[k][0])+(account.test ? ' (test version)' : '')+'</button>', wire:wire }; }
 
   function check(r){ if (r.error) throw r.error; return r.data; }
   function tag(s){ var x = STATUS[s]; return '<span class="tag '+x[1]+'">'+x[0]+'</span>'; }
