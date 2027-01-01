@@ -1,23 +1,28 @@
-/* Food-lover accounts (test version). Log in with an emailed link, then saved events and follows go wherever you log in.
-   Only preview addresses use this. The live app stays on-device until accounts have their own live project. */
+/* Accounts. Log in by email, then saved events and follows go wherever you log in.
+   islasmarket.com uses the live database and an emailed code, because a link would open the browser and not the installed app.
+   Preview addresses use the test database, which can only email links. Any other address keeps everything on the phone. */
 window.ISLAS_ACCOUNT = function(app){
-  var ON = location.hostname === 'localhost' || /-projects\.vercel\.app$/.test(location.hostname);
-  if (!ON) return { on:false, change:function(){}, city:function(){}, render:function(){}, card:function(){ return ''; } };
+  /* The publishable keys are meant to be public. The database rules decide who can see what. */
+  var TEST = { url:'https://scseyzecqczgzzrolekn.supabase.co', key:'sb_publishable_XQdnefSL_oeEKhvZAlrbHw_a40uVgZ1', code:false, test:true };
+  var LIVE = { url:'', key:'', code:true, test:false }; // log-ins stay off on the live site until both are filled in
+  var h = location.hostname, DB = h === 'localhost' || /-projects\.vercel\.app$/.test(h) ? TEST : /^(www\.)?islasmarket\.com$/.test(h) && LIVE.url && LIVE.key ? LIVE : null;
+  if (!DB) return { on:false, change:function(){}, city:function(){}, render:function(){}, card:function(){ return ''; } };
 
-  /* The publishable key is meant to be public. The database rules decide who can see what. */
-  var URL_ = 'https://scseyzecqczgzzrolekn.supabase.co', KEY = 'sb_publishable_XQdnefSL_oeEKhvZAlrbHw_a40uVgZ1';
   var LOCAL = { event:'im_saved', follow:'im_follow' };
   var t = app.t, esc = app.esc, $ = function(id){ return document.getElementById(id); };
   var watcher = null, sb = null, loading = null, user = null, view = 'form', sentTo = '', busy = false, again = false;
   var hash = new URLSearchParams(location.hash.slice(1));
   var fromLink = hash.has('access_token'), badLink = hash.has('error');
+  /* Opening the mail app can close this one, so remember which email is waiting for a code. Codes last an hour. */
+  var wait = DB.code ? app.get('im_code', null) : null;
+  if (wait && Date.now() - wait.at < 36e5){ view = 'sent'; sentTo = wait.email; }
 
   function load(){
     return loading || (loading = new Promise(function(ok, no){
       var s = document.createElement('script'); s.src = '/app/supabase-2.121.0.js'; s.onload = ok; s.onerror = function(){ loading = null; s.remove(); no(new Error('offline')); };
       document.head.appendChild(s);
     }).then(function(){
-      sb = window.supabase.createClient(URL_, KEY, { auth:{ storageKey:'im_auth', flowType:'implicit' } });
+      sb = window.supabase.createClient(DB.url, DB.key, { auth:{ storageKey:'im_auth', flowType:'implicit' } });
       sb.auth.onAuthStateChange(function(ev, session){ setTimeout(function(){ changed(session); }, 0); });
     }));
   }
@@ -34,12 +39,13 @@ window.ISLAS_ACCOUNT = function(app){
         Object.keys(LOCAL).forEach(function(k){ app.get(LOCAL[k], []).forEach(function(id){ p[k + ':' + id] = true; }); });
         app.set('im_sync', p); app.set('im_uid', user.id);
       }
-      view = 'form';
+      view = 'form'; forget();
       if (fromLink){ fromLink = false; app.show('saved'); app.toast(t('ac_on')); }
       sync();
     }
     if ((user && user.id) !== was){ if (watcher) watcher(sb, user); app.refresh(); }
   }
+  function forget(){ try { localStorage.removeItem('im_code'); } catch(e){} }
   function wipe(){ [LOCAL.event, LOCAL.follow, 'im_sync', 'im_uid'].forEach(function(k){ try { localStorage.removeItem(k); } catch(e){} }); }
 
   /* Changes wait in im_sync until the account has them, so hearts tapped offline are never lost. */
@@ -94,17 +100,21 @@ window.ISLAS_ACCOUNT = function(app){
       : '<button type="button" class="acct" data-acct><span>'+esc(t('ac_pitch'))+'</span><b>'+esc(t('ac_in'))+'</b></button>';
   }
   function render(){
-    var v = $('v-account'), h = '<h2 class="title">'+esc(t('ac_t'))+'</h2><div><span class="tag sample" dir="ltr">Test version</span></div>';
+    var v = $('v-account'), h = '<h2 class="title">'+esc(t('ac_t'))+'</h2>'+(DB.test ? '<div><span class="tag sample" dir="ltr">Test version</span></div>' : '');
     if (user) h += '<div class="card"><h3>'+esc(t('ac_on'))+'</h3><p dir="ltr" class="mail">'+esc(user.email)+'</p></div>'+
       (view === 'sure'
         ? '<div class="card" role="alert"><p>'+esc(t('ac_sure'))+'</p><button type="button" class="cta danger" id="acYes">'+esc(t('ac_yes'))+'</button><button type="button" class="cta line" id="acNo">'+esc(t('ac_no'))+'</button></div>'
         : '<div class="btns"><button type="button" class="cta" id="acOut">'+esc(t('ac_out'))+'</button><button type="button" class="cta line" id="acGet">'+esc(t('ac_get'))+'</button><button type="button" class="ghost" id="acDel">'+esc(t('ac_del'))+'</button></div>');
+    else if (view === 'sent' && DB.code) h += '<form class="card form" id="acCode" novalidate><h3 role="status">'+esc(t('ac_sent'))+'</h3><p dir="auto" class="mail">'+esc(t('ac_sentc').replace('{E}', sentTo))+'</p>'+
+      '<label>'+esc(t('ac_code'))+'<input type="text" name="code" autocomplete="one-time-code" inputmode="numeric" maxlength="14" dir="ltr" required></label>'+
+      '<p class="err" role="alert"></p><button class="cta" type="submit">'+esc(t('ac_in'))+'</button><button type="button" class="ghost" id="acAgain">'+esc(t('ac_again'))+'</button></form>';
     else if (view === 'sent') h += '<div class="none">'+app.art+'<p role="status">'+esc(t('ac_sent'))+'</p><span dir="auto">'+esc(t('ac_sent2').replace('{E}', sentTo))+'</span><button type="button" class="ghost" id="acAgain">'+esc(t('ac_again'))+'</button></div>';
     else h += '<form class="card form" id="acForm" novalidate><h3>'+esc(t('ac_pitch'))+'</h3><label>'+esc(t('f_email'))+'<input type="email" name="email" autocomplete="email" inputmode="email" dir="ltr" required></label>'+
-      '<p class="err" role="alert">'+(badLink ? esc(t('ac_old')) : '')+'</p><button class="cta" type="submit">'+esc(t('ac_send'))+'</button></form>';
-    v.innerHTML = h + '<p class="fine">'+esc(t('ac_keep'))+'</p>';
+      '<p class="err" role="alert">'+(badLink ? esc(t('ac_old')) : '')+'</p><button class="cta" type="submit">'+esc(t(DB.code ? 'ac_sendc' : 'ac_send'))+'</button></form>';
+    v.innerHTML = h + '<p class="fine">'+esc(t('ac_keep'))+'</p><p class="fine" dir="ltr">If you use the Market desk, we also keep what you type there: pages, stall applications, quote requests and event plans. Questions? <a href="mailto:info@islastech.tech">info@islastech.tech</a></p>';
     if ($('acForm')) $('acForm').onsubmit = send;
-    if ($('acAgain')) $('acAgain').onclick = function(){ view = 'form'; render(); };
+    if ($('acAgain')) $('acAgain').onclick = function(){ view = 'form'; forget(); render(); };
+    if ($('acCode')) $('acCode').onsubmit = enter;
     if ($('acOut')) $('acOut').onclick = logOut;
     if ($('acGet')) $('acGet').onclick = download;
     if ($('acDel')) $('acDel').onclick = function(){ view = 'sure'; render(); $('acNo').focus(); };
@@ -117,11 +127,26 @@ window.ISLAS_ACCOUNT = function(app){
     err.textContent = '';
     if (!email || !f.email.checkValidity()){ err.textContent = t('ac_mail'); f.email.focus(); return; }
     b.disabled = true;
-    load().then(function(){ return sb.auth.signInWithOtp({ email:email, options:{ emailRedirectTo:location.origin + '/app/' } }); }).then(check).then(function(){
-      badLink = false; sentTo = email; view = 'sent'; render();
+    load().then(function(){ return sb.auth.signInWithOtp({ email:email, options:DB.code ? {} : { emailRedirectTo:location.origin + '/app/' } }); }).then(check).then(function(){
+      badLink = false; sentTo = email; view = 'sent'; if (DB.code) app.set('im_code', { email:email, at:Date.now() });
+      render(); if ($('acCode')) $('acCode').code.focus();
     }).catch(function(e){
       b.disabled = false;
       err.textContent = e.code === 'email_address_not_authorized' ? 'This test version can only email the Islas Tech team for now.' : e.status === 429 ? t('ac_wait') : t('ac_err');
+    });
+  }
+  function enter(ev){
+    ev.preventDefault();
+    var f = this, err = f.querySelector('.err'), b = f.querySelector('.cta'), code = f.code.value.replace(/\D/g, '');
+    err.textContent = '';
+    if (code.length < 6){ err.textContent = t('ac_bad'); f.code.focus(); return; }
+    b.disabled = true;
+    load().then(function(){ return sb.auth.verifyOtp({ email:sentTo, token:code, type:'email' }); }).then(check).then(function(){
+      app.show('saved'); app.toast(t('ac_on'));
+    }).catch(function(e){
+      b.disabled = false;
+      err.textContent = e.status === 429 ? t('ac_wait') : e.status >= 400 && e.status < 500 ? t('ac_bad') : t('ac_err');
+      f.code.select();
     });
   }
   function logOut(){
@@ -158,7 +183,7 @@ window.ISLAS_ACCOUNT = function(app){
   if (known || fromLink) load().catch(function(){});
 
   return {
-    on:true, watch:function(fn){ watcher = fn; if (user) fn(sb, user); },
+    on:true, test:DB.test, watch:function(fn){ watcher = fn; if (user) fn(sb, user); },
     /* For the market desk: the database connection and who is logged in, once both are known */
     db:function(){ return load().then(function(){ return sb.auth.getSession(); }).then(function(r){ return { sb:sb, user:r.data.session ? r.data.session.user : null }; }); },
     change:function(kind, id, on){ if (!app.get('im_uid', '')) return; var p = app.get('im_sync', {}); p[kind + ':' + id] = on; app.set('im_sync', p); sync(); },

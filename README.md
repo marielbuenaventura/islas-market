@@ -9,3 +9,4 @@ Launch site for Islas Market, by Islas Tech: landing page, role-based waitlist a
 - Waitlist posts to a Google Form. Set `FORM_ACTION` and the `ENTRY` ids in `index.html`.
 - Languages: English live. Arabic (RTL), Tagalog, Hindi, Russian and French fall back to English until reviewed translations are added to `STRINGS`.
 - Eat local: `/eat-local/` lists food businesses from Islas Tech through `api/eat-local.js` (a Vercel function, cached one hour). It shows samples until `SHOW_SAMPLES` is turned off there. Hidden for now: no menu link, not in the sitemap, `noindex`. See `scripts/EAT_LOCAL_FEED.md`.
+- Accounts: `app/account.js`. islasmarket.com uses the `LIVE` database and an emailed code; previews use `TEST` and an emailed link. While `LIVE` is empty, log-ins are off on the live site. The database rules are in `supabase/migrations/`, applied in order to both. The log-in email is `supabase/emails/login-code.html`.
