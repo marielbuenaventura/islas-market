@@ -3,7 +3,7 @@
  * Drop events whose end date has passed. Keep weekly markets (weekly: [0=Sun..6=Sat]) while they run.
  * Body after "window.ISLAS_EVENTS = " must stay valid JSON (checked by scripts/check-events.js). */
 window.ISLAS_EVENTS = {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "events": [
   {
    "id": "dsf",
@@ -546,18 +546,6 @@ window.ISLAS_EVENTS = {
    "entry": "Early bird from Dh65",
    "about": "Three-day food festival with top restaurants, chefs and tasting dishes.",
    "src": "https://gulfnews.com/lifestyle/taste-of-dubai-2027-dates-tickets-things-you-can-expect-1.500766221"
-  },
-  {
-   "id": "kerryxmas",
-   "city": "shanghai",
-   "type": "market",
-   "start": "2026-12-04",
-   "end": "2027-01-01",
-   "title": "Jing An Kerry Centre Christmas Market",
-   "where": "South Plaza, Jing An Kerry Centre, 1515 Nanjing Xi Lu",
-   "about": "Circus-themed market with stalls round a giant tree. Parades and shows on weekends.",
-   "src": "https://www.smartshanghai.com/event/jing-an-kerry-centre-christmas-market",
-   "at": [31.22587, 121.44459]
   },
   {
    "id": "panlongxmas",
@@ -3748,6 +3736,219 @@ window.ISLAS_EVENTS = {
    "about": "An afternoon market at a local brewery.",
    "src": "https://www.fairsandfestivals.net/events/details/2027-sunny-vibes-winter-market",
    "at": [28.56252, -81.37212]
+  },
+  {
+   "id": "parkmarketad",
+   "city": "abudhabi",
+   "type": "market",
+   "title": "The Park Market",
+   "where": "Umm Al Emarat Park, Abu Dhabi",
+   "about": "Weekend market in the park, back for the winter season. Check dates before you go.",
+   "src": "https://gulfnews.com/uae/abu-dhabi/abu-dhabis-umm-al-emarat-park-events-cinema-market-wellness-and-more-return-1.500695984",
+   "weekly": [
+    5,
+    6
+   ],
+   "when": "Fridays and Saturdays",
+   "hours": "4pm–10pm",
+   "at": [24.45311, 54.38086]
+  },
+  {
+   "id": "barnartisan",
+   "city": "calgary",
+   "type": "market",
+   "start": "2027-01-24",
+   "end": "2027-01-24",
+   "title": "The Barn Artisan Market",
+   "where": "Shawnessy Barn, 224 Shawmeadows Rd SW",
+   "about": "Alberta makers and bakers on two floors. Next one is February 21.",
+   "src": "https://thebarnartisanmarket.ca/",
+   "hours": "11am–4pm",
+   "entry": "Free",
+   "at": [50.90672, -114.07517]
+  },
+  {
+   "id": "davesmarket",
+   "city": "calgary",
+   "type": "market",
+   "start": "2027-02-20",
+   "end": "2027-02-20",
+   "title": "Dave’s Big Market and Art Show",
+   "where": "Westgate Community Association, 4943 8 Ave SW",
+   "about": "Over 30 vendors with art, pottery, clothing and woodwork.",
+   "src": "https://www.todocanada.ca/city/calgary/event/daves-big-market-and-art-show/",
+   "hours": "12pm–6pm",
+   "entry": "Free"
+  },
+  {
+   "id": "raincity",
+   "city": "vancouver",
+   "type": "market",
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "title": "Raincity Local Market",
+   "where": "Robson Square, south plaza",
+   "about": "Local brands, artists and small businesses. Also February 14 and March 7.",
+   "src": "https://craftcouncilbc.ca/raincity-local-market/",
+   "hours": "12pm–6pm",
+   "at": [49.28276, -123.12067]
+  },
+  {
+   "id": "japanmarketyvr",
+   "city": "vancouver",
+   "type": "market",
+   "start": "2027-03-06",
+   "end": "2027-03-07",
+   "title": "Japan Market: Spring Market",
+   "where": "UBC Robson Square",
+   "about": "Japanese-inspired market downtown. Hours are not out yet.",
+   "src": "https://japanmarket.ca/",
+   "at": [49.28243, -123.12118]
+  },
+  {
+   "id": "madein604",
+   "city": "vancouver",
+   "type": "market",
+   "start": "2027-04-17",
+   "end": "2027-04-18",
+   "title": "Made in the 604 Pop-Up Market",
+   "where": "Heritage Hall, 3102 Main Street",
+   "about": "Indoor pop-up with local makers. Pets welcome. More dates in May and June.",
+   "src": "https://www.madeinthe604.ca/markets",
+   "hours": "11am–5pm",
+   "entry": "Free",
+   "at": [49.25729, -123.10082]
+  },
+  {
+   "id": "seedyottawa",
+   "city": "ottawa",
+   "type": "market",
+   "start": "2027-02-20",
+   "end": "2027-02-20",
+   "title": "Seedy Saturday West",
+   "where": "Ron Kolbus Centre, 102 Greenview Avenue",
+   "about": "Seeds from local growers, plus local food and garden groups and a seed swap.",
+   "src": "https://justfood.ca/community-gardening-network/seed-saving-projects-and-events/seedysaturdayottawa/",
+   "hours": "10am–3pm",
+   "entry": "Free",
+   "at": [45.3639, -75.80144]
+  },
+  {
+   "id": "gumbosf",
+   "city": "sanfrancisco",
+   "type": "festival",
+   "start": "2027-02-13",
+   "end": "2027-02-13",
+   "title": "Mardi Gras Gumbo Festival",
+   "where": "The Midway, 900 Marin St",
+   "about": "A day of gumbo, music and Black culture. Food is sold separately.",
+   "src": "https://sf.funcheap.com/mardi-gras-gumbo-festival-2027-sf/",
+   "hours": "11am–5pm",
+   "entry": "Ticketed. Under-13s free",
+   "at": [37.7495, -122.38609]
+  },
+  {
+   "id": "chocosalonsf",
+   "city": "sanfrancisco",
+   "type": "festival",
+   "start": "2027-04-04",
+   "end": "2027-04-04",
+   "title": "San Francisco Spring Chocolate Salon",
+   "where": "County Fair Building, 1199 9th Avenue, Golden Gate Park",
+   "about": "Artisan chocolate tastings and demos, now in its 21st year.",
+   "src": "https://sf.funcheap.com/san-francisco-chocolate-salon-golden-gate-park-fall-2027/",
+   "hours": "11am–5pm",
+   "entry": "Ticketed, tastings included",
+   "at": [37.76659, -122.46728]
+  },
+  {
+   "id": "strawberryseoul",
+   "city": "seoul",
+   "type": "market",
+   "start": "2026-12-18",
+   "end": "2027-02-09",
+   "title": "Strawberry Market at Seoul Plaza (딸기마켓)",
+   "where": "Seoul Plaza Ice Rink, Jung-gu",
+   "about": "Farm strawberries from a new region each week, plus mochi, jam and gelato.",
+   "src": "https://mediahub.seoul.go.kr/archives/2020322",
+   "hours": "Daily 11am–9pm"
+  },
+  {
+   "id": "wundermrkt",
+   "city": "milan",
+   "type": "market",
+   "start": "2027-02-07",
+   "end": "2027-02-07",
+   "title": "Wunder Mrkt",
+   "where": "Via Binda 29",
+   "about": "Over 100 stalls of crafts, design, vintage and illustration, with food and music.",
+   "src": "https://wundermrkt.com/eventi/wm-febbraio/",
+   "hours": "11am–8:30pm",
+   "entry": "Free",
+   "at": [45.4416, 9.15499]
+  },
+  {
+   "id": "cosagiusta",
+   "city": "milan",
+   "type": "festival",
+   "start": "2027-03-05",
+   "end": "2027-03-07",
+   "title": "Fa’ la cosa giusta! 2027",
+   "where": "Fiera Milano Rho, halls 16 and 20",
+   "about": "National fair for ethical shopping and sustainable living. Entry details to come.",
+   "src": "https://mercatidimilano.com/en/events"
+  },
+  {
+   "id": "circuitmakati",
+   "city": "manila",
+   "type": "market",
+   "start": "2027-01-01",
+   "end": "2027-01-17",
+   "title": "Christmas Village at Circuit Makati",
+   "where": "Circuit Park, Circuit Makati",
+   "about": "Weekend holiday village with gift finds and festive bites.",
+   "src": "https://homes.ph/cavite/tourism/holiday-finds-and-festive-bites-spend-your-weekends-at-circuit-makatis-christmas-village",
+   "weekly": [
+    5,
+    6,
+    0
+   ],
+   "when": "Fri–Sun, Jan 1–3, 8–10 and 15–17, 2027"
+  },
+  {
+   "id": "craftshobbiesph",
+   "city": "manila",
+   "type": "festival",
+   "start": "2027-02-19",
+   "end": "2027-02-21",
+   "title": "Crafts & Hobbies Expo PH 2027",
+   "where": "TriNoma Activity Center, Quezon City",
+   "about": "Craft sellers, art suppliers and hands-on workshops.",
+   "src": "https://primer.com.ph/event/crafts-hobbies-expo-ph-2027",
+   "hours": "10am–9pm"
+  },
+  {
+   "id": "galagala",
+   "city": "taipei",
+   "type": "market",
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "title": "Gala Gala Market: Komorebi (嘎啦嘎啦市集)",
+   "where": "3F, 141 Jilin Road, Zhongshan District",
+   "about": "Indoor market of Japanese-style handmade goods. Check hours before you go.",
+   "src": "https://blog.pinkoi.com/tw/news/expo/2611-taipei-craft-markets/",
+   "at": [25.05846, 121.53032]
+  },
+  {
+   "id": "bfcmarket",
+   "city": "shanghai",
+   "type": "market",
+   "start": "2027-01-25",
+   "end": "2027-01-31",
+   "title": "New Year Goods Market at BFC",
+   "where": "North Plaza, BFC Bund Finance Center",
+   "about": "Pre-New Year market by the Bund. Check hours before you go.",
+   "src": "https://newsghexport.shobserver.cn/html/baijiahao/2026/12/11/4110354.html"
   }
  ]
 };
